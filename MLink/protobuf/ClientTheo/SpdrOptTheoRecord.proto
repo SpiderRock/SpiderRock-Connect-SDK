@@ -13,8 +13,8 @@ import "google/protobuf/timestamp.proto";
 message SpdrOptTheoRecord {
     message PKey {
         
-        OptionKey okey = 10;
-        string theo_model = 11;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
+        string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
     }
 
@@ -27,11 +27,11 @@ message SpdrOptTheoRecord {
     float sVol = 106; // sell vol
     float bEdge = 109; // edge premium spread when buying
     float sEdge = 112; // edge premium spread when selling
-    BuySellConvention buy_sell_convention = 115; // rule used to interpret BVol, SVol, BEdge, and SEdge
-    float ref_uPrc = 118; // Reference uPrc for dynamic vol: vol = TheoVol + vegaSlope * (uPrc - refUPrc).
-    float vega_slope = 121; // Set to zero for no dynamic.  hedge delta = delta + vegaSlope * vega;requires account.hedgeType = [TVol (theo delta + vegaSlope) or TvS (surface delta + vegaSlope)] (default is surface delta only)
-    TheoStatus theo_status = 124; // indicates where theos for this ticker will be utilized
-    google.protobuf.Timestamp timestamp = 127;
+    .spiderrock.protobuf.BuySellConvention buy_sell_convention = 115; // rule used to interpret BVol, SVol, BEdge, and SEdge
+    float ref_uPrc = 118; // reference uPrc for dynamic vol: vol = TheoVol + vegaSlope * (uPrc - refUPrc).
+    float vega_slope = 121; // set to zero for no dynamic.  hedge delta = delta + vegaSlope * vega;requires account.hedgeType = [TVol (theo delta + vegaSlope) or TvS (surface delta + vegaSlope)] (default is surface delta only)
+    .spiderrock.protobuf.TheoStatus theo_status = 124; // indicates where theos for this ticker will be utilized
+    google.protobuf.Timestamp timestamp = 127; // SR system timestamp of the most recent record update
 }
 
 

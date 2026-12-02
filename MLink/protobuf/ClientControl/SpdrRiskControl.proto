@@ -13,23 +13,23 @@ import "google/protobuf/timestamp.proto";
 message SpdrRiskControl {
     message PKey {
         
-        TickerKey ticker = 12; // '*-ANY-ANY' default (if a more precise ticker control does not exist); a futures product key (ES, MES each their own record); a '@' head is read as its namesake product
+        TickerKey ticker = 12; // underlying stock or product ticker; "*-ANY-ANY" is the default when no more precise ticker control exists; a futures product key (ES, MES each their own record); an "@" head is read as its namesake product
         string risk_control_key = 13; // must be an SRClientAccnt if riskControlLevel=Accnt; must be an SRUser if riskControlLevel=User; must be a colon separated SRUser and SRClientAccnt if riskControlLevel=UserAccnt; ignored if riskControlLevel=ClientFirm
-        RiskControlLevel risk_control_level = 14;
+        .spiderrock.protobuf.RiskControlLevel risk_control_level = 14;
         string risk_firm = 15;
-        YesNo is_test_accnt = 16; // if Yes, this control applies only to risk from test accnts
+        .spiderrock.protobuf.YesNo is_test_accnt = 16; // if Yes, this control applies only to risk from test accnts
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    MarState stk_enabled = 197;
-    MarState fut_enabled = 198;
-    MarState opt_enabled = 199;
-    OptStatus stk_status = 217; // equity side constraint; Hold = unspecified
-    OptStatus fut_status = 218; // future side constraint; Hold = unspecified
-    OptStatus opt_status = 219; // option side constraint; Hold = unspecified; CloseNow/CloseRisk gate as CloseOnly
+    .spiderrock.protobuf.MarState stk_enabled = 197;
+    .spiderrock.protobuf.MarState fut_enabled = 198;
+    .spiderrock.protobuf.MarState opt_enabled = 199;
+    .spiderrock.protobuf.OptStatus stk_status = 217; // equity side constraint; Hold = unspecified
+    .spiderrock.protobuf.OptStatus fut_status = 218; // future side constraint; Hold = unspecified
+    .spiderrock.protobuf.OptStatus opt_status = 219; // option side constraint; Hold = unspecified; CloseNow/CloseRisk gate as CloseOnly
     float margin_limit_day = 200; // maximum net (per symbol/day) day portfolio (day trades only) margin (can include external sources)
     float open_exposure_limit = 201; // maximum abs open child order $Delta (no netting) (open child orders only)
     float max_day_dDelta_ln = 127; // open long $Delta per trading session
@@ -44,21 +44,21 @@ message SpdrRiskControl {
     float max_day_nValue_ln = 202; // open long notional value per trading session
     float max_day_nValue_sh = 203; // open short notional value per trading session
     float max_day_nValue_abs = 204; // absolute notional value, |NValueBot| + |NValueSld| per trading session
-    int32 order_max_stk_qty = 205; // Number of equity shares that can be bought or sold by a single parent order. Has a maximum value of 10M
-    int32 order_max_fut_qty = 206; // Number of futures contracts that can be bought or sold by a single parent order
-    int32 order_max_opt_qty = 207; // Number of option contracts that can be bought or sold by a single parent order
-    int32 max_day_stk_sh_bot = 208; // Day stock shares bot
-    int32 max_day_stk_sh_sld = 209; // Day stock shares sld
-    int32 max_day_stk_sh_abs = 210; // Maximum absolute (net) day stock shares
-    int32 max_day_opt_cn_bot = 211; // Day option contracts bot
-    int32 max_day_opt_cn_sld = 212; // Day option contracts sld
-    int32 max_day_opt_cn_abs = 213; // Maximum absolute (net) day option contracts
-    int32 max_day_fut_cn_bot = 214; // Day future contracts bot
-    int32 max_day_fut_cn_sld = 215; // Day future contracts sld
-    int32 max_day_fut_cn_abs = 216; // Maximum absolute (net) day future contracts
-    string modified_by = 172;
-    SysEnvironment modified_in = 175;
-    google.protobuf.Timestamp timestamp = 178;
+    int32 order_max_stk_qty = 205; // number of equity shares that can be bought or sold by a single parent order. Has a maximum value of 10M
+    int32 order_max_fut_qty = 206; // number of futures contracts that can be bought or sold by a single parent order
+    int32 order_max_opt_qty = 207; // number of option contracts that can be bought or sold by a single parent order
+    int32 max_day_stk_sh_bot = 208; // day stock shares bot
+    int32 max_day_stk_sh_sld = 209; // day stock shares sld
+    int32 max_day_stk_sh_abs = 210; // maximum absolute (net) day stock shares
+    int32 max_day_opt_cn_bot = 211; // day option contracts bot
+    int32 max_day_opt_cn_sld = 212; // day option contracts sld
+    int32 max_day_opt_cn_abs = 213; // maximum absolute (net) day option contracts
+    int32 max_day_fut_cn_bot = 214; // day future contracts bot
+    int32 max_day_fut_cn_sld = 215; // day future contracts sld
+    int32 max_day_fut_cn_abs = 216; // maximum absolute (net) day future contracts
+    string modified_by = 172; // user who last modified this record
+    .spiderrock.protobuf.SysEnvironment modified_in = 175; // environment in which this record was last modified
+    google.protobuf.Timestamp timestamp = 178; // SR system timestamp of the most recent record update
 }
 
 

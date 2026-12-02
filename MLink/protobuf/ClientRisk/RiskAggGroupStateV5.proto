@@ -9,31 +9,32 @@ import "google/protobuf/timestamp.proto";
 
 /*
     RiskAggGroupState records are published by AggRiskServer immediately if/when a position update occurs. These records are consumed by execution engines and influence child order position markup.
+    RiskAggGroupState records are published by AggRiskServer immediately if/when a position update occurs. These records are consumed by execution engines and influence child order position markup.
 */    
 message RiskAggGroupStateV5 {
     message PKey {
         
-        OptionKey sec_key = 10;
-        SpdrKeyType sec_type = 11;
-        string client_firm = 12;
-        string agg_group = 13;
-        DateKey trade_date = 14;
+        OptionKey sec_key = 10; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type
+        string client_firm = 12; // SR assigned client firm identifier
+        string agg_group = 13; // aggregation group
+        DateKey trade_date = 14; // trading date
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    AggGroupType agg_group_type = 100;
-    int32 open_position = 103; // start-of-day position (usually from clearing firm)
-    int32 bot_quantity = 106; // quantity bot today (all parent executions)
-    int32 sld_quantity = 109; // quantity sld today (all parent executions)
-    int32 sld_short_qty = 112; // quantity sld short today (all parent executions)
-    int32 extern_opn_pos = 115; // start-of-day position (extern reports)
-    int32 extern_bot_quan = 118; // quantity bot today (extern reports)
-    int32 extern_sld_quan = 121; // quantity sld today (extern reports)
+    .spiderrock.protobuf.AggGroupType agg_group_type = 100; // aggregation group type
+    int32 open_position = 103; // start-of-period position (usually from clearing firm)
+    int32 bot_quantity = 106; // quantity bought today (all parent executions)
+    int32 sld_quantity = 109; // quantity sold today (all parent executions)
+    int32 sld_short_qty = 112; // quantity sold short today (all parent executions)
+    int32 extern_opn_pos = 115; // start-of-period position (extern reports)
+    int32 extern_bot_quan = 118; // quantity bought today (extern reports)
+    int32 extern_sld_quan = 121; // quantity sold today (extern reports)
     string source = 124; // source server
-    google.protobuf.Timestamp timestamp = 127;
+    google.protobuf.Timestamp timestamp = 127; // record timestamp
 }
 
 

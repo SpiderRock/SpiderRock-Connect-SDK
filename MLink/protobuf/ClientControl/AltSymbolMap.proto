@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message AltSymbolMap {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
         string src_accnt = 13; // client enter order in this account
         string client_firm = 12; // SR assigned client firm acronym
     }
@@ -20,7 +20,7 @@ message AltSymbolMap {
         
         string exec_brkr_code = 146;
         string ex_dest = 147; // exDest (eg. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
-        FlipType clr_flip_type = 148; // type of clearing corp delivery
+        .spiderrock.protobuf.FlipType clr_flip_type = 148; // type of clearing corp delivery
         string clr_flip_firm = 149; // deliverTo clearing member (eg. OCC#, NSCC#, MPID, or InstitutionID)
         string clr_flip_accnt = 150; // deliverTo client account (eg. OCC AID# or a DVP FBO code)
         string clr_agent = 151; // deliverTo agent (eg. DVP Agent Bank ID)
@@ -38,7 +38,7 @@ message AltSymbolMap {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string accnt = 100; // this accnt will replace accnt on parent order (if exists)
+    string accnt = 100; // SR trading account; replaces accnt on the parent order if present
     string alt_accnt = 103; // will replace altAccnt on parent order (if exists)
     string alt_user_name = 106; // will replace altUserName on parent order (if exists)
     string strategy = 109; // will replace strategy on parent order (if exists)
@@ -51,7 +51,7 @@ message AltSymbolMap {
     string eqt_opt_exec_brkr_code = 143; // will replace execBrkrCode on eqt opt/mleg parent orders (if exists)
     string fut_opt_exec_brkr_code = 144; // will replace execBrkrCode on fut opt/mleg parent orders (if exists)
     string modified_by = 133; // user who last modified this record
-    SysEnvironment modified_in = 136;
+    .spiderrock.protobuf.SysEnvironment modified_in = 136; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 139; // timestamp of last modification
     repeated AltClearing alt_clearing = 145;
 }

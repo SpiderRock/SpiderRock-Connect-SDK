@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message RiskClassControl {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         string risk_class = 11;
         string client_firm = 12; // SR client firm
     }
@@ -34,7 +34,7 @@ message RiskClassControl {
     float max_wt_ve_pct_m4 = 133; // % of min/max symbol wtVega in M4 {65 < days < 130} expirations
     float max_wt_ve_pct_m5 = 136; // % of min/max symbol wtVega in M5 {130 < days} expirations
     string modified_by = 139; // user who last modified this record
-    SysEnvironment modified_in = 142;
+    .spiderrock.protobuf.SysEnvironment modified_in = 142; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 145; // timestamp of last modification
 }
 

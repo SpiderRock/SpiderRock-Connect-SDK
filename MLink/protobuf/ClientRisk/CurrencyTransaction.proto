@@ -11,23 +11,23 @@ import "google/protobuf/timestamp.proto";
 message CurrencyTransaction {
     message PKey {
         
-        int64 transaction_iD = 10;
-        DateKey trade_date = 11;
+        int64 transaction_iD = 10; // transaction identifier
+        DateKey trade_date = 11; // trading date
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string accnt = 100;
-    string client_firm = 103;
-    Currency bot_currency = 106;
-    double bot_quantity = 109;
-    Currency sld_currency = 112;
-    double sld_quantity = 115;
-    string comment = 118;
-    google.protobuf.Timestamp transaction_dttm = 121;
-    google.protobuf.Timestamp timestamp = 124;
+    string accnt = 100; // SR trading account
+    string client_firm = 103; // SR assigned client firm identifier
+    .spiderrock.protobuf.Currency bot_currency = 106; // currency bought
+    double bot_quantity = 109; // quantity bought
+    .spiderrock.protobuf.Currency sld_currency = 112; // currency sold
+    double sld_quantity = 115; // quantity sold
+    string comment = 118; // transaction comment
+    google.protobuf.Timestamp transaction_dttm = 121; // transaction timestamp
+    google.protobuf.Timestamp timestamp = 124; // record timestamp
 }
 
 

@@ -14,10 +14,10 @@ import "google/protobuf/timestamp.proto";
 message TheoSurfacePerf {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        string theo_model = 11; // theo model
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
-        PerfSurfaceType perf_surf_type = 13;
+        .spiderrock.protobuf.PerfSurfaceType perf_surf_type = 13;
     }
 
 
@@ -26,7 +26,7 @@ message TheoSurfacePerf {
     PKey pkey = 2;
     string date = 100;
     string time = 103;
-    TickerKey ticker = 106; // SpiderRock underlier stock key
+    TickerKey ticker = 106; // underlying stock or product ticker
     float strike = 109; // atm strike (fwd uPrc);from LiveSurfacePerf record
     float t_eMove = 112; // theoretical event move (if any)
     float c_tVol = 115; // theo call volatility (from theoModel @ strike = strike)
@@ -43,7 +43,7 @@ message TheoSurfacePerf {
     float prv_pTVol = 148; // prior period theo put volatility @ strike = prvStrike
     float prv_cTOpx = 151; // prior period theo call price @ strike = prvStrike
     float prv_pTOpx = 154; // prior period theo call price @ strike = prvStrike
-    google.protobuf.Timestamp timestamp = 157;
+    google.protobuf.Timestamp timestamp = 157; // SR system timestamp of the most recent record update
 }
 
 

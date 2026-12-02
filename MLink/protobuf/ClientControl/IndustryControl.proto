@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message IndustryControl {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         int32 icode = 11; // can be 1, 2, or 3 digits
         string client_firm = 12; // SR client firm
     }
@@ -20,7 +20,7 @@ message IndustryControl {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    OptStatus ind_status = 100; // industry trading control
+    .spiderrock.protobuf.OptStatus ind_status = 100; // industry trading control
     float min_wt_vega = 103; // (xRM) minimum net industry wtVega;wtVega = ve * vol / sqrt(max(0.1, years * 4))
     float max_wt_vega = 106; // (xRM) maximum net industry wtVega;wtVega = ve * vol / sqrt(max(0.1, years * 4))
     float max_wt_ve_pct_m1 = 109; // % of min/max industry wtVega in M1 {days < 10} expirations
@@ -29,7 +29,7 @@ message IndustryControl {
     float max_wt_ve_pct_m4 = 118; // % of min/max industry wtVega in M4 {65 < days < 128} expirations
     float max_wt_ve_pct_m5 = 121; // % of min/max industry wtVega in M5 {128 < days} expirations
     string modified_by = 124; // user who last modified this record
-    SysEnvironment modified_in = 127;
+    .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
 }
 

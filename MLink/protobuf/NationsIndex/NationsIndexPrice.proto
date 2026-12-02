@@ -12,8 +12,8 @@ package spiderrock.protobuf;
 message NationsIndexPrice {
     message PKey {
         
-        TickerKey ticker = 10; // underlying stock key that this option expiration attaches to
-        string name = 11; // Nations Index Name
+        TickerKey ticker = 10; // underlying stock or product ticker
+        string name = 11; // Nations index name
         int32 days = 12; // calendar days to expiration (actual/365 days per year)
     }
 

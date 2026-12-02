@@ -15,15 +15,15 @@ message ProductTradingStatus {
         
         TickerKey ccode = 10; // product group
         string asset_code = 11; // asset code if this status update applies to a specific asset group (Can be empty)
-        int64 security_iD = 12; // product ID if this status update applies to a specific instrument (Can be 0)
+        int64 security_iD = 12; // exchange-assigned security identifier; 0 when the status is not instrument-specific
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    DateKey trade_date = 100;
-    MarketStatus market_status = 103; // market status (open, halted, etc)
+    DateKey trade_date = 100; // trade date
+    .spiderrock.protobuf.MarketStatus market_status = 103; // market status (open, halted, etc)
     google.protobuf.Timestamp timestamp = 106; // time of last state update (CST)
 }
 

@@ -14,36 +14,37 @@ message SpreadExchOrder {
     message PKey {
         
         ContentKey spread_iD = 10; // the content key (SPREAD_CONTENT_KEY.md): SpreadId tag + 15 bytes of the leg-set hash
-        OptExch exch = 11;
-        BuySell side = 12;
-        YesNo is_test = 13;
+        .spiderrock.protobuf.OptExch exch = 11;
+        .spiderrock.protobuf.BuySell side = 12;
+        .spiderrock.protobuf.YesNo is_test = 13;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // underlier (or product group) tickerKey
+    TickerKey ticker = 100; // underlying stock or product ticker
     string order_iD = 103; // exchange order ID
     int32 size = 106; // total spreads available
     double price = 109;
-    YesNo is_price_valid = 112;
-    YesNo flip_side = 171; // if the side and price have been flipped
+    .spiderrock.protobuf.YesNo is_price_valid = 112;
+    .spiderrock.protobuf.YesNo flip_side = 171; // if the side and price have been flipped
     int32 orig_order_size = 115; // original order size (if available)
-    ExchOrderType order_type = 118;
-    ExchOrderStatus order_status = 121;
-    MarketQualifier market_qualifier = 124;
-    ExecQualifier exec_qualifier = 127;
-    TimeInForce time_in_force = 130;
-    FirmType firm_type = 133;
+    .spiderrock.protobuf.ExchOrderType order_type = 118;
+    .spiderrock.protobuf.ExchOrderStatus order_status = 121;
+    .spiderrock.protobuf.MarketQualifier market_qualifier = 124;
+    .spiderrock.protobuf.ExecQualifier exec_qualifier = 127;
+    .spiderrock.protobuf.TimeInForce time_in_force = 130;
+    .spiderrock.protobuf.FirmType firm_type = 133;
     string clearing_firm = 136;
     string clearing_accnt = 139;
     int64 src_timestamp = 142; // source high precision timestamp (if available)
     int64 net_timestamp = 145; // SpiderRock network PTP timestamp
     int64 dgw_timestamp = 148; // SpiderRock data gateway timestamp
-    google.protobuf.Timestamp timestamp = 151;
+    google.protobuf.Timestamp timestamp = 151; // SR system timestamp of the most recent record update
     string exch_spr_iD = 170; // unique exchange spread id
-    SpreadScope scope_flags = 174; // what the leg set spans; MultiTicker = cross-complex
+    .spiderrock.protobuf.SpreadScope scope_flags = 174; // what the leg set spans; MultiTicker = cross-complex
+    int64 exch_timestamp = 177; // the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none
 }
 
 

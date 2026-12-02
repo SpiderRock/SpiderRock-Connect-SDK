@@ -8,26 +8,27 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    Keyed by root and expiry, so the figures are the sum across every series in that expiry.
     This table contains cumulative open interest, day trading volume in terms of both contracts and vega.
 */    
 message OptionOpenVega {
     message PKey {
         
-        ExpiryKey ekey = 10;
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    DateKey trading_date = 100;
-    TickerKey ticker = 103; // ticker
+    DateKey trading_date = 100; // trading session date
+    TickerKey ticker = 103; // underlying stock or product ticker
     int32 open_int = 106; // open interest
     int32 volume = 109; // option volume
     float open_vega = 112; // open vega (sum of vega * open interest)
     float vega_volume = 115; // sum of vega * volume
     int32 num_options = 118; // number of strikes in this expiration month
-    google.protobuf.Timestamp timestamp = 121;
+    google.protobuf.Timestamp timestamp = 121; // SR system timestamp of the most recent record update
 }
 
 

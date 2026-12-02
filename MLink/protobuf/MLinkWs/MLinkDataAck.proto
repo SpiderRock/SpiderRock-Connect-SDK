@@ -14,8 +14,8 @@ message MLinkDataAck {
     
     uint32 msg_type = 100; // message type of the data object being ack'd
     int64 send_ts = 103; // send timestamp of the data object being ack'd (note: MessageType + SendTimestamp should be unique)
-    DataAckResult result = 106;
-    string detail = 109;
+    .spiderrock.protobuf.DataAckResult result = 106; // data acknowledgment result code
+    string detail = 109; // result detail or error description
 }
 
 

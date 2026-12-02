@@ -16,13 +16,13 @@ message OptionItemCalc {
     OptionKey okey = 100; // okey.root can be a listed/flex root symbol or an underlying symbol
     int32 okey_number = 103;
     int64 basket_number = 106;
-    ExerciseType ex_type = 109; // exercise type of the option (American or European) (default: from root definition)
-    ExerciseTime ex_time = 112; // exercise time (AM or PM) (default: from root definition)
+    .spiderrock.protobuf.ExerciseType ex_type = 109; // exercise type of the option (American or European) (default: from root definition)
+    .spiderrock.protobuf.ExerciseTime ex_time = 112; // exercise time (AM or PM) (default: from root definition)
     string calendar_id = 115; // a CalendarDefinitionV3 (9009) name ('XNYS', 'XCME') or a HolidayCalendarV3 (9012) content key (32 hex); empty = resolve from the product
-    TimeMetric time_metric = 118; // time metric (D252, D365, etc.) (default: from root definition)
-    PricingFramework prc_framework = 121; // Spot (Equity), Forward (Cash), Future, Physical
-    CalcModelType model_type = 124; // LogNormal, Normal, etc.  (default: from root definition)
-    YesNo inc_greeks = 127; // default (No)
+    .spiderrock.protobuf.TimeMetric time_metric = 118; // time metric (D252, D365, etc.) (default: from root definition)
+    .spiderrock.protobuf.PricingFramework prc_framework = 121; // Spot (Equity), Forward (Cash), Future, Physical
+    .spiderrock.protobuf.CalcModelType model_type = 124; // LogNormal, Normal, etc.  (default: from root definition)
+    .spiderrock.protobuf.YesNo inc_greeks = 127; // default (No)
     double vol = 130; // volatility (default: SR surface volatility)
     double u_prc = 133; // underlying price (default: SR live uPrc)
     int32 i_days = 136; // interest days to expiration (default: SR interest days)
@@ -32,7 +32,7 @@ message OptionItemCalc {
     double ddiv = 148;
     double ddiv_pV = 151;
     double price = 154; // price (premium)
-    Currency currency = 191;
+    .spiderrock.protobuf.Currency currency = 191;
     double eff_strike = 157; // effective strike used to for pricing calc
     float delta = 160; // delta
     float gamma = 163; // gamma
@@ -45,7 +45,7 @@ message OptionItemCalc {
     float de_decay = 184; // delta decay
     string error = 187;
     string pricer_model = 190;
-    google.protobuf.Timestamp timestamp = 193;
+    google.protobuf.Timestamp timestamp = 193; // SR system timestamp of the most recent record update
 }
 
 

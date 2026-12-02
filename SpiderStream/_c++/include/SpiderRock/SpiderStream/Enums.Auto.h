@@ -765,13 +765,6 @@ namespace SpiderRock
 			NormalExact=5
 		};
 
- 		enum class PricingSource_V7 : Enum 
-		{
-			None=0,
-			Native=1,
-			SyntheticExpiry=2
-		};
-
  		enum class PrimaryExchange : Enum 
 		{
 			None=0,

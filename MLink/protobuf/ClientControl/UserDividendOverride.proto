@@ -14,9 +14,9 @@ import "google/protobuf/timestamp.proto";
 message UserDividendOverride {
     message PKey {
         
-        TickerKey ticker = 10;
-        string client_firm = 11;
-        DividendSlot dividend_slot = 12;
+        TickerKey ticker = 10; // underlying stock or product ticker
+        string client_firm = 11; // SR client firm acronym
+        .spiderrock.protobuf.DividendSlot dividend_slot = 12;
     }
 
     message DateAmt {
@@ -24,18 +24,18 @@ message UserDividendOverride {
         DateKey div_date = 112; // ex-dividend date
         float div_value = 115; // dividend amount
         string div_currency = 118;
-        DivKind div_kind = 121; // dividend type
-        DivSource div_source = 124; // dividend source
-        DivFreq div_freq = 127;
+        .spiderrock.protobuf.DivKind div_kind = 121; // dividend type
+        .spiderrock.protobuf.DivSource div_source = 124; // dividend source
+        .spiderrock.protobuf.DivFreq div_freq = 127;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    google.protobuf.Timestamp timestamp = 100;
+    google.protobuf.Timestamp timestamp = 100; // SR system timestamp of the most recent record update
     string text = 103; // user detail (if any)
-    MergeType merge_type = 106;
+    .spiderrock.protobuf.MergeType merge_type = 106;
     repeated DateAmt date_amt = 109;
 }
 

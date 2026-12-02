@@ -24,7 +24,7 @@ message NMSCircuitBreaker {
     float level2 = 103; // level 2 threshold
     float level3 = 106; // level 3 threshold
     int32 current_level = 109; // current market circuit breaker level (0 - 3)
-    google.protobuf.Timestamp timestamp = 112;
+    google.protobuf.Timestamp timestamp = 112; // SR system timestamp of the most recent record update
 }
 
 

@@ -12,14 +12,14 @@ message LiveRevConQuote {
     message PKey {
         
         OptionKey okey = 10; // cp = Both
-        DateKey trade_date = 11;
+        DateKey trade_date = 11; // trade date
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // SR Ticker (Product Group)
+    TickerKey ticker = 100; // underlying stock or product ticker
     float x_axis = 101; // xAxis = Moneyness
     float c_de = 102; // call delta
     float p_de = 103; // put delta
@@ -29,7 +29,7 @@ message LiveRevConQuote {
     float global_rate = 107; // global rate (average discount rate) to expiry date
     float ddiv = 108; // sum of estimated discrete dividend stream to expiry date
     float ddiv_pv = 109; // present value of estimated discrete dividend stream to expiry date
-    DDivSource ddiv_source = 110; // present value of estimated discrete dividend stream to expiry date
+    .spiderrock.protobuf.DDivSource ddiv_source = 110; // present value of estimated discrete dividend stream to expiry date
     int32 i_days = 111; // number of interest (calendar) days to expiry
     float ddiv_disc = 129; // dividend discount factor: SUM(div * iDays / 365.0 - divYrs) due to dividends being paid (thereby lowering the uPrc basis) prior to expiry
     float strike_pv = 112; // strike * EXP(-globalRate * iDays / 365)

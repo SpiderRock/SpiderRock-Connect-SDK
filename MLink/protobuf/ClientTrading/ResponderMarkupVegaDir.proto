@@ -11,10 +11,10 @@ import "google/protobuf/timestamp.proto";
 message ResponderMarkupVegaDir {
     message PKey {
         
-        string accnt = 10;
-        string client_firm = 11;
-        ExpiryKey ekey = 17;
-        BuySell resp_side = 13; // auction responder side (your side)
+        string accnt = 10; // SR trading account
+        string client_firm = 11; // SR client firm acronym
+        ExpiryKey ekey = 17; // expiry key (ticker + expiry date)
+        .spiderrock.protobuf.BuySell resp_side = 13; // auction responder side (your side)
         int64 responder_iD = 18; // client supplied responder ID (can be any number including zero)
     }
 
@@ -29,32 +29,33 @@ message ResponderMarkupVegaDir {
     
     PKey pkey = 2;
     string user_name = 100; // username used for responding to auction notices
-    YesNo is_disabled = 101; // if Yes, this auto-responder record is disabled
+    .spiderrock.protobuf.YesNo is_disabled = 101; // if Yes, this auto-responder record is disabled
     google.protobuf.Timestamp enabled_until = 137; // will be enabled up until this time
-    YesNo parent_is_deleted = 282; // Yes if the parent AutoResponderVegaDir was deleted (delete time is on markup.timestamp)
-    YesNo can_include_stock = 103; // if yes, can respond to auction notices that include a stock leg
-    YesNo can_respond_sR = 178; // if yes, can respond to auction notices from SR
-    YesNo can_respond_exch = 179; // if yes, can respond to auction notices from exchanges
-    CallPut cp_flag = 104; // if not Pair must match all option legs
+    .spiderrock.protobuf.YesNo parent_is_deleted = 282; // Yes if the parent AutoResponderVegaDir was deleted (delete time is on markup.timestamp)
+    .spiderrock.protobuf.YesNo can_include_stock = 103; // if yes, can respond to auction notices that include a stock leg
+    .spiderrock.protobuf.YesNo can_respond_sR = 178; // if yes, can respond to auction notices from SR
+    .spiderrock.protobuf.YesNo can_respond_exch = 179; // if yes, can respond to auction notices from exchanges
+    .spiderrock.protobuf.CallPut cp_flag = 104; // call/put filter on the notice option legs [Pair = no filter; Call or Put = every option leg must match]
     float min_abs_delta = 109; // all leg absDelta must be between [minAbsDelta, maxAbsDelta]
     float max_abs_delta = 110;
     double min_strike = 111; // all leg strikes must be between [minStrike, maxStrike]
     double max_strike = 112;
-    ClientSurface client_vol_surface = 219;
+    .spiderrock.protobuf.ClientSurface client_vol_surface = 219;
     float atm_vol = 220; // [AtmVolPinned] clientSurface = SRSurface pinned to atmVol @ atmStrike (strike = fwdUPrcRef)
     float min_surf_edge_vol = 114; // spread surface edge (in vol) (0.01 = 1.0 vol pts) (+ = through surface; - = behind surface)
     float min_surf_edge_prem = 113; // spread surface edge (in premium) (+ = through surface; - = behind surface)
-    float min_probability = 184; // option response probability will be >= minProbability
-    YesNo inc_fees_in_resp = 115; // include all estimated responder exchange fees in final response price (prior to rounding)
-    RoundRule round_rule = 116;
-    int32 max_response_size = 117; // maximum number of contracts per response (will respond for 100% if auction size <= maxResponseSize)
+    float min_probability = 184; // option response probability will be greater than or equal to minProbability
+    .spiderrock.protobuf.YesNo inc_fees_in_resp = 115; // include all estimated responder exchange fees in final response price (prior to rounding)
+    .spiderrock.protobuf.RoundRule round_rule = 116;
+    int32 max_response_size = 117; // maximum number of contracts per response (will respond for 100% if auction size less than or equal to maxResponseSize)
     float max_response_vega = 118; // maximum total vega per response
     float max_response_wt_vega = 287; // maximum weighted-time vega per response (0 = no limit)
     float total_response_size = 224; // maximum number of contracts (filled) all day (this responder record)
     float total_response_vega = 119; // maximum vega (filled) all day (this responder record)
     float total_response_wt_vega = 288; // maximum weighted-time vega (filled) all day (0 = no limit)
-    YesNo policy_auto_hedge = 225; // if yes, all option fills will be autoHedgePolicy eligible
-    int64 risk_group_id = 127; // Default: 0 (none).
+    .spiderrock.protobuf.YesNo policy_auto_hedge = 225; // if yes, all option fills will be autoHedgePolicy eligible
+    .spiderrock.protobuf.AutoHedge auto_hedge = 302; // responder auto-hedge in force (None or Custom)
+    int64 risk_group_id = 127; // default: 0 (none).
     float min_uPrc = 226; // min/max underlier price bounds (no responses while underlier is outside of bounds)
     float max_uPrc = 227;
     int32 num_notices = 228; // number of notices that match response bucket
@@ -71,7 +72,7 @@ message ResponderMarkupVegaDir {
     int32 num_mkt_nickle2 = 239; // number auction numNotices
     int32 num_mkt_nickle3p = 240; // number auction numNotices
     int32 resp_disabled_skips = 241; // number skipped from isDisabled
-    int32 stock_disabled_skips = 242; // number skipped from canIncludeStock != Yes
+    int32 stock_disabled_skips = 242; // number skipped from canIncludeStock is not equal to Yes
     int32 cp_flag_skips = 243; // number skipped from cpFlag not matching notice legs CallPut
     int32 flex_skips = 244; // number skipped from flex/listed filter
     int32 ekey_skips = 245; // number skipped from leg ekey mismatch
@@ -89,10 +90,10 @@ message ResponderMarkupVegaDir {
     int32 notice_price_skip_vol_terms20 = 283; // vol miss in (0.1, 0.2] vol pts
     int32 notice_price_skip_vol_terms50 = 284; // vol miss in (0.2, 0.5] vol pts
     int32 notice_price_skip_vol_terms100 = 285; // vol miss in (0.5, 1.0] vol pts
-    int32 notice_price_skip_vol_terms100p = 286; // vol miss > 1.0 vol pts
+    int32 notice_price_skip_vol_terms100p = 286; // vol miss greater than 1.0 vol pts
     int32 off_market_skips = 256; // number skipped from response price at or worse that exch/nbbo market
     int32 num_reject_hold_skips = 258; // number skipped from reject hold (prior reject)
-    int32 bad_price_skips = 281; // number skipped from invalid (<=0) response price
+    int32 bad_price_skips = 281; // number skipped from invalid (less than or equal to 0) response price
     int32 num_responses = 259; // number of response attempts (number of parentOrders/NoticeExecReports)
     int32 num_rejects = 260; // number of response rejects (in the SR execution engines)
     string last_reject_reason = 261;
@@ -119,9 +120,9 @@ message ResponderMarkupVegaDir {
     int32 num_traded_exch_pI = 279; // number of Exch Price Improvement auctions traded
     int32 num_traded_exch_eX = 280; // number of Exch Exposure auctions traded
     string modified_by = 134; // user who last modified this record
-    SysEnvironment modified_in = 135;
+    .spiderrock.protobuf.SysEnvironment modified_in = 135; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 136; // timestamp of last modification
-    RespURef resp_uRef = 293; // responder underlier reference in force
+    .spiderrock.protobuf.RespURef resp_uRef = 293; // responder underlier reference in force
     float theo_vol_offset = 296; // responder theo vol offset in force
     double theo_prc_offset = 299; // responder theo price offset in force
     repeated Calibration calibration = 221;

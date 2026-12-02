@@ -14,9 +14,9 @@ import "google/protobuf/timestamp.proto";
 message LiveSurfaceFixedGrid {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
         int32 days = 11; // days to expiration [5, 10, 21, 42, 63, 84, 105, 126, 189, 252, 378, 504]
-        SurfaceCurveType surface_type = 12;
+        .spiderrock.protobuf.SurfaceCurveType surface_type = 12;
     }
 
 
@@ -25,11 +25,11 @@ message LiveSurfaceFixedGrid {
     PKey pkey = 2;
     string date = 100;
     string time = 103;
-    float s_div = 106; // Interpolated implied sdiv rate (from LiveSurfaceFixedTerm.sDiv_N)
-    float fwd_uPrc = 109; // Interpolated implied forward price (from LiveSurfaceFixedTerm.fwdUPrc_N)
-    int32 e_cnt = 112; // Number of expected earnings dates (from LiveSurfaceFixedTerm.eCnt_N)
-    float i_eMove = 115; // Implied earnings move (from LiveSurfaceFixedTerm.eMove)
-    float h_eMove = 118; // Historical earnings move (from LiveSurfaceFixedTerm.eMoveHist)
+    float s_div = 106; // interpolated implied sdiv rate (from LiveSurfaceFixedTerm.sDiv_N)
+    float fwd_uPrc = 109; // interpolated implied forward price (from LiveSurfaceFixedTerm.fwdUPrc_N)
+    int32 e_cnt = 112; // number of expected earnings dates (from LiveSurfaceFixedTerm.eCnt_N)
+    float i_eMove = 115; // implied earnings move (from LiveSurfaceFixedTerm.eMove)
+    float h_eMove = 118; // historical earnings move (from LiveSurfaceFixedTerm.eMoveHist)
     float vol_d45 = 121; // xde = -45	    (censored volatility)
     float vol_d40 = 124; // xde = -40
     float vol_d35 = 127; // xde = -35

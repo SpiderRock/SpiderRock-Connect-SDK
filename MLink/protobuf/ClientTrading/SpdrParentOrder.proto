@@ -8,346 +8,347 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    SpdrParentOrder records are visible in SRSE immediately after receipt.  Parent orders received via FIX, SRSE or SpiderRock GUI tools, or 3rd party vendor systems are all visible in this table.
-    Parent orders can be for stocks, futures, options or spreads.  And they can be one-sided (agency) or two-sided (facilitation) orders.  Parent order records should be immutable and not update.
-    SpdrParentOrder records are published to the SpiderRock elatic cluster on arrival.
+    Parent orders received via FIX, SRSE, SpiderRock GUI tools, or third-party vendor systems are all visible in this table immediately after receipt.
+    Parent orders can be for stocks, futures, options, or spreads, and can be one-sided (agency) or two-sided (facilitation). Records are immutable (no updates) and are published to the SpiderRock elastic cluster on arrival.
 */    
 message SpdrParentOrder {
     message PKey {
         
-        int64 parent_number = 10; // SPDR order number
+        int64 parent_number = 10; // SPDR parent order number
     }
 
     message ClearingFlip {
         
-        string ex_dest = 1053; // exDest (eg. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
-        FlipType clr_flip_type = 1054; // type of clearing corp delivery
-        string clr_flip_firm = 1055; // deliverTo clearing member (eg. OCC#, NSCC#, MPID, or InstitutionID)
-        string clr_flip_accnt = 1056; // deliverTo client account (eg. OCC AID# or a DVP FBO code)
-        string clr_agent = 1057; // deliverTo agent (eg. DVP Agent Bank ID)
-        string clr_tax_iD = 1058; // deliverTo taxID (eg. DVP TaxID)
-        string clr_brkr_mPID = 1059; // stock clearing broker
-        string badge = 1060; // exchange memembership and badge id
+        string ex_dest = 1053; // exchange destination (e.g. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
+        .spiderrock.protobuf.FlipType clr_flip_type = 1054; // type of clearing corp delivery
+        string clr_flip_firm = 1055; // deliverTo clearing member (e.g. OCC#, NSCC#, MPID, InstitutionID)
+        string clr_flip_accnt = 1056; // deliverTo client account (e.g. OCC AID# or DVP FBO code)
+        string clr_agent = 1057; // deliverTo agent (e.g. DVP Agent Bank ID)
+        string clr_tax_iD = 1058; // deliverTo taxID (e.g. DVP TaxID)
+        string clr_brkr_mPID = 1059; // stock clearing broker MPID
+        string badge = 1060; // exchange membership and badge ID
     }
 
     message DirectedCounterParty {
         
-        string client_firm = 697;
-        InclExclDisclose incl_excl = 700;
+        string client_firm = 697; // SR client firm acronym
+        .spiderrock.protobuf.InclExclDisclose incl_excl = 700; // per-firm override of includeSRNetwork [Include, Exclude, Disclose]; None = use includeSRNetwork
     }
 
     message OrderLegs {
         
-        TickerKey ticker = 754; // stock ticker
-        BuySell stock_side = 757; // [Buy | Sell | None]
-        int32 stock_shares = 760; // number of shares included (zero if none)
+        TickerKey ticker = 754; // underlying stock or product ticker of the stock leg
+        .spiderrock.protobuf.BuySell stock_side = 757; // stock leg side when the package is bought [Buy, Sell, None]; flipped when the parent side is Sell
+        int32 stock_shares = 760; // stock leg shares per package unit (zero if none; max 1000)
         int64 stock_leg_id = 763; // SR stock leg ID
         string alt_stk_leg_id = 766; // client stock leg ID (usually from a FIX order)
-        ShortSaleFlag ssale_flag = 769; // stock short sale flag
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag = 769; // stock short sale flag
         float ref_uPrc = 775; // reference underlier price (PrcDe orders)
         int32 num_legs = 778; // number of valid legs below
-        OptionKey sec_key1 = 781; // leg #1
-        SpdrKeyType sec_type1 = 784;
-        uint32 mult1 = 787;
-        BuySell side1 = 790;
-        int64 leg_id1 = 793; // SR leg Id
-        string alt_leg_id1 = 796; // client leg Id (usually from a FIX order)
-        PositionType pos_type1 = 799;
-        ShortSaleFlag ssale_flag1 = 805;
-        float vega1 = 811;
-        double ref_uPrc1 = 814; // reference underlier price (PrcDe orders)
-        float ref_delta1 = 817; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt1 = 820; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type1 = 1061; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
-        OptionKey sec_key2 = 823; // leg #2
-        SpdrKeyType sec_type2 = 826;
-        uint32 mult2 = 829;
-        BuySell side2 = 832;
-        int64 leg_id2 = 835; // SR leg Id
-        string alt_leg_id2 = 838; // client leg Id (usually from a FIX order)
-        PositionType pos_type2 = 841;
-        ShortSaleFlag ssale_flag2 = 847;
-        float vega2 = 853;
-        double ref_uPrc2 = 856; // reference underlier price (PrcDe orders)
-        float ref_delta2 = 859; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt2 = 862; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type2 = 1062; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
-        OptionKey sec_key3 = 865; // leg #3
-        SpdrKeyType sec_type3 = 868;
-        uint32 mult3 = 871;
-        BuySell side3 = 874;
-        int64 leg_id3 = 877; // SR leg Id
-        string alt_leg_id3 = 880; // client leg Id (usually from a FIX order)
-        PositionType pos_type3 = 883;
-        ShortSaleFlag ssale_flag3 = 889;
-        float vega3 = 895;
-        double ref_uPrc3 = 898; // reference underlier price (PrcDe orders)
-        float ref_delta3 = 901; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt3 = 904; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type3 = 1063; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
-        OptionKey sec_key4 = 907; // leg #4
-        SpdrKeyType sec_type4 = 910;
-        uint32 mult4 = 913;
-        BuySell side4 = 916;
-        int64 leg_id4 = 919; // SR leg Id
-        string alt_leg_id4 = 922; // client leg Id (usually from a FIX order)
-        PositionType pos_type4 = 925;
-        ShortSaleFlag ssale_flag4 = 931;
-        float vega4 = 937;
-        double ref_uPrc4 = 940; // reference underlier price (PrcDe orders)
-        float ref_delta4 = 943; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt4 = 946; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type4 = 1064; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
-        OptionKey sec_key5 = 949; // leg #5
-        SpdrKeyType sec_type5 = 952;
-        uint32 mult5 = 955;
-        BuySell side5 = 958;
-        int64 leg_id5 = 961; // SR leg Id
-        string alt_leg_id5 = 964; // client leg Id (usually from a FIX order)
-        PositionType pos_type5 = 967;
-        ShortSaleFlag ssale_flag5 = 973;
-        float vega5 = 979;
-        double ref_uPrc5 = 982; // reference underlier price (PrcDe orders)
-        float ref_delta5 = 985; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt5 = 988; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type5 = 1065; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
-        OptionKey sec_key6 = 991; // leg #6
-        SpdrKeyType sec_type6 = 994;
-        uint32 mult6 = 997;
-        BuySell side6 = 1000;
-        int64 leg_id6 = 1003; // SR leg Id
-        string alt_leg_id6 = 1006; // client leg Id (usually from a FIX order)
-        PositionType pos_type6 = 1009;
-        ShortSaleFlag ssale_flag6 = 1015;
-        float vega6 = 1021;
-        double ref_uPrc6 = 1024; // reference underlier price (PrcDe orders)
-        float ref_delta6 = 1027; // reference delta (for PrcDe order handling)
-        int32 ref_earn_cnt6 = 1030; // reference # of earnings moves before expiration
-        StrikeType leg_strike_type6 = 1066; // BlockPOC/PCV: Percent = PctOfClose, PctVariable = PctOfClose (response strike)
+        OptionKey sec_key1 = 781; // leg #1 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type1 = 784; // leg #1 security type [Stock, Future, Option]
+        uint32 mult1 = 787; // leg #1 ratio multiplier
+        .spiderrock.protobuf.BuySell side1 = 790; // leg #1 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id1 = 793; // leg #1 SR leg ID
+        string alt_leg_id1 = 796; // leg #1 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type1 = 799; // leg #1 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag1 = 805; // leg #1 short sale flag
+        float vega1 = 811; // leg #1 vega
+        double ref_uPrc1 = 814; // leg #1 reference underlier price (PrcDe orders)
+        float ref_delta1 = 817; // leg #1 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt1 = 820; // leg #1 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type1 = 1061; // leg #1 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
+        OptionKey sec_key2 = 823; // leg #2 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type2 = 826; // leg #2 security type [Stock, Future, Option]
+        uint32 mult2 = 829; // leg #2 ratio multiplier
+        .spiderrock.protobuf.BuySell side2 = 832; // leg #2 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id2 = 835; // leg #2 SR leg ID
+        string alt_leg_id2 = 838; // leg #2 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type2 = 841; // leg #2 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag2 = 847; // leg #2 short sale flag
+        float vega2 = 853; // leg #2 vega
+        double ref_uPrc2 = 856; // leg #2 reference underlier price (PrcDe orders)
+        float ref_delta2 = 859; // leg #2 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt2 = 862; // leg #2 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type2 = 1062; // leg #2 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
+        OptionKey sec_key3 = 865; // leg #3 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type3 = 868; // leg #3 security type [Stock, Future, Option]
+        uint32 mult3 = 871; // leg #3 ratio multiplier
+        .spiderrock.protobuf.BuySell side3 = 874; // leg #3 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id3 = 877; // leg #3 SR leg ID
+        string alt_leg_id3 = 880; // leg #3 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type3 = 883; // leg #3 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag3 = 889; // leg #3 short sale flag
+        float vega3 = 895; // leg #3 vega
+        double ref_uPrc3 = 898; // leg #3 reference underlier price (PrcDe orders)
+        float ref_delta3 = 901; // leg #3 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt3 = 904; // leg #3 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type3 = 1063; // leg #3 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
+        OptionKey sec_key4 = 907; // leg #4 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type4 = 910; // leg #4 security type [Stock, Future, Option]
+        uint32 mult4 = 913; // leg #4 ratio multiplier
+        .spiderrock.protobuf.BuySell side4 = 916; // leg #4 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id4 = 919; // leg #4 SR leg ID
+        string alt_leg_id4 = 922; // leg #4 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type4 = 925; // leg #4 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag4 = 931; // leg #4 short sale flag
+        float vega4 = 937; // leg #4 vega
+        double ref_uPrc4 = 940; // leg #4 reference underlier price (PrcDe orders)
+        float ref_delta4 = 943; // leg #4 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt4 = 946; // leg #4 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type4 = 1064; // leg #4 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
+        OptionKey sec_key5 = 949; // leg #5 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type5 = 952; // leg #5 security type [Stock, Future, Option]
+        uint32 mult5 = 955; // leg #5 ratio multiplier
+        .spiderrock.protobuf.BuySell side5 = 958; // leg #5 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id5 = 961; // leg #5 SR leg ID
+        string alt_leg_id5 = 964; // leg #5 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type5 = 967; // leg #5 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag5 = 973; // leg #5 short sale flag
+        float vega5 = 979; // leg #5 vega
+        double ref_uPrc5 = 982; // leg #5 reference underlier price (PrcDe orders)
+        float ref_delta5 = 985; // leg #5 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt5 = 988; // leg #5 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type5 = 1065; // leg #5 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
+        OptionKey sec_key6 = 991; // leg #6 security key
+        .spiderrock.protobuf.SpdrKeyType sec_type6 = 994; // leg #6 security type [Stock, Future, Option]
+        uint32 mult6 = 997; // leg #6 ratio multiplier
+        .spiderrock.protobuf.BuySell side6 = 1000; // leg #6 side when the package is bought [Buy, Sell]; flipped when the parent side is Sell
+        int64 leg_id6 = 1003; // leg #6 SR leg ID
+        string alt_leg_id6 = 1006; // leg #6 client leg ID (usually from a FIX order)
+        .spiderrock.protobuf.PositionType pos_type6 = 1009; // leg #6 position type
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag6 = 1015; // leg #6 short sale flag
+        float vega6 = 1021; // leg #6 vega
+        double ref_uPrc6 = 1024; // leg #6 reference underlier price (PrcDe orders)
+        float ref_delta6 = 1027; // leg #6 reference delta (PrcDe order handling)
+        int32 ref_earn_cnt6 = 1030; // leg #6 reference earnings moves before expiration
+        .spiderrock.protobuf.StrikeType leg_strike_type6 = 1066; // leg #6 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
-    RunStatus run_status = 103; // original (source) run status [Prod,Beta]
-    SpdrActionType spdr_action_type = 106;
-    SpdrOrderShape parent_shape = 109;
-    int32 client_seq_num_in = 112; // inbound client seq number (FIX orders only)
+    .spiderrock.protobuf.SysEnvironment sys_environment = 100; // system environment of the producing server
+    .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
+    .spiderrock.protobuf.SpdrActionType spdr_action_type = 106; // order action type [Add, AddReplace, Replace, Cancel, Modify]
+    .spiderrock.protobuf.SpdrOrderShape parent_shape = 109; // order shape classification
+    int32 client_seq_num_in = 112; // inbound client sequence number (FIX orders only)
     string alt_order_id = 115; // alternate order ID (usually clOrdId from client)
-    string alt_prev_order_id = 118; // alternate prev order ID (usually origClOrdId from client during cxl/replace)
-    string alt_auto_hedge_id = 124; // alternate order ID for child autohedge orders (if any)
-    string alt_accnt = 127; // alternate (client assigned) "long" account string (optional) [used to map between client and SR account strings]
-    string alt_user_name = 130; // alternate (client assigned) user name (optional) [used to map between client and SR account strings]
+    string alt_prev_order_id = 118; // alternate previous order ID (usually origClOrdId during cancel/replace)
+    string alt_auto_hedge_id = 124; // alternate order ID for child auto-hedge orders (if any)
+    string alt_accnt = 127; // alternate (client-assigned) account string (optional); maps between client and SR account strings
+    string alt_user_name = 130; // alternate (client-assigned) user name (optional); maps between client and SR user names
     string src_routing_code = 133; // inbound FIX routing code or SRSE/tool server appID (if any)
-    int64 package_id = 136; // references spread orderNumber, if a legged spread order or auto-hedge order
-    OptionKey sec_key = 139; // Composite Security Key
-    SpdrKeyType sec_type = 142; // Security Type [Stock, Future, Option]
+    int64 package_id = 136; // package ID grouping this parent with its legs or hedges; 0 = engine assigns riskGroupId if set, else the broker's base parentNumber
+    OptionKey sec_key = 139; // composite security key: stock, future or option per secType; for MLeg parents the underlier ticker key; legs have their own keys
+    .spiderrock.protobuf.SpdrKeyType sec_type = 142; // security type [Stock, Future, Option, MLeg]; must be MLeg when parentShape is MLeg or MLegCross
     string security_desc = 145; // additional security description
     string accnt = 148; // SR trading account
-    string client_firm = 151; // SR client firm
-    string strategy_accnt = 1045; // SR strategy account (option; if exists will be validated)
-    SpdrSource spdr_source = 154;
-    int64 grouping_code = 157; // unique broker code;broker.pkey = (key + accnt + spdrSource + groupingCode)
-    string exec_brkr_code = 1039; // overrides the default executing broker for this parent order; must match values in AccountRouteConfig and RouteDefinition
-    string exec_brkr_accnt = 1070; // overrides exec broker account; accnt must enable away clearing instructions in the account config
-    string exec_brkr_cl_firm = 1071; // overrides exec broker client/firm; accnt must enable away clearing instructions in the account config
-    string exec_brkr_user_name = 1072; // overrides exec broker user name; accnt must enable away clearing instructions in the account config
-    string extern_ex_dest = 1040; // routing code for orders directed to an external order router (default = null); must match an exDest associated with a RouteDefinition
+    string client_firm = 151; // SR client firm acronym
+    string strategy_accnt = 1045; // SR strategy account (optional; validated if present)
+    .spiderrock.protobuf.SpdrSource spdr_source = 154; // source of this record [FIX, SRSE, SpdrTicket, etc.]
+    int64 grouping_code = 157; // SR parent broker number [broker pkey]; brokers are keyed on accnt + clientFirm + secKey/secType + orderSide + groupingCode + spdrSource
+    string exec_brkr_code = 1039; // overrides default executing broker for this parent order; must match AccountRouteConfig and RouteDefinition
+    string exec_brkr_accnt = 1070; // overrides exec broker account; requires accnt to enable away clearing instructions in account config
+    string exec_brkr_cl_firm = 1071; // overrides exec broker client firm; requires accnt to enable away clearing instructions in account config
+    string exec_brkr_user_name = 1072; // overrides exec broker user name; requires accnt to enable away clearing instructions in account config
+    string extern_ex_dest = 1040; // routing code for orders directed to an external order router (default: null); must match exDest in a RouteDefinition
     string extern_params = 166; // external algo names/parameters (usually just an algo name)
-    string strategy = 169; // client-supplied strategy string;visible on SpiderRock GUI tools and other order reports.
-    string user_name = 172; // name of the user entering the order
-    YesNo visible_in_sV = 1047; // allow order to be visible in SV (do not use for high volume of orders)
-    SpdrSource user_source = 1031; // SpdrSource of this order (assumed to be the same as spdrSource if None)
-    google.protobuf.Timestamp order_dttm = 178; // order entry time (from client;if any)
-    BuySell order_side = 181;
-    int32 order_size = 184; // maximum fill size (contracts)
-    int32 order_active_size = 187; // total activated size (total size released for execution) (-1 = all available size)
-    int32 cur_cum_fill_quantity = 190; // set order size = orderSize - Max(0, curCumFillQty - ee.cumFillQty) (used to ensure integrity of submitted cxl/replace orders)
-    YesNo add_cum_fill_quantity = 193; // If Yes then OrderSize is calculated @ order arrival as requested OrderSize + existing 'CumFillQuantity'.
+    string strategy = 169; // client-supplied strategy string; visible on SR GUI tools and order reports
+    string user_name = 172; // SR user associated with this record; the user entering the order (control party for later add/replace when spdrStageType is set)
+    .spiderrock.protobuf.YesNo visible_in_sV = 1047; // allow order to be visible in SV (do not use for high volume of orders)
+    .spiderrock.protobuf.SpdrSource user_source = 1031; // SpdrSource of this order (assumed same as spdrSource if None)
+    google.protobuf.Timestamp order_dttm = 178; // order entry time stamped by the SR gateway at arrival (engine rejects if more than 30 s from its clock)
+    .spiderrock.protobuf.BuySell order_side = 181; // order side [Buy, Sell]
+    int32 order_size = 184; // maximum fill size in contracts
+    int32 order_active_size = 187; // total activated size released for execution (-1 = all available size)
+    int32 cur_cum_fill_quantity = 190; // current cumulative fill quantity; orderSize - max(0, curCumFillQty - ee.cumFillQty) ensures integrity of submitted cxl/replace orders
+    .spiderrock.protobuf.YesNo add_cum_fill_quantity = 193; // if Yes, the engine adds its CumFillQuantity on arrival: to orderSize for Add/Replace, to orderActiveSize for Modify
     int32 display_size = 1088; // native on-exchange iceberg display size (FIX MaxFloor 111); 0 = show full size (ARCA, core session)
-    DisplaySizeType display_size_type = 1089; // None=unset (EE defaults to Absolute pending GUI); Absolute=contracts/shares; Percent=% of orderSize
-    int32 max_exposure_size = 196; // maximum simultaneous cumulative child order public size exposure (-1 = orderActiveSize) [order can overfill if > orderActiveSize and numMakeExchanges > 1]
-    int32 num_make_exchanges = 199; // number of exchanges (1 - 4) on which to publish public making orders.  Effective number might be less than requested number if sufficient exchanges are not available.
-    PublicSizeHandling public_size = 202; // public order size handling: None=algo default; Randomize=randomize public size; MktSize=expose typical market size; FullSize=expose entire order size where possible; FullSizeR=randomize full size
-    YesNo can_overlap_cxl_repl = 205; // can execution engines overlap cancel/replace operations [order can overfill if YES] (at most one active overlapping cxl/replace operation for each parent order)
-    ProgressRule progress_rule = 208; // Immediate = all size immediately available; TWAP = work from arrival to expiration; VWAP = work order not faster than participation rate; QisTwap = fixed 10-min wall-clock window sliced evenly
-    ProgressCatchUpRule progress_catch_up_rule = 1091; // how a late arrival makes up elapsed slices: Immediate = one catch-up tranche at once; Distribute = spread the missed size across the remaining slices. None = Immediate
-    AtsVisibility ats_visibility = 1067; // for BlockAuction orders, visibility (to responders) is neither, side only, or side + price
-    int32 progress_slice_cnt = 214; // number of slices to use (default = 4 or 8) [max 20]
-    int32 progress_expose_time = 217; // minimum time (secs) to expose order (0 = no minimum; used to guarantee that the order is exposed at mid-market for some time before actively taking)
-    float vwap_participation = 220; // target vwap participation rate (target % of trade activity)
-    int32 min_mkt_on_close_pct = 223; // Minimum pct [0 - 100] of order reserved for the on-close (MOC) auction
-    TriggerType trigger_type = 226; // type of trigger (PrintVol/SurfVol only for options) [print = print or actionable quote]
-    float trigger_level = 229; // stop/trigger level for parent order to go active (can be either a price or vol)
-    AuctionResponder auction_responder = 232; // if set, parent order can be an auction responder [None=inherit account; Any=force-on; Disable=force-off exchange/away auction responding]
-    AtsAuctionEngage ats_auction_engage = 1076; // per-order override of account ATS-auction config: None=inherit account algoFlash/algoBlockPct; Disable=no algo-initiated auctions AND don't respond to SR flash; Flash/Block/Both=force-initiate that type regardless of account pct
-    float max_make_exch_fee = 235; // maximum making exchange fee (in point value) [zero = no limit; use non-zero number for limit to apply]
-    float max_take_exch_fee = 238; // maximum taking exchange fee (in point value) [zero = no limit; use non-zero number for limit to apply]
-    IncExchFee inc_take_exch_fee = 241; // include exchange fee in probability and surface based take limit calculations
-    IncExchFee inc_make_exch_fee = 244; // include exchange fee in probability and surface based make limit calculations
-    MakeExchRule make_exch_rule = 247; // ActiveMaker exch preference: 'MaxPart' = max participation; 'FeeOrder' = minimize fees [max rebates]; 'ImprvOnly' will only make when improving NBBO; 'RoundRobin' will rotate through exch list; 'ProRataOptim' will post on pro-rata only.
-    UPrcCxl cxl_uPrc_range = 250; // cancel parent order if/when outside the uPrice range [ _Halt = also cancel if halted ]
-    float min_uBid = 253; // [optional]
-    float max_uAsk = 256; // [optional] (< $0.01 = none)
-    MinMaxType min_max_type = 259; // if Prc minUBid/maxUAsk are expressed as prices; if Pct then they are expresses as pct change since parent order arrival
-    float min_option_px = 262; // [optional] option price floor for tied to stock orders
-    int32 max_child_orders = 265; // maximum number of child orders that can be generated by this parent order [order will terminate if/when this cap is reached;zero or neg = unlimited]
+    .spiderrock.protobuf.DisplaySizeType display_size_type = 1089; // None=unset (EE defaults to Absolute pending GUI); Absolute=contracts/shares; Percent=% of orderSize
+    int32 max_exposure_size = 196; // max simultaneous cumulative child order public size exposure (-1 = orderActiveSize; order can overfill if > orderActiveSize and numMakeExchanges > 1)
+    int32 num_make_exchanges = 199; // number of exchanges (1-4) to publish public making orders on; effective number may be less if insufficient exchanges are available
+    .spiderrock.protobuf.PublicSizeHandling public_size = 202; // public order size handling: None=algo default, Randomize, MktSize=typical market size, FullSize, FullSizeR=randomize full size
+    .spiderrock.protobuf.YesNo can_overlap_cxl_repl = 205; // can execution engines overlap cancel/replace operations (order can overfill if YES; at most one active overlapping cxl/replace per parent)
+    .spiderrock.protobuf.ProgressRule progress_rule = 208; // progress rule [None = all size immediately available; Twap = work from arrival to expiration; Vwap = work order not faster than vwapParticipation; QisTwap = fixed 10-min wall-clock window sliced evenly; etc.]
+    .spiderrock.protobuf.ProgressCatchUpRule progress_catch_up_rule = 1091; // how a late arrival makes up elapsed slices: Immediate = one catch-up tranche at once; Distribute = spread the missed size across the remaining slices. None = Immediate
+    .spiderrock.protobuf.AtsVisibility ats_visibility = 1067; // BlockAuction order visibility to responders [Neither, Side, SidePrice]
+    int32 progress_slice_cnt = 214; // number of progress slices (0 = engine default: 4 for spread TWAP, 100 for single-leg TWAP, 10 for QisTwap, size-derived for SpdrPulse; max 20, or 100 for single-leg stock TWAP)
+    int32 progress_expose_time = 217; // seconds to expose each slice at mid-market before actively taking (0 = rule default, e.g. 30 s for spread SpdrPulse, 5 s for VwapAlpha)
+    float vwap_participation = 220; // target VWAP participation as a fraction of print volume (0.01 = 1%)
+    int32 min_mkt_on_close_pct = 223; // minimum pct [0-100] of order reserved for the on-close (MOC) auction (0 = 3%)
+    .spiderrock.protobuf.TriggerType trigger_type = 226; // trigger type (PrintVol/SurfVol only for options; print = print or actionable quote; Exchange = native stop-limit held and elected at the venue, DMA single-leg only)
+    double trigger_level = 229; // stop/trigger level for parent order to go active (price or vol); the venue stop price when triggerType is Exchange
+    .spiderrock.protobuf.AuctionResponder auction_responder = 232; // if set, parent order can be an auction responder [None=inherit account; Any=force-on; Disable=force-off exchange/away auction responding]
+    .spiderrock.protobuf.AtsAuctionEngage ats_auction_engage = 1076; // per-order override of account ATS-auction config [None = inherit account algoFlashPct/algoBlockPct; Disable = no algo-initiated auctions and no SR flash responses; Flash = force flash, suppress block; Block = force block, suppress flash; Both = force both]
+    float max_make_exch_fee = 235; // maximum making exchange fee in point value (zero = no limit)
+    float max_take_exch_fee = 238; // maximum taking exchange fee in point value (zero = no limit)
+    .spiderrock.protobuf.IncExchFee inc_take_exch_fee = 241; // include exchange fee in probability and surface-based take limit calculations
+    .spiderrock.protobuf.IncExchFee inc_make_exch_fee = 244; // include exchange fee in probability and surface-based make limit calculations
+    .spiderrock.protobuf.MakeExchRule make_exch_rule = 247; // ActiveMaker exchange preference (MaxPart=max participation, FeeOptimal=minimize fees, ImprvOnly=only when improving NBBO, FeeStrict, RoundRobin, ProRataOptim)
+    .spiderrock.protobuf.UPrcCxl cxl_uPrc_range = 250; // cancel parent order when outside uPrice range [_Halt variants also cancel if halted]
+    float min_uBid = 253; // minimum underlier bid in minMaxType units (0 = none); below it the parent is rejected or closed UPrcRange (spreads, when cxlUPrcRange is Yes/YesHalt) or risk-held MinUBid (single leg)
+    float max_uAsk = 256; // maximum underlier ask in minMaxType units (0 = none); above it the parent is rejected or closed UPrcRange (spreads, when cxlUPrcRange is Yes/YesHalt) or risk-held MaxUAsk (single leg)
+    .spiderrock.protobuf.MinMaxType min_max_type = 259; // unit of minUBid/maxUAsk [Prc = absolute underlier prices; Pct = signed fraction of the arrival underlier quote, e.g. -0.10 = 10% below]; None = Prc
+    float min_option_px = 262; // minimum option limit price (single-leg options, any limit type); a computed limit below it is a LowOptPrc limit error; 0 = none
+    int32 max_child_orders = 265; // max child orders this parent may generate; order closes when reached (0 or negative = engine cap of 10000, which also bounds any larger value)
     int64 exch_mask = 1048; // eligible exchanges (0 = all)
-    SpdrStageType spdr_stage_type = 271; // note: stageType != None implies both KeepAlive behavior and makes the order visible on tools
-    MarketSession market_session = 1032;
-    google.protobuf.Timestamp start_dttm = 277; // [optional] (parent order start time)
-    int32 order_duration = 280; // [optional] (number of seconds)
-    int32 active_duration = 1033;
-    google.protobuf.Timestamp good_till_dttm = 283; // [optional] (default: 2099-01-01)
-    StartType start_type = 286; // WaitTrigger associates this order with a triggerGroupId.  The initial wave of child orders from the TriggerGroup will be send when a (final) parent order with startType=TriggerAll or when an external trigger signal is received.
-    int64 trigger_group_id = 289; // triggerGroupId is required if startType=WaitTrigger; note that child orders from all parent orders in the trigger group will be organized and released optimally when the triggerGroup is released
-    int64 trigger_timestamp = 292; // WaitTrigger trigger timestamp (nanoseconds since epoch)
-    ParentOrderHandling parent_order_handling = 298;
-    ParentBalanceHandling parent_balance_handling = 301;
-    SpdrLimitType order_limit_type = 304;
-    SpdrLimitClass take_limit_class = 307; // Simple = LimitPrice +/- offset, Surface = BEST(LimitPrice, SurfLimit), Probability = BEST(LimitPrice, ProbLimit), SurfProb  = BEST(LimitPrice, SurfLimit, ProbLimit)
-    SpdrLimitClass make_limit_class = 310; // Simple = LimitPrice +/- offset, Surface = BEST(LimitPrice, SurfLimit), Probability = BEST(LimitPrice, ProbLimit), SurfProb  = BEST(LimitPrice, SurfLimit, ProbLimit)
-    ReachRule take_reach_rule = 313; // None = size immediately available; Delayed = available after [1-3] seconds; Passive = available if contra side aggresses; WeakOnly = only take if available size < avgMarketSize; ISOSweep = Intermarket Sweep [requires WaitTrigger]; Pct2p5/Pct10/Pct25 = DEPRECATED (degrossing balance tolerance removed in plan 2.1; values retained for wire compat, unreferenced by code)
-    double order_prc_limit = 316; // Applies if LimitType = Prc[]
-    double order_ref_uPrc = 319; // default=underlier.mid
-    float order_ref_delta = 322; // default=option.delta
-    float order_ref_gamma = 325; // default=option.gamma
-    float order_vol_limit = 328; // Applies if LimitType = Vol[] [uses SR dividends and borrow rates]
-    float rate_override = 331; // zero = ignore; > zero = override
-    float sdiv_override = 334;
-    string ddiv_override = 337; // discrete dividend string override ([yearsToExpiry,divYears:divAmount,divYears:divAmount, ...])
-    OverrideCode override_code = 340;
-    double order_prc_offset = 343; // default=0 [surface, relX and pegX limit offsets]
-    StateModel state_model = 346;
-    StateModel u_state_model = 349;
-    AlphaType take_alpha_type = 352; // Applies if takeLimitClass = Probability
-    AlphaType make_alpha_type = 355; // Applies if makeLimitClass = Probability
-    float take_alpha_factor = 358; // [-2,+2] takeProbLimit = MAX(takeProbability, takeProbAvg + takeAlphaFactor * takeProbStd) [if AlphaType = Relative]
-    float make_alpha_factor = 361; // [-2,+2] makeProbLimit = MAX(makeProbability, makeProbAvg + makeAlphaFactor * makeProbStd) [if AlphaType = Relative]
-    float take_probability = 364; // takeProbLimit = takeProbability [if AlphaType = Static]
-    float make_probability = 367; // makeProbLimit = makeProbability [if AlphaType = Static]
-    double take_surf_prc_offset = 370; // default=0
-    float take_surf_vol_offset = 373; // default=0
-    float take_surf_width_offset = 376; // [-1.x to +1.x]       -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
-    double make_surf_prc_offset = 379; // default=0
-    int32 make_surf_tick_offset = 1090; // default=0  ; +/-1 tick off surface (EE applies live GetTickSize)
-    float make_surf_vol_offset = 382; // default=0
-    float make_surf_width_offset = 385; // [-1.x to +1.x]       -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
-    float order_ref_event_mult = 388; // expected underlier abs move (0.01 = 1%) @ orderRefEventDttm
-    google.protobuf.Timestamp order_ref_event_dttm = 391; // Date/time of the next event.  Note that events are usually earnings but are not required to be.
-    NbboCap nbbo_cap = 1044; // indicates if order price is capped at NBBO (or 1, 5, 10 pennies through). Primarily for when parentOrderHandling = BlockAuction
-    AutoHedge auto_hedge = 394;
-    HedgeInst hedge_instrument = 397; // Default=actual underlier (EQT or FUT) [IndexOptions use ETF]; FrontMonth=actual underlier (EQT) or front month (FUT) [IndexOptions use FM Fut]; Stock=hedgeSecKey.TickerKey; Future=hedgeSecKey.ExpiryKey
-    ExpiryKey hedge_sec_key = 400; // autohedge instrument (can be a TickerKey (stock) or ExpiryKey (future)) [required for Stock and Future]
-    float hedge_beta_ratio = 403; // portion of executed $money to auto-hedge (can be 1.0 / Beta for beta hedging) [-4.0 to +4.0]
-    HedgeScope hedge_scope = 406; // hedge group scope [RiskGroup or Accnt]
-    MarketSession hedge_session = 1034; // market session for the autohedge order [defaults to pOrder.marketSession]
-    string extern_hedge_ex_dest = 1041; // external broker exDest (only used if orderHandling=Extern)			# Should match FixRoutingTable.destination type (eg. #Nighthawk)
-    string extern_hedge_params = 415; // external algo names/parameters (usually just an algo name)			# usually copied from the FixRoutingTable.externParams
-    YesNo hedge_fill_uMark_lmt_prc = 1046; // set a price limit on the autohedge order based on the most recent option fillUMark
-    SwapProvider use_swap_provider = 1068;
-    FirmType firm_type = 418; // used to override firmType in account config
-    OrderCapacity order_capacity = 421;
-    PositionType position_type = 424;
-    ShortSaleFlag ssale_flag = 427; // used to determine stock auto-hedge flags
-    string locate_firm = 1042; // firm granting the locate (also locate firm used on street FIX orders) (required if selling short and no auto-locate is available)
-    string locate_pool = 1043; // locate pool @ firm granting the locate
-    string no_cross_group = 430;
-    string exch_trader_id = 433;
-    string large_trader_id = 436;
-    string trading_location = 439;
-    BuySell lead_side = 484; // for legged orders, which side to lead with.  (optional, None ok)
-    double max_completion_slippage = 487; // maximum price slippage to complete an open basket
+    .spiderrock.protobuf.SpdrStageType spdr_stage_type = 271; // staging type; non-None means parent is tool-visible and supports keep-alive behavior
+    .spiderrock.protobuf.MarketSession market_session = 1032; // market session eligibility
+    google.protobuf.Timestamp start_dttm = 277; // parent order start time (optional)
+    int32 order_duration = 280; // order duration in seconds (optional)
+    int32 active_duration = 1033; // active duration in seconds (optional)
+    google.protobuf.Timestamp good_till_dttm = 283; // good-till date/time (unset or before 2000-01-01 = session close)
+    .spiderrock.protobuf.StartType start_type = 286; // start type; WaitTrigger parks this order under triggerGroupId until a SpdrReleaseWaitTrigger or external signal; TriggerAll releases the trigger group
+    int64 trigger_group_id = 289; // trigger group ID required if startType=WaitTrigger; child orders from all parents in the group release together
+    int64 trigger_timestamp = 292; // WaitTrigger release timestamp (nanoseconds since epoch)
+    .spiderrock.protobuf.ParentOrderHandling parent_order_handling = 298; // parent order handling type
+    .spiderrock.protobuf.ParentBalanceHandling parent_balance_handling = 301; // parent balance handling type
+    .spiderrock.protobuf.SpdrLimitType order_limit_type = 304; // order limit type [Prc, PrcDe, Vol, RelMid, etc.]
+    .spiderrock.protobuf.SpdrLimitClass take_limit_class = 307; // take-side limit class [Simple=LimitPrice, Surface=BEST(LimitPrice, SurfLimit), Probability=BEST(LimitPrice, ProbLimit), SurfProb=BEST(LimitPrice, SurfLimit, ProbLimit)]
+    .spiderrock.protobuf.SpdrLimitClass make_limit_class = 310; // make-side limit class [Simple=LimitPrice, Surface=BEST(LimitPrice, SurfLimit), Probability=BEST(LimitPrice, ProbLimit), SurfProb=BEST(LimitPrice, SurfLimit, ProbLimit)]
+    .spiderrock.protobuf.ReachRule take_reach_rule = 313; // None = size immediately available; Delayed = available after [1-3] seconds; Passive = available if contra side aggresses; WeakOnly = only take if available size < avgMarketSize; ISOSweep = Intermarket Sweep [requires WaitTrigger]; Pct2p5/Pct10/Pct25 = DEPRECATED (degrossing balance tolerance removed in plan 2.1; values retained for wire compat, unreferenced by code)
+    double order_prc_limit = 316; // order price limit (applies if LimitType = Prc[])
+    double order_ref_uPrc = 319; // reference underlier price for PrcDe[], PrcV[] and PkgNeutral limits; 0 = live reference at arrival (underlier mid, or the hedge-side bid/ask for the X variants); required > 0 for PrcDeInit
+    float order_ref_delta = 322; // reference option delta (default: option.delta)
+    float order_ref_gamma = 325; // reference option gamma for PrcDe[] limits; 0 = no gamma term on single-leg orders (spreads use the live spread gamma); negative or NaN = live option gamma unless orderRefDelta is supplied (FIX/SRSE default -99); > 1.0 rejects
+    float order_vol_limit = 328; // order volatility limit as a decimal (0.15 = 15 vol); applies to the Vol limit types; priced with SR dividends and borrow rates
+    float rate_override = 331; // interest rate override as a decimal annual rate (0.05 = 5%); zero = ignore
+    float sdiv_override = 334; // continuous dividend rate override as a decimal (0.02 = 2%); applies if overrideCode = SDivOnly or Both
+    string ddiv_override = 337; // discrete dividend string override; format: [TimeMetric,]exDate:amt,exDate:amt,... (e.g. D252,2026-11-08:1.50); applies if overrideCode = DDivOnly or Both; unparseable string rejects BadDDivs
+    .spiderrock.protobuf.OverrideCode override_code = 340; // override code [None, SDivOnly, DDivOnly, Both]
+    double order_prc_offset = 343; // price offset ($) for Rel[] and SmrtFast/SmrtNorm limits and DMA peg child orders, and the ATS auction best-price offset for any limit type (default: 0)
+    .spiderrock.protobuf.StateModel state_model = 346; // probability state model for the order's security (stock, future or option) [M1, M2, M3, M4]; None = M1
+    .spiderrock.protobuf.StateModel u_state_model = 349; // underlier probability state model
+    .spiderrock.protobuf.AlphaType take_alpha_type = 352; // take-side alpha type (applies if takeLimitClass = Probability or SurfProb)
+    .spiderrock.protobuf.AlphaType make_alpha_type = 355; // make-side alpha type (applies if makeLimitClass = Probability or SurfProb)
+    float take_alpha_factor = 358; // take alpha factor [-2, +2]; if AlphaType = Relative, the limit is the average fill probability less takeAlphaFactor mean absolute errors (a larger factor lowers it); takeProbability is not a floor
+    float make_alpha_factor = 361; // make alpha factor [-2, +2]; if AlphaType = Relative, the limit is the average fill probability less makeAlphaFactor mean absolute errors (a larger factor lowers it); makeProbability is not a floor
+    float take_probability = 364; // take-side fill probability limit, 0 to 1 (applies if takeAlphaType = Static)
+    float make_probability = 367; // make-side fill probability limit, 0 to 1 (applies if makeAlphaType = Static)
+    double take_surf_prc_offset = 370; // take surface price offset (default: 0)
+    float take_surf_vol_offset = 373; // take surface vol offset as a decimal (0.02 = 2 vol; default: 0)
+    float take_surf_width_offset = 376; // take surface width offset as a fraction of the bounded market width [-1.x to +1.x]; 1.0 = one full width
+    double make_surf_prc_offset = 379; // make surface price offset ($) (default: 0; ignored when makeSurfTickOffset is non-zero)
+    int32 make_surf_tick_offset = 1090; // make surface tick offset: signed tick count applied with the live tick size (default: 0); non-zero supersedes makeSurfPrcOffset
+    float make_surf_vol_offset = 382; // make surface vol offset as a decimal (0.02 = 2 vol; default: 0)
+    float make_surf_width_offset = 385; // make surface width offset as a fraction of the bounded market width [-1.x to +1.x]; 1.0 = one full width
+    float order_ref_event_mult = 388; // expected underlier abs move @ orderRefEventDttm (0.01 = 1%)
+    google.protobuf.Timestamp order_ref_event_dttm = 391; // date/time of the next event (typically earnings)
+    .spiderrock.protobuf.NbboCap nbbo_cap = 1044; // NBBO cap; indicates if order price is capped at NBBO or N pennies through (primarily for BlockAuction orders)
+    .spiderrock.protobuf.AutoHedge auto_hedge = 394; // auto-hedge type
+    .spiderrock.protobuf.HedgeInst hedge_instrument = 397; // hedge instrument [Default=actual underlier (EQT or FUT; US index options use the mapped ETF, e.g. SPX to SPY), FrontMonth=actual underlier or front month future (index options use the front month future), Stock=hedgeSecKey.TickerKey, Future=hedgeSecKey.ExpiryKey]
+    ExpiryKey hedge_sec_key = 400; // auto-hedge security key (TickerKey for stock or ExpiryKey for future; required for Stock and Future instruments)
+    float hedge_beta_ratio = 403; // portion of executed $delta to auto-hedge (can be 1.0 / Beta for beta hedging) [-4.0 to +4.0]
+    .spiderrock.protobuf.HedgeScope hedge_scope = 406; // hedge group scope [RiskGroup, Accnt]
+    .spiderrock.protobuf.MarketSession hedge_session = 1034; // market session for the autohedge order (defaults to pOrder.marketSession)
+    string extern_hedge_ex_dest = 1041; // external broker exDest for external hedge orders (should match FixRoutingTable.destination)
+    string extern_hedge_params = 415; // external algo names/parameters (usually just an algo name; typically copied from FixRoutingTable.externParams)
+    .spiderrock.protobuf.YesNo hedge_fill_uMark_lmt_prc = 1046; // set a price limit on the autohedge order based on the most recent option fillUMark
+    .spiderrock.protobuf.SwapProvider use_swap_provider = 1068; // swap provider selection
+    .spiderrock.protobuf.FirmType firm_type = 418; // firm type override for account config
+    .spiderrock.protobuf.OrderCapacity order_capacity = 421; // order capacity code
+    .spiderrock.protobuf.PositionType position_type = 424; // position type [Opening, Closing, Auto]
+    .spiderrock.protobuf.ShortSaleFlag ssale_flag = 427; // short sale flag; used to determine stock auto-hedge flags
+    string locate_firm = 1042; // firm granting the locate (also locate firm on street FIX orders); required if selling short without auto-locate
+    string locate_pool = 1043; // locate pool at the borrow firm
+    string no_cross_group = 430; // no-cross group identifier for crossing prevention
+    string exch_trader_id = 433; // exchange trader ID for regulatory reporting
+    string large_trader_id = 436; // large trader ID for regulatory reporting
+    string trading_location = 439; // trading location code
+    .spiderrock.protobuf.BuySell lead_side = 484; // for legged orders, which side to lead with (optional)
+    double max_completion_slippage = 487; // maximum price slippage ($) added to the limit to complete an open legger basket; for AtsResponse parents, the auction best-price offset (rounded to the auction increment)
     float order_ref_premium = 490; // reference premium (mleg orders only)
-    int64 notice_number = 1038; // required when parentOrderHandling = BlockResponse
-    float notice_commission = 1049;
-    YesNo has_notice_comm = 1050;
+    int64 notice_number = 1038; // auction notice number (if any); required when parentOrderHandling = AtsResponse
+    float notice_commission = 1049; // notice commission amount
+    .spiderrock.protobuf.YesNo has_notice_comm = 1050; // whether notice commission is attached
     float pkg_ref_prem_pct = 1051; // BlockPCV: package premium as a % of underlier closing price (fixed by initiator)
-    float theo_vol = 496; // client supplied theoretical volatility (used for markup only)
-    float cl_arrive_mark = 499; // client specified arrival mark (passed through to ParentExecution; markup only)
-    int64 risk_group_id = 502; // all orders with the same riskGroupId share a common set of risk counters;.Grp. risk limits apply to these shared counters
-    YesNo req_aux_risk_group_ctrl = 1036;
-    RMetricSource ref_rMetric1_src = 442;
-    RMetricSource ref_rMetric2_src = 445;
-    RMetricSource ref_rMetric3_src = 448;
-    RMetricSource ref_rMetric4_src = 451;
-    RMetricSource ref_rMetric5_src = 454;
-    RMetricSource ref_rMetric6_src = 457;
-    RMetricSource ref_rMetric7_src = 460;
-    float order_ref_rMetric1 = 463; // user supplied RMetric1 value (used in RiskGroupID risk controls) [netRMetric1 = sum(fillQty * orderRefRMetric1 * underlierPerCn)]
-    float order_ref_rMetric2 = 466; // user supplied RMetric2 value (used in RiskGroupID risk controls) [netRMetric2 = sum(fillQty * orderRefRMetric2 * underlierPerCn)]
-    float order_ref_rMetric3 = 469; // user supplied RMetric3 value (used in RiskGroupID risk controls) [netRMetric3 = sum(fillQty * orderRefRMetric3 * underlierPerCn)]
-    float order_ref_rMetric4 = 472; // user supplied RMetric4 value (used in RiskGroupID risk controls) [netRMetric4 = sum(fillQty * orderRefRMetric4 * underlierPerCn)]
-    float order_ref_rMetric5 = 475; // user supplied RMetric5 value (used in RiskGroupID risk controls) [netRMetric5 = sum(fillQty * orderRefRMetric5 * underlierPerCn)]
-    float order_ref_rMetric6 = 478; // user supplied RMetric6 value (used in ExpDay risk controls) [netRMetric6 = sum(fillQty * orderRefRMetric6 * underlierPerCn)]
-    float order_ref_rMetric7 = 481; // user supplied RMetric7 value (used in SymDay risk controls) [netRMetric7 = sum(fillQty * orderRefRMetric7 * underlierPerCn)]
+    float theo_vol = 496; // client-supplied theoretical volatility as a decimal (0.20 = 20 vol); used for markup only
+    float cl_arrive_mark = 499; // client-specified arrival mark (passed through to ParentExecution; markup only)
+    int64 risk_group_id = 502; // risk group ID; shared risk counter
+    .spiderrock.protobuf.YesNo req_aux_risk_group_ctrl = 1036; // require an auxiliary risk group control record
+    .spiderrock.protobuf.RMetricSource ref_rMetric1_src = 442; // source for reference RMetric1
+    .spiderrock.protobuf.RMetricSource ref_rMetric2_src = 445; // source for reference RMetric2
+    .spiderrock.protobuf.RMetricSource ref_rMetric3_src = 448; // source for reference RMetric3
+    .spiderrock.protobuf.RMetricSource ref_rMetric4_src = 451; // source for reference RMetric4
+    .spiderrock.protobuf.RMetricSource ref_rMetric5_src = 454; // source for reference RMetric5
+    .spiderrock.protobuf.RMetricSource ref_rMetric6_src = 457; // source for reference RMetric6
+    .spiderrock.protobuf.RMetricSource ref_rMetric7_src = 460; // source for reference RMetric7
+    float order_ref_rMetric1 = 463; // user-supplied RMetric1 value used in RiskGroupID risk controls; netRMetric1 = sum(fillQty * orderRefRMetric1 * underlierPerCn)
+    float order_ref_rMetric2 = 466; // user-supplied RMetric2 value used in RiskGroupID risk controls; netRMetric2 = sum(fillQty * orderRefRMetric2 * underlierPerCn)
+    float order_ref_rMetric3 = 469; // user-supplied RMetric3 value used in RiskGroupID risk controls; netRMetric3 = sum(fillQty * orderRefRMetric3 * underlierPerCn)
+    float order_ref_rMetric4 = 472; // user-supplied RMetric4 value used in RiskGroupID risk controls; netRMetric4 = sum(fillQty * orderRefRMetric4 * underlierPerCn)
+    float order_ref_rMetric5 = 475; // user-supplied RMetric5 value used in RiskGroupID risk controls; netRMetric5 = sum(fillQty * orderRefRMetric5 * underlierPerCn)
+    float order_ref_rMetric6 = 478; // user-supplied RMetric6 value used in ExpDay risk controls; netRMetric6 = sum(fillQty * orderRefRMetric6 * underlierPerCn)
+    float order_ref_rMetric7 = 481; // user-supplied RMetric7 value used in SymDay risk controls; netRMetric7 = sum(fillQty * orderRefRMetric7 * underlierPerCn)
     float max_acc_day_wt_vega_ln = 1082; // max accnt day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
     float max_acc_day_wt_vega_sh = 1083; // max accnt day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
     float acc_day_wt_vega_offset = 1084; // accnt day (time weighted) vega offset (target position)
     float max_acc_day_dDelta_ln = 1085; // max accnt day $delta long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
     float max_acc_day_dDelta_sh = 1086; // max accnt day $delta short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
     float acc_day_dDelta_offset = 1087; // accnt day $delta offset (target position)
-    float exp_day_wt_vega_offset = 529; // max acct+symbol day wtVega offset (target)
-    float max_exp_day_wt_vega_ln = 523; // max accnt+expiration day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_exp_day_wt_vega_sh = 526; // max accnt+expiration day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float max_exp_day_rMetric6_ln = 559; // max acct+expiration day rMetric6 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_exp_day_rMetric6_sh = 562; // max acct+expiration day rMetric6 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float sym_day_dDelta_offset = 556; // max acct+symbol day $delta offset (target)
-    float max_sym_day_dDelta_ln = 550; // max acct+symbol day $delta long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_dDelta_sh = 553; // max acct+symbol day $delta short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float sym_day_vega_offset = 538; // max acct+symbol day vega offset (target)
-    float max_sym_day_vega_ln = 532; // max acct+symbol day vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_vega_sh = 535; // max acct+symbol day vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float sym_day_wt_vega_offset = 547; // max acct+symbol day wtVega offset (target)
-    float max_sym_day_wt_vega_ln = 541; // max acct+symbol day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_wt_vega_sh = 544; // max acct+symbol day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float max_sym_day_rMetric7_ln = 568; // max acct+symbol day rMetric7 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_sym_day_rMetric7_sh = 571; // max acct+symbol day rMetric7 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_dDelta_ln = 577; // max acct+riskGroup day $delta long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_dDelta_sh = 580; // max acct+riskGroup day $delta short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_vega_ln = 586; // max acct+riskGroup day vega long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_vega_sh = 589; // max acct+riskGroup day vega short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_vega_abs = 592; // max acct+riskGroup day vega abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float grp_day_vega_ratio = 595; // target bot / sld ratio (eg ratio=2.0 means that neutral is bot vega = 2x sld vega)
-    int32 max_grp_day_contracts_ln = 646; // max acct+riskGroup day opt contracts long (positive number;-1=no limit);risk limit = max limit - current net counter
-    int32 max_grp_day_contracts_sh = 649; // max acct+riskGroup day opt contracts short (positive number;-1=no limit);risk limit = max limit + current net counter
-    int32 max_grp_day_contracts_abs = 652; // max acct+riskGroup day opt contracts abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    int32 max_grp_day_fut_contracts_ln = 1073; // max acct+riskGroup day fut contracts long (positive number;-1=no limit);risk limit = max limit - current net counter
-    int32 max_grp_day_fut_contracts_sh = 1074; // max acct+riskGroup day fut contracts short (positive number;-1=no limit);risk limit = max limit + current net counter
-    int32 max_grp_day_fut_contracts_abs = 1075; // max acct+riskGroup day fut contracts abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float max_grp_day_rMetric1_ln = 610; // max acct+riskGroup day rMetric1 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric1_sh = 613; // max acct+riskGroup day rMetric1 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric1_abs = 616; // max acct+riskGroup day rMetric1 abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float grp_day_rMetric1_ratio = 619; // target bot / sld ratio (eg ratio=0.5 means that neutral is bot rMetric1 = 0.5x sld rMetric1)
-    float max_grp_day_rMetric2_ln = 622; // max acct+riskGroup day rMetric2 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric2_sh = 625; // max acct+riskGroup day rMetric2 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric3_ln = 628; // max acct+riskGroup day rMetric3 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric3_sh = 631; // max acct+riskGroup day rMetric3 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric4_ln = 634; // max acct+riskGroup day rMetric4 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric4_sh = 637; // max acct+riskGroup day rMetric4 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric5_ln = 640; // max acct+riskGroup day rMetric5 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric5_sh = 643; // max acct+riskGroup day rMetric5 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float sym_ema_cxl_dDelta_ln = 655; // max acct+symbol 60s EMA $delta long (positive number; <= 0 is no limit) [will immediately cxl all option orders in a symbol if any order in the symbol breaches]
-    float sym_ema_cxl_dDelta_sh = 658; // max acct+symbol 60s EMA $delta short (positive number; <= 0 is no limit)
-    float sym_ema_cxl_wt_vega_ln = 661; // max acct+symbol 60s EMA wtVega long (positive number; <= 0 is no limit) [will immediately cxl all option orders in a symbol if any order in the symbol breaches]
-    float sym_ema_cxl_wt_vega_sh = 664; // max acct+symbol 60s EMA wtVega short (positive number; <= 0 is no limit)
-    google.protobuf.Timestamp last_fill_dttm = 667;
-    string user_data1 = 670; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
-    string user_data2 = 673; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
-    string child_data = 676; // client supplied data field; passes through to down stream child orders
-    int64 src_timestamp = 679;
-    int64 sgw_timestamp = 682;
-    google.protobuf.Timestamp timestamp = 685;
-    InclExclDisclose include_sRNetwork = 1037;
-    AltLimitType alt_limit_type = 1094; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
+    float exp_day_wt_vega_offset = 529; // accnt+expiry day wtVega offset (target position); subtracted from the net counter before the limit check; 0 = none; option orders only
+    float max_exp_day_wt_vega_ln = 523; // max accnt+expiry day (time weighted) vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_exp_day_wt_vega_sh = 526; // max accnt+expiry day (time weighted) vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float max_exp_day_rMetric6_ln = 559; // max accnt+expiry day rMetric6 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_exp_day_rMetric6_sh = 562; // max accnt+expiry day rMetric6 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float sym_day_dDelta_offset = 556; // accnt+symbol day $delta offset (target position); subtracted from the net counter; 0 = none
+    float max_sym_day_dDelta_ln = 550; // max accnt+symbol day $delta long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_dDelta_sh = 553; // max accnt+symbol day $delta short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float sym_day_vega_offset = 538; // accnt+symbol day vega offset (target position); subtracted from the net counter; 0 = none
+    float max_sym_day_vega_ln = 532; // max accnt+symbol day vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_vega_sh = 535; // max accnt+symbol day vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float sym_day_wt_vega_offset = 547; // accnt+symbol day wtVega offset (target position); subtracted from the net counter; 0 = none
+    float max_sym_day_wt_vega_ln = 541; // max accnt+symbol day (time weighted) vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_wt_vega_sh = 544; // max accnt+symbol day (time weighted) vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float max_sym_day_rMetric7_ln = 568; // max accnt+symbol day rMetric7 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_sym_day_rMetric7_sh = 571; // max accnt+symbol day rMetric7 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_dDelta_ln = 577; // max accnt+riskGroup day $delta long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_dDelta_sh = 580; // max accnt+riskGroup day $delta short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_vega_ln = 586; // max accnt+riskGroup day vega long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_vega_sh = 589; // max accnt+riskGroup day vega short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_vega_abs = 592; // max accnt+riskGroup day vega abs (positive; -1 = no limit); risk limit = max limit - (day bought counter + day sold counter)
+    float grp_day_vega_ratio = 595; // target bot/sld vega ratio (e.g. 2.0 means neutral is bot vega = 2x sld vega)
+    int32 max_grp_day_contracts_ln = 646; // max accnt+riskGroup day opt contracts long (positive; -1 = no limit); risk limit = max limit - current net counter
+    int32 max_grp_day_contracts_sh = 649; // max accnt+riskGroup day opt contracts short (positive; -1 = no limit); risk limit = max limit + current net counter
+    int32 max_grp_day_contracts_abs = 652; // max accnt+riskGroup day opt contracts abs (positive; -1 = no limit); risk limit = max limit - (day bought counter + day sold counter)
+    int32 max_grp_day_fut_contracts_ln = 1073; // max accnt+riskGroup day fut contracts long (positive; -1 = no limit); risk limit = max limit - current net counter
+    int32 max_grp_day_fut_contracts_sh = 1074; // max accnt+riskGroup day fut contracts short (positive; -1 = no limit); risk limit = max limit + current net counter
+    int32 max_grp_day_fut_contracts_abs = 1075; // max accnt+riskGroup day fut contracts abs (positive; -1 = no limit); risk limit = max limit - (day bought counter + day sold counter)
+    float max_grp_day_rMetric1_ln = 610; // max accnt+riskGroup day rMetric1 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric1_sh = 613; // max accnt+riskGroup day rMetric1 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric1_abs = 616; // max accnt+riskGroup day rMetric1 abs (positive; -1 = no limit); risk limit = max limit - (day bought counter + day sold counter)
+    float grp_day_rMetric1_ratio = 619; // target bot/sld rMetric1 ratio (e.g. 0.5 means neutral is bot rMetric1 = 0.5x sld rMetric1)
+    float max_grp_day_rMetric2_ln = 622; // max accnt+riskGroup day rMetric2 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric2_sh = 625; // max accnt+riskGroup day rMetric2 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric3_ln = 628; // max accnt+riskGroup day rMetric3 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric3_sh = 631; // max accnt+riskGroup day rMetric3 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric4_ln = 634; // max accnt+riskGroup day rMetric4 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric4_sh = 637; // max accnt+riskGroup day rMetric4 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric5_ln = 640; // max accnt+riskGroup day rMetric5 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric5_sh = 643; // max accnt+riskGroup day rMetric5 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float sym_ema_cxl_dDelta_ln = 655; // max accnt+symbol 60s EMA $delta long (positive; <= 0 = no limit); immediately cancels all option orders in the symbol if any order breaches
+    float sym_ema_cxl_dDelta_sh = 658; // max accnt+symbol 60s EMA $delta short (positive; <= 0 = no limit)
+    float sym_ema_cxl_wt_vega_ln = 661; // max accnt+symbol 60s EMA wtVega long (positive; <= 0 = no limit); immediately cancels all option orders in the symbol if any order breaches
+    float sym_ema_cxl_wt_vega_sh = 664; // max accnt+symbol 60s EMA wtVega short (positive; <= 0 = no limit)
+    google.protobuf.Timestamp last_fill_dttm = 667; // timestamp of the most recent fill
+    string user_data1 = 670; // client-supplied data field (255 char); passes through parent/child executions and reports and FIX drops
+    string user_data2 = 673; // client-supplied data field (255 char); passes through parent/child executions and reports and FIX drops
+    string child_data = 676; // client-supplied data field; passes through to downstream child orders
+    int64 src_timestamp = 679; // source exchange high-precision timestamp (if available)
+    int64 sgw_timestamp = 682; // SR FIX gateway timestamp when the parent order was published to the engine (follows srcTimestamp)
+    google.protobuf.Timestamp timestamp = 685; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.InclExclDisclose include_sRNetwork = 1037; // default notice distribution to SR network firms without a DirectedCounterParty row [Include, Exclude, Disclose]; Include/Disclose send, None/Exclude do not (algo-initiated auctions treat None as Include); Disclose also reveals the initiator
+    .spiderrock.protobuf.AltLimitType alt_limit_type = 1094; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
     double alt_prc_limit = 1097; // Applies if altLimitType = Prc
-    float alt_vol_limit = 1100; // Applies if altLimitType = Vol; repriced live at the underlier reference
-    float alt_vol_offset = 1103; // Applies if altLimitType = Theo; toward the market like the surface offsets: Buy = theo vol + offset, Sell = theo vol - offset (negative tightens both sides)
-    double alt_prc_offset = 1106; // Applies if altLimitType = Theo; toward the market: Buy = price + offset, Sell = price - offset, after altVolOffset
-    AltLimitURef alt_limit_uRef = 1109; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
-    RiskGroupType risk_group_type = 1112; // how the riskGroupId set was formed: Basket = basket member, Hedge = auto-hedge linkage, Legger = legger child. One type per group.
+    float alt_vol_limit = 1100; // alternate vol limit as a decimal (0.20 = 20 vol); applies if altLimitType = Vol; repriced live at the underlier reference
+    float alt_vol_offset = 1103; // signed vol offset as a decimal, added to the theo vol toward the market (buy = +offset, sell = -offset; negative tightens both sides); applies if altLimitType = Theo
+    double alt_prc_offset = 1106; // signed price offset added to the theo price after altVolOffset, toward the market (buy = +offset, sell = -offset); applies if altLimitType = Theo
+    .spiderrock.protobuf.AltLimitURef alt_limit_uRef = 1109; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
+    .spiderrock.protobuf.RiskGroupType risk_group_type = 1112; // how the riskGroupId set was formed: Basket = basket member, Hedge = auto-hedge linkage, Legger = legger child. One type per group.
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
+    DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
     repeated ClearingFlip clearing_flip = 1052;
     repeated DirectedCounterParty directed_counter_party = 694;
     repeated OrderLegs order_legs = 751;

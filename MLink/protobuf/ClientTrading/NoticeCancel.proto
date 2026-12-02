@@ -12,7 +12,7 @@ message NoticeCancel {
     message PKey {
         
         int64 notice_number = 13; // (required) AuctionNotice.noticeNumber
-        string accnt = 11; // (required) SR Accnt
+        string accnt = 11; // SR trading account (required)
         string client_firm = 12; // (optional) SR ClientFirm
     }
 
@@ -20,9 +20,9 @@ message NoticeCancel {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 101; // (filled in on server) underlier ticker
+    TickerKey ticker = 101; // underlying stock or product ticker; filled in by the server
     DateKey trade_date = 102; // (filled in on server)
-    google.protobuf.Timestamp timestamp = 100;
+    google.protobuf.Timestamp timestamp = 100; // SR system timestamp of the most recent record update
 }
 
 

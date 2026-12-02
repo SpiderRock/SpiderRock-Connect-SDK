@@ -13,16 +13,16 @@ import "google/protobuf/timestamp.proto";
 message ProductPriceBand {
     message PKey {
         
-        ExpiryKey fkey = 10;
+        ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    double low_limit_price = 100; // Low price limit (0 if not set)
+    double low_limit_price = 100; // low price limit (0 if not set)
     double high_limit_price = 103; // high price limit (0 if not set)
-    double max_price_var = 106; // Maximum price variation allowed (distance from last best price (bid/ask))
+    double max_price_var = 106; // maximum price variation allowed (distance from last best price (bid/ask))
     google.protobuf.Timestamp timestamp = 109; // time of last state update
 }
 

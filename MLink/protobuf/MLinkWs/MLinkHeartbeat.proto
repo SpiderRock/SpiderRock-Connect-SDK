@@ -13,8 +13,8 @@ message MLinkHeartbeat {
 
     MessageMetadata _meta = 1;
     
-    int32 seq_num = 100;
-    google.protobuf.Timestamp timestamp = 103;
+    int32 seq_num = 100; // monotonically increasing heartbeat sequence number
+    google.protobuf.Timestamp timestamp = 103; // SR system timestamp of the most recent record update
 }
 
 

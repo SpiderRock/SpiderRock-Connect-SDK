@@ -60,7 +60,6 @@ public enum AdjConvention : byte { None=0,Original=1,OSI=2,SpcOnly=3,OSIAlt=4 };
  public enum PriceQuoteType : byte { None=0,Price=1,Vol=2 };		
  public enum PricingFramework : byte { None=0,Spot=1,Forward=2,Future=3,Physical=4 };		
  public enum PricingModel : byte { None=0,Equity=1,FutureApprox=2,FutureExact=3,NormalApprox=4,NormalExact=5 };		
- public enum PricingSource_V7 : byte { None=0,Native=1,SyntheticExpiry=2 };		
  public enum PrimaryExchange : byte { None=0,NYSE=1,NYSEArca=2,NYSEMkt=3,NASDAQ=4,NASDAQBOS=5,BATS=6,PHLX=7,IEXG=8,CSE=9,NSE=10,FINRA=11,PORTAL=12,OTC=13,CME=14,CBOT=15,NYMEX=16,COMEX=17,ICE=18,EUREX=19,XETRA=20,CDEX=21,BXE=22,CXE=23,DXE=24,LSE=25,NXAM=26,NXBR=27,NXLS=28,NXML=29,NXOS=30,NXP=31,XJSE=32,BERA=33,FRAA=34,HAMA=35,XWBO=36,DUSA=37,XSWX=38,XWAR=39,FNSE=40,XGAT=41,XSTO=42,XTAE=43,XCYS=44,XPRA=45,HANA=46,BOTC=47,NXDUB=48,XATH=49,XMAD=50,XCSE=51,FNDK=52,XTAL=53,FNEE=54,XHEL=55,NMO=56,TRQX=57,XICE=58,FNIS=59,XLIT=60,FNLT=61,XRIS=62,FNLV=63,XSAT=64,MUNA=65,XETA=66,XLU=67,XBD=68,ICEFEC=69,ICEFEF=70,XTSE=71 };		
  public enum ProductClass : byte { None=0,Equity=1,Index=2,Future=3,Option=4,Spread=5 };		
  public enum ProductIndexType : byte { None=0,NextDay=1,FirstOfMonth=2,VWA=3,Russel=4 };		

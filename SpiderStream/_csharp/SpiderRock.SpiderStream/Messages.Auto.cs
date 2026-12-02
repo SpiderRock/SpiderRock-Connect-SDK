@@ -231,6 +231,7 @@ public partial class FutureBookQuote : IMessage
 		public ushort askOrders4;
 		public long srcTimestamp;
 		public long netTimestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -291,6 +292,8 @@ public partial class FutureBookQuote : IMessage
     public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
      /// <summary>inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock</summary>
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // FutureBookQuote
@@ -503,6 +506,7 @@ public partial class FuturePrint : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -543,6 +547,8 @@ public partial class FuturePrint : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // FuturePrint
@@ -1231,6 +1237,7 @@ public partial class IndexQuote : IMessage
 		public long netTimestamp;
 		public MarketStatus marketStatus;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -1251,6 +1258,8 @@ public partial class IndexQuote : IMessage
     public MarketStatus MarketStatus { get => body.marketStatus; set => body.marketStatus = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // IndexQuote
@@ -2835,7 +2844,7 @@ public partial class MarketFeedStatus : IMessage
     {
         public FixedString16Layout channelLabel;
          public DataType dataType;
-         public FixedString16Layout gateway;
+         public FixedString64Layout gateway;
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Equals(PKeyLayout other)
@@ -3737,6 +3746,7 @@ public partial class OptionExchOrder : IMessage
 		public long srcTimestamp;
 		public long netTimestamp;
 		public long dgwTimestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -3775,6 +3785,8 @@ public partial class OptionExchOrder : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SpiderRock data gateway timestamp</summary>
     public long DgwTimestamp { get => body.dgwTimestamp; set => body.dgwTimestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // OptionExchOrder
@@ -3979,6 +3991,7 @@ public partial class OptionExchPrint : IMessage
 		public long netTimestamp;
 		public long dgwTimestamp;
 		public DateTimeLayout timestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -4003,6 +4016,8 @@ public partial class OptionExchPrint : IMessage
     public long DgwTimestamp { get => body.dgwTimestamp; set => body.dgwTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // OptionExchPrint
@@ -4971,6 +4986,7 @@ public partial class OptionPrint : IMessage
 		public long netTimestamp;
 		public long oqNetTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -5047,6 +5063,8 @@ public partial class OptionPrint : IMessage
     public long OqNetTimestamp { get => body.oqNetTimestamp; set => body.oqNetTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // OptionPrint
@@ -5273,6 +5291,7 @@ public partial class OptionPrint2 : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -5341,6 +5360,8 @@ public partial class OptionPrint2 : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // OptionPrint2
@@ -6695,28 +6716,6 @@ public partial class RootDefinition : IMessage
         {
             target.UnderlyingList = null;
         }
- 
-        if ((Underlying_V7List?.Length ?? 0) > 0)
-        {
-            if ((target.Underlying_V7List?.Length ?? 0) != Underlying_V7List.Length)
-            {
-                target.Underlying_V7List = new Underlying_V7Item[Underlying_V7List.Length];
-            }
-
-            for (int i = 0; i < Underlying_V7List.Length; i++)
-            {
-                var src = Underlying_V7List[i];
-                var dest = target.Underlying_V7List[i] ?? new Underlying_V7Item();
-				dest.Ticker_V7 = src.Ticker_V7;
- 				dest.Spc_V7 = src.Spc_V7;
-
-                target.Underlying_V7List[i] = dest;
-            }
-        }
-        else if ((target.Underlying_V7List?.Length ?? 0) > 0)
-        {
-            target.Underlying_V7List = null;
-        }
 
     }
 
@@ -6726,7 +6725,6 @@ public partial class RootDefinition : IMessage
          body = new BodyLayout();
          ExchangeList = null;
          UnderlyingList = null;
-         Underlying_V7List = null;
 
     }
 
@@ -6853,25 +6851,6 @@ public partial class RootDefinition : IMessage
     }
 
     public UnderlyingItem[] UnderlyingList { get; set; }
- 
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    public class Underlying_V7Item
-    {
-        public const int Length = 19;
-
-        public Underlying_V7Item() { }
-        
-        public Underlying_V7Item(TickerKey ticker_V7, float spc_V7)
-        {
-            this.Ticker_V7 = ticker_V7;
-			this.Spc_V7 = spc_V7;
-        }
-
-        public TickerKey Ticker_V7 { get; internal set; }
-		public float Spc_V7 { get; internal set; }
-    }
-
-    public Underlying_V7Item[] Underlying_V7List { get; set; }
 
      
     [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
@@ -6919,7 +6898,7 @@ public partial class RootDefinition : IMessage
 		public Currency strikeCurr;
 		public TickerKeyLayout defaultSurfaceRoot;
 		public FixedString6Layout ricRoot;
-		public FixedString6Layout bbgRoot;
+		public FixedString12Layout bbgRoot;
 		public BbgYrCode bbgYrCode;
 		public YellowKey bbgGroup;
 		public TickerKeyLayout regionalCompositeRoot;
@@ -6927,9 +6906,6 @@ public partial class RootDefinition : IMessage
 		public double hftTaxTriggerTime;
 		public FixedString80Layout description;
 		public DateTimeLayout timestamp;
-		public PricingSource_V7 pricingSource_V7;
-		public int underliersPerCn_V7;
-		public FixedString6Layout ricCode_V7;
     }
 
     internal BodyLayout body;
@@ -7034,12 +7010,6 @@ public partial class RootDefinition : IMessage
     public string Description { get => body.description; set => body.description = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
-     /// <summary>only v7: enum values do not match with v8: V7[None=0,Native=1,SyntheticExpiry=2], V8[Does Not Exist]</summary>
-    public PricingSource_V7 PricingSource_V7 { get => body.pricingSource_V7; set => body.pricingSource_V7 = value; }
-     /// <summary>only V7: Field name [underliersPerCn] matched but type did not: double != int</summary>
-    public int UnderliersPerCn_V7 { get => body.underliersPerCn_V7; set => body.underliersPerCn_V7 = value; }
-     /// <summary>only V7</summary>
-    public string RicCode_V7 { get => body.ricCode_V7; set => body.ricCode_V7 = value; }
 
 
 } // RootDefinition
@@ -7720,7 +7690,7 @@ public partial class SpdrAuctionState : IMessage
     {
         public long srAuctionID;
 		public FixedString20Layout exchAuctionId;
-		public FixedString4Layout exchAuctionType;
+		public FixedString8Layout exchAuctionType;
 		public YesNo isTestAuction;
 		public AuctionEvent auctionEvent;
 		public NoticeShape auctionShape;
@@ -7738,7 +7708,7 @@ public partial class SpdrAuctionState : IMessage
 		public FirmType firmType;
 		public FixedString10Layout memberMPID;
 		public FixedString10Layout clientAccnt;
-		public FixedString16Layout otherDetail;
+		public FixedString32Layout otherDetail;
 		public int matchedSize;
 		public byte numUpdates;
 		public byte numResponses;
@@ -8044,6 +8014,7 @@ public partial class SpreadBookQuote : IMessage
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8098,6 +8069,8 @@ public partial class SpreadBookQuote : IMessage
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadBookQuote
@@ -8327,6 +8300,7 @@ public partial class SpreadExchOrder : IMessage
 		public DateTimeLayout timestamp;
 		public FixedString30Layout exchSprID;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8373,6 +8347,8 @@ public partial class SpreadExchOrder : IMessage
     public string ExchSprID { get => body.exchSprID; set => body.exchSprID = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadExchOrder
@@ -8646,6 +8622,7 @@ public partial class SpreadExchPrint : IMessage
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8694,6 +8671,8 @@ public partial class SpreadExchPrint : IMessage
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadExchPrint
@@ -8909,6 +8888,7 @@ public partial class StockBookQuote : IMessage
 		public long haltMask;
 		public long srcTimestamp;
 		public long netTimestamp;
+		public TradingSession tradingSession;
     }
 
     internal BodyLayout body;
@@ -8955,6 +8935,8 @@ public partial class StockBookQuote : IMessage
     public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
      /// <summary>inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock</summary>
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
+     /// <summary>session this quote was taken in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]</summary>
+    public TradingSession TradingSession { get => body.tradingSession; set => body.tradingSession = value; }
 
 
 } // StockBookQuote
@@ -9935,6 +9917,8 @@ public partial class StockPrint : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public TradingSession tradingSession;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -9993,6 +9977,10 @@ public partial class StockPrint : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>session this print occurred in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]</summary>
+    public TradingSession TradingSession { get => body.tradingSession; set => body.tradingSession = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // StockPrint

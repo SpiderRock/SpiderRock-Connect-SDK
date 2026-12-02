@@ -13,14 +13,14 @@ import "google/protobuf/timestamp.proto";
 message OptionRiskFactor {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100;
+    TickerKey ticker = 100; // underlying stock or product ticker
     float svol = 103; // option surface volatility
     float years = 106; // years to expiration
     float up50 = 109; // underlier up 50% slide
@@ -37,8 +37,8 @@ message OptionRiskFactor {
     float up03 = 142; // underlier up 3% slide
     float dn03 = 145; // underlier dn 3% slide
     string calc_err = 148; // option pricing error, otherwise, an empty string.
-    CalcSource calc_source = 151;
-    google.protobuf.Timestamp timestamp = 154;
+    .spiderrock.protobuf.CalcSource calc_source = 151;
+    google.protobuf.Timestamp timestamp = 154; // SR system timestamp of the most recent record update
 }
 
 

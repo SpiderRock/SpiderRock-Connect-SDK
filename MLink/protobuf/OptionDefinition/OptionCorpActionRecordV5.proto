@@ -11,13 +11,13 @@ import "google/protobuf/timestamp.proto";
 message OptionCorpActionRecordV5 {
     message PKey {
         
-        TickerKey root = 10; // root at EOD on trading date
+        TickerKey root = 10; // root at end-of-day on trading date
         DateKey ex_date = 11; // ex-date of the action
     }
 
     message Deliverable {
         
-        TickerKey ticker = 124; // underlying symbol @ SOD
+        TickerKey ticker = 124; // underlying stock or product ticker at start-of-day
         double qty = 126; // underlying quantity per option contract
         double allocationpct = 130; // allocation percentage
     }
@@ -26,15 +26,15 @@ message OptionCorpActionRecordV5 {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey sod_root = 100; // (new) mh root post adjustment
-    double mark_multiplier = 103; // sodMark = eodMark x markMultiplier
-    int32 position_multiplier = 106; // sodPosition = eodPosition x positionMultiplier
-    double strike_factor = 109; // sodStrike = eodStrike x strikeMultiplier - strikeFactor
-    double strike_multiplier = 112; // sodStrike = eodStrike x strikeMultiplier - strikeFactor
+    TickerKey sod_root = 100; // new multihedge root post adjustment
+    double mark_multiplier = 103; // start-of-day mark = end-of-day mark x markMultiplier
+    int32 position_multiplier = 106; // start-of-day position = end-of-day position x positionMultiplier
+    double strike_factor = 109; // start-of-day strike = end-of-day strike x strikeMultiplier - strikeFactor
+    double strike_multiplier = 112; // start-of-day strike = end-of-day strike x strikeMultiplier - strikeFactor
     int32 strike_precision = 115; // number of decimal places to round after adjusting strike (usually 2)
     string corp_action_text = 118; // descriptive detail (optional)
-    CAType corp_action_type = 121; // corporate action type
-    google.protobuf.Timestamp timestamp = 180;
+    .spiderrock.protobuf.CAType corp_action_type = 121; // corporate action type
+    google.protobuf.Timestamp timestamp = 180; // record timestamp
     repeated Deliverable deliverable = 123;
 }
 

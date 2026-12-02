@@ -12,7 +12,7 @@ message MsgOptionKey {
 
     MessageMetadata _meta = 1;
     
-    OptionKey option_key = 100;
+    OptionKey option_key = 100; // option contract key (underlier, expiry, strike, call/put)
 }
 
 

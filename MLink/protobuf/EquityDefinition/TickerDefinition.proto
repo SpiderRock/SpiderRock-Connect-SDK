@@ -13,91 +13,91 @@ import "google/protobuf/timestamp.proto";
 message TickerDefinition {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
     }
 
     message Exchange {
         
-        StkExch stk_exch = 274;
-        TickerKey ticker = 277;
+        .spiderrock.protobuf.StkExch stk_exch = 274;
+        TickerKey ticker = 277; // underlying stock or product ticker
     }
 
     message SupportSwapProviders {
         
-        SwapProvider swap_provider = 297;
+        .spiderrock.protobuf.SwapProvider swap_provider = 297;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    int32 security_iD = 100; // Security ID number from the source - Vendor, SR, Feed
-    SymbolType symbol_type = 103;
-    string name = 106; // Symbol name
+    int32 security_iD = 100; // exchange-assigned security identifier
+    .spiderrock.protobuf.SymbolType symbol_type = 103; // instrument classification of this symbol
+    string name = 106; // symbol name
     string country = 109; // ISO Issuer Country Code
-    Currency primary_currency = 254;
-    RateSource rate_source = 440;
+    .spiderrock.protobuf.Currency primary_currency = 254;
+    .spiderrock.protobuf.RateSource rate_source = 440;
     TickerKey live_rate_key = 115; // LiveRateCurve this ticker is associated with;  default is "AssetType-TickerSrc-$RATE".
-    float par_value = 118; // Security Parvalue
-    string par_value_currency = 121; // Security Parvalue currency
+    float par_value = 118; // security parvalue
+    string par_value_currency = 121; // security parvalue currency
     float point_value = 124;
-    Currency point_currency = 127;
-    PriceFormat price_format = 268; // PriceFormat: ex: NMS_Penny, NMS_HalfPenny
+    .spiderrock.protobuf.Currency point_currency = 127;
+    .spiderrock.protobuf.PriceFormat price_format = 268; // PriceFormat: ex: NMS_Penny, NMS_HalfPenny
     float min_tick_size = 269;
-    PrimaryExchange primary_exch = 130;
-    int64 alt_iD = 133; // Alt Security ID number
+    .spiderrock.protobuf.PrimaryExchange primary_exch = 130;
+    int64 alt_iD = 133; // alt security ID number
     string mic = 136; // ISO Market Identification Code
     string mic_seg = 139; // ISO Market Indentification Segment Code
     string symbol = 140; // trading symbol (w/o dot notation)
-    string issue_class = 141; // issue class of stock symbol.  if no issue class field will be blank.
+    string issue_class = 141; // issue class of the stock symbol; blank when there is none
     int64 shares_outstanding = 281; // symbol shares outstanding, represented in thousands (actualsharesoutstanding = sharesoutstanding * 1001)
     string cusip = 145; // cusip code
-    int32 ind_num = 148; // IND (2 digits)
-    int32 sub_num = 151; // SUB (4 digits)
-    int32 grp_num = 154; // GRP (6 digits)
-    int32 nbr_num = 157; // NBR (8 digits)
+    int32 ind_num = 148; // industry number (ICB classification), 00
+    int32 sub_num = 151; // sub-industry number (ICB classification), 0000
+    int32 grp_num = 154; // group number (ICB classification), 000000
+    int32 nbr_num = 157; // neighbor number (ICB classification), 00000000
     string sic = 160; // SIC (Standard Industrial Classification) code
-    string cik = 163; // Central Index Key (US specific)
-    string gics = 166; // Global Industry Classification Standard
-    string lei = 169; // Legal Entity Identifier
+    string cik = 163; // central index key (US specific)
+    string gics = 166; // global industry classification standard
+    string lei = 169; // legal entity identifier
     string naics = 172; // North American Industry Classification System
-    string cfi = 175; // ISO Classification of Financial Instruments
-    string cic = 178; // Complementay Identification Code
-    string fisn = 181; // Financial Instrument Short Name
+    string cfi = 175; // ISO 10962 classification of financial instruments
+    string cic = 178; // complementary identification code
+    string fisn = 181; // financial instrument short name
     string isin = 184; // ISIN code
     string figi = 187; // FIGI code
-    string bbg_composite_ticker = 190; // Bloomberg Composite Ticker
-    string bbg_exchange_ticker = 193; // Bloomberg Exchange Ticker
-    string bbg_composite_global_iD = 196; // Bloomberg Composite Global ID
-    string bbg_global_iD = 199; // Bloomberg Global ID
-    string bbg_currency = 202; // Bloomberg Trading Currency
-    int32 roundlot = 265; // round lot
-    OTCPrimaryMarket otc_primary_market = 211;
-    OTCTier otc_tier = 214;
+    string bbg_composite_ticker = 190; // Bloomberg composite ticker
+    string bbg_exchange_ticker = 193; // Bloomberg exchange ticker
+    string bbg_composite_global_iD = 196; // Bloomberg composite global ID
+    string bbg_global_iD = 199; // Bloomberg global ID
+    string bbg_currency = 202; // Bloomberg trading currency
+    int32 roundlot = 265; // number of shares in one round lot; not always 100 outside the US
+    .spiderrock.protobuf.OTCPrimaryMarket otc_primary_market = 211;
+    .spiderrock.protobuf.OTCTier otc_tier = 214;
     string otc_reporting_status = 217;
     int32 otc_disclosure_status = 220;
     int32 otc_flags = 223;
-    StkPriceInc stk_price_inc = 226; // Price increment: None; FullPenny; Nickle
-    FlexTypeFlag flex_type_flag = 267;
-    TkDefSource tk_def_source = 229; // Ticker definition source: None; Vendor; OTC; SR; Exchange
-    TkStatusFlag status_flag = 232;
-    TapeCode tape_code = 235; // SIP Tape Code
+    .spiderrock.protobuf.StkPriceInc stk_price_inc = 226; // price increment: None; FullPenny; Nickle
+    .spiderrock.protobuf.FlexTypeFlag flex_type_flag = 267;
+    .spiderrock.protobuf.TkDefSource tk_def_source = 229; // ticker definition source: None; Vendor; OTC; SR; Exchange
+    .spiderrock.protobuf.TkStatusFlag status_flag = 232;
+    .spiderrock.protobuf.TapeCode tape_code = 235; // SIP Tape Code
     float stk_volume = 236; // trailing 20-day average daily stock volume (TickerAnalytics 3255 avgVolume); no daily count in V3
     float fut_volume = 237; // not populated in V3
     float opt_volume = 238; // not populated in V3
     string exch_string = 247; // exchanges listing any options on this underlying
-    YesNo has_options = 250; // Has Options flag
+    .spiderrock.protobuf.YesNo has_options = 250; // has options flag
     int32 num_options = 253; // total number of listed options
     TickerKey basis_key = 256; // skew basis fn key
-    YesNo reverse_skew = 259; // if Yes/No, force skew curve norma/reverse (left/right) orientation,  if None, auto-determine from data
-    TimeMetric time_metric = 278; // trading time metric - 252 or 365 trading days or a weekly cycle type
-    TradingPeriod trading_period = 279; // trading period code (defines 24-hour trading period start/stop)
+    .spiderrock.protobuf.YesNo reverse_skew = 259; // if Yes/No, force skew curve norma/reverse (left/right) orientation,  if None, auto-determine from data
+    .spiderrock.protobuf.TimeMetric time_metric = 278; // trading time metric - 252 or 365 trading days or a weekly cycle type
+    .spiderrock.protobuf.TradingPeriod trading_period = 279; // trading period code (defines 24-hour trading period start/stop)
     TickerKey regional_composite_ticker = 285; // regional composite ticker - set on European contributor products only
-    YesNo is_hft_tax_liable = 288; // if Yes this stock is liable for high frequency taxation and require hft throttling for maker algos
+    .spiderrock.protobuf.YesNo is_hft_tax_liable = 288; // if Yes this stock is liable for high frequency taxation and require hft throttling for maker algos
     double hft_tax_trigger_time = 291; // value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)
-    google.protobuf.Timestamp timestamp = 280;
-    string default_root = 266; // Default Root selected for Index Options
-    TickerKey linked_primary_future = 270; // Primary related future to kick off FutExpirationBar subscription for EQT
+    google.protobuf.Timestamp timestamp = 280; // SR system timestamp of the most recent record update
+    string default_root = 266; // default root selected for Index Options
+    TickerKey linked_primary_future = 270; // primary related future to kick off FutExpirationBar subscription for EQT
     repeated Exchange exchange = 271;
     repeated SupportSwapProviders support_swap_providers = 294;
 }

@@ -7,12 +7,15 @@ package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
+/*
+    SOQConstituentSymbolMap records map an index constituent to its option key for Special Opening Quote (SOQ) volatility settlements.
+    They are reference data for the settlement calculation rather than a market data stream.
+*/    
 message SOQConstituentSymbolMap {
     message PKey {
         
-        TickerKey ticker = 10; // Underlying symbol
-        OptionKey okey = 11; // Constituent symbol
+        TickerKey ticker = 10; // underlying stock or product ticker
+        OptionKey okey = 11; // option key (ticker + expiry + strike + call/put); the constituent symbol
         string soq_identifier = 12; // SOQ dissemination symbol
     }
 
@@ -20,10 +23,10 @@ message SOQConstituentSymbolMap {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SOQSymbolCondition sym_cond = 100; // Condition code for constituent symbol
-    int64 src_timestamp = 103; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 106; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with f
-    google.protobuf.Timestamp timestamp = 109;
+    .spiderrock.protobuf.SOQSymbolCondition sym_cond = 100; // condition code for constituent symbol
+    int64 src_timestamp = 103; // source exchange high-precision timestamp (if available)
+    int64 net_timestamp = 106; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 109; // SR system timestamp of the most recent record update
 }
 
 

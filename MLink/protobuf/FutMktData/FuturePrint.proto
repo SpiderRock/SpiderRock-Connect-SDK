@@ -8,19 +8,20 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    One record per future contract, replaced by each new print, so the record always holds the latest trade.
     The most recent (last) print record for each active futures market.
 */    
 message FuturePrint {
     message PKey {
         
-        ExpiryKey fkey = 10;
+        ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    FutExch prt_exch = 100; // print exchange
+    .spiderrock.protobuf.FutExch prt_exch = 100; // print exchange
     int32 prt_size = 103; // print size [contracts]
     double prt_price = 106; // print price
     int32 prt_cluster_num = 109; // incremental print cluster counter (one counter per fkey; used to group prints into clusters)
@@ -34,10 +35,11 @@ message FuturePrint {
     int32 bsz = 133; // cumulative bid size (@ print time)
     int32 asz = 136; // cumulative ask size (@ print time)
     float age = 139; // age of prevailing quote at time of print
-    PrtSide prt_side = 142; // implied print side (from bid/ask)
-    int64 prt_timestamp = 145; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 148; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with facility grandfather clock
-    google.protobuf.Timestamp timestamp = 151;
+    .spiderrock.protobuf.PrtSide prt_side = 142; // implied print side (from bid/ask)
+    int64 prt_timestamp = 145; // the matching engine's or participant's time where the feed carries one, else the sender's stamp
+    int64 net_timestamp = 148; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 151; // SR system timestamp of the most recent record update
+    int64 src_timestamp = 154; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
 
 

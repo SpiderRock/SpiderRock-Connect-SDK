@@ -48,6 +48,7 @@ private:
 	
 	Header header_;
 	Layout layout_;
+	
 	std::vector<MsgType> msgtype_;
 	int64_t time_received_;
 	
@@ -75,6 +76,7 @@ public:
 		*reinterpret_cast<MLinkCacheRequest::Layout*>(buf) = layout_;
 		buf += sizeof(layout_);
 		
+
 		// MsgType Repeat Section
 		*reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
 		buf += sizeof(uint16_t);
@@ -104,6 +106,7 @@ public:
 		layout_ = *reinterpret_cast<MLinkCacheRequest::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 		// MsgType Repeat Section
 		auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
 		ptr += sizeof(msgtype_count);
@@ -145,15 +148,15 @@ private:
 		String<64> queryLabel;
 		Long highwaterTs;
 		UShort sourceId;
-		String<255> stripeFilter;
-		String<10000> where;
-		String<10000> view;
 		YesNo acceptsArrow;
 		Long resumeTs;
 	};
 	
 	Header header_;
 	Layout layout_;
+	std::string stripeFilter_;
+	std::string where_;
+	std::string view_;
 	std::vector<MsgType> msgtype_;
 	int64_t time_received_;
 	
@@ -166,17 +169,17 @@ public:
 	inline const String<64>& queryLabel() const { return layout_.queryLabel; }
 	inline Long highwaterTs() const { return layout_.highwaterTs; }
 	inline UShort sourceId() const { return layout_.sourceId; }
-	inline String<255> stripeFilter() const { return layout_.stripeFilter; }
-	inline String<10000> where() const { return layout_.where; }
-	inline String<10000> view() const { return layout_.view; }
+	inline const std::string& stripeFilter() const { return stripeFilter_; }
+	inline const std::string& where() const { return where_; }
+	inline const std::string& view() const { return view_; }
 	inline YesNo acceptsArrow() const { return layout_.acceptsArrow; }
 	inline Long resumeTs() const { return layout_.resumeTs; }
 	inline void queryLabel(const String<64>& value) { layout_.queryLabel = value; }
 	inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
 	inline void sourceId(UShort value) { layout_.sourceId = value; }
-	inline void stripeFilter(String<255> value) { layout_.stripeFilter = value; }
-	inline void where(String<10000> value) { layout_.where = value; }
-	inline void view(String<10000> value) { layout_.view = value; }
+	inline void stripeFilter(const std::string& value) { stripeFilter_ = value; }
+	inline void where(const std::string& value) { where_ = value; }
+	inline void view(const std::string& value) { view_ = value; }
 	inline void acceptsArrow(YesNo value) { layout_.acceptsArrow = value; }
 	inline void resumeTs(Long value) { layout_.resumeTs = value; }
 	inline void msgtype(const std::vector<MsgType> value) { msgtype_.assign(value.begin(), value.end()); }
@@ -189,6 +192,28 @@ public:
 		*reinterpret_cast<MLinkCacheRequestV2::Layout*>(buf) = layout_;
 		buf += sizeof(layout_);
 		
+		{
+			auto len = (uint8_t)(stripeFilter_.size() < 255 ? stripeFilter_.size() : 255);
+			*reinterpret_cast<uint8_t*>(buf) = len;
+			buf += sizeof(len);
+			memcpy(buf, stripeFilter_.data(), len);
+			buf += len;
+		}
+		{
+			auto len = (uint16_t)(where_.size() < 10000 ? where_.size() : 10000);
+			*reinterpret_cast<uint16_t*>(buf) = len;
+			buf += sizeof(len);
+			memcpy(buf, where_.data(), len);
+			buf += len;
+		}
+		{
+			auto len = (uint16_t)(view_.size() < 10000 ? view_.size() : 10000);
+			*reinterpret_cast<uint16_t*>(buf) = len;
+			buf += sizeof(len);
+			memcpy(buf, view_.data(), len);
+			buf += len;
+		}
+
 		// MsgType Repeat Section
 		*reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
 		buf += sizeof(uint16_t);
@@ -218,6 +243,25 @@ public:
 		layout_ = *reinterpret_cast<MLinkCacheRequestV2::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+		{
+			auto len = *reinterpret_cast<uint8_t*>(ptr);
+			ptr += sizeof(len);
+			stripeFilter_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
+		}
+		{
+			auto len = *reinterpret_cast<uint16_t*>(ptr);
+			ptr += sizeof(len);
+			where_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
+		}
+		{
+			auto len = *reinterpret_cast<uint16_t*>(ptr);
+			ptr += sizeof(len);
+			view_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
+		}
+
 		// MsgType Repeat Section
 		auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
 		ptr += sizeof(msgtype_count);
@@ -246,7 +290,6 @@ private:
 		Long queryID;
 		Long signalID;
 		MLinkStreamState state;
-		String<255> detail;
 		Long highwaterTs;
 		Long numBytesSent;
 		Int numMessagesSent;
@@ -262,6 +305,7 @@ private:
 	
 	Header header_;
 	Layout layout_;
+	std::string detail_;
 	
 	int64_t time_received_;
 	
@@ -275,7 +319,7 @@ public:
 	inline Long queryID() const { return layout_.queryID; }
 	inline Long signalID() const { return layout_.signalID; }
 	inline MLinkStreamState state() const { return layout_.state; }
-	inline String<255> detail() const { return layout_.detail; }
+	inline const std::string& detail() const { return detail_; }
 	inline Long highwaterTs() const { return layout_.highwaterTs; }
 	inline Long numBytesSent() const { return layout_.numBytesSent; }
 	inline Int numMessagesSent() const { return layout_.numMessagesSent; }
@@ -291,7 +335,7 @@ public:
 	inline void queryID(Long value) { layout_.queryID = value; }
 	inline void signalID(Long value) { layout_.signalID = value; }
 	inline void state(MLinkStreamState value) { layout_.state = value; }
-	inline void detail(String<255> value) { layout_.detail = value; }
+	inline void detail(const std::string& value) { detail_ = value; }
 	inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
 	inline void numBytesSent(Long value) { layout_.numBytesSent = value; }
 	inline void numMessagesSent(Int value) { layout_.numMessagesSent = value; }
@@ -313,6 +357,14 @@ public:
 		*reinterpret_cast<MLinkStreamCheckPt::Layout*>(buf) = layout_;
 		buf += sizeof(layout_);
 		
+		{
+			auto len = (uint8_t)(detail_.size() < 255 ? detail_.size() : 255);
+			*reinterpret_cast<uint8_t*>(buf) = len;
+			buf += sizeof(len);
+			memcpy(buf, detail_.data(), len);
+			buf += len;
+		}
+
 
 
 		header_.message_length = (uint16_t)(buf - start);
@@ -333,6 +385,13 @@ public:
 		layout_ = *reinterpret_cast<MLinkStreamCheckPt::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+		{
+			auto len = *reinterpret_cast<uint8_t*>(ptr);
+			ptr += sizeof(len);
+			detail_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
+		}
+
 
 	}
 
@@ -353,6 +412,7 @@ private:
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 	
@@ -380,6 +440,7 @@ public:
 		
 
 
+
 		header_.message_length = (uint16_t)(buf - start);
 		header_.key_length = 0;
 		header_.message_type = MessageType::NetPulse;
@@ -398,6 +459,7 @@ public:
 		layout_ = *reinterpret_cast<NetPulse::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 

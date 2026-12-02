@@ -13,38 +13,38 @@ import "google/protobuf/timestamp.proto";
 message MarRiskControl {
     message PKey {
         
-        string risk_firm = 12; // If exists, a client firm imposing risk controls (should be an existing SR client ID)
-        string risk_group = 11; // The ID of the risk group these rules will apply to
-        YesNo is_test_accnt = 14; // If Yes, this control applies only to risk for test accounts
-        MarRiskLevel risk_level = 15; // AccountConfig risk level this control binds to; a None record binds to no level and is never enforced; writes require a real level
+        string risk_firm = 12; // if exists, a client firm imposing risk controls (should be an existing SR client ID)
+        string risk_group = 11; // the ID of the risk group these rules will apply to
+        .spiderrock.protobuf.YesNo is_test_accnt = 14; // if Yes, this control applies only to risk for test accounts
+        .spiderrock.protobuf.MarRiskLevel risk_level = 15; // AccountConfig risk level this control binds to; a None record binds to no level and is never enforced; writes require a real level
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    MarState stk_enabled = 158; // Enabled or not for equities (None=disabled)
-    MarState opt_enabled = 160; // Enabled or not for options (None=disabled)
-    MarState fut_enabled = 159; // Enabled or not for futures (None=disabled); required Enable on every risk level
-    MarState fut_opt_enabled = 180; // Enabled or not for futures options (None=disabled); required Enable on every risk level
-    float margin_limit_acc = 161; // Maximum net (per symbol) total portfolio (start-of-day positions + day trades) margin (can include external sources)
-    float margin_limit_day = 162; // Maximum net (per symbol/day) day portfolio (day trades only) margin (can include external sources)
-    float open_exposure_limit = 163; // Maximum abs open child order $Delta (no netting) (open child orders only)
-    int32 order_max_stk_qty = 165; // Number of equity shares that can be bought or sold by a single parent order. Has a maximum value of 10M
-    int32 order_max_opt_qty = 167; // Number of option contracts that can be bought or sold by a single parent order (Primary units for futures options)
-    float order_max_stk_dDelta = 168; // Maximum (abs) mny per stock parent order; ddelta = shares * pointValue * midPrc
-    float order_max_opt_dDelta = 170; // Maximum (abs) mny per option parent order; ddelta = contracts * pointValue * ABS(de) * uMidPrc
-    float stk_collar_pct = 171; // Maximum user limit vs bid/ask price control - percentage as a number between 0 and 1 in decimals
-    float opt_collar_pct = 173; // Maximum user limit vs bid/ask price control - percentage as a number between 0 and 1 in decimals
-    YesNo allow_stk_odd_lots = 174; // Allow parent stock orders with an order size below 100
-    YesNo allow_limit_on_close = 109; // Allow limit on close orders - similar to MOC order, with the addition of a price limit
-    YesNo allow_market_on_close = 106; // Allow market on close orders - special order type which is executed as close to the close of trading as possible
-    YesNo allow_inter_market_sweep = 115; // Allow intermarket sweep orders
-    YesNo block_short_sales = 175; // Block all short sales
-    string modified_by = 151; // User that last modified this record
-    SysEnvironment modified_in = 154; // Environment this record was last updated in
-    google.protobuf.Timestamp timestamp = 157; // Timestamp of this record
-    Currency currency = 181; // the currency the money limits are stated in: the realm's (a group control folds every product into it); None reads as the realm's
+    .spiderrock.protobuf.MarState stk_enabled = 158; // enabled or not for equities (None=disabled); CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
+    .spiderrock.protobuf.MarState opt_enabled = 160; // enabled or not for options (None=disabled); CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
+    .spiderrock.protobuf.MarState fut_enabled = 159; // enabled or not for futures (None=disabled); required Enable on every risk level; CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
+    .spiderrock.protobuf.MarState fut_opt_enabled = 180; // enabled or not for futures options (None=disabled); required Enable on every risk level; CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
+    float margin_limit_acc = 161; // maximum net (per symbol) total portfolio (start-of-day positions + day trades) margin (can include external sources)
+    float margin_limit_day = 162; // maximum net (per symbol/day) day portfolio (day trades only) margin (can include external sources)
+    float open_exposure_limit = 163; // maximum abs open child order $Delta (no netting) (open child orders only)
+    int32 order_max_stk_qty = 165; // number of equity shares that can be bought or sold by a single parent order. Has a maximum value of 10M
+    int32 order_max_opt_qty = 167; // number of option contracts that can be bought or sold by a single parent order (Primary units for futures options)
+    float order_max_stk_dDelta = 168; // maximum (abs) mny per stock parent order; ddelta = shares * pointValue * midPrc
+    float order_max_opt_dDelta = 170; // maximum (abs) mny per option parent order; ddelta = contracts * pointValue * ABS(de) * uMidPrc
+    float stk_collar_pct = 171; // maximum user limit vs bid/ask price control - percentage as a number between 0 and 1 in decimals
+    float opt_collar_pct = 173; // maximum user limit vs bid/ask price control - percentage as a number between 0 and 1 in decimals
+    .spiderrock.protobuf.YesNo allow_stk_odd_lots = 174; // allow parent stock orders with an order size below 100
+    .spiderrock.protobuf.YesNo allow_limit_on_close = 109; // allow limit on close orders - similar to MOC order, with the addition of a price limit
+    .spiderrock.protobuf.YesNo allow_market_on_close = 106; // allow market on close orders - special order type which is executed as close to the close of trading as possible
+    .spiderrock.protobuf.YesNo allow_inter_market_sweep = 115; // allow intermarket sweep orders
+    .spiderrock.protobuf.YesNo block_short_sales = 175; // block all short sales
+    string modified_by = 151; // user that last modified this record
+    .spiderrock.protobuf.SysEnvironment modified_in = 154; // environment this record was last updated in
+    google.protobuf.Timestamp timestamp = 157; // timestamp of this record
+    .spiderrock.protobuf.Currency currency = 181; // the currency the money limits are stated in: the realm's (a group control folds every product into it); None reads as the realm's
 }
 
 

@@ -15,7 +15,7 @@ message GetOptionBasket {
     
     int64 basket_number = 100;
     string result = 101;
-    google.protobuf.Timestamp timestamp = 102;
+    google.protobuf.Timestamp timestamp = 102; // SR system timestamp of the most recent record update
 }
 
 

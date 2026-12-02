@@ -889,23 +889,6 @@ internal unsafe partial class Formatter
 
                 dest.UnderlyingList[i] = item;
             }
- 
-            // Underlying_V7Item Repeat Section
-
-            if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying_V7 length");
-            ushort sizeUnderlying_V7 = *((ushort*) src); src += sizeof(ushort);
-            if (src + sizeUnderlying_V7 * RootDefinition.Underlying_V7Item.Length > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying_V7 items");
-
-            dest.Underlying_V7List = new RootDefinition.Underlying_V7Item[sizeUnderlying_V7];
-            
-            for (int i = 0; i < sizeUnderlying_V7; i++)
-            {
-                var item = new RootDefinition.Underlying_V7Item();
-                    item.Ticker_V7 = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
-                     item.Spc_V7 = *((float*) src); src += sizeof(float);
-
-                dest.Underlying_V7List[i] = item;
-            }
 			
             return src;
         }

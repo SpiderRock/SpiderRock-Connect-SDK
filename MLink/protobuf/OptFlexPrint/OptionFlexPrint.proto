@@ -8,6 +8,8 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    Parsed from the FLEX event text messages carried in OptionFlexText.
+    closureType and printClosure track how and whether the FLEX position closes; legsComplete is Yes only once every leg has arrived.
     The most recent (last) record for each active FLEX option.
 */    
 message OptionFlexPrint {
@@ -18,12 +20,12 @@ message OptionFlexPrint {
 
     message Legs {
         
-        OptionKey okey = 113; // OptionKey of the instrument, if available
-        FlexType flex_type = 114; // European or American exercise, AM or PM exercise time
+        OptionKey okey = 113; // option key (ticker + expiry + strike + call/put); if available
+        .spiderrock.protobuf.FlexType flex_type = 114; // European or American exercise, AM or PM exercise time
         int32 quantity = 115; // quantity of contracts in this leg of the event
         double price = 116; // price of this leg of the event, could be quoted in percentage of closing price
-        FlexPriceType price_type = 117; // price type of the event
-        double delta = 118; // delta supplied with the event for delta adjusted at close events
+        .spiderrock.protobuf.FlexPriceType price_type = 117; // price type of the event
+        double delta = 118; // option delta; supplied with the event for delta-adjusted-at-close events
         double ref_price = 119; // reference price of the event, for use in delta ajusting the final price
         double close_price = 120; // close price used for both percentage adjusted and delta adjusted events
         double price_adj = 121; // final adjusted price, made available after the event is marked as PctAdjApplied or DeltaAdjApplied
@@ -34,19 +36,19 @@ message OptionFlexPrint {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    OptExch opt_exch = 100;
+    .spiderrock.protobuf.OptExch opt_exch = 100; // option exchange reporting the print
     string exchange_id = 101; // identifier associated with this trade assigned by the exchange (may not be 100% reliable)
     string flex_root = 102; // security symbol of the FLEX option
-    TickerSrc ticker_src = 124; // ticker src from first option leg
-    FlexClosureType closure_type = 103;
-    FlexPrintClosure print_closure = 104;
+    .spiderrock.protobuf.TickerSrc ticker_src = 124; // ticker src from first option leg
+    .spiderrock.protobuf.FlexClosureType closure_type = 103; // closure type [None, DeltaAdjAtClose, PctAdjAtClose]
+    .spiderrock.protobuf.FlexPrintClosure print_closure = 104; // print closure [None, PendingClose, Closed, Cancelled]
     int32 pkg_qty = 123; // package quantity
     double pkg_price = 106; // total price inclusive of all legs
     string record_id_set = 107; // OPRA FLEX text line(s) contributing to this event [pipe delimited if more than one]
     google.protobuf.Timestamp create_time = 108; // creation time of this event
     google.protobuf.Timestamp modify_time = 109; // last modification time for this event
     int32 num_legs = 110; // expected number of legs in complete package
-    YesNo legs_complete = 111;
+    .spiderrock.protobuf.YesNo legs_complete = 111; // Yes when every leg of the multi-leg print has been received
     repeated Legs legs = 112;
 }
 

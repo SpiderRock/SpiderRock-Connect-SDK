@@ -18,26 +18,26 @@ message AuctionPrintBX {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // underlier ticker
-    DateKey trade_date = 101;
-    YesNo is_test_auction = 102; // if yes, auction is a test auction (not a prod/live auction)
+    TickerKey ticker = 100; // underlying stock or product ticker
+    DateKey trade_date = 101; // trade date
+    .spiderrock.protobuf.YesNo is_test_auction = 102; // if yes, auction is a test auction (not a prod/live auction)
     google.protobuf.Timestamp notice_time = 103; // notice create timestamp (high precision)
-    AuctionType auction_type = 104; // (eg. Block, Flash, Improvement, Facilitation, etc.)
-    AuctionSource auction_source = 105; // source of the auction notice (eg. SRC, MIAX, etc.)
-    FlexType flex_type = 148; // all legs are of this flex type
-    YesNo contains_flex = 106;
+    .spiderrock.protobuf.AuctionType auction_type = 104; // (eg. Block, Flash, Improvement, Facilitation, etc.)
+    .spiderrock.protobuf.AuctionSource auction_source = 105; // source of the auction notice (eg. SRC, MIAX, etc.)
+    .spiderrock.protobuf.FlexType flex_type = 148; // all legs are of this flex type
+    .spiderrock.protobuf.YesNo contains_flex = 106;
     TickerKey root = 107; // option root
-    DateKey expiry = 108;
+    DateKey expiry = 108; // option expiration date
     double lo_strike = 109; // lo strike
     double hi_strike = 110; // hi strike
     string industry = 111; // industry string
-    SymbolType symbol_type = 112;
+    .spiderrock.protobuf.SymbolType symbol_type = 112; // instrument classification of this symbol
     float u_avg_daily_vlm = 113; // underlier average daily trading volume
-    BuySell cust_side = 114; // from AuctionNotice (if known)
+    .spiderrock.protobuf.BuySell cust_side = 114; // from AuctionNotice (if known)
     int32 cust_qty = 115; // from AuctionNotice (if known)
     double cust_prc = 116; // from AuctionNotice (if known)
-    YesNo has_cust_prc = 117; // from AuctionNotice (if known)
-    FirmType cust_firm_type = 118; // cust firm type (if disclosed)
+    .spiderrock.protobuf.YesNo has_cust_prc = 117; // from AuctionNotice (if known)
+    .spiderrock.protobuf.FirmType cust_firm_type = 118; // cust firm type (if disclosed)
     string cust_agent_mPID = 119; // cust agent exchange member initiating the auction (if disclosed)
     float comm_enhancement = 120; // additional commission (if any) paid by responder
     double notice_uBid = 121;
@@ -52,7 +52,7 @@ message AuctionPrintBX {
     int32 prt_size = 130; // reported OPRA print size (pgkSize if MLeg)
     int32 prt_size2 = 131; // reported OPRA print size (pgkSize if MLeg)
     google.protobuf.Timestamp prt_time = 132; // reported OPRA print time (1st print if MLeg) (high precision)
-    PrtType prt_type = 133; // reported OPRA print type
+    .spiderrock.protobuf.PrtType prt_type = 133; // reported OPRA print type
     double prt_uPrc = 134; // best estimate of uPrc @ auction print time
     float prt_surf_prc = 135; // surface prc @ auction print time (@ uMid) (pkgSurfPrc if MLeg)
     double prt_money_rate = 136; // prtMoneyRate = (1.0 - (prtPrice / (hiStrike - loStrike)) / iYears
@@ -66,7 +66,8 @@ message AuctionPrintBX {
     float ask_prc10m = 144; // option nbbo ask @ auction print time + 10m
     float surf_prc10m = 145; // surface prc @ auction print time + 10m (@ uMid)
     double surf_rate10m = 146; // surfRate10m = (1.0 - (surfPrc10m / (hiStrike - loStrike)) / iYears
-    google.protobuf.Timestamp timestamp = 147;
+    google.protobuf.Timestamp timestamp = 147; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
 }
 
 

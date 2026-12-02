@@ -13,12 +13,12 @@ message QueryResult {
 
     MessageMetadata _meta = 1;
     
-    int64 num_bytes_sent = 100; // num bytes sent
-    int64 num_messages_sent = 103; // num messages sent
-    int64 num_messages_scanned = 106; // num messages scanned
-    float query_elapsed = 109; // query elapsed time (seconds)
-    QResult result = 112; // query result
-    string detail = 115; // query result detail
+    int64 num_bytes_sent = 100; // total bytes sent in this query response
+    int64 num_messages_sent = 103; // total messages returned in this query response
+    int64 num_messages_scanned = 106; // total messages scanned to produce this query response
+    float query_elapsed = 109; // total query elapsed time (seconds)
+    .spiderrock.protobuf.QResult result = 112; // query result code
+    string detail = 115; // query result detail or error description
     google.protobuf.Timestamp receive_timestamp = 116; // timestamp when MLink server received the request
     google.protobuf.Timestamp send_timestamp = 117; // timestamp when MLink server sent this response
 }

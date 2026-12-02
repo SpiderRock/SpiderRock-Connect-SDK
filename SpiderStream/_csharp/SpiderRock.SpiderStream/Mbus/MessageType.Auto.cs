@@ -68,7 +68,7 @@ public partial struct MessageType
             Type = 2580,
             Name = nameof(FutureBookQuote),
             IsCore = true,
-            SchemaHash = 0x1037d8b9c5353901
+            SchemaHash = 0x7f290414d4f35437
         };
 
         attributes[2595] = new()
@@ -76,7 +76,7 @@ public partial struct MessageType
             Type = 2595,
             Name = nameof(FuturePrint),
             IsCore = true,
-            SchemaHash = 0x729659a2b00af374
+            SchemaHash = 0x706953256366f289
         };
 
         attributes[2605] = new()
@@ -100,7 +100,7 @@ public partial struct MessageType
             Type = 2675,
             Name = nameof(IndexQuote),
             IsCore = true,
-            SchemaHash = 0x263ce8ac376ee6ad
+            SchemaHash = 0x38b3f8d9a1fea72
         };
 
         attributes[1015] = new()
@@ -164,7 +164,7 @@ public partial struct MessageType
             Type = 5710,
             Name = nameof(MarketFeedStatus),
             IsCore = true,
-            SchemaHash = 0x21a67070793f7e8e
+            SchemaHash = 0x15ae451d4ae9f426
         };
 
         attributes[5900] = new()
@@ -196,7 +196,7 @@ public partial struct MessageType
             Type = 2765,
             Name = nameof(OptionExchOrder),
             IsCore = true,
-            SchemaHash = 0x6d5197f88032792f
+            SchemaHash = 0x73078dca435f57ea
         };
 
         attributes[2770] = new()
@@ -204,7 +204,7 @@ public partial struct MessageType
             Type = 2770,
             Name = nameof(OptionExchPrint),
             IsCore = true,
-            SchemaHash = 0x6411d6d682a99c8
+            SchemaHash = 0x1b69ee0a41bee060
         };
 
         attributes[2780] = new()
@@ -236,7 +236,7 @@ public partial struct MessageType
             Type = 2800,
             Name = nameof(OptionPrint),
             IsCore = true,
-            SchemaHash = 0x6fb82023ac4daee8
+            SchemaHash = 0x60a5c244c450b145
         };
 
         attributes[2805] = new()
@@ -244,7 +244,7 @@ public partial struct MessageType
             Type = 2805,
             Name = nameof(OptionPrint2),
             IsCore = true,
-            SchemaHash = 0x5afa44512d0a2a06
+            SchemaHash = 0x632a99df70fa1ee6
         };
 
         attributes[2810] = new()
@@ -284,7 +284,7 @@ public partial struct MessageType
             Type = 4365,
             Name = nameof(RootDefinition),
             IsCore = true,
-            SchemaHash = 0x1b9dc82967d13be1
+            SchemaHash = 0x6ec312e1fe02555a
         };
 
         attributes[9112] = new()
@@ -300,7 +300,7 @@ public partial struct MessageType
             Type = 2525,
             Name = nameof(SpdrAuctionState),
             IsCore = true,
-            SchemaHash = 0x35e76f6b5ed1b9e2
+            SchemaHash = 0x43c81371d5959cf7
         };
 
         attributes[2900] = new()
@@ -308,7 +308,7 @@ public partial struct MessageType
             Type = 2900,
             Name = nameof(SpreadBookQuote),
             IsCore = true,
-            SchemaHash = 0x14f448838f2b6a3e
+            SchemaHash = 0x4f775ead3cd86383
         };
 
         attributes[2915] = new()
@@ -316,7 +316,7 @@ public partial struct MessageType
             Type = 2915,
             Name = nameof(SpreadExchOrder),
             IsCore = true,
-            SchemaHash = 0x4e2be5adf1b20da1
+            SchemaHash = 0x2078cd70acaf537e
         };
 
         attributes[2920] = new()
@@ -324,7 +324,7 @@ public partial struct MessageType
             Type = 2920,
             Name = nameof(SpreadExchPrint),
             IsCore = true,
-            SchemaHash = 0x6664509bb5f119ea
+            SchemaHash = 0xfc214cd43f7d85a
         };
 
         attributes[3000] = new()
@@ -332,7 +332,7 @@ public partial struct MessageType
             Type = 3000,
             Name = nameof(StockBookQuote),
             IsCore = true,
-            SchemaHash = 0x3a5952583c4c3a86
+            SchemaHash = 0x2bed708714fd3d37
         };
 
         attributes[3020] = new()
@@ -364,7 +364,7 @@ public partial struct MessageType
             Type = 3045,
             Name = nameof(StockPrint),
             IsCore = true,
-            SchemaHash = 0x69075aa1cd4d0f55
+            SchemaHash = 0x6b85cc24846db9a0
         };
 
         attributes[3055] = new()

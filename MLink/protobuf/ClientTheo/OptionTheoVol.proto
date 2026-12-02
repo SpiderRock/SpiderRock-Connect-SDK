@@ -13,40 +13,40 @@ import "google/protobuf/timestamp.proto";
 message OptionTheoVol {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string theo_model = 100; // required in where clause (theo model must be associated with an accnt that is visible)
-    string client_firm_out = 103;
-    float years = 106; // volatility years to expiration (variable time metric; SR holiday calendar)
-    TickerKey ticker = 109; // underlier ticker
-    float uprc = 112; // underlier price
-    float ubid = 115; // underlier bid
-    float uask = 118; // underlier ask
-    float obid = 121; // option market bid
-    float oask = 124; // option market ask
-    float tvol = 127; // theo vol
-    float tvol_bOpn = 130; // theo buy/open vol
-    float tvol_sOpn = 133; // theo sell/open vol
-    float tprc = 136; // theo vol price
-    float tb_prc = 139; // theo buy (open) price
-    float ts_prc = 142; // theo sell (open) price
+    string theo_model = 100; // theo model name; required in the where clause and must belong to a visible account
+    string client_firm_out = 103; // resolved client firm for this theo model
+    float years = 106; // years to expiration (SR volatility time metric; accounts for holidays)
+    TickerKey ticker = 109; // underlying stock or product ticker
+    float uprc = 112; // underlier mid-market price
+    float ubid = 115; // underlier bid price
+    float uask = 118; // underlier ask price
+    float obid = 121; // option NBBO bid price
+    float oask = 124; // option NBBO ask price
+    float tvol = 127; // client theo volatility at this strike
+    float tvol_bOpn = 130; // theo buy/open volatility (includes buy offset)
+    float tvol_sOpn = 133; // theo sell/open volatility (includes sell offset)
+    float tprc = 136; // theo price (computed from tvol)
+    float tb_prc = 139; // theo buy (open) price; used as bid edge in execution engine
+    float ts_prc = 142; // theo sell (open) price; used as ask edge in execution engine
     float tb_cls_prc = 145; // theo buy (close) price
     float ts_cls_prc = 148; // theo sell (close) price
-    float ve_slope = 151; // veSlope = dVol / dUprc (assuming vol @ xAxis = 0 remains constant);hedgeDelta = (de + ve * 100 * veSlope) if hedging with this assumption
-    float de = 154; // implied greeks (from theo surface)
-    float ga = 157;
-    float th = 160;
-    float ve = 163;
-    float vo = 166;
-    float va = 169;
-    float de_decay = 172;
-    float ro = 175;
-    float ph = 178;
+    float ve_slope = 151; // dVol/dUprc slope; adjustedDelta = (de + ve * 100 * veSlope); used for skew/adjusted delta, accounts for the impact of a volatility dynamic on the raw option delta
+    float de = 154; // delta (from theo surface)
+    float ga = 157; // gamma (from theo surface)
+    float th = 160; // theta (from theo surface)
+    float ve = 163; // vega (from theo surface)
+    float vo = 166; // volga (from theo surface)
+    float va = 169; // vanna (from theo surface)
+    float de_decay = 172; // delta decay: change in delta over one day
+    float ro = 175; // rho (from theo surface)
+    float ph = 178; // phi (from theo surface)
     float sdiv_b = 181; // normalized sdiv when buying
     float sdiv_s = 184; // normalized sdiv when selling
     float x_axis = 187; // xAxis value (depends on xAxis definition in TheoExpSurface record)
@@ -59,13 +59,13 @@ message OptionTheoVol {
     float rate = 208; // SR Rate (average interest rate to expiration)
     float sdiv = 211; // SR SDiv (continuous dividend;accretive with discrete dividends)
     float ddiv = 214; // SR DDiv (sum of discrete dividend amounts prior to expiration)
-    int32 err = 217;
-    string theo_err = 220;
-    string calc_err = 223;
-    TheoStatus theo_status = 226;
-    int64 quote_timestamp = 230; // SR timestamp @ OptionNbboQuote publish time
-    int64 liq_timestamp = 231; // SR timestamp @ LiveImpliedQuote publish time
-    google.protobuf.Timestamp timestamp = 229;
+    int32 err = 217; // CalcError code (0=None)
+    string theo_err = 220; // theo pricing error description, if any
+    string calc_err = 223; // calculation error description, if any
+    .spiderrock.protobuf.TheoStatus theo_status = 226; // theo surface status (e.g. OK, Stale, Error)
+    int64 quote_timestamp = 230; // SR timestamp at OptionNbboQuote publish time
+    int64 liq_timestamp = 231; // SR timestamp at LiveImpliedQuote publish time
+    google.protobuf.Timestamp timestamp = 229; // SR system timestamp
 }
 
 

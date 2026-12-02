@@ -11,43 +11,43 @@ import "google/protobuf/timestamp.proto";
 message GetOptionVolatility {
     message DiscreteDividend {
         
-        google.protobuf.Timestamp date = 136;
-        float amount = 139;
+        google.protobuf.Timestamp date = 136; // ex-dividend date
+        float amount = 139; // dividend amount
     }
 
 
     MessageMetadata _meta = 1;
     
-    OptionKey okey = 100; // can be listed or FLEX
-    double price = 103; // option price (premium)
-    double u_prc = 106; // underlying price
-    double years = 109; // years-to-expiration (default uses SR volatility time value)
-    double sdiv = 112; // continuous stock dividend used for pricing
+    OptionKey okey = 100; // option key being solved (can be listed or FLEX)
+    double price = 103; // option market price (premium) to solve for implied vol
+    double u_prc = 106; // underlying price to use for pricing
+    double years = 109; // years-to-expiration (defaults to SR volatility time value if not supplied)
+    double sdiv = 112; // continuous stock dividend rate used for pricing
     double rate = 115; // discount rate used for pricing
-    PricingFramework prc_framework = 118; // primarily controls exercise/settlement interest effects
-    ExerciseType ex_type = 121; // exercise type of the option (American or European)
-    ExerciseTime ex_time = 124; // exercise time (AM or PM)
+    .spiderrock.protobuf.PricingFramework prc_framework = 118; // primarily controls exercise/settlement interest effects
+    .spiderrock.protobuf.ExerciseType ex_type = 121; // exercise type of the option (American or European)
+    .spiderrock.protobuf.ExerciseTime ex_time = 124; // exercise time (AM or PM)
     string calendar_id = 127; // a CalendarDefinitionV3 (9009) name ('XNYS', 'XCME') or a HolidayCalendarV3 (9012) content key (32 hex); empty = resolve from the product
-    TimeMetric time_metric = 130; // time metric (D252, D365, etc.)
-    CalcModelType model_type = 142;
-    CalcEngine calc_engine = 145; // underlying calc engine:  FastHybrid (listed strikes + SR discrtete dividends only).  NumericX works for any strike/expiry + discrete dividend set but is significantly slower.
-    YesNo inc_greeks = 148; // default (No)
-    double vol = 151; // volatility (implied)
-    Currency currency = 153;
-    double eff_strike = 154; // effective strike used to for pricing calc
+    .spiderrock.protobuf.TimeMetric time_metric = 130; // time metric (D252, D365, etc.)
+    .spiderrock.protobuf.CalcModelType model_type = 142; // pricing model type (LogNormal or Normal)
+    .spiderrock.protobuf.CalcEngine calc_engine = 145; // underlying calc engine: FastHybrid (listed strikes + SR discrete dividends only); NumericX works for any strike/expiry + discrete dividend set but is significantly slower
+    .spiderrock.protobuf.YesNo inc_greeks = 148; // if Yes, include Greeks in response (default No)
+    double vol = 151; // implied volatility solved from the supplied price
+    .spiderrock.protobuf.Currency currency = 153; // currency of the option
+    double eff_strike = 154; // effective strike price used for pricing calc
     float dividend_amount = 157; // sum of discrete dividend amounts payable prior to exercise (if any) (simple; not net present value)
     float delta = 160; // delta
     float gamma = 163; // gamma
     float theta = 166; // theta
     float vega = 169; // vega
-    float volga = 172; // volga
-    float vanna = 175; // vanna
+    float volga = 172; // volga (dVega/dVol)
+    float vanna = 175; // vanna (dDelta/dVol)
     float rho = 178; // rho
-    float phi = 181; // phi
+    float phi = 181; // phi (dPrice/dSdiv)
     float de_decay = 184; // delta decay
-    string error = 187;
-    string pricer_model = 190;
-    google.protobuf.Timestamp timestamp = 193;
+    string error = 187; // error message if solve failed
+    string pricer_model = 190; // pricer model identifier used
+    google.protobuf.Timestamp timestamp = 193; // SR system timestamp of the most recent record update
     repeated DiscreteDividend discrete_dividend = 133;
 }
 

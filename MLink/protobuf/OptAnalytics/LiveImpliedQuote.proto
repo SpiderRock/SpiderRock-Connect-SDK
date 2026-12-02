@@ -16,14 +16,14 @@ import "google/protobuf/timestamp.proto";
 message LiveImpliedQuote {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // SR Ticker that this option rolls up to
+    TickerKey ticker = 100; // underlying stock or product ticker
     float u_prc = 103; // underlier price (usually mid-market)
     float u_off = 106; // implied underlier price offset (if any)
     float years = 109; // years to expiration
@@ -55,13 +55,13 @@ message LiveImpliedQuote {
     float dn15 = 187; // underlier dn 15% slide
     float up06 = 190; // underlier up 6% slide
     float dn08 = 193; // underlier dn 8% slide
-    double syn_spot = 196; // Synthetic spot price (market-derived spot when the underlying is not a traded instrument)
-    PricingFramework prc_framework = 199; // Spot (Equity), Forward (Cash), Future, Physical
-    ImpliedQuoteError calc_err = 202; // option pricing calculation error (if any)
-    CalcSource calc_source = 205;
-    int64 src_timestamp = 208; // OPRA source timestamp (nanoseconds since epoch); will be zero if calcSource != Tick
+    double syn_spot = 196; // synthetic spot price (market-derived spot when the underlying is not a traded instrument)
+    .spiderrock.protobuf.PricingFramework prc_framework = 199; // Spot (Equity), Forward (Cash), Future, Physical
+    .spiderrock.protobuf.ImpliedQuoteError calc_err = 202; // option pricing calculation error (if any)
+    .spiderrock.protobuf.CalcSource calc_source = 205;
+    int64 src_timestamp = 208; // OPRA source timestamp (nanoseconds since epoch); will be zero if calcSource is not equal to Tick
     int64 net_timestamp = 211; // SR timestamp @ publish time
-    google.protobuf.Timestamp timestamp = 214;
+    google.protobuf.Timestamp timestamp = 214; // SR system timestamp of the most recent record update
 }
 
 

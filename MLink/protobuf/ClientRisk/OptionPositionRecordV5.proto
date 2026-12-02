@@ -12,15 +12,19 @@ import "google/protobuf/timestamp.proto";
     These records are published by a CoreRiskServer and represent the position and risk markup detail for a single option series.
     New records are published immediately when a position changes and about once per minute if no position has changed.
     Note that all records for a single underlier are published simultaneously and records for the same chain should have consistent marks.
+    OptionPositionRecords are live risk records that contain start-of-day positions and all subsequent executions, including executions reported as done away.
+    These records are published by a CoreRiskServer and represent the position and risk markup detail for a single option series.
+    New records are published immediately when a position changes and about once per minute if no position has changed.
+    Note that all records for a single underlier are published simultaneously and records for the same chain should have consistent marks.
 */    
 message OptionPositionRecordV5 {
     message PKey {
         
-        OptionKey okey = 10; // ends with '$n' if an MH allocation fraction (n = 1-N) [MMH segment number]
-        string accnt = 11;
-        DateKey trade_date = 12;
-        RiskSession risk_session = 13;
-        string client_firm = 14; // SR assigned client firm
+        OptionKey okey = 10; // option key (ends with '$n' if MH allocation fraction, n=1-N)
+        string accnt = 11; // SR trading account
+        DateKey trade_date = 12; // trading date
+        .spiderrock.protobuf.RiskSession risk_session = 13; // risk session type (default: Regular)
+        string client_firm = 14; // SR assigned client firm identifier
     }
 
 
@@ -30,51 +34,51 @@ message OptionPositionRecordV5 {
     string risk_server_code = 100;
     string agg_group = 103; // SR assigned agg group
     ExpiryKey fkey = 106; // underlying future (if written on a future)
-    TickerKey ticker = 109; // underlying ticker
-    ExerciseType ex_type = 112;
-    Multihedge multihedge = 115;
+    TickerKey ticker = 109; // underlying stock or product ticker
+    .spiderrock.protobuf.ExerciseType ex_type = 112;
+    .spiderrock.protobuf.Multihedge multihedge = 115;
     TickerKey multihedge_source = 118; // MH Ticker Key (starts with '_') (if exists)
     float multihedge_pVRatio = 121; // pv multiplier (fraction of underlier value (uPerCn x uPrc) / SUM(uPerCn x uPrc) associated with this fragment
-    OptionType option_type = 124;
+    .spiderrock.protobuf.OptionType option_type = 124;
     float cash_on_ex = 127; // cash on settlement (multihedge)
     float strike_ratio = 130; // strike ratio
     float u_prc_ratio = 133; // stock price multiplier
     double underliers_per_cn = 136; // underliers per contract
-    UnderlierType underlier_type = 139; // type of underlier (affects $greek calculations)
+    .spiderrock.protobuf.UnderlierType underlier_type = 139; // type of underlier [None, Equity, Other, FX]
     float tick_value = 142; // $NLV value of a single tick change in display premium	(pointValue = tickValue / tickSize)
     float point_value = 145; // $NLV value of a single point change in display premium (pointValue = tickValue / tickSize)
-    Currency point_currency = 148;
-    PriceFormat price_format = 151; // option price display format code
-    PriceFormat u_price_format = 154; // underlier price display format code
+    .spiderrock.protobuf.Currency point_currency = 148;
+    .spiderrock.protobuf.PriceFormat price_format = 151; // option price display format code
+    .spiderrock.protobuf.PriceFormat u_price_format = 154; // underlier price display format code
     double u_prc = 157; // current underlier price (any market session) (persists if market closed/halted)
     double spot_uPrc = 161; // current underlier spot price
-    double u_bid = 163; // current underlier bid (any market session) (zero if market closed/halted)
-    double u_ask = 166; // current underlier ask (any market session) (zero if market closed/halted)
+    double u_bid = 163; // current underlier bid (zero if market closed/halted)
+    double u_ask = 166; // current underlier ask (zero if market closed/halted)
     double u_mark = 167; // current underlier mark (usually mid market) (freezes at SR CloseMarkTime)
-    UMarkSource u_mark_source = 169;
+    .spiderrock.protobuf.UMarkSource u_mark_source = 169;
     float opt_bid = 172; // current option market bid (any market session) (zero if market closed/halted)
     float opt_ask = 175; // current option market ask (any market session) (zero if market closed/halted)
-    double opt_mid_mark = 181; // current option mark (mid market) (freezes at SR CloseMarkTime)
-    double opt_vol_mark = 184; // current option mark (volatility surface) (freezes at SR CloseMarkTime)
-    double u_opn_mark = 187; // start-of-day SR underlier mark (rotated from prior day record) [corp action adjusted]
-    double opt_opn_vol_mark = 190; // start-of-day SR vol mark [corp action adjusted]
-    double opt_opn_mid_mark = 193; // start-of-day SR mid mark [corp action adjusted]
-    double opt_opn_clr_mark = 196; // start-of-day clearing mark [should be corp action adjusted]
-    int32 opt_opn_pos_prv = 199; // start-of-day SR contract position (rotated from prior day record) [corp action adjusted]
-    int32 opt_opn_pos_clr = 202; // start-of-day CKR contract position (supplied by client/clearing firm via clearing position load) [should be corp action adjusted]
+    double opt_mid_mark = 181; // current option mark (mid market; freezes at SR CloseMarkTime)
+    double opt_vol_mark = 184; // current option mark (volatility surface; freezes at SR CloseMarkTime)
+    double u_opn_mark = 187; // start-of-day SR underlier mark (rotated from prior day; corp action adjusted)
+    double opt_opn_vol_mark = 190; // start-of-day SR vol mark (corp action adjusted)
+    double opt_opn_mid_mark = 193; // start-of-day SR mid mark (corp action adjusted)
+    double opt_opn_clr_mark = 196; // start-of-day clearing mark (should be corp action adjusted)
+    int32 opt_opn_pos_prv = 199; // start-of-day SR position (rotated from prior day; corp action adjusted)
+    int32 opt_opn_pos_clr = 202; // start-of-day clearing position (from clearing position load; should be corp action adjusted)
     int32 opt_opn_pos = 204; // start of period contract position (effective; can be from either CLR or SR)
-    PositionSource opt_opn_pos_src = 205; // start of period position source
+    .spiderrock.protobuf.PositionSource opt_opn_pos_src = 205; // start of period position source
     int32 cn_bot = 208; // number of contracts bot today
     int32 cn_sld = 211; // number of contracts sld today
-    int32 cn_opened = 217; // number of contracts opened today
-    int32 cn_closed = 220; // number of contracts closed today
-    int32 cn_pend_cmpl_bot = 607; // number of contracts bot today (but pending completion)
-    int32 cn_pend_cmpl_sld = 608; // number of contracts sld today (but pending completion)
+    int32 cn_opened = 217; // contracts opened today
+    int32 cn_closed = 220; // contracts closed today
+    int32 cn_pend_cmpl_bot = 607; // contracts bought today (pending completion)
+    int32 cn_pend_cmpl_sld = 608; // contracts sold today (pending completion)
     float edge_opened = 222; // edge from opening trades (model #1)
     float edge_closed = 223; // edge from closing trades (model #1)
-    float trd_delta = 229; // deltas from trades (fixed at the time of trade)
-    float trd_gamma = 232; // gamma from trades (fixed at the time of trade)
-    float trd_delta_mny = 235; // deltas x uPrc from trades (fixed at the time of trade)
+    float trd_delta = 229; // delta from trades (fixed at trade time)
+    float trd_gamma = 232; // gamma from trades (fixed at trade time)
+    float trd_delta_mny = 235; // delta * uPrc from trades (fixed at trade time)
     double opt_mny_bot = 237; // sum of settle cash for all buy executions
     double opt_mny_sld = 238; // sum of settle cash for all sell executions
     float day_pnl = 241;
@@ -86,9 +90,9 @@ message OptionPositionRecordV5 {
     int32 cn_net_cur_pos = 259; // current position (cnOpnPos + cnBot - cnSld) net of reversals/conversions
     float cn_atm_equiv = 262; // current position (atm equivalent contracts: (cnNetPos * ve / atmVega)
     float beta = 265; // beta (usually beta to SPX; see AccountConfig.betaSource)
-    BetaSource beta_source = 268;
+    .spiderrock.protobuf.BetaSource beta_source = 268;
     int32 div_days = 271; // days to the next dividend (0 = exDate is today, -1 = exDate is yesterday)
-    HedgeDeltaRule hedge_delta_rule = 274; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (sticky delta), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface and atm veSlope (sticky delta)) [AccountConfig.hedgeDelta]
+    .spiderrock.protobuf.HedgeDeltaRule hedge_delta_rule = 274; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (sticky delta), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface and atm veSlope (sticky delta)) [AccountConfig.hedgeDelta]
     float binary_days = 277; // hedgeDelta = -1.0,-0.5,0,+0.5,+1.0 if less than binary days to expiration;usually [0.0 - 2.0]
     int32 days = 280; // days to expiration
     float years = 283; // years to expiration
@@ -99,87 +103,88 @@ message OptionPositionRecordV5 {
     float atm_vol = 298; // live surface atm volatility
     float atm_vega = 301; // live surface atm vega
     float smny = 304; // option moneyness
-    float i_vol = 307; // surface volatility
-    MarkSource i_vol_src = 310;
+    float i_vol = 307; // surface volatility (implied volatility)
+    .spiderrock.protobuf.MarkSource i_vol_src = 310; // implied volatility source
     float k_adj = 311; // adjusted strike
-    float de = 313; // delta;(dOpx / dUPrc)
-    float ga = 316; // gamma;(dDelta / dUPrc)
-    float th = 319; // theta;(dOpx / dTime)
-    float ve = 322; // vega;(dOpx / dVol)
+    float de = 313; // delta (dOpx/dUPrc)
+    float ga = 316; // gamma (dDelta/dUPrc)
+    float th = 319; // theta (dOpx/dTime)
+    float ve = 322; // vega (dOpx/dVol)
     float vo = 325; // volga (SR surface)
     float va = 328; // vanna (SR surface)
     float rh = 331; // rho;(dOpx / dRate)
     float ph = 334; // phi;(dOpx / dSDiv)
-    float de_decay = 337; // delta decay, charm, delta bleed; (dDelta/dTime)
-    int32 err = 340; // computation error code (if any)
-    float ve_slope = 343; // ivol correlation (veSlope = dVol / dUPrc) [can be either SR surface veSlope or client theo veSlope]
-    float hedge_de = 346; // hedge delta (either ivol or tvol based;follows binary rules)
-    float hedge_ga = 349; // hedge gamma (either ivol or tvol based;follows binary rules)
-    float sr_slope = 352; // ivol correlation (srSlope = dVol / dUPrc) [always SR surface veSlope]
-    YesNo is_binary = 355; // hedge delta/gamma has switched to 'binary'
-    float prem_ov_par = 358; // premium over parity for the option position
-    float xde = 361; // xdelta (C: +0.5 - de, P: -0.5 - de)
-    float lo_bound = 364; // minimum no-arb opx (zero volatility given sdiv/ddiv/years/rate)
-    float su90 = 367; // underlier up 90%, sticky delta
-    float sd90 = 370; // underlier dn 90%, sticky delta
-    float su50 = 373; // underlier up 50%, sticky delta
-    float sd50 = 376; // underlier dn 50%, sticky delta
-    float su15 = 379; // underlier up 15%, sticky delta
-    float sd15 = 382; // underlier dn 15%, sticky delta
-    float su10 = 385; // underlier up 10%, sticky delta
-    float sd10 = 388; // underlier dn 10%, sticky delta
-    float su06 = 391; // underlier up 6%, sticky delta
-    float sd08 = 394; // underlier dn 8%, sticky delta
-    float su05 = 397; // underlier up 5%, sticky delta
-    float sd05 = 400; // underlier dn 5%, sticky delta
-    float su1e = 403; // underlier up 1x implied earn move, vol ramp out, delta-neutral
-    float sd1e = 406; // underlier dn 1x implied earn move, vol ramp out, delta-neutral
-    float su2e = 409; // underlier up 2x implied earn move, vol ramp out, delta-neutral
-    float sd2e = 412; // underlier dn 2x implied earn move, vol ramp out, delta-neutral
-    float earn = 415; // vol earn ramp out (no underlier move)
-    float cash = 418; // underlier up 30%, vol = 0.10, 6mn deal close
-    string theo_model = 421; // theo model #1
-    float t_vol = 424; // theo volatility
-    float t_opx = 427; // theo price
+    float de_decay = 337; // delta decay/charm (dDelta/dTime)
+    int32 err = 340; // computation error code
+    float ve_slope = 343; // IVol correlation (dVol/dUPrc; can be SR surface or client theo)
+    float hedge_de = 346; // hedge delta (iVol or tVol based; follows binary rules)
+    float hedge_ga = 349; // hedge gamma (iVol or tVol based; follows binary rules)
+    float sr_slope = 352; // SR surface IVol correlation (dVol/dUPrc; always SR surface)
+    .spiderrock.protobuf.YesNo is_binary = 355; // hedge delta/gamma switched to binary mode
+    float prem_ov_par = 358; // premium over parity
+    float xde = 361; // xdelta (Call: +0.5 - de, Put: -0.5 - de)
+    float lo_bound = 364; // minimum no-arbitrage option price (zero volatility given sdiv/ddiv/years/rate)
+    float su90 = 367; // risk slide: uPrc up 90%, sticky delta
+    float sd90 = 370; // risk slide: uPrc down 90%, sticky delta
+    float su50 = 373; // risk slide: uPrc up 50%, sticky delta
+    float sd50 = 376; // risk slide: uPrc down 50%, sticky delta
+    float su15 = 379; // risk slide: uPrc up 15%, sticky delta
+    float sd15 = 382; // risk slide: uPrc down 15%, sticky delta
+    float su10 = 385; // risk slide: uPrc up 10%, sticky delta
+    float sd10 = 388; // risk slide: uPrc down 10%, sticky delta
+    float su06 = 391; // risk slide: uPrc up 6%, sticky delta
+    float sd08 = 394; // risk slide: uPrc down 8%, sticky delta
+    float su05 = 397; // risk slide: uPrc up 5%, sticky delta
+    float sd05 = 400; // risk slide: uPrc down 5%, sticky delta
+    float su1e = 403; // risk slide: uPrc up 1x implied earnings move, vol ramp out, delta-neutral
+    float sd1e = 406; // risk slide: uPrc down 1x implied earnings move, vol ramp out, delta-neutral
+    float su2e = 409; // risk slide: uPrc up 2x implied earnings move, vol ramp out, delta-neutral
+    float sd2e = 412; // risk slide: uPrc down 2x implied earnings move, vol ramp out, delta-neutral
+    float earn = 415; // risk slide: vol earnings ramp out (no underlier move)
+    float cash = 418; // risk slide: uPrc up 30%, vol = 0.10, 6mo deal close
+    string theo_model = 421; // theo model name #1
+    float t_vol = 424; // theo volatility (model #1)
+    float t_opx = 427; // theo price (model #1)
     float t_bOpn_px = 430; // theo buy/open price
     float t_sOpn_px = 433; // theo sell/open price
     float t_bCls_px = 436; // theo buy/close price
     float t_sCls_px = 439; // theo sell/close price
-    float t_de = 442; // theo delta
-    float t_ga = 445; // theo gamma
-    int32 t_err = 448; // theo vol error code (TheoError)
-    string theo_model2 = 451; // theo model #2 (used for edge markup)
+    float t_de = 442; // theo delta (model #1)
+    float t_ga = 445; // theo gamma (model #1)
+    int32 t_err = 448; // theo vol error code (model #1)
+    string theo_model2 = 451; // theo model name #2 (used for edge markup)
     float t_vol2 = 454; // theo volatility (model #2)
     float t_opx2 = 457; // theo price (model #2)
     int32 t_err2 = 460; // theo vol error code (model #2)
-    float years_pr = 463;
-    float rate_pr = 466;
-    float sdiv_pr = 469;
-    float ddiv_pr = 472;
+    float years_pr = 463; // start-of-period years to expiration
+    float rate_pr = 466; // start-of-period global rate
+    float sdiv_pr = 469; // start-of-period continuous stock dividend
+    float ddiv_pr = 472; // start-of-period discrete dividends
     float i_vol_pr = 475; // prior period surface volatility
     float k_adj_pr = 476; // prior period (adjusted) strike
-    float de_pr = 478;
-    float ga_pr = 481;
-    float th_pr = 484;
-    float ve_pr = 487;
-    float rh_pr = 490;
-    float ph_pr = 493;
-    float vo_pr = 496;
-    float va_pr = 499;
-    int32 err_pr = 502; // prior period computation error code (if any)
+    float de_pr = 478; // prior period delta
+    float ga_pr = 481; // prior period gamma
+    float th_pr = 484; // prior period theta
+    float ve_pr = 487; // prior period vega
+    float rh_pr = 490; // prior period rho
+    float ph_pr = 493; // prior period phi
+    float vo_pr = 496; // prior period volga
+    float va_pr = 499; // prior period vanna
+    int32 err_pr = 502; // prior period computation error code
     float ve_slope_pr = 505; // prior period veSlope
     float hedge_de_pr = 508; // prior period hedge delta
-    float t_vol_pr = 511; // prior period theo volatility (theoModel)
-    float t_opx_pr = 514; // prior period theo price
-    float t_de_pr = 517; // prior period theo delta
-    float t_vol_pr2 = 520; // prior period theo volatility (theoModel#2)
-    float t_opx_pr2 = 523; // prior period theo price
-    float t_de_pr2 = 526; // prior period theo delta
-    float xde_pr = 529;
-    float margin_uDn_vDn = 532; // Aggregate RiskSlide: uPrc dn, vol dn
-    float margin_uDn_vUp = 535; // Aggregate RiskSlide: uPrc dn, vol up
-    float margin_uUp_vDn = 538; // Aggregate RiskSlide: uPrc up, vol dn
-    float margin_uUp_vUp = 541; // Aggregate RiskSlide: uPrc up, vol up
+    float t_vol_pr = 511; // prior period theo volatility (model #1)
+    float t_opx_pr = 514; // prior period theo price (model #1)
+    float t_de_pr = 517; // prior period theo delta (model #1)
+    float t_vol_pr2 = 520; // prior period theo volatility (model #2)
+    float t_opx_pr2 = 523; // prior period theo price (model #2)
+    float t_de_pr2 = 526; // prior period theo delta (model #2)
+    float xde_pr = 529; // prior period xdelta
+    float margin_uDn_vDn = 532; // aggregate RiskSlide: uPrc dn, vol dn
+    float margin_uDn_vUp = 535; // aggregate RiskSlide: uPrc dn, vol up
+    float margin_uUp_vDn = 538; // aggregate RiskSlide: uPrc up, vol dn
+    float margin_uUp_vUp = 541; // aggregate RiskSlide: uPrc up, vol up
+    float margin_min = 614; // margin minimum
     float opn_pnl_de = 544; // open position * mult * dePr * dUPrc (BS delta PnL; NOT hedgeDe)
     float opn_pnl_ga = 547; // open position * mult * 0.5 * avg(gamma,gammaPr) * dUPrc * dUPrc
     float opn_pnl_th = 550; // open position * mult * decomposedTheta(dYearsV, dYearsC)
@@ -198,12 +203,12 @@ message OptionPositionRecordV5 {
     int32 sh_bot_c1 = 589; // hypothetical shares bot (~10/minute intervals)
     int32 sh_sld_c1 = 592; // hypothetical shares sld
     float sh_mny_c1 = 595; // hypothetical money
-    MarkErrorCode mark_err_codes = 598;
+    .spiderrock.protobuf.MarkErrorCode mark_err_codes = 598;
     float ex_value = 601; // early exercise value (amLimit - bsPrice)
-    AlertCode risk_alert = 604;
+    .spiderrock.protobuf.AlertCode risk_alert = 604;
     int32 num_executions = 609; // number of included SpdrParentExecution records
     google.protobuf.Timestamp max_exec_dttm = 610; // maximum activity dttm of execution records included in this option risk summary
-    google.protobuf.Timestamp timestamp = 613;
+    google.protobuf.Timestamp timestamp = 613; // SR system timestamp of the most recent record update
     float hedge_ssr = 617; // skew-stickiness ratio applied when hedgeDeltaRule = IvSsr (the house ssr when the account sets none)
 }
 

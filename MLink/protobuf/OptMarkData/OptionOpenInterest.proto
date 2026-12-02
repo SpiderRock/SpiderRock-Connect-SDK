@@ -8,20 +8,21 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    One record per option series; openInt is the exchange-reported open interest for that series.
     Open interest for each option series. Records are from the live OPRA feed.
 */    
 message OptionOpenInterest {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    int32 open_int = 100;
-    google.protobuf.Timestamp timestamp = 103;
+    int32 open_int = 100; // open interest
+    google.protobuf.Timestamp timestamp = 103; // SR system timestamp of the most recent record update
 }
 
 

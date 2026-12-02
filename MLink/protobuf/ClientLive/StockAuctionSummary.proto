@@ -8,38 +8,40 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    auctionType selects whether the record covers the opening or the closing auction.
+    The unnumbered auctionPrice, auctionVolume and auctionDate are the most recent auction; the 1-5 suffixes are the prior five.
     These records represent current and recent trailing market open/close auction results
 */    
 message StockAuctionSummary {
     message PKey {
         
-        TickerKey ticker = 10;
-        StockAuctionType auction_type = 11;
+        TickerKey ticker = 10; // underlying stock or product ticker
+        .spiderrock.protobuf.StockAuctionType auction_type = 11; // auction type [None, Opening, Closing]
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    float auction_price = 100;
-    int32 auction_volume = 103;
-    DateKey auction_date = 106;
-    float auction_price1 = 109;
-    int32 auction_volume1 = 112;
-    DateKey auction_date1 = 115;
-    float auction_price2 = 118;
-    int32 auction_volume2 = 121;
-    DateKey auction_date2 = 124;
-    float auction_price3 = 127;
-    int32 auction_volume3 = 130;
-    DateKey auction_date3 = 133;
-    float auction_price4 = 136;
-    int32 auction_volume4 = 139;
-    DateKey auction_date4 = 142;
-    float auction_price5 = 145;
-    int32 auction_volume5 = 148;
-    DateKey auction_date5 = 151;
-    google.protobuf.Timestamp timestamp = 154;
+    float auction_price = 100; // price of the most recent auction
+    int32 auction_volume = 103; // volume of the most recent auction
+    DateKey auction_date = 106; // date of the most recent auction
+    float auction_price1 = 109; // price of the 1st prior auction
+    int32 auction_volume1 = 112; // volume of the 1st prior auction
+    DateKey auction_date1 = 115; // date of the 1st prior auction
+    float auction_price2 = 118; // price of the 2nd prior auction
+    int32 auction_volume2 = 121; // volume of the 2nd prior auction
+    DateKey auction_date2 = 124; // date of the 2nd prior auction
+    float auction_price3 = 127; // price of the 3rd prior auction
+    int32 auction_volume3 = 130; // volume of the 3rd prior auction
+    DateKey auction_date3 = 133; // date of the 3rd prior auction
+    float auction_price4 = 136; // price of the 4th prior auction
+    int32 auction_volume4 = 139; // volume of the 4th prior auction
+    DateKey auction_date4 = 142; // date of the 4th prior auction
+    float auction_price5 = 145; // price of the 5th prior auction
+    int32 auction_volume5 = 148; // volume of the 5th prior auction
+    DateKey auction_date5 = 151; // date of the 5th prior auction
+    google.protobuf.Timestamp timestamp = 154; // SR system timestamp of the most recent record update
 }
 
 

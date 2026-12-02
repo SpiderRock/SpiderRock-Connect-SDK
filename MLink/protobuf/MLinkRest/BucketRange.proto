@@ -13,10 +13,10 @@ message BucketRange {
     MessageMetadata _meta = 1;
     
     string name = 100; // field name from the 'group' clause
-    uint32 f_num = 103;
-    string key = 106; // is one of key1, key2, key3, or key4 from an aggregate composite bucket result
-    string min = 109; // bucket range is [min, max);  might be an int, double, string, or datetime (all encoded as strings)
-    string max = 112;
+    uint32 f_num = 103; // protobuf field number of the group field
+    string key = 106; // bucket key (one of key1, key2, key3, or key4 from an aggregate composite bucket result)
+    string min = 109; // bucket range lower bound (inclusive); may be an int, double, string, or datetime encoded as string
+    string max = 112; // bucket range upper bound (exclusive); may be an int, double, string, or datetime encoded as string
     int32 cnt = 115; // number of items in this bucket
 }
 
