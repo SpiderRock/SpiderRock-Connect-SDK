@@ -8,39 +8,41 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    width is a time-weighted average bid/ask spread over the bar, and bidSz/askSz are weighted averages rather than point-in-time sizes.
+    prtVolume is in contracts; bid and ask hold the last qualifying quote of the period.
     FutureMinuteBar records are created once per minute for all future markets (outrights and spreads).  These records are visible in SRSE and are published to the SpiderRock elastic cluster at the same time.
 */    
 message FutureMinuteBar {
     message PKey {
         
-        ExpiryKey fkey = 10;
+        ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string date = 100; // Trade Date
-    string time = 103; // Trade Time end of period (Bar)
-    double prt_open = 106; // Print at open of period (Bar)
-    double prt_high = 109; // High price during period (Bar)
-    double prt_low = 112; // Low price during period (Bar)
-    double prt_last = 115; // Print at close of period (Bar)
-    double prt_vWap = 118; // Period (Bar) VWap
-    int32 prt_volume = 121; // Period (Bar) number of contracts
-    int32 prt_count = 124; // Number of prints during the period
-    double qte_hi_bid = 127; // Quote bid high
-    double qte_lo_ask = 130; // Quote ask low
-    double qte_twap = 133; // Quote Twap
-    int32 qte_count = 136; // Quote number of contracts
-    double bid = 139; // Bid at the time of the print
-    double ask = 142; // Ask at the time of the print
-    int32 bid_sz = 145; // Bid size at the time of print
-    int32 ask_sz = 148; // Ask size at the time of print
-    float width = 151; // reference point for expWidth (SR debug use)
-    YesNo is_eOB = 154; // is end-of-bar (every 10 minutes)
-    YesNo is_eOH = 157; // is end-of-hour
-    google.protobuf.Timestamp timestamp = 160; // same as date + time
+    string date = 100; // trade date
+    string time = 103; // trade time end of period (Bar)
+    double prt_open = 106; // print at open of period (Bar)
+    double prt_high = 109; // high price during period (Bar)
+    double prt_low = 112; // low price during period (Bar)
+    double prt_last = 115; // print at close of period (Bar)
+    double prt_vWap = 118; // period (Bar) VWap
+    int32 prt_volume = 121; // print volume during the period (Bar) (contracts)
+    int32 prt_count = 124; // number of prints during the period
+    double qte_hi_bid = 127; // quote bid high
+    double qte_lo_ask = 130; // quote ask low
+    double qte_twap = 133; // quote twap
+    int32 qte_count = 136; // number of quotes during the period (Bar)
+    double bid = 139; // bid at close of period (Bar)
+    double ask = 142; // ask at close of period (Bar)
+    int32 bid_sz = 145; // weighted average bid size during the period (Bar)
+    int32 ask_sz = 148; // weighted average ask size during the period (Bar)
+    float width = 151; // time-weighted average bid/ask spread during the period (Bar)
+    .spiderrock.protobuf.YesNo is_eOB = 154; // is end-of-bar (every 10 minutes)
+    .spiderrock.protobuf.YesNo is_eOH = 157; // is end-of-hour
+    google.protobuf.Timestamp timestamp = 160; // SR system timestamp of the most recent record update; same as date + time
 }
 
 

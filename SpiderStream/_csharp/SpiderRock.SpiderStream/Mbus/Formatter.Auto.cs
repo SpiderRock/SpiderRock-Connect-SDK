@@ -299,41 +299,6 @@ internal unsafe partial class Formatter
     }
      
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Decode(ReadOnlySpan<byte> buffer, LiveSurfaceAtm dest)
-    {
-        fixed (byte* p = buffer)
-        {
-            _  = Decode(p, dest, p + buffer.Length);
-        }
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public byte* Decode(byte* src, LiveSurfaceAtm dest, byte* max)
-    {
-        unchecked
-        {
-            var sizeOfHeader = *src;
-            if (src + sizeOfHeader + sizeof(LiveSurfaceAtm.PKeyLayout) + sizeof(LiveSurfaceAtm.BodyLayout) > max) throw new IOException("Max exceeded decoding LiveSurfaceAtm");
-            
-            if (sizeOfHeader == sizeof(Header))
-            {
-                dest.header = *((Header*) src);
-            }
-            else
-            {
-                new Span<byte>(src, sizeOfHeader).CopyTo(MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref dest.header, sizeof(Header))));
-            }
-
-            src += sizeOfHeader;
-
-            dest.pkey.body = *((LiveSurfaceAtm.PKeyLayout*) src); src += sizeof(LiveSurfaceAtm.PKeyLayout);
-             dest.body = *((LiveSurfaceAtm.BodyLayout*) src); src += sizeof(LiveSurfaceAtm.BodyLayout);
-			
-            return src;
-        }
-    }
-     
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, MarketFeedStatus dest)
     {
         fixed (byte* p = buffer)
@@ -791,41 +756,6 @@ internal unsafe partial class Formatter
     }
      
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Decode(ReadOnlySpan<byte> buffer, ProductExchMappingV3 dest)
-    {
-        fixed (byte* p = buffer)
-        {
-            _  = Decode(p, dest, p + buffer.Length);
-        }
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public byte* Decode(byte* src, ProductExchMappingV3 dest, byte* max)
-    {
-        unchecked
-        {
-            var sizeOfHeader = *src;
-            if (src + sizeOfHeader + sizeof(ProductExchMappingV3.PKeyLayout) + sizeof(ProductExchMappingV3.BodyLayout) > max) throw new IOException("Max exceeded decoding ProductExchMappingV3");
-            
-            if (sizeOfHeader == sizeof(Header))
-            {
-                dest.header = *((Header*) src);
-            }
-            else
-            {
-                new Span<byte>(src, sizeOfHeader).CopyTo(MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref dest.header, sizeof(Header))));
-            }
-
-            src += sizeOfHeader;
-
-            dest.pkey.body = *((ProductExchMappingV3.PKeyLayout*) src); src += sizeof(ProductExchMappingV3.PKeyLayout);
-             dest.body = *((ProductExchMappingV3.BodyLayout*) src); src += sizeof(ProductExchMappingV3.BodyLayout);
-			
-            return src;
-        }
-    }
-     
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, RootDefinition dest)
     {
         fixed (byte* p = buffer)
@@ -888,78 +818,6 @@ internal unsafe partial class Formatter
                      item.UndPerCn = *((float*) src); src += sizeof(float);
 
                 dest.UnderlyingList[i] = item;
-            }
- 
-            // Underlying_V7Item Repeat Section
-
-            if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying_V7 length");
-            ushort sizeUnderlying_V7 = *((ushort*) src); src += sizeof(ushort);
-            if (src + sizeUnderlying_V7 * RootDefinition.Underlying_V7Item.Length > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying_V7 items");
-
-            dest.Underlying_V7List = new RootDefinition.Underlying_V7Item[sizeUnderlying_V7];
-            
-            for (int i = 0; i < sizeUnderlying_V7; i++)
-            {
-                var item = new RootDefinition.Underlying_V7Item();
-                    item.Ticker_V7 = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
-                     item.Spc_V7 = *((float*) src); src += sizeof(float);
-
-                dest.Underlying_V7List[i] = item;
-            }
-			
-            return src;
-        }
-    }
-     
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Decode(ReadOnlySpan<byte> buffer, RootDefinitionV3 dest)
-    {
-        fixed (byte* p = buffer)
-        {
-            _  = Decode(p, dest, p + buffer.Length);
-        }
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public byte* Decode(byte* src, RootDefinitionV3 dest, byte* max)
-    {
-        unchecked
-        {
-            var sizeOfHeader = *src;
-            if (src + sizeOfHeader + sizeof(RootDefinitionV3.PKeyLayout) + sizeof(RootDefinitionV3.BodyLayout) > max) throw new IOException("Max exceeded decoding RootDefinitionV3");
-            
-            if (sizeOfHeader == sizeof(Header))
-            {
-                dest.header = *((Header*) src);
-            }
-            else
-            {
-                new Span<byte>(src, sizeOfHeader).CopyTo(MemoryMarshal.AsBytes(MemoryMarshal.CreateSpan(ref dest.header, sizeof(Header))));
-            }
-
-            src += sizeOfHeader;
-
-            dest.pkey.body = *((RootDefinitionV3.PKeyLayout*) src); src += sizeof(RootDefinitionV3.PKeyLayout);
-             dest.body = *((RootDefinitionV3.BodyLayout*) src); src += sizeof(RootDefinitionV3.BodyLayout);
- 
-            // ExchangeItem Repeat Section
-
-            if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding RootDefinitionV3.Exchange length");
-            ushort sizeExchange = *((ushort*) src); src += sizeof(ushort);
-            if (src + sizeExchange * RootDefinitionV3.ExchangeItem.Length > max) throw new IOException("Max exceeded decoding RootDefinitionV3.Exchange items");
-
-            dest.ExchangeList = new RootDefinitionV3.ExchangeItem[sizeExchange];
-            
-            for (int i = 0; i < sizeExchange; i++)
-            {
-                var item = new RootDefinitionV3.ExchangeItem();
-                    item.Mic = *((MicString*) src); src += sizeof(MicString);
-                     item.MarketSegmentId = *((FixedString24Layout*) src); src += sizeof(FixedString24Layout);
-                     item.ProductGroup = *((FixedString6Layout*) src); src += sizeof(FixedString6Layout);
-                     item.SecurityGroup = *((FixedString6Layout*) src); src += sizeof(FixedString6Layout);
-                     item.Root = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
-
-                dest.ExchangeList[i] = item;
             }
 			
             return src;
@@ -1475,7 +1333,7 @@ internal unsafe partial class Formatter
     {
         unchecked
         {
-            int length = sizeof(Header) + sizeof(MLinkCacheRequest.BodyLayout) + (sizeof(ushort) + (src.MsgTypeList == null ? 0 : src.MsgTypeList.Length * MLinkCacheRequest.MsgTypeItem.Length));
+            int length = sizeof(Header) + sizeof(MLinkCacheRequest.BodyLayout) + (sizeof(byte) + (src.Stripe?.Length ?? 0)) + (sizeof(ushort) + (src.MsgTypeList == null ? 0 : src.MsgTypeList.Length * MLinkCacheRequest.MsgTypeItem.Length));
             if (length > (int) (max - dest)) throw new IOException("Cannot encode MLinkCacheRequest because it will exceed the buffer length");
             
             src.header.hdrlen = (byte)sizeof(Header);
@@ -1487,6 +1345,7 @@ internal unsafe partial class Formatter
             *((Header*) dest) =	src.header; dest += sizeof(Header);
             
             *((MLinkCacheRequest.BodyLayout*) dest) = src.body; dest += sizeof(MLinkCacheRequest.BodyLayout);
+             dest = EncodeText1(dest, src.Stripe, "MLinkCacheRequest.stripe");
  
             // MsgTypeItem Repeat Section
 
@@ -1539,6 +1398,7 @@ internal unsafe partial class Formatter
 
             src += sizeOfHeader;
             dest.body = *((MLinkCacheRequest.BodyLayout*) src); src += sizeof(MLinkCacheRequest.BodyLayout);
+             dest.Stripe = DecodeText1(ref src, max, "MLinkCacheRequest.stripe");
  
             // MsgTypeItem Repeat Section
 

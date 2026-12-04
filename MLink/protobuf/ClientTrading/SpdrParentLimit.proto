@@ -8,141 +8,141 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    SpdrParentLimit records are supplied by clients (via SRSE) for use with parent orders having orderLimitType=Aux.  This table can be updated either before or after a parent order begins working and will influence the limit(s) used when working child orders.  Updates to this table do not constitute cancel/replace operations for the parent order.
+    Client-supplied (via SRSE) limit parameters for parent orders with orderLimitType=Aux. Can be updated before or after a parent order begins working; updates do not constitute cancel/replace operations and will influence the limit(s) used when working child orders.
 */    
 message SpdrParentLimit {
     message PKey {
         
-        string accnt = 10;
-        OptionKey sec_key = 11;
-        SpdrKeyType sec_type = 12;
-        SpdrSource spdr_source = 13;
-        BuySell order_side = 14;
-        int64 grouping_code = 15;
-        string client_firm = 16; // SR client firm
+        string accnt = 10; // SR trading account
+        OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type [Stock, Future, Option]
+        .spiderrock.protobuf.SpdrSource spdr_source = 13; // source of this record [FIX, SRSE, SpdrTool, etc.]
+        .spiderrock.protobuf.BuySell order_side = 14; // order side [Buy, Sell]
+        int64 grouping_code = 15; // SpiderRock parent broker number [broker pkey]
+        string client_firm = 16; // SR client firm acronym
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
-    RunStatus run_status = 103; // original (source) run status [Prod,Beta]
-    int32 order_active_size = 106; // OrderActiveSize = -1 will use all available parent order size; OrderActiveSize = 0 will cancel any existing child orders;
-    YesNo add_cum_fill_quantity = 109; // If Yes then OrderActiveSize is calculated @ order arrival as requested OrderActiveSize + existing 'CumFillQuantity'.
-    SpdrLimitType order_limit_type = 112;
-    SpdrLimitClass take_limit_class = 115; // Simple = LimitPrice, Surface = BEST(LimitPrice, SurfLimit), Probability = BEST(LimitPrice, ProbLimit)
-    SpdrLimitClass make_limit_class = 118; // Simple = LimitPrice, Surface = BEST(LimitPrice, SurfLimit), Probability = BEST(LimitPrice, ProbLimit)
-    double order_prc_limit = 121; // Applies if LimitType = Prc[]
-    double order_ref_uPrc = 124; // default=underlier.mid
-    float order_ref_delta = 127; // default=option.delta
-    float order_ref_gamma = 130; // default=option.gamma
-    float order_vol_limit = 133; // Applies if LimitType = Vol[] [uses SR dividends and borrow rates]
-    float rate_override = 136; // (depricated) zero = ignore;> zero = override
-    float sdiv_override = 139; // (depricated)
-    string ddiv_override = 142; // (depricated) discrete dividend string override ([yearsToExpiry,divYears:divAmount,divYears:divAmount, ...])
-    OverrideCode override_code = 145; // (depricated)
-    double order_prc_offset = 148; // default=0
-    StateModel state_model = 151;
-    StateModel u_state_model = 154;
-    AlphaType take_alpha_type = 157; // Applies if takeLimitClass = Probability
-    AlphaType make_alpha_type = 160; // Applies if makeLimitClass = Probability
-    float take_alpha_factor = 163; // [-2,+2] takeProbLimit = MAX(takeProbability, takeProbAvg + takeAlphaFactor * takeProbStd) [if AlphaType = Relative]
-    float make_alpha_factor = 166; // [-2,+2] makeProbLimit = MAX(makeProbability, makeProbAvg + makeAlphaFactor * makeProbStd) [if AlphaType = Relative]
-    float take_probability = 169; // takeProbLimit = takeProbability [if AlphaType = Static]
-    float make_probability = 172; // makeProbLimit = makeProbability [if AlphaType = Static]
-    double take_surf_prc_offset = 175; // default=0
-    float take_surf_vol_offset = 178; // default=0
-    float take_surf_width_offset = 181; // [-1.x to +1.x]       -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
-    double make_surf_prc_offset = 184; // default=0
+    .spiderrock.protobuf.SysEnvironment sys_environment = 100; // source system environment [Stable, Current, etc.]
+    .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
+    int32 order_active_size = 106; // total activated size (-1 = use all available parent order size; 0 = cancel any existing child orders)
+    .spiderrock.protobuf.YesNo add_cum_fill_quantity = 109; // if Yes, OrderActiveSize is calculated at arrival as requested OrderActiveSize + existing CumFillQuantity
+    .spiderrock.protobuf.SpdrLimitType order_limit_type = 112; // order limit type (Prc, Vol, Rel, etc.)
+    .spiderrock.protobuf.SpdrLimitClass take_limit_class = 115; // take-side limit class [Simple=LimitPrice, Surface=BEST(LimitPrice, SurfLimit), Probability=BEST(LimitPrice, ProbLimit)]
+    .spiderrock.protobuf.SpdrLimitClass make_limit_class = 118; // make-side limit class [Simple=LimitPrice, Surface=BEST(LimitPrice, SurfLimit), Probability=BEST(LimitPrice, ProbLimit)]
+    double order_prc_limit = 121; // order price limit (applies if LimitType = Prc[])
+    double order_ref_uPrc = 124; // reference underlier price (default: underlier.mid)
+    float order_ref_delta = 127; // reference option delta (default: option.delta)
+    float order_ref_gamma = 130; // reference option gamma (default: option.gamma)
+    float order_vol_limit = 133; // order volatility limit (applies if LimitType = Vol[]; uses SR dividends and borrow rates)
+    float rate_override = 136; // (depricated) interest rate override (zero = ignore, > zero = override)
+    float sdiv_override = 139; // (depricated) continuous dividend rate override
+    string ddiv_override = 142; // (depricated) discrete dividend string override; format: yearsToExpiry,divYears:divAmount,divYears:divAmount,...
+    .spiderrock.protobuf.OverrideCode override_code = 145; // (depricated) override code [None, SDivOnly, DDivOnly, Both]
+    double order_prc_offset = 148; // price offset for surface, relX, and pegX limits (default: 0)
+    .spiderrock.protobuf.StateModel state_model = 151; // option probability state model
+    .spiderrock.protobuf.StateModel u_state_model = 154; // underlier probability state model
+    .spiderrock.protobuf.AlphaType take_alpha_type = 157; // take-side alpha type (applies if takeLimitClass = Probability)
+    .spiderrock.protobuf.AlphaType make_alpha_type = 160; // make-side alpha type (applies if makeLimitClass = Probability)
+    float take_alpha_factor = 163; // take alpha factor [-2, +2]; takeProbLimit = MAX(takeProbability, takeProbAvg + takeAlphaFactor * takeProbStd) if AlphaType = Relative
+    float make_alpha_factor = 166; // make alpha factor [-2, +2]; makeProbLimit = MAX(makeProbability, makeProbAvg + makeAlphaFactor * makeProbStd) if AlphaType = Relative
+    float take_probability = 169; // takeProbLimit = takeProbability (applies if AlphaType = Static)
+    float make_probability = 172; // makeProbLimit = makeProbability (applies if AlphaType = Static)
+    double take_surf_prc_offset = 175; // take surface price offset (default: 0)
+    float take_surf_vol_offset = 178; // take surface vol offset (default: 0)
+    float take_surf_width_offset = 181; // take surface width offset [-1.x to +1.x]; -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
+    double make_surf_prc_offset = 184; // make surface price offset (default: 0)
     int32 make_surf_tick_offset = 426; // default=0
-    float make_surf_vol_offset = 187; // default=0
-    float make_surf_width_offset = 190; // [-1.x to +1.x]       -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
-    float order_ref_event_mult = 193;
-    google.protobuf.Timestamp order_ref_event_dttm = 196;
-    int64 exch_mask = 416; // eligible exchanges (0 = all), a non-zero mask must be in the subset of the SpdrParentOrder exchMask
-    UPrcCxl cxl_uPrc_range = 401; // cancel parent order if/when outside the uPrice range [ _Halt = also cancel if halted ]
-    float min_uBid = 402; // [optional]
-    float max_uAsk = 403; // [optional] (< $0.01 = none)
-    MinMaxType min_max_type = 404; // if Prc minUBid/maxUAsk are expressed as prices; if Pct then they are expresses as pct change since parent order arrival
-    float min_option_px = 405; // [optional] option price floor for tied to stock orders
-    google.protobuf.Timestamp start_dttm = 205;
-    int32 active_duration = 406; // [optional] (number of seconds)
-    int32 progress_expose_time = 214; // minimum time (secs) to expose order (0 = no minimum; used to guarantee that the order is exposed at mid-market for some time before actively taking) (If the order is an Alpha type order, updating this will reset the alpha progression)
+    float make_surf_vol_offset = 187; // make surface vol offset (default: 0)
+    float make_surf_width_offset = 190; // make surface width offset [-1.x to +1.x]; -1.0 = -0.5 * avgMktWidth, +1.0 = +0.5 * avgMktWidth
+    float order_ref_event_mult = 193; // reference event multiplier (expected underlier abs move; 0.01 = 1%)
+    google.protobuf.Timestamp order_ref_event_dttm = 196; // reference event datetime (typically earnings)
+    int64 exch_mask = 416; // eligible exchanges (0 = all); non-zero mask must be a subset of SpdrParentOrder.exchMask
+    .spiderrock.protobuf.UPrcCxl cxl_uPrc_range = 401; // cancel parent order when outside uPrice range [_Halt variants also cancel if halted]
+    float min_uBid = 402; // minimum underlier bid (optional)
+    float max_uAsk = 403; // maximum underlier ask (optional; < $0.01 = none)
+    .spiderrock.protobuf.MinMaxType min_max_type = 404; // type for minUBid/maxUAsk [Prc = absolute prices, Pct = percentage change since parent arrival]
+    float min_option_px = 405; // minimum option price floor (optional; for tied-to-stock orders)
+    google.protobuf.Timestamp start_dttm = 205; // parent order start time (optional)
+    int32 active_duration = 406; // active duration in seconds (optional)
+    int32 progress_expose_time = 214; // minimum seconds to expose order at mid-market before actively taking (0 = no minimum; resets alpha progression for Alpha orders)
     float max_acc_day_wt_vega_ln = 420; // max accnt day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
     float max_acc_day_wt_vega_sh = 421; // max accnt day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
     float acc_day_wt_vega_offset = 422; // accnt day (time weighted) vega offset (target position)
     float max_acc_day_dDelta_ln = 423; // max accnt day $delta long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
     float max_acc_day_dDelta_sh = 424; // max accnt day $delta short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
     float acc_day_dDelta_offset = 425; // accnt day $delta offset (target position)
-    float exp_day_wt_vega_offset = 241; // max acct+symbol day wtVega offset (target)
-    float max_exp_day_wt_vega_ln = 235; // max accnt+expiration day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_exp_day_wt_vega_sh = 238; // max accnt+expiration day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float max_exp_day_rMetric6_ln = 271; // max acct+expiration day rMetric6 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_exp_day_rMetric6_sh = 274; // max acct+expiration day rMetric6 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float sym_day_dDelta_offset = 268; // max acct+symbol day $delta offset (target)
-    float max_sym_day_dDelta_ln = 262; // max acct+symbol day $delta long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_dDelta_sh = 265; // max acct+symbol day $delta short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float sym_day_vega_offset = 250; // max acct+symbol day vega offset (target)
-    float max_sym_day_vega_ln = 244; // max acct+symbol day vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_vega_sh = 247; // max acct+symbol day vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float sym_day_wt_vega_offset = 259; // max acct+symbol day wtVega offset (target)
-    float max_sym_day_wt_vega_ln = 253; // max acct+symbol day (time weighted) vega long (positive number;-1=no limit);risk limit = max limit - (current net counter - offset)
-    float max_sym_day_wt_vega_sh = 256; // max acct+symbol day (time weighted) vega short (positive number;-1=no limit);risk limit = max limit + (current net counter - offset)
-    float max_sym_day_rMetric7_ln = 280; // max acct+symbol day rMetric7 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_sym_day_rMetric7_sh = 283; // max acct+symbol day rMetric7 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    int32 max_exposure_size = 198; // maximum simultaneous cumulative child order public size exposure (-1 = orderActiveSize) [order can overfill if > orderActiveSize and numMakeExchanges > 1]
-    int32 num_make_exchanges = 199; // number of exchanges (1 - 4) on which to publish public making orders.  Effective number might be less than requested number if sufficient exchanges are not available.
-    float max_grp_day_dDelta_ln = 289; // max acct+riskGroup day $delta long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_dDelta_sh = 292; // max acct+riskGroup day $delta short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_vega_ln = 298; // max acct+riskGroup day vega long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_vega_sh = 301; // max acct+riskGroup day vega short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_vega_abs = 304; // max acct+riskGroup day vega abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float grp_day_vega_ratio = 307; // target bot / sld ratio (eg ratio=2.0 means that neutral is bot vega = 2x sld vega)
-    int32 max_grp_day_contracts_ln = 358; // max acct+riskGroup day opt contracts long (positive number;-1=no limit);risk limit = max limit - current net counter
-    int32 max_grp_day_contracts_sh = 361; // max acct+riskGroup day opt contracts short (positive number;-1=no limit);risk limit = max limit + current net counter
-    int32 max_grp_day_contracts_abs = 364; // max acct+riskGroup day opt contracts abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    int32 max_grp_day_fut_contracts_ln = 417; // max acct+riskGroup day fut contracts long (positive number;-1=no limit);risk limit = max limit - current net counter
-    int32 max_grp_day_fut_contracts_sh = 418; // max acct+riskGroup day fut contracts short (positive number;-1=no limit);risk limit = max limit + current net counter
-    int32 max_grp_day_fut_contracts_abs = 419; // max acct+riskGroup day fut contracts abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float max_grp_day_rMetric1_ln = 322; // max acct+riskGroup day rMetric1 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric1_sh = 325; // max acct+riskGroup day rMetric1 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric1_abs = 328; // max acct+riskGroup day rMetric1 abs (positive number;-1=no limit);risk limit = max limit - abs(current net counter)
-    float grp_day_rMetric1_ratio = 331; // target bot / sld ratio (eg ratio=0.5 means that neutral is bot rMetric1 = 0.5x sld rMetric1)
-    float max_grp_day_rMetric2_ln = 334; // max acct+riskGroup day rMetric2 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric2_sh = 337; // max acct+riskGroup day rMetric2 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric3_ln = 340; // max acct+riskGroup day rMetric3 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric3_sh = 343; // max acct+riskGroup day rMetric3 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric4_ln = 346; // max acct+riskGroup day rMetric4 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric4_sh = 349; // max acct+riskGroup day rMetric4 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float max_grp_day_rMetric5_ln = 352; // max acct+riskGroup day rMetric5 long (positive number;-1=no limit);risk limit = max limit - current net counter
-    float max_grp_day_rMetric5_sh = 355; // max acct+riskGroup day rMetric5 short (positive number;-1=no limit);risk limit = max limit + current net counter
-    float order_ref_rMetric1 = 408; // user supplied RMetric1 value (used in RiskGroupID risk controls) [netRMetric1 = sum(fillQty * orderRefRMetric1 * underlierPerCn)], src specified in parentorder
-    float order_ref_rMetric2 = 409; // user supplied RMetric2 value (used in RiskGroupID risk controls) [netRMetric2 = sum(fillQty * orderRefRMetric2 * underlierPerCn)], src specified in parentorder
-    float order_ref_rMetric3 = 410; // user supplied RMetric3 value (used in RiskGroupID risk controls) [netRMetric3 = sum(fillQty * orderRefRMetric3 * underlierPerCn)], src specified in parentorder
-    float order_ref_rMetric4 = 411; // user supplied RMetric4 value (used in RiskGroupID risk controls) [netRMetric4 = sum(fillQty * orderRefRMetric4 * underlierPerCn)], src specified in parentorder
-    float order_ref_rMetric5 = 412; // user supplied RMetric5 value (used in RiskGroupID risk controls) [netRMetric5 = sum(fillQty * orderRefRMetric5 * underlierPerCn)], src specified in parentorder
-    float order_ref_rMetric6 = 413; // user supplied RMetric6 value (used in ExpDay risk controls) [netRMetric6 = sum(fillQty * orderRefRMetric6 * underlierPerCn)]
-    float order_ref_rMetric7 = 414; // user supplied RMetric7 value (used in SymDay risk controls) [netRMetric7 = sum(fillQty * orderRefRMetric7 * underlierPerCn)]
-    float sym_ema_cxl_dDelta_ln = 367; // max acct+symbol 60s EMA $delta long (positive number; <= 0 is no limit) [will immediately cxl all option orders in a symbol if any order in the symbol breaches]
-    float sym_ema_cxl_dDelta_sh = 370; // max acct+symbol 60s EMA $delta short (positive number; <= 0 is no limit)
-    float sym_ema_cxl_wt_vega_ln = 373; // max acct+symbol 60s EMA wtVega long (positive number; <= 0 is no limit) [will immediately cxl all option orders in a symbol if any order in the symbol breaches]
-    float sym_ema_cxl_wt_vega_sh = 376; // max acct+symbol 60s EMA wtVega short (positive number; <= 0 is no limit)
-    float theo_vol = 379; // client supplied theoretical volatility (used for markup only)
-    float cl_arrive_mark = 382; // client specified arrival mark (passed through to ParentExecution; markup only)
-    string user_data1 = 385; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
-    string user_data2 = 388; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
-    string exec_brkr_code = 407; // an SR assigned execBrkrCode
-    YesNo close_if_filled = 415; // close a SpdrAutohedgeServer sourced order if the order is filled
+    float exp_day_wt_vega_offset = 241; // accnt+symbol expiry day wtVega offset (target)
+    float max_exp_day_wt_vega_ln = 235; // max accnt+expiry day (time weighted) vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_exp_day_wt_vega_sh = 238; // max accnt+expiry day (time weighted) vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float max_exp_day_rMetric6_ln = 271; // max accnt+expiry day rMetric6 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_exp_day_rMetric6_sh = 274; // max accnt+expiry day rMetric6 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float sym_day_dDelta_offset = 268; // accnt+symbol day $delta offset (target)
+    float max_sym_day_dDelta_ln = 262; // max accnt+symbol day $delta long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_dDelta_sh = 265; // max accnt+symbol day $delta short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float sym_day_vega_offset = 250; // accnt+symbol day vega offset (target)
+    float max_sym_day_vega_ln = 244; // max accnt+symbol day vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_vega_sh = 247; // max accnt+symbol day vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float sym_day_wt_vega_offset = 259; // accnt+symbol day wtVega offset (target)
+    float max_sym_day_wt_vega_ln = 253; // max accnt+symbol day (time weighted) vega long (positive; -1 = no limit); risk limit = max limit - (current net counter - offset)
+    float max_sym_day_wt_vega_sh = 256; // max accnt+symbol day (time weighted) vega short (positive; -1 = no limit); risk limit = max limit + (current net counter - offset)
+    float max_sym_day_rMetric7_ln = 280; // max accnt+symbol day rMetric7 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_sym_day_rMetric7_sh = 283; // max accnt+symbol day rMetric7 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    int32 max_exposure_size = 198; // max simultaneous cumulative child order public size exposure (-1 = orderActiveSize; order can overfill if > orderActiveSize and numMakeExchanges > 1)
+    int32 num_make_exchanges = 199; // number of exchanges (1-4) to publish public making orders on; effective number may be less if insufficient exchanges are available
+    float max_grp_day_dDelta_ln = 289; // max accnt+riskGroup day $delta long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_dDelta_sh = 292; // max accnt+riskGroup day $delta short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_vega_ln = 298; // max accnt+riskGroup day vega long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_vega_sh = 301; // max accnt+riskGroup day vega short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_vega_abs = 304; // max accnt+riskGroup day vega abs (positive; -1 = no limit); risk limit = max limit - abs(current net counter)
+    float grp_day_vega_ratio = 307; // target bot/sld vega ratio (e.g. 2.0 means neutral is bot vega = 2x sld vega)
+    int32 max_grp_day_contracts_ln = 358; // max accnt+riskGroup day opt contracts long (positive; -1 = no limit); risk limit = max limit - current net counter
+    int32 max_grp_day_contracts_sh = 361; // max accnt+riskGroup day opt contracts short (positive; -1 = no limit); risk limit = max limit + current net counter
+    int32 max_grp_day_contracts_abs = 364; // max accnt+riskGroup day opt contracts abs (positive; -1 = no limit); risk limit = max limit - abs(current net counter)
+    int32 max_grp_day_fut_contracts_ln = 417; // max accnt+riskGroup day fut contracts long (positive; -1 = no limit); risk limit = max limit - current net counter
+    int32 max_grp_day_fut_contracts_sh = 418; // max accnt+riskGroup day fut contracts short (positive; -1 = no limit); risk limit = max limit + current net counter
+    int32 max_grp_day_fut_contracts_abs = 419; // max accnt+riskGroup day fut contracts abs (positive; -1 = no limit); risk limit = max limit - abs(current net counter)
+    float max_grp_day_rMetric1_ln = 322; // max accnt+riskGroup day rMetric1 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric1_sh = 325; // max accnt+riskGroup day rMetric1 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric1_abs = 328; // max accnt+riskGroup day rMetric1 abs (positive; -1 = no limit); risk limit = max limit - abs(current net counter)
+    float grp_day_rMetric1_ratio = 331; // target bot/sld rMetric1 ratio (e.g. 0.5 means neutral is bot rMetric1 = 0.5x sld rMetric1)
+    float max_grp_day_rMetric2_ln = 334; // max accnt+riskGroup day rMetric2 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric2_sh = 337; // max accnt+riskGroup day rMetric2 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric3_ln = 340; // max accnt+riskGroup day rMetric3 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric3_sh = 343; // max accnt+riskGroup day rMetric3 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric4_ln = 346; // max accnt+riskGroup day rMetric4 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric4_sh = 349; // max accnt+riskGroup day rMetric4 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float max_grp_day_rMetric5_ln = 352; // max accnt+riskGroup day rMetric5 long (positive; -1 = no limit); risk limit = max limit - current net counter
+    float max_grp_day_rMetric5_sh = 355; // max accnt+riskGroup day rMetric5 short (positive; -1 = no limit); risk limit = max limit + current net counter
+    float order_ref_rMetric1 = 408; // user-supplied RMetric1 value used in RiskGroupID risk controls; netRMetric1 = sum(fillQty * orderRefRMetric1 * underlierPerCn); src from parent order
+    float order_ref_rMetric2 = 409; // user-supplied RMetric2 value used in RiskGroupID risk controls; netRMetric2 = sum(fillQty * orderRefRMetric2 * underlierPerCn); src from parent order
+    float order_ref_rMetric3 = 410; // user-supplied RMetric3 value used in RiskGroupID risk controls; netRMetric3 = sum(fillQty * orderRefRMetric3 * underlierPerCn); src from parent order
+    float order_ref_rMetric4 = 411; // user-supplied RMetric4 value used in RiskGroupID risk controls; netRMetric4 = sum(fillQty * orderRefRMetric4 * underlierPerCn); src from parent order
+    float order_ref_rMetric5 = 412; // user-supplied RMetric5 value used in RiskGroupID risk controls; netRMetric5 = sum(fillQty * orderRefRMetric5 * underlierPerCn); src from parent order
+    float order_ref_rMetric6 = 413; // user-supplied RMetric6 value used in ExpDay risk controls; netRMetric6 = sum(fillQty * orderRefRMetric6 * underlierPerCn)
+    float order_ref_rMetric7 = 414; // user-supplied RMetric7 value used in SymDay risk controls; netRMetric7 = sum(fillQty * orderRefRMetric7 * underlierPerCn)
+    float sym_ema_cxl_dDelta_ln = 367; // max accnt+symbol 60s EMA $delta long (positive; <= 0 = no limit); cancels all option orders in a symbol if any order breaches
+    float sym_ema_cxl_dDelta_sh = 370; // max accnt+symbol 60s EMA $delta short (positive; <= 0 = no limit)
+    float sym_ema_cxl_wt_vega_ln = 373; // max accnt+symbol 60s EMA wtVega long (positive; <= 0 = no limit); cancels all option orders in a symbol if any order breaches
+    float sym_ema_cxl_wt_vega_sh = 376; // max accnt+symbol 60s EMA wtVega short (positive; <= 0 = no limit)
+    float theo_vol = 379; // client-supplied theoretical volatility (used for markup only)
+    float cl_arrive_mark = 382; // client-specified arrival mark (passed through to ParentExecution; markup only)
+    string user_data1 = 385; // client-supplied data field; passes through to parent/child executions, reports, and FIX drops
+    string user_data2 = 388; // client-supplied data field; passes through to parent/child executions, reports, and FIX drops
+    string exec_brkr_code = 407; // SR-assigned execBrkrCode override
+    .spiderrock.protobuf.YesNo close_if_filled = 415; // close a SpdrAutohedgeServer-sourced order if the order is filled
     string modified_by = 394; // user who last modified this record
-    SysEnvironment modified_in = 397;
-    google.protobuf.Timestamp timestamp = 400; // timestamp of last modification
-    AltLimitType alt_limit_type = 429; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
+    .spiderrock.protobuf.SysEnvironment modified_in = 397; // environment in which this record was last modified
+    google.protobuf.Timestamp timestamp = 400; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.AltLimitType alt_limit_type = 429; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
     double alt_prc_limit = 432; // Applies if altLimitType = Prc
     float alt_vol_limit = 435; // Applies if altLimitType = Vol; repriced live at the underlier reference
     float alt_vol_offset = 438; // Applies if altLimitType = Theo; toward the market like the surface offsets: Buy = theo vol + offset, Sell = theo vol - offset (negative tightens both sides)
     double alt_prc_offset = 441; // Applies if altLimitType = Theo; toward the market: Buy = price + offset, Sell = price - offset, after altVolOffset
-    AltLimitURef alt_limit_uRef = 444; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
+    .spiderrock.protobuf.AltLimitURef alt_limit_uRef = 444; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
 }
 
 

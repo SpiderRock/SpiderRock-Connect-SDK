@@ -14,25 +14,25 @@ import "google/protobuf/timestamp.proto";
 message StockImbalance {
     message PKey {
         
-        TickerKey ticker = 10;
-        AuctionReason auction_type = 11; // Opening/Closing
+        TickerKey ticker = 10; // underlying stock or product ticker
+        .spiderrock.protobuf.AuctionReason auction_type = 11; // Opening/Closing
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    google.protobuf.Timestamp auction_time = 100;
-    int32 max_imbalance = 103;
-    StkExch max_imbalance_exch = 106;
-    double max_imbalance_match_px = 109;
-    AuctionStatus max_imbalance_status = 112;
-    int32 cum_bid_imbalance_mkt = 115;
-    int32 cum_ask_imbalance_mkt = 118;
-    int32 cum_bid_imbalance_tot = 121;
-    int32 cum_ask_imbalance_tot = 124;
-    int32 cum_paired_qty = 127;
-    google.protobuf.Timestamp timestamp = 130;
+    google.protobuf.Timestamp auction_time = 100; // time of the closing auction
+    int32 max_imbalance = 103; // largest imbalance reported by any exchange
+    .spiderrock.protobuf.StkExch max_imbalance_exch = 106; // exchange reporting the largest imbalance
+    double max_imbalance_match_px = 109; // indicative match price at the exchange reporting the largest imbalance
+    .spiderrock.protobuf.AuctionStatus max_imbalance_status = 112; // auction status at the exchange reporting the largest imbalance
+    int32 cum_bid_imbalance_mkt = 115; // cumulative market-order bid imbalance across exchanges
+    int32 cum_ask_imbalance_mkt = 118; // cumulative market-order ask imbalance across exchanges
+    int32 cum_bid_imbalance_tot = 121; // cumulative total bid imbalance across exchanges
+    int32 cum_ask_imbalance_tot = 124; // cumulative total ask imbalance across exchanges
+    int32 cum_paired_qty = 127; // cumulative paired quantity across exchanges
+    google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
 
 

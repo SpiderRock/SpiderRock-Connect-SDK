@@ -15,8 +15,8 @@ import "google/protobuf/timestamp.proto";
 message SpdrTheoExpSurface {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        string theo_model = 11;
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
     }
 
@@ -24,10 +24,10 @@ message SpdrTheoExpSurface {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100;
-    SkewFunc skew_func = 103;
-    VolTimeUnits vol_time_units = 106; // default uses the SR native time metric (trading minutes); V6 is a prior SR metric (trading days)
-    uPrcRefRule u_prc_ref_rule = 109;
+    TickerKey ticker = 100; // underlying stock or product ticker
+    .spiderrock.protobuf.SkewFunc skew_func = 103;
+    .spiderrock.protobuf.VolTimeUnits vol_time_units = 106; // default uses the SR native time metric (trading minutes); V6 is a prior SR metric (trading days)
+    .spiderrock.protobuf.uPrcRefRule u_prc_ref_rule = 109;
     float ref_uPrc = 112; // -1 = use SR uPrc @ record insert
     float ref_uPrc_weight = 115; // w: [0,1];adjRefUPrc = w * refUPrc + (1 - w) * uPrc;note: w=1 implies sticky strike behavior;w=0 implies sticky delta behavior
     float ref_sRAtm = 118; // -1 = use SR surface atm @ record insert
@@ -51,23 +51,23 @@ message SpdrTheoExpSurface {
     float b_cls_edge = 172; // edge spread to close when buying
     float s_opn_edge = 175; // edge spread to open when selling
     float s_cls_edge = 178; // edge spread to close when selling
-    BuySellConvention buy_sell_convention = 181;
+    .spiderrock.protobuf.BuySellConvention buy_sell_convention = 181;
     float ln_dDiv = 184; // (depricated)
     float sh_dDiv = 187; // (depricated)
     float ln_sDiv = 190; // long sdiv
     float sh_sDiv = 193; // short sdiv
     float tv_slope = 196; // tvSlope = dTheoVol / dUPrc;theoVolAdj = theoVol + tvSlope * (uPrc - refUPrc).  Note: tvSlope affects the calculation of theoSurface veSlope values which in turn affect hedgeDelta calculations when account.hedgeType = 'TvS'
-    DivRule div_rule = 199; // specifies how DDiv and SDiv values will be incorporated
-    YesNo user_rate_override = 202; // use rate from the UserRateOverride table instead of SR Rate curve
-    YesNo user_sDiv_override = 205; // use sdiv from the UserSDivOverride table instead of SR SDiv
-    YesNo user_dDiv_override = 208; // use dividends from the UserDividendOverride table instead of SR Dividends
+    .spiderrock.protobuf.DivRule div_rule = 199; // specifies how DDiv and SDiv values will be incorporated
+    .spiderrock.protobuf.YesNo user_rate_override = 202; // use rate from the UserRateOverride table instead of SR Rate curve
+    .spiderrock.protobuf.YesNo user_sDiv_override = 205; // use sdiv from the UserSDivOverride table instead of SR SDiv
+    .spiderrock.protobuf.YesNo user_dDiv_override = 208; // use dividends from the UserDividendOverride table instead of SR Dividends
     float min_uBid = 211; // any non-hold status will revert to markup if live uMid is outside of [minUBid, maxUAsk]
     float max_uAsk = 214;
-    TheoStatus theo_status = 217;
+    .spiderrock.protobuf.TheoStatus theo_status = 217;
     string comment = 220;
     google.protobuf.Timestamp updated = 223; // datetime of last record update.  will default to current datetime on record load of not supplied
     string modified_by = 226; // user who last modified this record
-    SysEnvironment modified_in = 229;
+    .spiderrock.protobuf.SysEnvironment modified_in = 229; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 232; // timestamp of last modification
 }
 

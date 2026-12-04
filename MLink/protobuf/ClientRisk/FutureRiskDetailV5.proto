@@ -9,46 +9,47 @@ import "google/protobuf/timestamp.proto";
 
 /*
     FutureRiskDetail records contain semi-static markup detail for FutureRiskSummary records.
+    FutureRiskDetail records contain semi-static markup detail for FutureRiskSummary records.
 */    
 message FutureRiskDetailV5 {
     message PKey {
         
-        ExpiryKey fkey = 10;
-        string accnt = 11;
-        DateKey trade_date = 12;
-        string client_firm = 13; // SR assigned client firm
+        ExpiryKey fkey = 10; // future expiry key
+        string accnt = 11; // SR trading account
+        DateKey trade_date = 12; // trading date
+        string client_firm = 13; // SR assigned client firm identifier
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string view_group1 = 106; // Account Group #1 (SR Assigned) used to organize account groups [AccountConfig.viewGroup1]
-    string view_group2 = 109; // Account Group #2 (SR Assigned) used to organize account groups [AccountConfig.viewGroup2]
-    string view_group3 = 112; // Account Group #3 (SR Assigned) used to organize account groups [AccountConfig.viewGroup3]
-    FutStatus fut_status = 115;
-    OptStatus opt_status = 118;
-    string risk_class = 121; // Symbol Risk Class Code (user supplied) [SymbolControl.riskClass]
-    string theo_model = 124; // SR assigned theo model tag (associated with user supplied theo surfaces) [AccountConfig.theoModel]
-    string theo_model2 = 127; // SR assigned theo model#2 tag (associated with user supplied theo surfaces) [AccountConfig.theoModel2]
-    HedgeDeltaRule hedge_delta_rule = 130; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (sticky delta), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface and atm veSlope (sticky delta)) [AccountConfig.hedgeDelta]
-    HoldReason hold_reason = 133; // User supplied description (only informational) [SymbolControl.holdReason]
-    float binary_days = 136; // Fractional days [0 - 5.0] prior to expiration after which hedgeDeltas become binary [-1.0, -0.5, 0, +0.5, +1.0] [SymbolControl.binaryDays]
-    google.protobuf.Timestamp ctrl_update = 139; // last update dttm of SymbolControl record [SymbolControl.timestamp]
-    SymbolType symbol_type = 142; // SymbolType (Equity, ETF, ShortETF, ADR, CashIndex, FutureComplex)
-    string name = 145; // Symbol name/description
-    float beta = 148; // beta (usually beta to SPX; see AccountConfig.betaSource)
-    BetaSource beta_source = 151;
-    float fut_volume = 154; // trailing 30 day average daily stock volume
-    float opt_volume = 157; // trailing 30 day average daily option volume
-    MarginType margin_type = 160; // margin slide type: NMS_Equity = +/- 15%, NMS_Index = -8%/+6%, NMS_Medium = +/-10%
-    YesNo is_yield_based = 163; // is the symbol a yield based future;can affect greeks and pricing (eg, eurodollars)
-    float short_term_vol = 166; // estimated/implied short term underlier volatility
+    string view_group1 = 106; // account group #1 (SR assigned; used to organize account groups) [AccountConfig.viewGroup1]
+    string view_group2 = 109; // account group #2 (SR assigned; used to organize account groups) [AccountConfig.viewGroup2]
+    string view_group3 = 112; // account group #3 (SR assigned; used to organize account groups) [AccountConfig.viewGroup3]
+    .spiderrock.protobuf.FutStatus fut_status = 115; // future status
+    .spiderrock.protobuf.OptStatus opt_status = 118; // option status
+    string risk_class = 121; // symbol risk class code (user supplied) [SymbolControl.riskClass]
+    string theo_model = 124; // theo model name, scoped to client firm; selects the user-supplied theo surfaces
+    string theo_model2 = 127; // SR assigned theo model #2 tag (associated with user supplied theo surfaces) [AccountConfig.theoModel2]
+    .spiderrock.protobuf.HedgeDeltaRule hedge_delta_rule = 130; // hedge delta source (IVol=SR implied surface sticky strike, IvS=SR surface sticky delta, TVol=user theo surface sticky strike, TvS=user theo surface sticky delta) [AccountConfig.hedgeDelta]
+    .spiderrock.protobuf.HoldReason hold_reason = 133; // user supplied description (informational only) [SymbolControl.holdReason]
+    float binary_days = 136; // fractional days [0-5.0] prior to expiration after which hedge deltas become binary [-1.0, -0.5, 0, +0.5, +1.0] [SymbolControl.binaryDays]
+    google.protobuf.Timestamp ctrl_update = 139; // last update timestamp of SymbolControl record [SymbolControl.timestamp]
+    .spiderrock.protobuf.SymbolType symbol_type = 142; // instrument classification of this symbol
+    string name = 145; // symbol name/description
+    float beta = 148; // beta (usually to SPX; see AccountConfig.betaSource)
+    .spiderrock.protobuf.BetaSource beta_source = 151; // beta source
+    float fut_volume = 154; // trailing 30-day average daily future volume
+    float opt_volume = 157; // trailing 30-day average daily option volume
+    .spiderrock.protobuf.MarginType margin_type = 160; // margin slide type (NMS_Equity=+/-15%, NMS_Index=-8%/+6%, NMS_Medium=+/-10%)
+    .spiderrock.protobuf.YesNo is_yield_based = 163; // is the symbol a yield-based future (can affect Greeks and pricing, e.g., eurodollars)
+    float short_term_vol = 166; // estimated/implied short-term underlier volatility
     float point_value = 169; // point value of this future
-    Currency point_currency = 172;
-    int32 underliers_per_cn = 175; // underliers per contract of the futures associated with this symbol (if any) [default = 1]
-    UnderlierType underlier_type = 178;
-    google.protobuf.Timestamp timestamp = 181;
+    .spiderrock.protobuf.Currency point_currency = 172; // point currency
+    int32 underliers_per_cn = 175; // underliers per contract of the futures associated with this symbol (if any; default: 1)
+    .spiderrock.protobuf.UnderlierType underlier_type = 178; // type of underlier [None, Equity, Other, FX]
+    google.protobuf.Timestamp timestamp = 181; // record timestamp
     float hedge_ssr = 184; // skew-stickiness ratio for hedgeDeltaRule = IvSsr (SymbolControl, else account, else -99 = house)
 }
 

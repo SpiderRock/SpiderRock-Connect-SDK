@@ -10,8 +10,8 @@ package spiderrock.protobuf;
 message StockQuoteProbability {
     message PKey {
         
-        TickerKey ticker = 10;
-        StateModel state_model = 11;
+        TickerKey ticker = 10; // underlying stock or product ticker
+        .spiderrock.protobuf.StateModel state_model = 11;
     }
 
 
@@ -24,14 +24,14 @@ message StockQuoteProbability {
     int32 ask_size = 109; // cumulative size @ ask price
     float bid_take_prob = 112; // bid take probability of current nbbo market (zero exchange fee) [average size print]
     float ask_take_prob = 115; // ask take probability of current nbbo market (zero exchange fee) [average size print]
-    PredictResult bid_take_rv = 118;
-    PredictResult ask_take_rv = 121; // model result code
+    .spiderrock.protobuf.PredictResult bid_take_rv = 118;
+    .spiderrock.protobuf.PredictResult ask_take_rv = 121; // model result code
     float bid_impr_price = 124; // trial improvement price (usually 1 tick or 1/2 spread inside bidPrice)
     float ask_impr_price = 127; // trial improvement price (usually 1 tick or 1/2 spread inside askPrice)
     float bid_tk_im_prob = 130; // bid take imprv probability of current nbbo market (zero exchange fee) [prob to sell (take) @ bid + imprIncrement]
     float ask_tk_im_prob = 133; // ask take imprv probability of current nbbo market (zero exchange fee) [prob to buy (take) @ ask - imprIncrement]
-    PredictResult bid_tk_im_rv = 136; // model result code
-    PredictResult ask_tk_im_rv = 139; // model result code
+    .spiderrock.protobuf.PredictResult bid_tk_im_rv = 136; // model result code
+    .spiderrock.protobuf.PredictResult ask_tk_im_rv = 139; // model result code
     float mid_price = 142; // price corresponding to 0.50 probability
     float avg_bid_link1m = 145; // average bid link value (~1 min)
     float mae_bid_link1m = 148; // bid link value mean abs err (~10 min)
@@ -44,7 +44,7 @@ message StockQuoteProbability {
     float avg_mkt_width1m = 169; // askPrice - bidPrice (~1 min)
     float avg_mkt_width10m = 172; // askPrice - bidPrice (~10 min)
     int32 counter = 175; // record update counter (zero @ start of period;per ticker)
-    QPSource qp_source = 178;
+    .spiderrock.protobuf.QPSource qp_source = 178;
     int64 src_timestamp = 181; // feed timestamp from the packet
     int64 net_timestamp = 184; // inbound packet PTP timestamp from SR gateway switch (from StockBookQuote);zero = size only change
     int64 sms_timestamp = 187; // state model server timestamp (just before publish)

@@ -28,17 +28,17 @@ message SpdrExecutionAllocation {
     int64 base_parent_number = 100; // parent order of the allocated execution (always filled; manual/away executions get minted parents)
     string omni_accnt = 103; // omnibus accnt (SR accnt)
     string omni_cFirm = 152; // SR client firm
-    OptionKey sec_key = 106; // security key (stock, future, or option)
-    SpdrKeyType sec_type = 109; // security type
+    OptionKey sec_key = 106; // composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 109; // security type
     string mleg_leg_key = 112; // [secKey.StringKey;legRatio;side;positionEffect, secKey.StringKey;legRatio;side;positionEffect, ...]
-    BuySell order_side = 115; // order side (always buy for MLEG orders)
+    .spiderrock.protobuf.BuySell order_side = 115; // order side (always buy for MLEG orders)
     int64 cl_ord_id = 163; // child order this fill belongs to (one-hop join to the child's SpdrAllocationNotice)
-    AllocationRule allocation_rule = 124;
-    AllocStatus alloc_status = 154;
+    .spiderrock.protobuf.AllocationRule allocation_rule = 124;
+    .spiderrock.protobuf.AllocStatus alloc_status = 154;
     string alloc_detail = 157;
-    AllocDeliveryStatus delivery_status = 166; // downstream delivery rollup back-propagated from the child's SpdrAllocationNoticeStatus (3700); distinct from allocStatus, which is internal emission state
+    .spiderrock.protobuf.AllocDeliveryStatus delivery_status = 166; // downstream delivery rollup back-propagated from the child's SpdrAllocationNoticeStatus (3700); distinct from allocStatus, which is internal emission state
     string modified_by = 145; // user who last modified this record
-    SysEnvironment modified_in = 148;
+    .spiderrock.protobuf.SysEnvironment modified_in = 148; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 151; // timestamp of last modification
     repeated Fragments fragments = 136;
 }

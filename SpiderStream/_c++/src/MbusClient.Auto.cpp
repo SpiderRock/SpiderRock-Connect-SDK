@@ -23,7 +23,6 @@ MbusClient::MbusClient(SysEnvironment environment, in_addr device_address)
 	impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquote, { MessageType::LiveImpliedQuote });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquoteng, { MessageType::LiveImpliedQuoteNG });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->liverevconquote, { MessageType::LiveRevConQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->livesurfaceatm, { MessageType::LiveSurfaceAtm });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->marketfeedstatus, { MessageType::MarketFeedStatus });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->oddlotbookquote, { MessageType::OddLotBookQuote });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->optionclosemark, { MessageType::OptionCloseMark });
@@ -37,9 +36,7 @@ MbusClient::MbusClient(SysEnvironment environment, in_addr device_address)
 	impl_->frame_handler.RegisterMessageHandler(&impl_->optionprintmarkup, { MessageType::OptionPrintMarkup });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->optionriskfactor, { MessageType::OptionRiskFactor });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->productdefinitionv2, { MessageType::ProductDefinitionV2 });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->productexchmappingv3, { MessageType::ProductExchMappingV3 });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->rootdefinition, { MessageType::RootDefinition });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->rootdefinitionv3, { MessageType::RootDefinitionV3 });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->spdrauctionstate, { MessageType::SpdrAuctionState });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->spreadbookquote, { MessageType::SpreadBookQuote });
 	impl_->frame_handler.RegisterMessageHandler(&impl_->spreadexchorder, { MessageType::SpreadExchOrder });
@@ -67,7 +64,6 @@ void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<IndexQuote>> ob
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<LiveImpliedQuote>> observer) { impl_->liveimpliedquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<LiveImpliedQuoteNG>> observer) { impl_->liveimpliedquoteng.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<LiveRevConQuote>> observer) { impl_->liverevconquote.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<LiveSurfaceAtm>> observer) { impl_->livesurfaceatm.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<MarketFeedStatus>> observer) { impl_->marketfeedstatus.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<OddLotBookQuote>> observer) { impl_->oddlotbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<OptionCloseMark>> observer) { impl_->optionclosemark.RegisterObserver(observer); }
@@ -81,9 +77,7 @@ void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<OptionPrint2>> 
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<OptionPrintMarkup>> observer) { impl_->optionprintmarkup.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<OptionRiskFactor>> observer) { impl_->optionriskfactor.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<ProductDefinitionV2>> observer) { impl_->productdefinitionv2.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<ProductExchMappingV3>> observer) { impl_->productexchmappingv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<RootDefinition>> observer) { impl_->rootdefinition.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<RootDefinitionV3>> observer) { impl_->rootdefinitionv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<SpdrAuctionState>> observer) { impl_->spdrauctionstate.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<SpreadBookQuote>> observer) { impl_->spreadbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<CreateEventObserver<SpreadExchOrder>> observer) { impl_->spreadexchorder.RegisterObserver(observer); }
@@ -106,7 +100,6 @@ void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<IndexQuote>> ob
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<LiveImpliedQuote>> observer) { impl_->liveimpliedquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<LiveImpliedQuoteNG>> observer) { impl_->liveimpliedquoteng.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<LiveRevConQuote>> observer) { impl_->liverevconquote.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<LiveSurfaceAtm>> observer) { impl_->livesurfaceatm.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<MarketFeedStatus>> observer) { impl_->marketfeedstatus.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<OddLotBookQuote>> observer) { impl_->oddlotbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<OptionCloseMark>> observer) { impl_->optionclosemark.RegisterObserver(observer); }
@@ -120,9 +113,7 @@ void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<OptionPrint2>> 
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<OptionPrintMarkup>> observer) { impl_->optionprintmarkup.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<OptionRiskFactor>> observer) { impl_->optionriskfactor.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<ProductDefinitionV2>> observer) { impl_->productdefinitionv2.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<ProductExchMappingV3>> observer) { impl_->productexchmappingv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<RootDefinition>> observer) { impl_->rootdefinition.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<RootDefinitionV3>> observer) { impl_->rootdefinitionv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<SpdrAuctionState>> observer) { impl_->spdrauctionstate.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<SpreadBookQuote>> observer) { impl_->spreadbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<ChangeEventObserver<SpreadExchOrder>> observer) { impl_->spreadexchorder.RegisterObserver(observer); }
@@ -145,7 +136,6 @@ void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<IndexQuote>> ob
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<LiveImpliedQuote>> observer) { impl_->liveimpliedquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<LiveImpliedQuoteNG>> observer) { impl_->liveimpliedquoteng.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<LiveRevConQuote>> observer) { impl_->liverevconquote.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<LiveSurfaceAtm>> observer) { impl_->livesurfaceatm.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<MarketFeedStatus>> observer) { impl_->marketfeedstatus.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<OddLotBookQuote>> observer) { impl_->oddlotbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<OptionCloseMark>> observer) { impl_->optionclosemark.RegisterObserver(observer); }
@@ -159,9 +149,7 @@ void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<OptionPrint2>> 
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<OptionPrintMarkup>> observer) { impl_->optionprintmarkup.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<OptionRiskFactor>> observer) { impl_->optionriskfactor.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<ProductDefinitionV2>> observer) { impl_->productdefinitionv2.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<ProductExchMappingV3>> observer) { impl_->productexchmappingv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<RootDefinition>> observer) { impl_->rootdefinition.RegisterObserver(observer); }
-void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<RootDefinitionV3>> observer) { impl_->rootdefinitionv3.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<SpdrAuctionState>> observer) { impl_->spdrauctionstate.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<SpreadBookQuote>> observer) { impl_->spreadbookquote.RegisterObserver(observer); }
 void MbusClient::RegisterObserver(shared_ptr<UpdateEventObserver<SpreadExchOrder>> observer) { impl_->spreadexchorder.RegisterObserver(observer); }

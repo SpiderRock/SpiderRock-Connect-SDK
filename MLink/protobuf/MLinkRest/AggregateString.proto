@@ -10,8 +10,8 @@ package spiderrock.protobuf;
 message AggregateString {
     message Value {
         
-        string value = 127;
-        int32 cnt = 130;
+        string value = 127; // distinct string value
+        int32 cnt = 130; // number of occurrences of this value in the bucket
     }
 
 
@@ -21,10 +21,10 @@ message AggregateString {
     string key2 = 103; // bucket key for the 2nd field in the 'group' clause
     string key3 = 106; // bucket key for the 3rd field in the 'group' clause
     string key4 = 109; // bucket key for the 4th field in the 'group' clause
-    string name = 112; // measure field name
-    uint32 f_num = 115;
-    int32 rec_count = 118;
-    string error = 121;
+    string name = 112; // measure field name being aggregated
+    uint32 f_num = 115; // protobuf field number of the measure field
+    int32 rec_count = 118; // total number of records scanned for this bucket
+    string error = 121; // error message if aggregation failed for this bucket
     repeated Value value = 124;
 }
 

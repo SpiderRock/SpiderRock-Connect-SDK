@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message AccountRouteConfig {
     message PKey {
         
-        string accnt = 10; // SR assigned accnt code
+        string accnt = 10; // SR trading account
         string client_firm = 14; // SR assigned client firm acronym
         string exec_brkr_code = 15; // SR execBrkrCode (SR Assigned)
     }
@@ -19,7 +19,7 @@ message AccountRouteConfig {
     message ClearingFlip {
         
         string ex_dest = 193; // exDest (eg. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
-        FlipType clr_flip_type = 187; // type of clearing corp delivery
+        .spiderrock.protobuf.FlipType clr_flip_type = 187; // type of clearing corp delivery
         string clr_flip_firm = 188; // deliverTo clearing member (eg. OCC#, NSCC#, MPID, or InstitutionID)
         string clr_flip_accnt = 189; // deliverTo client account (eg. OCC AID# or a DVP FBO code)
         string clr_agent = 190; // deliverTo agent (eg. DVP Agent Bank ID)
@@ -30,14 +30,14 @@ message AccountRouteConfig {
     message ExchControl {
         
         string ex_dest = 194; // exchange (eg. NYSESTK, CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT) or external broker algo (eg. #NIGHTHAWK#STK / #NIGHTHAWK#OPT)
-        YesNo disable = 163;
+        .spiderrock.protobuf.YesNo disable = 163;
         string extern_params = 195; // algo params for '#'-style algo exDest entries (tag=value;tag=value;tag=value)
     }
 
     message ExecBrkrAccnts {
         
-        ExchGroup exch_group = 180; // eg (NMS, CMX, ICE, EUREX) (NONE=ANY)
-        SpdrSecType sec_type = 181; // eg (Stock, Future, Option) (NONE=ANY)
+        .spiderrock.protobuf.ExchGroup exch_group = 180; // eg (NMS, CMX, ICE, EUREX) (NONE=ANY)
+        .spiderrock.protobuf.SpdrSecType sec_type = 181; // eg (Stock, Future, Option) (NONE=ANY)
         string exec_brkr_accnt = 182; // exec broker account (supplied by exec broker) (usually Account<1>)
         string exec_brkr_cl_firm = 183; // exec broker client/firm (supplied by exec broker) (usually OnBehalfOfCompId<115>)
         string exec_brkr_user_name = 184; // exec broker user name (supplied by exec broker)
@@ -47,25 +47,25 @@ message AccountRouteConfig {
     message RoutingTable {
         
         string routing_code = 151; // routing session code (is a RouteDefinition.pkey.routingCode) [RouteDefinition.execBrkrCode must match execBrkrCode]
-        FeatureDisable feature_disable = 197; // used to disable certain route features before reaching the routingCode/routeDefinition
+        .spiderrock.protobuf.FeatureDisable feature_disable = 197; // used to disable certain route features before reaching the routingCode/routeDefinition
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    YesNo enabled = 100; // yes=route enabled
-    RelationshipType relationship = 103;
-    string cat_dest_firm_iMID = 106; // Destination Firm IMID (supplied by FINRA fbo destination; can be B/D or Exchange)
-    CatDeptType cat_dest_dept_type = 109; // CAT destination department type
-    RoutingRule routing_rule = 145;
+    .spiderrock.protobuf.YesNo enabled = 100; // yes=route enabled
+    .spiderrock.protobuf.RelationshipType relationship = 103;
+    string cat_dest_firm_iMID = 106; // destination firm IMID (supplied by FINRA fbo destination; can be B/D or Exchange)
+    .spiderrock.protobuf.CatDeptType cat_dest_dept_type = 109; // CAT destination department type
+    .spiderrock.protobuf.RoutingRule routing_rule = 145;
     string backup_route_code = 154; // backup route code (if above are unavailable)
     string comment = 169; // maintainer commments
-    YesNo is_swap_provider = 214; // Yes = this account may send swap orders to this execBrkrCode
+    .spiderrock.protobuf.YesNo is_swap_provider = 214; // Yes = this account may send swap orders to this execBrkrCode
     string eurex_bu_code = 210; // Eurex BU short name (ESIMA, ESIMB in CloudSim)
-    int32 tes_enrichment_rule_id = 211; // Pre-registered enrichment rule ID; gates auto-approval
+    int32 tes_enrichment_rule_id = 211; // pre-registered enrichment rule ID; gates auto-approval
     string modified_by = 172; // user who last modified this record
-    SysEnvironment modified_in = 175;
+    .spiderrock.protobuf.SysEnvironment modified_in = 175; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 178; // timestamp of last modification
     repeated ClearingFlip clearing_flip = 130;
     repeated ExchControl exch_control = 157;

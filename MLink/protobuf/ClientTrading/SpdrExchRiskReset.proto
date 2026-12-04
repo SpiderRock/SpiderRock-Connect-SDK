@@ -13,7 +13,7 @@ import "google/protobuf/timestamp.proto";
 message SpdrExchRiskReset {
     message PKey {
         
-        string client_firm = 10;
+        string client_firm = 10; // SR client firm acronym
         string exch = 11;
         string security_group = 12;
     }
@@ -23,7 +23,7 @@ message SpdrExchRiskReset {
     
     PKey pkey = 2;
     string modified_by = 100; // user who last modified this record
-    SysEnvironment modified_in = 103;
+    .spiderrock.protobuf.SysEnvironment modified_in = 103; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 106; // timestamp of last modification
 }
 

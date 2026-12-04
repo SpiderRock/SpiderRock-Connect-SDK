@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message ExpirationControl {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         int32 year = 11;
         int32 month = 12;
         int32 day = 13;
@@ -22,7 +22,7 @@ message ExpirationControl {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    OptStatus exp_status = 100; // expiration trading control
+    .spiderrock.protobuf.OptStatus exp_status = 100; // expiration trading control
     float min_theta = 103; // (xRM) minimum net expiry theta
     float max_theta = 106; // (xRM) maximum net expiry theta
     float min_wt_vega = 109; // (xRM) minimum net expiry wtVega;wtVega = ve * vol / sqrt(max(0.1, years * 4))
@@ -33,7 +33,7 @@ message ExpirationControl {
     float max_wt_ve_pct_up = 124; // % of min/max expiry wtVega in UP {+0.10 < xde <= +0.30} strikes
     float max_wt_ve_pct_du = 127; // % of min/max expiry wtVega in DU {+0.30 < xde} strikes
     string modified_by = 130; // user who last modified this record
-    SysEnvironment modified_in = 133;
+    .spiderrock.protobuf.SysEnvironment modified_in = 133; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 136; // timestamp of last modification
 }
 

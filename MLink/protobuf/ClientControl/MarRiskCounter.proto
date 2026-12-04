@@ -10,43 +10,47 @@ import "google/protobuf/timestamp.proto";
 /*
     Values in this table represent current (live) SpiderRock MAR risk counters for a risk group/risk firm combination.
     A risk group is typically a group of client accounts that have a common beneficial owner.  A risk firm is a firm with control of the corresponding risk settings for the risk group.
+    Values in this table represent current (live) SpiderRock MAR risk counters for a risk group/risk firm combination.
+    A risk group is typically a group of client accounts that have a common beneficial owner.  A risk firm is a firm with control of the corresponding risk settings for the risk group.
 */    
 message MarRiskCounter {
     message PKey {
         
         TickerKey ticker = 10; // '*-ANY-ANY' = the entire control group; a product key (ES) is the product row in its own contracts and currency; a family head (@ES) is the family row in Primary contracts and the realm currency
-        string risk_group = 11;
-        string risk_firm = 12; // client firm that can view/edit this record
-        YesNo is_test_accnt = 13;
-        MarRiskLevel risk_level = 14; // AccountConfig risk level this counter aggregates for (engines mint counters at the exact level; None only from pre-level engines)
+        string risk_group = 11; // risk group ID; accounts with common beneficial owner
+        string risk_firm = 12; // client firm with view/edit permissions for this record
+        .spiderrock.protobuf.YesNo is_test_accnt = 13; // Yes if this is a test account (risk isolated from production)
+        .spiderrock.protobuf.MarRiskLevel risk_level = 14; // AccountConfig risk level this counter aggregates for (engines mint counters at the exact level; None only from pre-level engines)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SysRealm sys_realm = 100;
-    SysEnvironment sys_environment = 101; // original (source) sys environment [Stable, Current, etc]
-    string risk_engine = 102; // EE engine name
-    float live_margin_acc = 103; // live net (per symbol) total portfolio (start-of-day positions + day trades) margin (can include external sources)
-    float live_margin_day = 104; // live net (per symbol) day portfolio (day trades only) margin (can include external sources)
-    float live_open_exposure = 105; // live abs open child order $Delta (no netting) (open child orders only)
+    .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm (e.g. SRProd, SRTest)
+    .spiderrock.protobuf.SysEnvironment sys_environment = 101; // source system environment (e.g. Stable, Current)
+    string risk_engine = 102; // execution engine name publishing this counter
+    float live_margin_acc = 103; // total portfolio margin (SOD positions + day trades); max(-accMarginU*V*)
+    float live_margin_day = 104; // day portfolio margin (day trades only); max(-dayMarginU*V*)
+    float live_open_exposure = 105; // live abs $delta exposure from open child orders (no netting)
     float day_fut_cn_bot = 116; // day future contracts bot, in the family Primary's contracts (an MES fill counts pointValue/primary pointValue = 0.1 ES)
     float day_fut_cn_sld = 117; // day future contracts sld (Primary units)
     float acc_fut_cn_net = 118; // accnt future contracts (net, Primary units) [can be +/-] (start-of-day positions + day trades)
     float acc_opt_cn_abs = 121; // accnt option contracts (Primary units for futures options);=sum[abs(per-contract net)] (start-of-day positions + day trades)
     float acc_fut_cn_abs = 122; // accnt future contracts (Primary units);=sum[abs(per-contract net)] (start-of-day positions + day trades)
-    float day_margin_uDn_vDn = 106; // day margin (UPrcDn/VolDn)
-    float day_margin_uDn_vUp = 107; // day margin (UPrcDn/VolUp)
-    float day_margin_uUp_vDn = 108; // day margin (UPrcUp/VolDn)
-    float day_margin_uUp_vUp = 109; // day margin (UPrcUp/VolUp)
-    float acc_margin_uDn_vDn = 110; // acc margin (UPrcDn/VolDn)
-    float acc_margin_uDn_vUp = 111; // acc margin (UPrcDn/VolUp)
-    float acc_margin_uUp_vDn = 112; // acc margin (UPrcUp/VolDn)
-    float acc_margin_uUp_vUp = 113; // acc margin (UPrcUp/VolUp)
-    int32 counter = 114;
-    google.protobuf.Timestamp timestamp = 115; // timestamp of latest change
-    Currency currency = 123; // the currency of the money fields: the product's on a product row, the realm's on a family or group row
+    float day_margin_uDn_vDn = 106; // day margin stress: underlier down, vol down
+    float day_margin_uDn_vUp = 107; // day margin stress: underlier down, vol up
+    float day_margin_uUp_vDn = 108; // day margin stress: underlier up, vol down
+    float day_margin_uUp_vUp = 109; // day margin stress: underlier up, vol up
+    float day_margin_min = 119; // day margin contract minumum
+    float acc_margin_uDn_vDn = 110; // account margin stress: underlier down, vol down; SOD + day trades
+    float acc_margin_uDn_vUp = 111; // account margin stress: underlier down, vol up; SOD + day trades
+    float acc_margin_uUp_vDn = 112; // account margin stress: underlier up, vol down; SOD + day trades
+    float acc_margin_uUp_vUp = 113; // account margin stress: underlier up, vol up; SOD + day trades
+    float acc_margin_min = 120; // acc margin contract minumum
+    int32 counter = 114; // incremental update counter for change detection
+    google.protobuf.Timestamp timestamp = 115; // timestamp of most recent update
+    .spiderrock.protobuf.Currency currency = 123; // the currency of the money fields: the product's on a product row, the realm's on a family or group row
 }
 
 

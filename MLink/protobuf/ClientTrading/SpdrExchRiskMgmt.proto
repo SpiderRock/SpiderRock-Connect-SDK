@@ -13,7 +13,7 @@ import "google/protobuf/timestamp.proto";
 message SpdrExchRiskMgmt {
     message PKey {
         
-        string client_firm = 10;
+        string client_firm = 10; // SR client firm acronym
         string exch = 11;
         string security_group = 12;
     }
@@ -22,16 +22,16 @@ message SpdrExchRiskMgmt {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    RiskStatus status = 100;
+    .spiderrock.protobuf.RiskStatus status = 100;
     int32 num_rejects = 103;
-    OptionKey sec_key = 106; // most recently rejected secKey
-    SpdrKeyType sec_type = 109;
-    string accnt = 112; // most recently rejected accnt
+    OptionKey sec_key = 106; // most recently rejected composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 109; // security type [Stock, Future, Option]
+    string accnt = 112; // most recently rejected SR trading account
     string reject_text = 115; // most recent rejectText
-    SpdrSource spdr_source = 118;
-    google.protobuf.Timestamp expires = 121; // Time the riggered Risk limit expires
-    string modified_by = 124;
-    SysEnvironment modified_in = 127;
+    .spiderrock.protobuf.SpdrSource spdr_source = 118; // source of this record [FIX, SRSE, SpdrTool, etc.]
+    google.protobuf.Timestamp expires = 121; // time the riggered Risk limit expires
+    string modified_by = 124; // user who last modified this record
+    .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
 }
 

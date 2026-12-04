@@ -12,10 +12,10 @@ message SpdrHedgePolicyState {
     message PKey {
         
         ExpiryKey hedge_target = 10; // HedgeTarget
-        SpdrKeyType hedge_sec_type = 11;
-        string accnt = 12;
-        string client_firm = 13;
-        DateKey trade_date = 14;
+        .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 11; // auto-hedge security type [Stock, Future]
+        string accnt = 12; // SR trading account
+        string client_firm = 13; // SR client firm acronym
+        DateKey trade_date = 14; // trade date
     }
 
 
@@ -33,27 +33,27 @@ message SpdrHedgePolicyState {
     int32 opn_hedge_qty_sld = 124;
     int32 trd_hedge_qty_bot = 127;
     int32 trd_hedge_qty_sld = 130;
-    HedgePolicyState pos_hedge_state = 133;
+    .spiderrock.protobuf.HedgePolicyState pos_hedge_state = 133;
     string pos_hedge_detail = 136;
     float pos_dDBandwidth = 139; // current position ddelta hedge bandwidth
     string pos_hedge_target = 142; // current slice hedge target(s)
     string opn_hedge_order = 145;
     string trd_hedge_order = 148;
-    YesNo hedge_waves_enabled = 181;
-    HedgePolicy hedge_policy = 184;
-    HedgePeriod pos_hedge_period = 196;
+    .spiderrock.protobuf.YesNo hedge_waves_enabled = 181;
+    .spiderrock.protobuf.HedgePolicy hedge_policy = 184;
+    .spiderrock.protobuf.HedgePeriod pos_hedge_period = 196;
     float pos_sym_hedge_band_dD = 199; // individual hedge target hedge band ($delta)
     float pos_sym_hedge_band_gR = 202; // individual hedge target hedge band (gamma ratio)
-    YesNo pos_balance_symbols = 205; // balance accnt level deltas from all symbols using this policy
-    HedgeSlice pos_hedge_slice = 208;
-    HedgeObjective pos_hedge_objective = 211;
+    .spiderrock.protobuf.YesNo pos_balance_symbols = 205; // balance accnt level deltas from all symbols using this policy
+    .spiderrock.protobuf.HedgeSlice pos_hedge_slice = 208;
+    .spiderrock.protobuf.HedgeObjective pos_hedge_objective = 211;
     int32 available_locate = 214; // remaining locate available (all targets: open, trade, position, and autohedge)
     int32 firm_position = 217; // current firm position (if known)
     double u_prc = 220; // hedge target price
     double dd_mult = 223;
     double point_value = 226;
-    Currency point_currency = 229;
-    google.protobuf.Timestamp timestamp = 232;
+    .spiderrock.protobuf.Currency point_currency = 229;
+    google.protobuf.Timestamp timestamp = 232; // SR system timestamp of the most recent record update
     google.protobuf.Timestamp next_wave_dttm = 235; // next hedge wave trigger (slice trigger or period switch, whichever is first); unset when no wave is active
     float accr_dDelta = 238; // open-book $delta drift from underlier moves since the SOD marks (excludes fills)
     float opt_trd_dDelta = 241; // $delta of today's client (non-hedge) fills

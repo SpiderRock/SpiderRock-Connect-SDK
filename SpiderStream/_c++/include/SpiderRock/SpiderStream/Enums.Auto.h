@@ -368,21 +368,6 @@ namespace SpiderRock
 			BrkrDlrCust=8
 		};
 
- 		enum class FlexType : Enum 
-		{
-			None=0,
-			AM_Amer_Cash=1,
-			AM_Euro_Cash=2,
-			PM_Amer_Cash=3,
-			PM_Euro_Cash=4,
-			PM_Amer_Physical=5,
-			PM_Euro_Physical=6,
-			Asian=7,
-			Cliquet=8,
-			Other=9,
-			Listed=10
-		};
-
  		enum class FutExch : Enum 
 		{
 			None=0,
@@ -401,16 +386,6 @@ namespace SpiderRock
 			NXP=14,
 			ICEFEC=15,
 			ICEFEF=16
-		};
-
- 		enum class GridType : Enum 
-		{
-			None=0,
-			Unused=1,
-			SRCubic=2,
-			SRCubic2=3,
-			BSpline=4,
-			BSpline2=5
 		};
 
  		enum class IdxDataSource : Enum 
@@ -765,13 +740,6 @@ namespace SpiderRock
 			NormalExact=5
 		};
 
- 		enum class PricingSource_V7 : Enum 
-		{
-			None=0,
-			Native=1,
-			SyntheticExpiry=2
-		};
-
  		enum class PrimaryExchange : Enum 
 		{
 			None=0,
@@ -1072,77 +1040,6 @@ namespace SpiderRock
 			Mixed=10
 		};
 
- 		enum class SurfaceCurveType : Enum 
-		{
-			None=0,
-			Live=1,
-			PrevDay=2,
-			Interp=3,
-			Close=4,
-			Test=5
-		};
-
- 		enum class SurfaceResult : Enum 
-		{
-			None=0,
-			OK=1,
-			EOD=2,
-			Init=3,
-			Cache=4,
-			PrevDay=5,
-			NullExpIdx=6,
-			NoStrikes=7,
-			NoBaseCurve=8,
-			BadBootAtm=9,
-			NoGoodStrikes=10,
-			BadAtmVol=11,
-			Bootstrap=12,
-			NoUPrc=13,
-			NoIVols=14,
-			NoModelPts=15,
-			ZeroYears=16,
-			NoSimpleVol=17,
-			OptMktNotOpn=18,
-			NoBaseSurface=19,
-			UPrcOffCnt=20,
-			SkewKnotCnt=21,
-			Exception=22,
-			AxisError=23,
-			CAskFit1Err=24,
-			CAskFit2Err=25,
-			PAskFit1Err=26,
-			PAskFit2Err=27,
-			CBidFit1Err=28,
-			CBidFit2Err=29,
-			PBidFit1Err=30,
-			PBidFit2Err=31,
-			CobsSampleErr=32,
-			NoPrcFit=33,
-			NumStrikes=34,
-			CMidFitErr=35,
-			PMidFitErr=36,
-			StrikeCount=37,
-			VolKnotCnt=38,
-			InterpError=39,
-			NoAtmStrike=40,
-			CobsConvexFitErr=41,
-			CobsMidFitErr=42,
-			ProxyError=43,
-			NoOptExp=44,
-			Expired=45,
-			NoUnderlier=46,
-			NoBaseUnderlier=47,
-			InvalidUPrc=48,
-			ZeroUPrc=49,
-			WideUMkt=50,
-			StalePrcFit=51,
-			NoPrcCurves=52,
-			PriceError=53,
-			ConvergeFail=54,
-			NoUPrcRatio=55,
-			NoSDivValue=56
-		};
-
  		enum class SymbolType : Enum 
 		{
 			None=0,
@@ -1226,14 +1123,6 @@ namespace SpiderRock
 			FR2=4,
 			LD4=5,
 			DR=6
-		};
-
- 		enum class TickerClass : Enum 
-		{
-			None=0,
-			Ticker=1,
-			CCode=2,
-			Root=3
 		};
 
  		enum class TickerSrc : Enum16 
@@ -1354,32 +1243,6 @@ namespace SpiderRock
 			Delisted=2
 		};
 
- 		enum class TradeableStatus : Enum 
-		{
-			None=0,
-			OK=1,
-			SurfaceErr=2,
-			LowCCnt=3,
-			LowPCnt=4,
-			FitPrcErr=5,
-			BidAskMiss=6,
-			LowCounter=7,
-			DefaultSkew=8,
-			SessionMiss=9,
-			BaseErr=10,
-			SwitchDelay=11,
-			WideMktV=12,
-			WideMktP=13,
-			WideUMkt=14,
-			UWidthEma=15,
-			CCntEma=16,
-			PCntEma=17,
-			VWidthEma=18,
-			PWidthEma=19,
-			Closed=20,
-			WBidAskMiss=21
-		};
-
  		enum class TradingPeriod : Enum 
 		{
 			None=0,
@@ -1420,15 +1283,6 @@ namespace SpiderRock
 			PrcChange=1,
 			SizeOnly=2,
 			PrevPeriod=3
-		};
-
- 		enum class V3Source : Enum 
-		{
-			None=0,
-			HardCode=1,
-			Bridge=2,
-			Loader=3,
-			Manual=4
 		};
 
  		enum class VolumeTier : Enum 

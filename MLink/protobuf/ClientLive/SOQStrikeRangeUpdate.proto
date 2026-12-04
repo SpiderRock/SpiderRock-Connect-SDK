@@ -7,11 +7,14 @@ package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
+/*
+    SOQStrikeRangeUpdate records carry the strike range an exchange will use for a Special Opening Quote (SOQ) volatility settlement.
+    Updates are published as the exchange revises the range ahead of settlement.
+*/    
 message SOQStrikeRangeUpdate {
     message PKey {
         
-        TickerKey ticker = 10; // Underlying symbol
+        TickerKey ticker = 10; // underlying stock or product ticker
         string soq_identifier = 11; // SOQ dissemination symbol
     }
 
@@ -21,9 +24,9 @@ message SOQStrikeRangeUpdate {
     PKey pkey = 2;
     float lower_strike_prc = 100; // SOQ lower strike price
     float upper_strike_prc = 103; // SOQ upper strike price
-    int64 src_timestamp = 106; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 109; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with f
-    google.protobuf.Timestamp timestamp = 112;
+    int64 src_timestamp = 106; // source exchange high-precision timestamp (if available)
+    int64 net_timestamp = 109; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 112; // SR system timestamp of the most recent record update
 }
 
 

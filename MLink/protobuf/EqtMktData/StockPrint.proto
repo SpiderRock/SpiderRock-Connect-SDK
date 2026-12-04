@@ -8,22 +8,24 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    One record per ticker, replaced by each new print, so the record always holds the latest trade.
+    prtSize is in shares.
     The most recent (last) print record for CTS/UTDF markets as well as SpiderRock synthetic markets.  Records also incorporate some summary detail and closing mark information as well.
 */    
 message StockPrint {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    StkExch prt_exch = 100; // print exch
-    int32 prt_size = 103; // print size
+    .spiderrock.protobuf.StkExch prt_exch = 100; // print exch
+    int32 prt_size = 103; // print size [shares]
     float prt_size_fractional = 104; // print size today in fractional qty
-    YesNo is_prt_size_fractional = 105; // print size has fractional qty
+    .spiderrock.protobuf.YesNo is_prt_size_fractional = 105; // print size has fractional qty
     float prt_price = 106; // print price level
     int32 prt_cluster_num = 109; // incremental print cluster counter (one counter per ticker; used to group prints into clusters)
     int32 prt_cluster_size = 112; // cumulative size of prints in this sequence (prints @ same or more aggressive price with less than 25 ms elapsing since first print; can span exchanges)
@@ -32,21 +34,23 @@ message StockPrint {
     float prt_volume_fractional = 116; // cumulative print size fractional today
     float mrk_price = 118; // last regular market print price
     float cls_price = 121; // official closing price (if available)
-    StkPrintType prt_type = 124;
-    string print_codes = 164; // European trade condition codes
+    .spiderrock.protobuf.StkPrintType prt_type = 124; // stock print type
+    string print_codes = 164; // european trade condition codes
     int32 prt_cond1 = 127; // print condition (from SIP feed)
-    int32 prt_cond2 = 130;
-    int32 prt_cond3 = 133;
-    int32 prt_cond4 = 136;
+    int32 prt_cond2 = 130; // print condition code 2
+    int32 prt_cond3 = 133; // print condition code 3
+    int32 prt_cond4 = 136; // print condition code 4
     float ebid = 139; // exchange bid (@ print time) [SIP feed]
     float eask = 142; // exchange ask (@ print time) [SIP feed]
     int32 ebsz = 145; // exchange bid size
     int32 easz = 148; // exchange ask size
     float eage = 151; // age of prevailing quote at time of print
-    PrtSide prt_side = 154;
-    int64 prt_timestamp = 157; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 160; // inbound packet PTP timestamp from SR gateway switch; usually syncronized with facility grandfather clock
-    google.protobuf.Timestamp timestamp = 163;
+    .spiderrock.protobuf.PrtSide prt_side = 154; // print side: None; Mid; Bid; Ask
+    int64 prt_timestamp = 157; // the matching engine's or participant's time where the feed carries one, else the sender's stamp
+    int64 net_timestamp = 160; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 163; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.TradingSession trading_session = 172; // session this print occurred in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]
+    int64 src_timestamp = 169; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
 
 

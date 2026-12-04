@@ -13,30 +13,30 @@ import "google/protobuf/timestamp.proto";
 message SpdrAutoHedgeState {
     message PKey {
         
-        string accnt = 10;
-        int64 risk_group_id = 11;
-        ExpiryKey hedge_sec_key = 12; // Execution Hedge SecKey (from SpdrAutoHedgeControl.targetSecKey)
-        SpdrKeyType hedge_sec_type = 13; // Execution Hedge SecType (from SpdrAutoHedgeControl.targetSecType) [can be None]
-        string client_firm = 14;
+        string accnt = 10; // SR trading account
+        int64 risk_group_id = 11; // risk group ID; shared risk counter
+        ExpiryKey hedge_sec_key = 12; // execution hedge SecKey (from SpdrAutoHedgeControl.targetSecKey)
+        .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 13; // auto-hedge security type [Stock, Future]
+        string client_firm = 14; // SR client firm acronym
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    int64 grouping_code = 100;
-    TickerKey ticker = 106; // DEPRECATED: the V2 value (the line; for a future the head V2 filed it under: @ plus its own code, CFE's shared heads VXM/VXMT @VIXMIN, VXT @VX, VN @VXN, VXEM @VXEEM, VXEW @VXEWZ, GV @GVZ, OV @OVX); read product, complexKey and familyHead
+    int64 grouping_code = 100; // SpiderRock parent broker number [broker pkey]
+    TickerKey ticker = 106; // DEPRECATED: legacy V2 value (the line; for a future, @ plus its head code); read product, complexKey and familyHead instead
     TickerKey product = 283; // the futures product (CCodeDefinitionV3 9115 key); empty for a share or an equity option
     TickerKey complex_key = 286; // the complex this row rolls up to: the product's line when it has one, else the product; the line for a share or an equity option
     TickerKey family_head = 289; // the futures family the product is counted in (9115 familyHead); empty for a share, an equity option or a product that is its own family
     string security_desc = 109;
-    ShortSaleFlag ssale_flag = 112;
-    PositionType position_type = 263;
-    HedgeGroupState hedge_state = 115;
+    .spiderrock.protobuf.ShortSaleFlag ssale_flag = 112;
+    .spiderrock.protobuf.PositionType position_type = 263;
+    .spiderrock.protobuf.HedgeGroupState hedge_state = 115;
     string hedge_text = 118;
     double u_prc = 121; // hedge target underlier price
     float hedge_prc_lmt = 264; // price limit of the hedge order (if hedge is using hedgeFillUMarkLmtPrc)
-    YesNo is_delta_mixed = 124;
+    .spiderrock.protobuf.YesNo is_delta_mixed = 124;
     string accumulator_error = 127;
     double grp_delta_bot = 130; // option delta bot (in ctrlDe units)
     double grp_delta_sld = 133;
@@ -77,9 +77,9 @@ message SpdrAutoHedgeState {
     string s_brkr_error = 238;
     double dd_mult = 241;
     int32 underliers_per_cn = 244; // future underliers per contract
-    UnderlierType underlier_type = 247; // type of underlier (affects $greek calculations)
+    .spiderrock.protobuf.UnderlierType underlier_type = 247; // type of underlier [None, Equity, Other, FX]
     double point_value = 250; // $NLV value of a single point change in display premium (hedge target)
-    Currency point_currency = 253;
+    .spiderrock.protobuf.Currency point_currency = 253;
     double live_hedge_mark = 256; // hedgeSecKey live mark (mid-market) [zero in SRSE]
     string updt_reason = 259;
     google.protobuf.Timestamp timestamp = 262; // SR system timestamp

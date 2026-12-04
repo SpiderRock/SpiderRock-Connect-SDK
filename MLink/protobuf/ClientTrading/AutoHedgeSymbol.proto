@@ -14,22 +14,22 @@ message AutoHedgeSymbol {
     message PKey {
         
         ExpiryKey target_sec_key = 10;
-        SpdrKeyType target_sec_type = 11;
-        HedgeTargetType hedge_target_type = 12;
+        .spiderrock.protobuf.SpdrKeyType target_sec_type = 11;
+        .spiderrock.protobuf.HedgeTargetType hedge_target_type = 12;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // Ticker
-    string ticker_desc = 103; // Ticker Description
-    ExpiryKey hedge_sec_key = 106; // Execution Hedge SecKey
-    SpdrKeyType hedge_sec_type = 109; // Execution Hedge SecType
+    TickerKey ticker = 100; // underlying stock or product ticker
+    string ticker_desc = 103; // ticker description from the stock record
+    ExpiryKey hedge_sec_key = 106; // execution hedge SecKey
+    .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 109; // auto-hedge security type [Stock, Future]
     google.protobuf.Timestamp early_session_close = 129; // system time (CST)
     google.protobuf.Timestamp reg_session_close = 130; // system time (CST)
     google.protobuf.Timestamp late_session_close = 131; // system time (CST)
-    YesNo is_hedge_sec_oK = 121;
+    .spiderrock.protobuf.YesNo is_hedge_sec_oK = 121;
     string hedge_sec_error = 124;
     double hedge_uMid_prc = 128; // current market mid-price of the hedge instrument, used to calculate approximate hedge sizes for pre-order checks
     google.protobuf.Timestamp timestamp = 127; // SR system timestamp

@@ -16,20 +16,20 @@ message AuctionNotice {
 
     message DirectedCounterParty {
         
-        string client_firm = 159;
-        InclExclDisclose incl_excl = 160;
-        YesNo is_comm_paying = 161;
+        string client_firm = 159; // SR client firm acronym
+        .spiderrock.protobuf.InclExclDisclose incl_excl = 160;
+        .spiderrock.protobuf.YesNo is_comm_paying = 161;
     }
 
     message OrderLegs {
         
-        OptionKey sec_key = 132;
-        SpdrKeyType sec_type = 133;
-        BuySell side = 134;
+        OptionKey sec_key = 132; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 133; // security type [Stock, Future, Option]
+        .spiderrock.protobuf.BuySell side = 134;
         uint32 ratio = 135;
-        StrikeType strike_type = 202; // Percent or PctVariable; if PctVariable responses should be in terms this strike for this leg as a pct of the underlier close
+        .spiderrock.protobuf.StrikeType strike_type = 202; // Percent or PctVariable; if PctVariable responses should be in terms this strike for this leg as a pct of the underlier close
         int32 und_per_cn = 136;
-        ExpiryType exp_type = 138; // ZDte,Daily,Weekly,Regular,Quarterly,LongTerm,OtherExp
+        .spiderrock.protobuf.ExpiryType exp_type = 138; // ZDte,Daily,Weekly,Regular,Quarterly,LongTerm,OtherExp
         float years = 139; // SR volatility years to expiry
         float years_c = 242; // calendar years to expiration
         int32 s_days_t = 236; // settlement days (today)
@@ -46,7 +46,7 @@ message AuctionNotice {
         float ga = 148;
         float th = 149;
         float ve = 150;
-        YesNo s_vol_ok = 168; // Yes if live market and sVol are tracking as expected
+        .spiderrock.protobuf.YesNo s_vol_ok = 168; // Yes if live market and sVol are tracking as expected
         float bid = 189; // leg bid price
         int32 bid_sz = 190; // cumulative leg bid size
         int64 bid_mask = 196; // bit-mask of participating leg exchanges
@@ -59,39 +59,39 @@ message AuctionNotice {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 107; // underlier ticker
-    DateKey trade_date = 106;
-    YesNo is_test_auction = 104; // if yes, auction is a test auction (not a prod/live auction)
+    TickerKey ticker = 107; // underlying stock or product ticker
+    DateKey trade_date = 106; // trade date
+    .spiderrock.protobuf.YesNo is_test_auction = 104; // if yes, auction is a test auction (not a prod/live auction)
     string short_code = 186; // auction short code (unique per day) (block auctions only) (can be used to find auctions on SR tools)
-    AuctionType auction_type = 100;
-    AuctionEvent auction_event = 101;
+    .spiderrock.protobuf.AuctionType auction_type = 100;
+    .spiderrock.protobuf.AuctionEvent auction_event = 101;
     string src_auction_iD = 169; // auction ID as known by the auction source (empty for SRC)
-    string src_auction_type = 170;
-    AuctionSource auction_source = 103; // source of the auction notice (eg. SRC, MIAX, etc.)
+    string src_auction_type = 170; // exchange auction program code as the feed handler names it (eg COA, AIM, PIP, Xpsr)
+    .spiderrock.protobuf.AuctionSource auction_source = 103; // source of the auction notice (eg. SRC, MIAX, etc.)
     string industry = 108; // industry string
-    SymbolType symbol_type = 109;
+    .spiderrock.protobuf.SymbolType symbol_type = 109; // instrument classification of this symbol
     float u_avg_daily_vlm = 110; // underlier average daily trading volume
-    BuySell cust_side = 111; // if available
+    .spiderrock.protobuf.BuySell cust_side = 111; // if available
     int32 cust_qty = 112;
     double cust_prc = 113; // public cust price
-    YesNo has_cust_prc = 114;
-    NbboCap cust_nbbo_cap = 187; // indicates if cust price is capped at NBBO (or 1, 5, 10 pennies through)
-    FirmType cust_firm_type = 162; // cust firm type (if disclosed)
+    .spiderrock.protobuf.YesNo has_cust_prc = 114;
+    .spiderrock.protobuf.NbboCap cust_nbbo_cap = 187; // indicates if cust price is capped at NBBO (or 1, 5, 10 pennies through)
+    .spiderrock.protobuf.FirmType cust_firm_type = 162; // cust firm type (if disclosed)
     string cust_agent_mPID = 163; // cust agent exchange member initiating the auction (if disclosed)
     string cust_client_firm = 115; // cust client firm (if disclosed)
     float notice_commission = 195;
-    YesNo has_notice_comm = 198; // noticeCommision contains responder auction commission; otherwise, notice commission is as agreed previously.
-    YesNo cust_comm_paying = 117; // client is commission paying (to the responder)
-    CustQtyCond cust_qty_cond = 118; // UpToQty, AllOrNone, QtyOrMore
+    .spiderrock.protobuf.YesNo has_notice_comm = 198; // noticeCommision contains responder auction commission; otherwise, notice commission is as agreed previously.
+    .spiderrock.protobuf.YesNo cust_comm_paying = 117; // client is commission paying (to the responder)
+    .spiderrock.protobuf.CustQtyCond cust_qty_cond = 118; // UpToQty, AllOrNone, QtyOrMore
     int32 auction_duration = 119; // [expected] auction duration (in milliseconds)
     int32 num_opt_legs = 120; // MLEG Only
-    SpreadClass spread_class = 188;
-    SpdrLimitType limit_type = 171;
-    SpreadFlavor spread_flavor = 122; // MLEG Only
-    YesNo contains_hedge = 123; // MLEG Only
-    YesNo contains_flex = 164; // contains at least one FLEX option
-    FlexType flex_type = 199; // all legs are of this flex type
-    YesNo contains_multi_hedge = 165; // contains MultiHedge (corp action adjusted) options
+    .spiderrock.protobuf.SpreadClass spread_class = 188;
+    .spiderrock.protobuf.SpdrLimitType limit_type = 171;
+    .spiderrock.protobuf.SpreadFlavor spread_flavor = 122; // MLEG Only
+    .spiderrock.protobuf.YesNo contains_hedge = 123; // MLEG Only
+    .spiderrock.protobuf.YesNo contains_flex = 164; // contains at least one FLEX option
+    .spiderrock.protobuf.FlexType flex_type = 199; // all legs are of this flex type
+    .spiderrock.protobuf.YesNo contains_multi_hedge = 165; // contains MultiHedge (corp action adjusted) options
     double u_bid = 124;
     double u_ask = 125;
     double ref_uPrc = 184;
@@ -101,18 +101,18 @@ message AuctionNotice {
     float net_th = 174;
     float net_ve = 175;
     float pkg_surf_prc = 176; // SR Surface Price (entire package)
-    float pkg_theo_prc = 182; // Client Theo Price (entire package) (if client surfaces uploaded to SR)
+    float pkg_theo_prc = 182; // client theo price (entire package) (if client surfaces uploaded to SR)
     float pkg_bid_prc = 177; // leg market best way price (pkg bid)
     float pkg_ask_prc = 178; // leg market worst way price (pkg ask)
     float pkg_ref_prem_pct = 200; // package premium as a % of underlier closing price (fixed by initiator)
-    YesNo has_fixed_prem_pct = 201; // if yes package has a fixed premium as a % of underlier closing price; all responses should be in terms of strike pct for the leg with a variable strike.
+    .spiderrock.protobuf.YesNo has_fixed_prem_pct = 201; // if yes package has a fixed premium as a % of underlier closing price; all responses should be in terms of strike pct for the leg with a variable strike.
     double point_value = 179; // money settlement value of one (1.0) point of option premium/strike
-    Currency point_currency = 185;
-    int64 src_timestamp = 180;
-    int64 net_timestamp = 181;
+    .spiderrock.protobuf.Currency point_currency = 185;
+    int64 src_timestamp = 180; // source exchange high-precision timestamp (if available)
+    int64 net_timestamp = 181; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     google.protobuf.Timestamp timestamp = 166; // from ats / exchange net timestamp if possible
-    InclExclDisclose include_sRNetwork = 157;
-    TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
+    .spiderrock.protobuf.InclExclDisclose include_sRNetwork = 157;
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     repeated DirectedCounterParty directed_counter_party = 158;
     repeated OrderLegs order_legs = 131;
 }

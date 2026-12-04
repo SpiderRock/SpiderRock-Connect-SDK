@@ -11,9 +11,9 @@ import "google/protobuf/timestamp.proto";
 message UserAuctionTickerFilter {
     message PKey {
         
-        string user_name = 10;
+        string user_name = 10; // SR user associated with this record
         string filter_name = 11;
-        TickerKey ticker = 12;
+        TickerKey ticker = 12; // underlying stock or product ticker
     }
 
 
@@ -21,8 +21,8 @@ message UserAuctionTickerFilter {
     
     PKey pkey = 2;
     string client_firm = 100; // client firm of the user this filter belongs to
-    IncludeExclude include = 101; // include or exclude this ticker
-    google.protobuf.Timestamp timestamp = 102;
+    .spiderrock.protobuf.IncludeExclude include = 101; // include or exclude this ticker
+    google.protobuf.Timestamp timestamp = 102; // SR system timestamp of the most recent record update
 }
 
 

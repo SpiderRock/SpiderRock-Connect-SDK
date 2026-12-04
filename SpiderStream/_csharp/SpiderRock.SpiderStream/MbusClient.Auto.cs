@@ -22,7 +22,6 @@ public sealed partial class MbusClient
     MessageEventsDispatcher<LiveImpliedQuote> liveImpliedQuoteDispatch;
     MessageEventsDispatcher<LiveImpliedQuoteNG> liveImpliedQuoteNGDispatch;
     MessageEventsDispatcher<LiveRevConQuote> liveRevConQuoteDispatch;
-    MessageEventsDispatcher<LiveSurfaceAtm> liveSurfaceAtmDispatch;
     MessageEventsDispatcher<MarketFeedStatus> marketFeedStatusDispatch;
     MessageEventsDispatcher<OddLotBookQuote> oddLotBookQuoteDispatch;
     MessageEventsDispatcher<OptionCloseMark> optionCloseMarkDispatch;
@@ -36,9 +35,7 @@ public sealed partial class MbusClient
     MessageEventsDispatcher<OptionPrintMarkup> optionPrintMarkupDispatch;
     MessageEventsDispatcher<OptionRiskFactor> optionRiskFactorDispatch;
     MessageEventsDispatcher<ProductDefinitionV2> productDefinitionV2Dispatch;
-    MessageEventsDispatcher<ProductExchMappingV3> productExchMappingV3Dispatch;
     MessageEventsDispatcher<RootDefinition> rootDefinitionDispatch;
-    MessageEventsDispatcher<RootDefinitionV3> rootDefinitionV3Dispatch;
     MessageEventsDispatcher<SpdrAuctionState> spdrAuctionStateDispatch;
     MessageEventsDispatcher<SpreadBookQuote> spreadBookQuoteDispatch;
     MessageEventsDispatcher<SpreadExchOrder> spreadExchOrderDispatch;
@@ -63,7 +60,6 @@ public sealed partial class MbusClient
         liveImpliedQuoteDispatch = new(messageCache.LiveImpliedQuote);
         liveImpliedQuoteNGDispatch = new(messageCache.LiveImpliedQuoteNG);
         liveRevConQuoteDispatch = new(messageCache.LiveRevConQuote);
-        liveSurfaceAtmDispatch = new(messageCache.LiveSurfaceAtm);
         marketFeedStatusDispatch = new(messageCache.MarketFeedStatus);
         oddLotBookQuoteDispatch = new(messageCache.OddLotBookQuote);
         optionCloseMarkDispatch = new(messageCache.OptionCloseMark);
@@ -77,9 +73,7 @@ public sealed partial class MbusClient
         optionPrintMarkupDispatch = new(messageCache.OptionPrintMarkup);
         optionRiskFactorDispatch = new(messageCache.OptionRiskFactor);
         productDefinitionV2Dispatch = new(messageCache.ProductDefinitionV2);
-        productExchMappingV3Dispatch = new(messageCache.ProductExchMappingV3);
         rootDefinitionDispatch = new(messageCache.RootDefinition);
-        rootDefinitionV3Dispatch = new(messageCache.RootDefinitionV3);
         spdrAuctionStateDispatch = new(messageCache.SpdrAuctionState);
         spreadBookQuoteDispatch = new(messageCache.SpreadBookQuote);
         spreadExchOrderDispatch = new(messageCache.SpreadExchOrder);
@@ -107,7 +101,6 @@ public sealed partial class MbusClient
             /* LiveImpliedQuote */ 1015 => liveImpliedQuoteDispatch,
             /* LiveImpliedQuoteNG */ 1021 => liveImpliedQuoteNGDispatch,
             /* LiveRevConQuote */ 1125 => liveRevConQuoteDispatch,
-            /* LiveSurfaceAtm */ 1030 => liveSurfaceAtmDispatch,
             /* MarketFeedStatus */ 5710 => marketFeedStatusDispatch,
             /* OddLotBookQuote */ 3080 => oddLotBookQuoteDispatch,
             /* OptionCloseMark */ 3140 => optionCloseMarkDispatch,
@@ -121,9 +114,7 @@ public sealed partial class MbusClient
             /* OptionPrintMarkup */ 2810 => optionPrintMarkupDispatch,
             /* OptionRiskFactor */ 1095 => optionRiskFactorDispatch,
             /* ProductDefinitionV2 */ 4360 => productDefinitionV2Dispatch,
-            /* ProductExchMappingV3 */ 9130 => productExchMappingV3Dispatch,
             /* RootDefinition */ 4365 => rootDefinitionDispatch,
-            /* RootDefinitionV3 */ 9112 => rootDefinitionV3Dispatch,
             /* SpdrAuctionState */ 2525 => spdrAuctionStateDispatch,
             /* SpreadBookQuote */ 2900 => spreadBookQuoteDispatch,
             /* SpreadExchOrder */ 2915 => spreadExchOrderDispatch,
@@ -149,7 +140,6 @@ public sealed partial class MbusClient
     public IMessageEvents<LiveImpliedQuote> LiveImpliedQuote => messageCache.LiveImpliedQuote;
     public IMessageEvents<LiveImpliedQuoteNG> LiveImpliedQuoteNG => messageCache.LiveImpliedQuoteNG;
     public IMessageEvents<LiveRevConQuote> LiveRevConQuote => messageCache.LiveRevConQuote;
-    public IMessageEvents<LiveSurfaceAtm> LiveSurfaceAtm => messageCache.LiveSurfaceAtm;
     public IMessageEvents<MarketFeedStatus> MarketFeedStatus => messageCache.MarketFeedStatus;
     public IMessageEvents<OddLotBookQuote> OddLotBookQuote => messageCache.OddLotBookQuote;
     public IMessageEvents<OptionCloseMark> OptionCloseMark => messageCache.OptionCloseMark;
@@ -163,9 +153,7 @@ public sealed partial class MbusClient
     public IMessageEvents<OptionPrintMarkup> OptionPrintMarkup => messageCache.OptionPrintMarkup;
     public IMessageEvents<OptionRiskFactor> OptionRiskFactor => messageCache.OptionRiskFactor;
     public IMessageEvents<ProductDefinitionV2> ProductDefinitionV2 => messageCache.ProductDefinitionV2;
-    public IMessageEvents<ProductExchMappingV3> ProductExchMappingV3 => messageCache.ProductExchMappingV3;
     public IMessageEvents<RootDefinition> RootDefinition => messageCache.RootDefinition;
-    public IMessageEvents<RootDefinitionV3> RootDefinitionV3 => messageCache.RootDefinitionV3;
     public IMessageEvents<SpdrAuctionState> SpdrAuctionState => messageCache.SpdrAuctionState;
     public IMessageEvents<SpreadBookQuote> SpreadBookQuote => messageCache.SpreadBookQuote;
     public IMessageEvents<SpreadExchOrder> SpreadExchOrder => messageCache.SpreadExchOrder;

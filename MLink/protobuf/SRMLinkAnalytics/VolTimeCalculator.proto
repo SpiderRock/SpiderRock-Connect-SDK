@@ -9,39 +9,40 @@ import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 
 /*
+    This table computes volatility-adjusted years between two datetime endpoints using SR trading calendars.
     This table allows custom span risk calculations based on either user or SR supplied input values.
 */    
 message VolTimeCalculator {
     message PKey {
         
-        TickerKey ticker = 10;
-        SpdrKeyType sec_type = 11;
+        TickerKey ticker = 10; // underlying stock or product ticker
+        .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Stock, Future, Option]
         DateKey end_date = 12; // period end date (CST)
-        string user_name = 13;
+        string user_name = 13; // SR user associated with this record
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    google.protobuf.Duration end_time = 100; // period end time (CST)
-    google.protobuf.Timestamp now_dttm = 103; // period start time (CST)
-    FieldSrc now_src = 106; // default is clock time when selecting
-    TimeMetric time_metric = 109;
-    FieldSrc time_metric_src = 112;
+    google.protobuf.Duration end_time = 100; // period end time (CST); default=16:00 (market close)
+    google.protobuf.Timestamp now_dttm = 103; // period start datetime (CST); default uses current clock time
+    .spiderrock.protobuf.FieldSrc now_src = 106; // source of nowDttm; Default=current clock time, User=user supplied
+    .spiderrock.protobuf.TimeMetric time_metric = 109;
+    .spiderrock.protobuf.FieldSrc time_metric_src = 112;
     string calendar_id = 115; // a CalendarDefinitionV3 (9009) name ('XNYS', 'XCME') or a HolidayCalendarV3 (9012) content key (32 hex); empty = resolve from the product
-    FieldSrc calendar_id_src = 118;
+    .spiderrock.protobuf.FieldSrc calendar_id_src = 118;
     double years = 121; // volatility years from nowDttm to endDate + endDttm using TradingCalendar (SR Trading/Volatility Calendar)
     double years365 = 124; // years calculation using an Act/365 daycount between nowDttm and endDate
-    int32 partial_days = 127; // number of partial trading days (half-days) between endpoints.
-    int32 holiday_days = 130; // number of holidays (days that would otherwise be trading days) between endpoints.
-    int32 complete_days = 133; // number of complete trading days between endpoints.
+    int32 partial_days = 127; // number of partial trading days (half-days) between endpoints
+    int32 holiday_days = 130; // number of holidays (non-trading days that are otherwise weekdays) between endpoints
+    int32 complete_days = 133; // number of complete trading days between endpoints
     int32 trd_minutes = 136; // number of market trading minutes between endpoints.
     int32 clk_minutes = 139; // number of non-market trading minutes between endpoints.
     double trd_measure = 142; // volatility years per trdMinute (expressed as multiple of 10^-6)
     double clk_measure = 145; // volatility years per clkMinute (expressed as multiple of 10^-6)
-    string error = 148; // calculation error
-    google.protobuf.Timestamp timestamp = 151;
+    string error = 148; // calculation error message, if any
+    google.protobuf.Timestamp timestamp = 151; // SR system timestamp
 }
 
 

@@ -13,30 +13,30 @@ import "google/protobuf/timestamp.proto";
 message ProductDefinitionV2 {
     message PKey {
         
-        OptionKey sec_key = 10; // SR Security Key [can be partially filled in (look at secType)]
-        SpdrKeyType sec_type = 11; // Security Type [Future]
+        OptionKey sec_key = 10; // composite security key of the futures contract
+        .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Future]
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string security_iD = 248; // unique exchange id (exch assigned)
-    TickerKey ticker = 103; // master underlier
-    ProductClass product_class = 106;
-    string product_group = 118; // Underlying product code.  I.E. All GE (Eurodollar) spreads, options, futures will be in the same productGroup - This is the Asset field from the SecurityDefinition message
-    string security_group = 121; // Exchange specific code for a group of related securities that are all affected by market events.  I.E. All E-mini weekly options (EW) - This is SecurityGroup field from the SecurityDefinition messages
-    int32 market_segment_iD = 124; // Exchange specific market segment identifier
-    string ric_code = 249; // Full RIC Code - only provided for non-user defined instruments
+    string security_iD = 248; // exchange-assigned security identifier
+    TickerKey ticker = 103; // underlying stock or product ticker
+    .spiderrock.protobuf.ProductClass product_class = 106;
+    string product_group = 118; // underlying product code.  I.E. All GE (Eurodollar) spreads, options, futures will be in the same productGroup - This is the Asset field from the SecurityDefinition message
+    string security_group = 121; // exchange specific code for a group of related securities that are all affected by market events.  I.E. All E-mini weekly options (EW) - This is SecurityGroup field from the SecurityDefinition messages
+    int32 market_segment_iD = 124; // exchange specific market segment identifier
+    string ric_code = 249; // full RIC Code - only provided for non-user defined instruments
     string security_desc = 250; // full exchange symbol
     string exchange = 130; // listing exchange
-    ProductType product_type = 133;
-    ProductTerm product_term = 136;
-    ProductIndexType product_index_type = 139;
+    .spiderrock.protobuf.ProductType product_type = 133;
+    .spiderrock.protobuf.ProductTerm product_term = 136;
+    .spiderrock.protobuf.ProductIndexType product_index_type = 139;
     float product_rate = 142;
     float contract_size = 145;
-    ContractUnit contract_unit = 148;
-    PriceFormat price_format = 151;
+    .spiderrock.protobuf.ContractUnit contract_unit = 148;
+    .spiderrock.protobuf.PriceFormat price_format = 151;
     double min_tick_size = 154;
     double display_factor = 157;
     int32 min_lot_size = 163; // minimum lot size
@@ -46,19 +46,19 @@ message ProductDefinitionV2 {
     float min_price_increment_amount = 175; // (depricate) minimum price amount (points per handle)
     float par_value = 178; // per contract par value
     float cont_multiplier = 181; // contract deliverable multipler
-    Currency trade_curr = 187;
-    Currency settle_curr = 190;
+    .spiderrock.protobuf.Currency trade_curr = 187;
+    .spiderrock.protobuf.Currency settle_curr = 190;
     google.protobuf.Timestamp expiration = 196; // future expiration or option expiration (if product is an option). we use the last TRADING day as the expiration date.
     DateKey maturity = 199; // future maturity date or option maturity date.  this is the delivery month.
-    YesNo user_defined = 205;
+    .spiderrock.protobuf.YesNo user_defined = 205;
     int32 decay_start_year = 208;
     int32 decay_start_month = 211;
     int32 decay_start_day = 214;
     int32 decay_qty = 217; // daily decay quantity
     double price_ratio = 220; // price ratio for interest rate intercommodity spreads
-    YesNo is_hft_tax_liable = 221; // if Yes spreads in this product def are liable for high frequency taxation and require hft throttling for maker algos
+    .spiderrock.protobuf.YesNo is_hft_tax_liable = 221; // if Yes spreads in this product def are liable for high frequency taxation and require hft throttling for maker algos
     double hft_tax_trigger_time = 222; // value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)
-    google.protobuf.Timestamp timestamp = 247;
+    google.protobuf.Timestamp timestamp = 247; // SR system timestamp of the most recent record update
 }
 
 

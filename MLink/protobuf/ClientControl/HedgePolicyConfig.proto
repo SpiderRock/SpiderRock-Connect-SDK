@@ -11,28 +11,28 @@ import "google/protobuf/timestamp.proto";
 message HedgePolicyConfig {
     message PKey {
         
-        string accnt = 10;
-        string client_firm = 11;
-        HedgePolicy policy = 12;
+        string accnt = 10; // SR trading account
+        string client_firm = 11; // SR client firm acronym
+        .spiderrock.protobuf.HedgePolicy policy = 12;
     }
 
     message HedgeWaves {
         
-        HedgePeriod hedge_period = 106;
+        .spiderrock.protobuf.HedgePeriod hedge_period = 106;
         float sym_hedge_band_dD = 107; // individual hedge target hedge band ($delta)
         float sym_hedge_band_gR = 108; // individual hedge target hedge band (gamma ratio)
-        YesNo balance_symbols = 109; // balance accnt level deltas from all symbols using this policy
-        HedgeSlice hedge_slice = 110;
-        HedgeObjective hedge_objective = 111;
+        .spiderrock.protobuf.YesNo balance_symbols = 109; // balance accnt level deltas from all symbols using this policy
+        .spiderrock.protobuf.HedgeSlice hedge_slice = 110;
+        .spiderrock.protobuf.HedgeObjective hedge_objective = 111;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    YesNo hedge_waves_enabled = 101;
+    .spiderrock.protobuf.YesNo hedge_waves_enabled = 101;
     string modified_by = 112; // user who last modified this record
-    SysEnvironment modified_in = 113;
+    .spiderrock.protobuf.SysEnvironment modified_in = 113; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 114; // timestamp of last modification
     repeated HedgeWaves hedge_waves = 105;
 }

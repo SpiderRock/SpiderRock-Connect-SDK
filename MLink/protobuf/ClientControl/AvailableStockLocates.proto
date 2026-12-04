@@ -13,12 +13,12 @@ import "google/protobuf/timestamp.proto";
 message AvailableStockLocates {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
         string core_client_firm = 11;
         string locate_firm = 12;
         string locate_pool = 13; // locate pool @ firm granting the locate
-        DateKey trade_date = 15;
-        ProdTest lane = 16;
+        DateKey trade_date = 15; // trade date
+        .spiderrock.protobuf.ProdTest lane = 16;
     }
 
 
@@ -29,7 +29,7 @@ message AvailableStockLocates {
     int32 locate_quan_used = 103; // shares sold short against this locate
     int32 available_locate_quan = 106; // locate balance currently available
     string engine_name = 116; // SR server code
-    google.protobuf.Timestamp timestamp = 115;
+    google.protobuf.Timestamp timestamp = 115; // SR system timestamp of the most recent record update
 }
 
 

@@ -11,9 +11,9 @@ import "google/protobuf/timestamp.proto";
 message SymbolControl {
     message PKey {
         
-        string sym_ctrl_accnt = 10;
-        string client_firm = 11;
-        TickerKey ticker = 12;
+        string sym_ctrl_accnt = 10; // account these symbol controls apply to [AccountConfig.symCtrlAccnt]
+        string client_firm = 11; // SR client firm acronym
+        TickerKey ticker = 12; // underlying stock or product ticker
     }
 
 
@@ -22,14 +22,14 @@ message SymbolControl {
     PKey pkey = 2;
     string sector = 100;
     string risk_class = 103;
-    StkStatus stk_status = 106;
-    FutStatus fut_status = 109;
-    OptStatus opt_status = 112;
-    HoldReason hold_reason = 115;
+    .spiderrock.protobuf.StkStatus stk_status = 106;
+    .spiderrock.protobuf.FutStatus fut_status = 109;
+    .spiderrock.protobuf.OptStatus opt_status = 112;
+    .spiderrock.protobuf.HoldReason hold_reason = 115;
     float binary_days = 118;
-    HedgeDeltaRule hedge_delta_rule = 121; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (dynamic), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface (dynamic)) [AccountConfig.hedgeDelta]
+    .spiderrock.protobuf.HedgeDeltaRule hedge_delta_rule = 121; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (dynamic), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface (dynamic)) [AccountConfig.hedgeDelta]
     string modified_by = 124; // user who last modified this record
-    SysEnvironment modified_in = 127;
+    .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
     float hedge_ssr = 133; // skew-stickiness ratio for hedgeDeltaRule = IvSsr (sticky strike = 1, sticky delta = 0); -99 = use the account value
 }

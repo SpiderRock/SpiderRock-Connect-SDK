@@ -12,8 +12,8 @@ message AltHedgePolicyMap {
     message PKey {
         
         ExpiryKey hedge_target = 13; // hedge target
-        SpdrKeyType hedge_sec_type = 14;
-        string accnt = 11; // client enter order in this account
+        .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 14; // auto-hedge security type [Stock, Future]
+        string accnt = 11; // SR trading account
         string client_firm = 12; // SR assigned client firm acronym
     }
 
@@ -21,9 +21,9 @@ message AltHedgePolicyMap {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    HedgePolicy hedge_policy = 105;
+    .spiderrock.protobuf.HedgePolicy hedge_policy = 105;
     string modified_by = 102; // user who last modified this record
-    SysEnvironment modified_in = 103;
+    .spiderrock.protobuf.SysEnvironment modified_in = 103; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 104; // timestamp of last modification
 }
 

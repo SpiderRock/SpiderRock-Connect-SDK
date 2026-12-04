@@ -14,8 +14,8 @@ import "google/protobuf/timestamp.proto";
 message LiveSurfacePerf {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        PerfSurfaceType perf_surf_type = 11; // Preferred surface type: None; Live; PriorDay
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        .spiderrock.protobuf.PerfSurfaceType perf_surf_type = 11; // preferred surface type: None; Live; PriorDay
     }
 
 
@@ -24,9 +24,9 @@ message LiveSurfacePerf {
     PKey pkey = 2;
     string date = 100;
     string time = 103;
-    TickerKey ticker = 106; // SpiderRock underlier stock key
-    ExerciseType ex_type = 109;
-    CalcModelType model_type = 112;
+    TickerKey ticker = 106; // underlying stock or product ticker
+    .spiderrock.protobuf.ExerciseType ex_type = 109;
+    .spiderrock.protobuf.CalcModelType model_type = 112;
     float u_mark = 115; // current underlier mark (usually mid market)
     float years = 118; // time to expiration (in years)
     float rate = 121; // interest rate
@@ -95,7 +95,7 @@ message LiveSurfacePerf {
     float p_th_pn_l = 310; // prvPTh * (years - prvYears)
     float p_ve_pn_l = 313; // prvPVe * (sVol - prvSVol)
     float p_ro_pn_l = 316; // prvPRo * (sdiv - prvSDiv)
-    google.protobuf.Timestamp timestamp = 319;
+    google.protobuf.Timestamp timestamp = 319; // SR system timestamp of the most recent record update
 }
 
 

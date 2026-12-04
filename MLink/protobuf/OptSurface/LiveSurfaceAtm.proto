@@ -11,15 +11,15 @@ import "google/protobuf/timestamp.proto";
 message LiveSurfaceAtm {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        SurfaceCurveType surface_type = 11;
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // underlying stock key that this option expiration attaches to
+    TickerKey ticker = 100; // underlying stock or product ticker
     ExpiryKey fkey = 103; // future that this option expiration month written on (if any)
     double u_bid = 106; // underlier bid price
     double u_ask = 109; // underlier ask price
@@ -33,9 +33,9 @@ message LiveSurfaceAtm {
     float earn_cnt_adj = 133; // number of qualifying earnings events prior to expiration [adjusted] (from StockEarningsCalendar + LiveSurfaceTerm)
     float axis_vol_rT = 136; // axis volatility x sqrt(years) (used to compute xAxis) [usually 4m atm vol]
     float axis_fUPrc = 139; // axis FwdUPrc (fwd underlying price used to compute xAxis)
-    MoneynessType moneyness_type = 142; // moneyness (xAxis) convention
-    UnderlierMode underlier_mode = 145; // underlier pricing mode (None=use spot/stock market; FrontMonth=use front month future market * uPrcRatio; Actual = use actual underlier future market)
-    PriceQuoteType price_quote_type = 148; // Price or Vol
+    .spiderrock.protobuf.MoneynessType moneyness_type = 142; // moneyness (xAxis) convention
+    .spiderrock.protobuf.UnderlierMode underlier_mode = 145; // underlier pricing mode (None=use spot/stock market; FrontMonth=use front month future market * uPrcRatio; Actual = use actual underlier future market)
+    .spiderrock.protobuf.PriceQuoteType price_quote_type = 148; // Price or Vol
     float atm_vol = 151; // atm vol (xAxis = 0)
     float atm_cen = 154; // atm vol (xAxis = 0) (eMove/earnCntAdj censored)
     float atm_vol_hist = 157; // historical realized volatility (includes eMoveHist x earnCntAdj adjustment).  Note that this is the default atmVol if no implied markets existed previous day.
@@ -50,7 +50,7 @@ message LiveSurfaceAtm {
     float atm_vega = 184; // surface vega @ xAxis = 0
     float slope = 187; // volatility surface slope (dVol / dXAxis) @ ATM (xAxis=0)
     float var_swap_fV = 190; // variance swap fair value (estimated by numerical integration over OTM price surface)
-    GridType grid_type = 193; // gridType defines D11 - U12 xAxis points + spline type
+    .spiderrock.protobuf.GridType grid_type = 193; // gridType defines D11 - U12 xAxis points + spline type
     float min_xAxis = 196; // minimum xAxis value; xAxis values to the left extrapolate horizontally
     float max_xAxis = 199; // maximum xAxis value; xAxis values to the right extrapolate horizontally
     float min_curv_value = 202; // minimum curvature (2nd derivative) of skew curve (can be negative if curve is not strictly convex)
@@ -100,7 +100,7 @@ message LiveSurfaceAtm {
     float fit_avg_abs_err = 334; // mean square error (mid-market values)
     float fit_max_prc_err = 337; // worst case surface premium violation
     float fit_err_xX = 340; // okey_xx of the option with the largest fit error in this expiration
-    CallPut fit_err_cP = 343; // okey_cp of the option with the largest fit error in this expiration
+    .spiderrock.protobuf.CallPut fit_err_cP = 343; // okey_cp of the option with the largest fit error in this expiration
     float fit_err_de = 346; // delta of the option with the largest fit error in this expiration
     float fit_err_bid = 349; // bid of the option with the largest fit error in this expiration
     float fit_err_ask = 352; // ask of the option with the largest fit error in this expiration
@@ -109,10 +109,10 @@ message LiveSurfaceAtm {
     int32 counter = 361; // message counter - number of surface fits today
     int32 skew_counter = 364; // skew surface fit counter
     int32 sdiv_counter = 367; // sdiv surface fit counter
-    TradingSession trading_session = 380; // trading session this surface is from
-    TradeableStatus tradeable_status = 373; // indicates whether the surface is currently tradeable or not (all server surface integrity checks pass)
-    SurfaceResult surface_result = 376;
-    google.protobuf.Timestamp timestamp = 379;
+    .spiderrock.protobuf.TradingSession trading_session = 380; // trading session this surface is from
+    .spiderrock.protobuf.TradeableStatus tradeable_status = 373; // indicates whether the surface is currently tradeable or not (all server surface integrity checks pass)
+    .spiderrock.protobuf.SurfaceResult surface_result = 376;
+    google.protobuf.Timestamp timestamp = 379; // SR system timestamp of the most recent record update
     float ssr = 383; // house skew-stickiness ratio (sticky strike = 1, sticky delta = 0); atm vol change per unit underlier = ssr * fixed-strike skew slope at the atm strike; -99 = not estimated
 }
 

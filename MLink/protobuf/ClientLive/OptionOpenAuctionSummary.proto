@@ -7,23 +7,27 @@ package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
+/*
+    OptionOpenAuctionSummary records carry the final state of an exchange opening auction for one option.
+    They are published once the auction completes; OptionOpenAuction carries the in-progress updates.
+    Published for SPX and SPXW only; every other option opens with the OPRA opening print (OptionPrint prtType OPEN).
+*/    
 message OptionOpenAuctionSummary {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    OpenAuctionType auction_type = 100; // Opening auction type
-    float prc = 103; // Auction price
-    int32 qty = 106; // Auction total quantity
-    int64 src_timestamp = 109; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 112; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with f
-    google.protobuf.Timestamp timestamp = 115;
+    .spiderrock.protobuf.OpenAuctionType auction_type = 100; // opening auction type
+    float prc = 103; // auction price
+    int32 qty = 106; // auction total quantity
+    int64 src_timestamp = 109; // source exchange high-precision timestamp (if available)
+    int64 net_timestamp = 112; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 115; // SR system timestamp of the most recent record update
 }
 
 

@@ -33,21 +33,21 @@ message SpdrAllocationNotice {
 
     message LegPosType {
         
-        OptionKey sec_key = 395;
-        SpdrKeyType sec_type = 396;
-        string accnt = 397; // SR alloc accnt (matches fragment)
+        OptionKey sec_key = 395; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 396; // security type [Stock, Future, Option]
+        string accnt = 397; // SR trading account for the allocation; matches the fragment
         string client_firm = 398; // SR client firm
-        ShortSaleFlag ssale_flag = 399; // ssale flag (if secType = Stock)
-        PositionType position_type = 400; // positionType (if secType != Stock)
+        .spiderrock.protobuf.ShortSaleFlag ssale_flag = 399; // ssale flag (if secType = Stock)
+        .spiderrock.protobuf.PositionType position_type = 400; // positionType (if secType is not equal to Stock)
         int32 firm_position = 401;
     }
 
     message OrderLegs {
         
-        OptionKey sec_key = 386;
-        SpdrKeyType sec_type = 387;
+        OptionKey sec_key = 386; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 387; // security type [Stock, Future, Option]
         uint32 mult = 388;
-        BuySell side = 389;
+        .spiderrock.protobuf.BuySell side = 389;
         int64 leg_id = 390; // SR leg Id
         string alt_leg_id = 391; // client leg Id (usually from a FIX order)
         int32 sum_leg_qty = 392;
@@ -58,31 +58,31 @@ message SpdrAllocationNotice {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    DateKey trade_date = 100;
+    DateKey trade_date = 100; // trade date
     string omni_accnt = 106; // omnibus accnt (SR accnt)
     string omni_cFirm = 103; // omni SR client firm
-    OptionKey sec_key = 109; // security key (stock, future, or option)
-    SpdrKeyType sec_type = 112; // security type
+    OptionKey sec_key = 109; // composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 112; // security type
     string mleg_leg_key = 115; // [secKey.StringKey;legRatio;side;positionEffect, secKey.StringKey;legRatio;side;positionEffect, ...]
-    BuySell order_side = 118; // order side (always buy for MLEG orders)
-    ShortSaleFlag ssale_flag = 121; // ssale flag (None if not stock)
-    PositionType position_type = 124; // positionType (None if not equity option)
-    NoticeState notice_state = 127; // PendNew = first allocation (In/Out pair) arrived, child order not yet fully allocated; republished New when fully allocated (triggers delivery); Bust/Amend = corrections
+    .spiderrock.protobuf.BuySell order_side = 118; // order side (always buy for MLEG orders)
+    .spiderrock.protobuf.ShortSaleFlag ssale_flag = 121; // ssale flag (None if not stock)
+    .spiderrock.protobuf.PositionType position_type = 124; // positionType (None if not equity option)
+    .spiderrock.protobuf.NoticeState notice_state = 127; // PendNew = first allocation (In/Out pair) arrived, child order not yet fully allocated; republished New when fully allocated (triggers delivery); Bust/Amend = corrections
     string notice_text = 130;
-    AllocMethod alloc_method = 133; // method for delivery of the allocation instruction to the broker
+    .spiderrock.protobuf.AllocMethod alloc_method = 133; // method for delivery of the allocation instruction to the broker
     string exec_brkr_code = 402; // used for FIX routing (can be null)
     string alloc_ex_dest = 403; // used for FIX routing
-    SpdrOrderShape order_shape = 136; // Single or MLeg
+    .spiderrock.protobuf.SpdrOrderShape order_shape = 136; // Single or MLeg
     int32 cum_fill_quantity = 139; // child order fill size
     double avg_fill_price = 142; // parent order average fill price
     double net_money = 145; // net allocation money
-    int64 cl_ord_id = 151;
-    int32 order_size = 154;
+    int64 cl_ord_id = 151; // client order ID
+    int32 order_size = 154; // order size in contracts
     int64 base_parent_number = 409; // omnibus parent order behind this child
     string street_cl_ord_id = 163; // usually clOrdID.X16 but can be different if street gateway was translating clOrdId
     string street_order_id = 166; // street side order ID (for canceling order)
     string modified_by = 376; // user who last modified this record
-    SysEnvironment modified_in = 379;
+    .spiderrock.protobuf.SysEnvironment modified_in = 379; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 382; // timestamp of last modification
     repeated Execs execs = 404;
     repeated Fragments fragments = 169;

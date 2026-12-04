@@ -12,33 +12,33 @@ message NoticeResponse {
     message PKey {
         
         int64 notice_number = 13; // (required) AuctionNotice.noticeNumber
-        string accnt = 11; // (required) SR Accnt
+        string accnt = 11; // SR trading account (required)
         string client_firm = 12; // (optional) SR ClientFirm
         string response_id = 14; // (required) client ResponseId of this response; reflected back on NoticeExecReport messages
     }
 
     message OrderLegs {
         
-        OptionKey sec_key = 114;
-        SpdrKeyType sec_type = 115;
-        BuySell side = 116;
-        LegPositionType position_type = 117;
+        OptionKey sec_key = 114; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 115; // security type [Stock, Future, Option]
+        .spiderrock.protobuf.BuySell side = 116;
+        .spiderrock.protobuf.LegPositionType position_type = 117;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 119; // (filled in on server) underlier ticker
+    TickerKey ticker = 119; // underlying stock or product ticker; filled in by the server
     DateKey trade_date = 120; // (filled in on server)
-    SpdrStageType stage_type = 101; // (optional) (default is None/Live) can only be supplied on the initial notice response in a cancel/replace chain
-    BuySell resp_side = 102;
+    .spiderrock.protobuf.SpdrStageType stage_type = 101; // (optional) (default is None/Live) can only be supplied on the initial notice response in a cancel/replace chain
+    .spiderrock.protobuf.BuySell resp_side = 102;
     int32 resp_size = 103;
     double resp_price = 104;
     double ref_uPrc = 105;
     float ref_de = 106;
     float ref_ga = 107;
-    DeltaDirection delta_adj = 121; // (optional) Delta Adjusted Limit type. (None = Price Limit)
+    .spiderrock.protobuf.DeltaDirection delta_adj = 121; // (optional) Delta Adjusted Limit type. (None = Price Limit)
     float min_uBid = 108;
     float max_uAsk = 109;
     int64 risk_group_id = 110; // (optional) any auction response is associated with this riskGroupID (and SpdrRiskGroupControl)
@@ -46,17 +46,17 @@ message NoticeResponse {
     string user_data1 = 112; // (optional) user data field (free text) (reflected on NoticeResponse)
     string locate_firm = 122;
     string locate_pool = 123;
-    ShortSaleFlag ssale_flag = 133; // Used to determine stock auto-hedge flags.
-    YesNo req_aux_risk_group_ctrl = 124;
-    AutoHedge auto_hedge = 125;
-    HedgeInst hedge_instrument = 126;
+    .spiderrock.protobuf.ShortSaleFlag ssale_flag = 133; // used to determine stock auto-hedge flags.
+    .spiderrock.protobuf.YesNo req_aux_risk_group_ctrl = 124;
+    .spiderrock.protobuf.AutoHedge auto_hedge = 125;
+    .spiderrock.protobuf.HedgeInst hedge_instrument = 126;
     ExpiryKey hedge_sec_key = 127; // autohedge instrument (can be a TickerKey (stock) or ExpiryKey (future)) [required for Stock and Future]
     float hedge_beta_ratio = 128; // portion of executed $money to auto-hedge (can be 1.0 / Beta for beta hedging) [-4.0 to +4.0]
-    HedgeScope hedge_scope = 129; // hedge group scope [RiskGroup or Accnt]
-    MarketSession hedge_session = 130;
-    string modified_by = 131;
-    SysEnvironment modified_in = 132;
-    google.protobuf.Timestamp timestamp = 118;
+    .spiderrock.protobuf.HedgeScope hedge_scope = 129; // hedge group scope [RiskGroup or Accnt]
+    .spiderrock.protobuf.MarketSession hedge_session = 130;
+    string modified_by = 131; // user who last modified this record
+    .spiderrock.protobuf.SysEnvironment modified_in = 132; // environment in which this record was last modified
+    google.protobuf.Timestamp timestamp = 118; // SR system timestamp of the most recent record update
     repeated OrderLegs order_legs = 113;
 }
 

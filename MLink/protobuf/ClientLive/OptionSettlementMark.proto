@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message OptionSettlementMark {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
@@ -19,15 +19,15 @@ message OptionSettlementMark {
     
     PKey pkey = 2;
     DateKey settle_date = 100;
-    float settle_px = 103; // Exchange settlement price
-    float settle_de = 106; // Exchange settlement delta
-    float low_lmt_px = 109; // Exchange low limit price
-    float high_lmt_px = 112; // Exchange high limit price
-    int32 open_int = 115; // Exchange open interest (date prior to settle date)
-    int32 volume = 118; // Exchange volume (date prior to settle date)
-    YesNo early = 121;
-    google.protobuf.Timestamp timestamp = 124;
-    TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
+    float settle_px = 103; // exchange settlement price
+    float settle_de = 106; // exchange settlement delta
+    float low_lmt_px = 109; // exchange low limit price
+    float high_lmt_px = 112; // exchange high limit price
+    int32 open_int = 115; // exchange open interest (date prior to settle date)
+    int32 volume = 118; // exchange volume (date prior to settle date)
+    .spiderrock.protobuf.YesNo early = 121;
+    google.protobuf.Timestamp timestamp = 124; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
 }
 
