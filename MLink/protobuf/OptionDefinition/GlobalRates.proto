@@ -15,20 +15,20 @@ import "google/protobuf/timestamp.proto";
 message GlobalRates {
     message PKey {
         
-        RateSource rate_source = 10;
+        .spiderrock.protobuf.RateSource rate_source = 10;
     }
 
     message Curve {
         
         int32 days = 106; // calendar days to expiration (actual/365 days per year)
-        float rate = 109;
+        float rate = 109; // interest rate used for pricing
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    google.protobuf.Timestamp timestamp = 100;
+    google.protobuf.Timestamp timestamp = 100; // SR system timestamp of the most recent record update
     string currency = 112; // ISO 4217 - the currency this rate is in, set by the publisher from its own configuration
     string rate_label = 115; // display name of the curve, set by the publisher from its own configuration; title case, family word last (SPX Box, SOFR, USD OIS); the same label for every producer of one rateSource
     repeated Curve curve = 103;

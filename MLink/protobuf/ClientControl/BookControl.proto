@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message BookControl {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         string client_firm = 11; // SR client firm
     }
 
@@ -19,7 +19,7 @@ message BookControl {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    BookStatus book_status = 100;
+    .spiderrock.protobuf.BookStatus book_status = 100;
     float book_risk_multiplier = 103; // book risk multiplier (xRM)
     float max_acc_haircut = 106; // (xRM) max pre-expiration target haircut ($37.50)
     float min_acc_rho = 109; // minimum accnt rho (d$/dInt)
@@ -37,7 +37,7 @@ message BookControl {
     float max_grp_wt_vega = 145; // (xRM) maximum grp (000) net wtVega (applies to each indGroup unless overriden by an IndustryControl record)
     string user_text = 148; // free form text
     string modified_by = 151; // user who last modified this record
-    SysEnvironment modified_in = 154;
+    .spiderrock.protobuf.SysEnvironment modified_in = 154; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 157; // timestamp of last modification
 }
 

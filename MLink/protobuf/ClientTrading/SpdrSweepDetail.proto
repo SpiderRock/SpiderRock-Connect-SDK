@@ -13,7 +13,7 @@ import "google/protobuf/timestamp.proto";
 message SpdrSweepDetail {
     message PKey {
         
-        int64 parent_number = 10;
+        int64 parent_number = 10; // SPDR parent order number
     }
 
 
@@ -21,18 +21,18 @@ message SpdrSweepDetail {
     
     PKey pkey = 2;
     string engine_name = 194; // SpiderRock execution engine that handled the parent order
-    string accnt = 103;
-    string client_firm = 106;
-    int64 risk_group_id = 109;
+    string accnt = 103; // SR trading account
+    string client_firm = 106; // SR client firm acronym
+    int64 risk_group_id = 109; // risk group ID; shared risk counter
     int64 trigger_group_id = 112; // WaitTrigger group Id
-    OptionKey sec_key = 115;
-    SpdrKeyType sec_type = 118;
+    OptionKey sec_key = 115; // composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 118; // security type [Stock, Future, Option]
     int32 parent_order_size = 121;
     double parent_limit_price = 124;
-    BuySell order_side = 127;
-    YesNo is_iSOSweep = 130;
+    .spiderrock.protobuf.BuySell order_side = 127;
+    .spiderrock.protobuf.YesNo is_iSOSweep = 130;
     int32 risk_limit_size = 133;
-    SpdrRisk risk_limit_reason = 136;
+    .spiderrock.protobuf.SpdrRisk risk_limit_reason = 136;
     string risk_limit_detail = 139;
     double nbbo_bid1 = 142;
     double nbbo_ask1 = 145;
@@ -50,8 +50,8 @@ message SpdrSweepDetail {
     int32 nbbo_ask_cnt2 = 181;
     int64 nbbo_bid_mask2 = 197;
     int64 nbbo_ask_mask2 = 198;
-    int64 net_timestamp = 190;
-    google.protobuf.Timestamp timestamp = 193;
+    int64 net_timestamp = 190; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 193; // SR system timestamp of the most recent record update
 }
 
 

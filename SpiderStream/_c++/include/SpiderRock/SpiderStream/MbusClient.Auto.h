@@ -47,7 +47,6 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<LiveImpliedQuote>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<LiveImpliedQuoteNG>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<LiveRevConQuote>> observer);
-			void RegisterObserver(std::shared_ptr<CreateEventObserver<LiveSurfaceAtm>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<MarketFeedStatus>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<OddLotBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<OptionCloseMark>> observer);
@@ -61,9 +60,7 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<OptionPrintMarkup>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<OptionRiskFactor>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<ProductDefinitionV2>> observer);
-			void RegisterObserver(std::shared_ptr<CreateEventObserver<ProductExchMappingV3>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<RootDefinition>> observer);
-			void RegisterObserver(std::shared_ptr<CreateEventObserver<RootDefinitionV3>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<SpdrAuctionState>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<SpreadBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<CreateEventObserver<SpreadExchOrder>> observer);
@@ -86,7 +83,6 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<LiveImpliedQuote>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<LiveImpliedQuoteNG>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<LiveRevConQuote>> observer);
-			void RegisterObserver(std::shared_ptr<ChangeEventObserver<LiveSurfaceAtm>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<MarketFeedStatus>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<OddLotBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<OptionCloseMark>> observer);
@@ -100,9 +96,7 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<OptionPrintMarkup>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<OptionRiskFactor>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<ProductDefinitionV2>> observer);
-			void RegisterObserver(std::shared_ptr<ChangeEventObserver<ProductExchMappingV3>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<RootDefinition>> observer);
-			void RegisterObserver(std::shared_ptr<ChangeEventObserver<RootDefinitionV3>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<SpdrAuctionState>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<SpreadBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<ChangeEventObserver<SpreadExchOrder>> observer);
@@ -125,7 +119,6 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<LiveImpliedQuote>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<LiveImpliedQuoteNG>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<LiveRevConQuote>> observer);
-			void RegisterObserver(std::shared_ptr<UpdateEventObserver<LiveSurfaceAtm>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<MarketFeedStatus>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<OddLotBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<OptionCloseMark>> observer);
@@ -139,9 +132,7 @@ namespace SpiderRock
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<OptionPrintMarkup>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<OptionRiskFactor>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<ProductDefinitionV2>> observer);
-			void RegisterObserver(std::shared_ptr<UpdateEventObserver<ProductExchMappingV3>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<RootDefinition>> observer);
-			void RegisterObserver(std::shared_ptr<UpdateEventObserver<RootDefinitionV3>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<SpdrAuctionState>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<SpreadBookQuote>> observer);
 			void RegisterObserver(std::shared_ptr<UpdateEventObserver<SpreadExchOrder>> observer);

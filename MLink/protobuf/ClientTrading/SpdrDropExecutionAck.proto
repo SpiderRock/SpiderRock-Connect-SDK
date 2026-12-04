@@ -19,16 +19,16 @@ message SpdrDropExecutionAck {
     
     PKey pkey = 2;
     string routing_code = 100;
-    OptionKey sec_key = 103;
-    SpdrKeyType sec_type = 106;
-    string client_firm = 109;
+    OptionKey sec_key = 103; // composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 106; // security type [Stock, Future, Option]
+    string client_firm = 109; // SR client firm acronym
     int32 fill_version = 112;
-    DropExecStatus drop_exec_status = 115;
+    .spiderrock.protobuf.DropExecStatus drop_exec_status = 115;
     string other_detail = 118;
     string error_detail = 121;
     int64 fill_number = 124; // SR Fill Number (if Accepted)
     google.protobuf.Timestamp fill_dttm = 127;
-    google.protobuf.Timestamp timestamp = 130;
+    google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
 
 

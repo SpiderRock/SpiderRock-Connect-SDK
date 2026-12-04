@@ -21,18 +21,18 @@ message OptExpiryDefinition {
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // master ticker
+    TickerKey ticker = 100; // underlying stock or product ticker
     ExpiryKey fkey = 103; // settlement future (if any)
     ExpiryKey u_prc_driver_key = 106; // underlier price driver for this option expiry (default is fkey; if it exists)
-    SpdrKeyType u_prc_driver_key_type = 109; // Stock or Future
+    .spiderrock.protobuf.SpdrKeyType u_prc_driver_key_type = 109; // Stock or Future
     ExpiryKey u_prc_bound_fKey = 112; // underlier price bounding future (if any) for this option expiry
     google.protobuf.Timestamp expiration = 115; // option expiration date and time
     google.protobuf.Timestamp maturity_date = 118;
     double display_factor = 121;
     double cab_price = 124;
-    PriceFormat price_format = 127;
+    .spiderrock.protobuf.PriceFormat price_format = 127;
     double min_tick_size = 130;
-    google.protobuf.Timestamp timestamp = 133;
+    google.protobuf.Timestamp timestamp = 133; // SR system timestamp of the most recent record update
 }
 
 

@@ -9,56 +9,57 @@ import "google/protobuf/timestamp.proto";
 
 /*
     SymbolRiskDetail records contain semi-static markup detail for SymbolRiskSummary records.
+    SymbolRiskDetail records contain semi-static markup detail for SymbolRiskSummary records.
 */    
 message SymbolRiskDetailV5 {
     message PKey {
         
-        TickerKey ticker = 10;
-        string accnt = 11;
-        DateKey trade_date = 12;
-        string client_firm = 13; // SR assigned client firm
+        TickerKey ticker = 10; // underlying stock or product ticker
+        string accnt = 11; // SR trading account
+        DateKey trade_date = 12; // trading date
+        string client_firm = 13; // SR assigned client firm identifier
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string client_tags = 103; // (optional) user defined account tag(s) (eg. tag,tag,tag,tag) [max of 10,000 total chars (including seps)]
-    StkStatus stk_status = 106; // Stock trading status indicator (user controlled;used by the HedgeTool and by trade controllers) [SymbolControl.stkStatus]
-    OptStatus opt_status = 109; // Option trading status indicator (user controlled;only used by trade controllers) [SymbolControl.optStatus]
-    string risk_class = 112; // Symbol Risk Class Code (user supplied) [SymbolControl.riskClass]
-    string theo_model = 115; // SR assigned theo model tag (associated with user supplied theo surfaces) [AccountConfig.theoModel]
-    string theo_model2 = 118; // SR assigned theo model#2 tag (associated with user supplied theo surfaces) [AccountConfig.theoModel2]
-    HedgeDeltaRule hedge_delta_rule = 121; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (sticky delta), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface and atm veSlope (sticky delta)) [AccountConfig.hedgeDelta]
-    HoldReason hold_reason = 124; // User supplied description (only informational) [SymbolControl.holdReason]
-    float binary_days = 127; // Fractional days [0 - 5.0] prior to expiration after which hedgeDeltas become binary [-1.0, -0.5, 0, +0.5, +1.0] [SymbolControl.binaryDays]
-    google.protobuf.Timestamp ctrl_update = 130; // last update dttm of SymbolControl record [SymbolControl.timestamp]
-    SymbolType symbol_type = 136; // SymbolType (Equity, ETF, ShortETF, ADR, CashIndex, FutureComplex)
-    string name = 139; // Symbol name/description
-    int32 industry = 142;
-    string sector = 145;
-    float beta = 148; // beta (usually beta to SPX; see AccountConfig.betaSource)
-    BetaSource beta_source = 151;
-    float stk_volume = 154; // trailing 30 day average daily stock volume
-    float opt_volume = 157; // trailing 30 day average daily option volume
-    TapeCode tape_code = 160; // market data tape code
-    MarginType margin_type = 163; // margin slide type: Equity = +/- 15%, Index = -8%/+6%, Medium = +/-10%
-    Currency point_currency = 166;
-    float d_amt = 169; // $amount of the next expected dividend
+    string client_tags = 103; // optional user-defined account tag(s) (e.g., tag,tag,tag,tag; max 10,000 total chars including separators)
+    .spiderrock.protobuf.StkStatus stk_status = 106; // stock trading status indicator (user controlled; used by HedgeTool and trade controllers) [SymbolControl.stkStatus]
+    .spiderrock.protobuf.OptStatus opt_status = 109; // option trading status indicator (user controlled; only used by trade controllers) [SymbolControl.optStatus]
+    string risk_class = 112; // symbol risk class code (user supplied) [SymbolControl.riskClass]
+    string theo_model = 115; // theo model name, scoped to client firm; selects the user-supplied theo surfaces
+    string theo_model2 = 118; // SR assigned theo model #2 tag (associated with user supplied theo surfaces) [AccountConfig.theoModel2]
+    .spiderrock.protobuf.HedgeDeltaRule hedge_delta_rule = 121; // hedge delta source (IVol=SR implied surface sticky strike, IvS=SR surface sticky delta, TVol=user theo surface sticky strike, TvS=user theo surface sticky delta) [AccountConfig.hedgeDelta]
+    .spiderrock.protobuf.HoldReason hold_reason = 124; // user supplied description (informational only) [SymbolControl.holdReason]
+    float binary_days = 127; // fractional days [0-5.0] prior to expiration after which hedge deltas become binary [-1.0, -0.5, 0, +0.5, +1.0] [SymbolControl.binaryDays]
+    google.protobuf.Timestamp ctrl_update = 130; // last update timestamp of SymbolControl record [SymbolControl.timestamp]
+    .spiderrock.protobuf.SymbolType symbol_type = 136; // instrument classification of this symbol
+    string name = 139; // symbol name/description
+    int32 industry = 142; // industry code (ICB classification)
+    string sector = 145; // sector code
+    float beta = 148; // beta (usually to SPX; see AccountConfig.betaSource)
+    .spiderrock.protobuf.BetaSource beta_source = 151; // beta source
+    float stk_volume = 154; // trailing 30-day average daily stock volume
+    float opt_volume = 157; // trailing 30-day average daily option volume
+    .spiderrock.protobuf.TapeCode tape_code = 160; // market data tape code
+    .spiderrock.protobuf.MarginType margin_type = 163; // margin slide type (Equity=+/-15%, Index=-8%/+6%, Medium=+/-10%)
+    .spiderrock.protobuf.Currency point_currency = 166; // point currency
+    float d_amt = 169; // dollar amount of the next expected dividend
     int32 d_days = 172; // days to next expected dividend (negative indicates days from a recent ex-date)
     int32 e_days = 175; // days to next expected earnings (negative indicates days from a recent announcement)
-    int32 locate_quan = 178; // starting locate quantity in this symbol befores trades
+    int32 locate_quan = 178; // starting locate quantity in this symbol before trades
     int32 available_locate_quan = 181; // available equity locate quantity in this symbol after trades
-    YesNo gc_flag = 184; // is this symbol a general collateral name (no special borrow rate)
+    .spiderrock.protobuf.YesNo gc_flag = 184; // is this symbol a general collateral name (no special borrow rate)
     float gc_rate = 187; // expected overnight rate if general collateral (usually FF overnight rate)
-    float borrow_rate = 190; // expected overnight borrow rate (special borrrow)
+    float borrow_rate = 190; // expected overnight borrow rate (special borrow)
     float st_min_iVol = 193; // minimum atm implied volatility (all expirations with a position)
     float st_max_iVol = 196; // maximum atm implied volatility (all expirations with a position)
-    float earn_mult = 199; // expected earnings multiplier (affects some risk slides) [1.0 - 8.0]
-    float earn_mult_err = 202;
-    float base_vol = 205; // from earn mult fit (<0.75 yrs)
+    float earn_mult = 199; // expected earnings multiplier (affects some risk slides; range: 1.0-8.0)
+    float earn_mult_err = 202; // earnings multiplier error
+    float base_vol = 205; // from earnings multiplier fit (less than 0.75 years)
     float tail_vol = 208; // weighted toward max expiration
-    google.protobuf.Timestamp timestamp = 211;
+    google.protobuf.Timestamp timestamp = 211; // record timestamp
     float hedge_ssr = 214; // skew-stickiness ratio for hedgeDeltaRule = IvSsr (SymbolControl, else account, else -99 = house)
 }
 

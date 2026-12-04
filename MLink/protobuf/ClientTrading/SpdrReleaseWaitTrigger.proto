@@ -8,14 +8,14 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    SpdrReleaseWaitTrigger records are used to trigger the release of parent orders submitted with startType=WaitTrigger.  Note that all parent orders in a risk group will be triggered together.
+    Records inserted into this table trigger the release of parent orders submitted with startType=WaitTrigger. All parent orders sharing a triggerGroupId are triggered together.
 */    
 message SpdrReleaseWaitTrigger {
     message PKey {
         
-        string accnt = 10;
-        int64 trigger_group_id = 11;
-        string client_firm = 12; // SR client firm
+        string accnt = 10; // SR trading account
+        int64 trigger_group_id = 11; // trigger group ID identifying the set of WaitTrigger orders to release
+        string client_firm = 12; // SR client firm acronym
     }
 
 
@@ -23,8 +23,8 @@ message SpdrReleaseWaitTrigger {
     
     PKey pkey = 2;
     string modified_by = 100; // user who last modified this record
-    SysEnvironment modified_in = 103;
-    google.protobuf.Timestamp timestamp = 106; // timestamp of last modification
+    .spiderrock.protobuf.SysEnvironment modified_in = 103; // environment in which this record was last modified
+    google.protobuf.Timestamp timestamp = 106; // SR system timestamp of the most recent record update
 }
 
 

@@ -8,79 +8,80 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    SpdrParentBrkrState records are created/published by SpiderRock Execution Engines. Each record describes the current state of one (or more) parent orders. If a parent order is canceled/replaced then entire chain is represented by a single broker state record.
+    Parent broker state record (unified).
+    Published by SpiderRock Execution Engines. Describes the current state of one (or more) parent orders including active child orders, market data snapshot, and progress statistics. If a parent order is cancel/replaced, the entire chain is represented by a single broker state record.
 */    
 message SpdrParentBrkrState {
     message PKey {
         
-        string accnt = 10;
-        OptionKey sec_key = 11;
-        SpdrKeyType sec_type = 12;
-        SpdrSource spdr_source = 13;
-        int64 grouping_code = 14;
-        BuySell order_side = 15;
-        string client_firm = 16; // SR client firm
+        string accnt = 10; // SR trading account
+        OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
+        .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type [Stock, Future, Option]
+        .spiderrock.protobuf.SpdrSource spdr_source = 13; // source of this record [FIX, SRSE, SpdrTool, etc.]
+        int64 grouping_code = 14; // SpiderRock parent broker number [broker pkey]
+        .spiderrock.protobuf.BuySell order_side = 15; // order side [Buy, Sell]
+        string client_firm = 16; // SR client firm acronym
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    string user_name = 100; // SR user name string
-    int64 parent_number = 106; // SR parent number
-    int64 base_parent_number = 109;
+    string user_name = 100; // SR user associated with this record
+    int64 parent_number = 106; // SPDR parent order number
+    int64 base_parent_number = 109; // initial SPDR parent number in cancel/replace sequence (also source parent for auto-hedges)
     int64 modify_number = 596; // most recent parent number affecting this order (AddReplace or Modify)
-    int64 notice_number = 604; // SR noticeNumber [required when parentOrderHandling = AtsResponse | AuctionResponse]
-    int64 risk_group_id = 112; // all orders with the same riskGroupId share a common set of risk counters;.Grp. risk limits apply to these shared counters
-    int64 trigger_group_id = 115;
-    CompletionType completion_type = 613; // None, DAC, POC, TAS, TACO, BTIC
-    CompletionState completion_state = 614; // None, Pending, Complete
+    int64 notice_number = 604; // SR notice number [required when parentOrderHandling = AtsResponse | AuctionResponse]
+    int64 risk_group_id = 112; // risk group ID; shared risk counter
+    int64 trigger_group_id = 115; // trigger group ID
+    .spiderrock.protobuf.CompletionType completion_type = 613; // completion type [None, DAC, POC, TAS, TACO, BTIC]
+    .spiderrock.protobuf.CompletionState completion_state = 614; // completion state [None, Pending, Complete]
     double avg_completion_price = 615; // completion trade price (final trade price) [also avg completion price]
-    OptionKey completion_sec_key = 616; // final settlement secKey (contract that DAC, TAS, TACO, etc. will convert to; might not be valid until completed)
-    SpdrKeyType completion_sec_type = 617; // usually Future or Option (None if not yet valid)
-    string strategy = 118; // parent order strategy string (can be user supplied)
-    string strategy_accnt = 608; // SR strategy account (option; if exists will be validated)
+    OptionKey completion_sec_key = 616; // final settlement secKey (contract that DAC/TAS/TACO/etc. will convert to; might not be valid until completed)
+    .spiderrock.protobuf.SpdrKeyType completion_sec_type = 617; // completion security type (usually Future or Option; None if not yet valid)
+    string strategy = 118; // parent order strategy string (may be user supplied)
+    string strategy_accnt = 608; // SR strategy account (optional; validated if present)
     string exec_brkr_code = 606; // execBrkrCode attached to parent order (if any)
     string alt_order_id = 121; // alternate order ID (usually clOrdId from client)
-    int64 package_id = 124; // groups related order/brokers together (eg. Legger w/MLeg Parent)
-    string alt_accnt = 127; // alternate (client assigned) "long" account string (optional)
-    string alt_user_name = 130; // alternate (client assigned) user name (optional)
-    SpdrStageType stage_type = 133; // parent is a staged order [ToolVisible]
-    YesNo visible_in_sV = 620; // allow order to be visible in SV (do not use for high volume of orders)
-    YesNo is_flagged = 136; // broker state records is flagged for action (user alert only)
-    TickerKey ticker = 139; // DEPRECATED: the V2 value (the line; for a future the head V2 filed it under: @ plus its own code, CFE's shared heads VXM/VXMT @VIXMIN, VXT @VX, VN @VXN, VXEM @VXEEM, VXEW @VXEWZ, GV @GVZ, OV @OVX); read product, complexKey and familyHead
+    int64 package_id = 124; // groups related order/brokers together (e.g. Legger w/MLeg parent)
+    string alt_accnt = 127; // alternate (client-assigned) account string (optional)
+    string alt_user_name = 130; // alternate (client-assigned) user name (optional)
+    .spiderrock.protobuf.SpdrStageType stage_type = 133; // staging type; non-None means parent is tool-visible and supports keep-alive behavior
+    .spiderrock.protobuf.YesNo visible_in_sV = 620; // allow order to be visible in SV (do not use for high volume of orders)
+    .spiderrock.protobuf.YesNo is_flagged = 136; // broker state record is flagged for user action (alert only)
+    TickerKey ticker = 139; // DEPRECATED: legacy V2 value (the line; for a future, @ plus its head code); read product, complexKey and familyHead instead
     TickerKey product = 990; // the futures product (CCodeDefinitionV3 9115 key); empty for a share or an equity option
     TickerKey complex_key = 993; // the complex this row rolls up to: the product's line when it has one, else the product; the line for a share or an equity option
     TickerKey family_head = 996; // the futures family the product is counted in (9115 familyHead); empty for a share, an equity option or a product that is its own family
     double u_prc = 142; // underlier price (usually mid-market)
     double u_prc_order = 145; // underlier price at the time of last parent order arrival
-    double nbbo_bid = 148; // current option nbbo bid (at time of record publish)
-    double nbbo_ask = 151; // current option nbbo ask (at time of record publish)
-    int32 nbbo_bid_sz = 154; // current option nbbo cum bid size (at time of record publish)
-    int32 nbbo_ask_sz = 157; // current option nbbo cum ask size (at time of record publish)
-    float surface_prc = 160; // SR surface price @ record publish
-    float surface_vol = 163; // SR surface volatility @ record publish
-    float order_ref_sDiv = 166;
-    PricerStyle pricer_style = 169;
-    SpdrBrokerStatus spdr_broker_status = 172;
-    SpdrOrderStatus spdr_order_status = 175; // status of the most recent parent order handled by this broker
-    SpdrCloseReason spdr_close_reason = 178; // close reason of most recent parent order
-    SpdrRejectReason spdr_reject_reason = 181; // reject reason (if any) of most recent parent order
-    SpdrRiskLevel spdr_reject_level = 599; // reject level (if any) of most recent parent order
-    ActiveHoldState active_hold_state = 618;
-    string active_hold_reason = 619;
-    SwapProvider swap_provider = 623; // swap provider propagated from SpdrParentOrder.useSwapProvider (None if not a swap order)
-    YesNo is_permanently_closed = 184; // indicates that this broker is permanently closed (cannot be cxl/replaced or re-opened) [auto-hedge orders only]
-    int32 num_extern_risk_hold = 187; // num external risk management rejects received
-    string last_extern_risk_text = 190; // last external (exch?) risk management reject
-    google.protobuf.Timestamp last_extern_risk_reject = 193;
-    string spdr_comment = 196;
+    double nbbo_bid = 148; // current option NBBO bid at time of record publish
+    double nbbo_ask = 151; // current option NBBO ask at time of record publish
+    int32 nbbo_bid_sz = 154; // current option NBBO cumulative bid size at time of record publish
+    int32 nbbo_ask_sz = 157; // current option NBBO cumulative ask size at time of record publish
+    float surface_prc = 160; // SR surface price at record publish
+    float surface_vol = 163; // SR surface volatility at record publish
+    float order_ref_sDiv = 166; // reference continuous dividend yield captured at parent order arrival
+    .spiderrock.protobuf.PricerStyle pricer_style = 169; // pricing model style
+    .spiderrock.protobuf.SpdrBrokerStatus spdr_broker_status = 172; // SR broker status
+    .spiderrock.protobuf.SpdrOrderStatus spdr_order_status = 175; // SR parent order status (most recent parent order handled by this broker)
+    .spiderrock.protobuf.SpdrCloseReason spdr_close_reason = 178; // SR close reason code (most recent parent order)
+    .spiderrock.protobuf.SpdrRejectReason spdr_reject_reason = 181; // SR reject reason code (most recent parent order)
+    .spiderrock.protobuf.SpdrRiskLevel spdr_reject_level = 599; // reject level (if any) of most recent parent order
+    .spiderrock.protobuf.ActiveHoldState active_hold_state = 618; // active hold state [None, User, Algo, Error]
+    string active_hold_reason = 619; // active hold reason text
+    .spiderrock.protobuf.SwapProvider swap_provider = 623; // swap provider propagated from SpdrParentOrder.useSwapProvider (None if not a swap order)
+    .spiderrock.protobuf.YesNo is_permanently_closed = 184; // indicates broker is permanently closed (cannot be cxl/replaced or re-opened) [auto-hedge orders only]
+    int32 num_extern_risk_hold = 187; // number of external risk management rejects received
+    string last_extern_risk_text = 190; // last external (exchange) risk management reject text
+    google.protobuf.Timestamp last_extern_risk_reject = 193; // timestamp of last external risk reject
+    string spdr_comment = 196; // SR broker comment
     int32 order_size = 199; // order size of most recent parent order
-    int32 order_active_size = 202; // total activated size (total size released for execution) (-1 = all available size)
-    int32 active_duration = 600; // [optional] (number of seconds)
-    google.protobuf.Timestamp update_dttm = 205;
+    int32 order_active_size = 202; // total activated size released for execution (-1 = all available size)
+    int32 active_duration = 600; // optional active duration (number of seconds)
+    google.protobuf.Timestamp update_dttm = 205; // most recent parent order update time
     google.protobuf.Timestamp good_till_dttm = 208; // order expiration date/time (most recent parent order in cxl/replace chain)
-    int32 leaves_quantity = 211; // current child order leaves quantity (quantity actively working in the market;all child orders)
+    int32 leaves_quantity = 211; // current child order leaves quantity (quantity actively working in the market across all child orders)
     double avg_fill_price = 214; // average fill price
     double avg_fill_uPrice = 217; // average fill underlier price
     int32 cum_fill_quantity = 220; // cumulative fill quantity
@@ -88,128 +89,134 @@ message SpdrParentBrkrState {
     float cum_fill_vega = 226; // cumulative fill vega
     float cum_fill_theta = 229; // cumulative fill theta
     float cum_fill_dDelta = 232; // cumulative fill $Delta
-    float cum_exch_fee = 235; // cumulative fill exch fee
-    float cum_m10_pnl = 238;
-    float cum_arrival_pnl = 241;
-    google.protobuf.Timestamp last_fill_dttm = 244;
+    float cum_exch_fee = 235; // cumulative fill exchange fee
+    float cum_m10_pnl = 238; // cumulative PnL vs mark at +10s after fill
+    float cum_arrival_pnl = 241; // cumulative PnL vs market at parent order arrival
+    google.protobuf.Timestamp last_fill_dttm = 244; // timestamp of last child fill
     string locate_firm = 612; // firm granting the locate (also locate firm used on street FIX orders)
     int32 risk_limit_size = 247; // risk limit size (maximum size to nearest risk limit)
-    SpdrRisk risk_limit_desc = 250; // reason for size reduction
-    SpdrRiskLevel risk_limit_level = 601; // risk limit level responsible for reduction
-    string risk_limit_detail = 602; // risk limit detail
-    double limit_price = 253; // simple limit
-    double limit_ref_uPrc = 605;
-    LimitError limit_err = 256;
-    string limit_err_desc = 259;
-    float best_limit_offset = 262; // (possible price improvement) (gap between best price and init/limit price) (Face/Matrix orders)
-    float make_prob_limit = 265;
-    float make_surf_offset = 268;
-    double make_limit_price = 271; // make limit
-    LimitError make_limit_err = 274;
-    float take_prob_limit = 277;
-    float take_surf_offset = 280;
-    double take_limit_price = 283; // take limit
-    LimitError take_limit_err = 286;
-    AutoHedge auto_hedge = 289;
-    HedgeInst hedge_instrument = 292; // auto-hedge instrument (from parent order)
-    ExpiryKey hedge_sec_key = 295; // auto-hedge sec key (if any)
-    SpdrKeyType hedge_sec_type = 298; // auto-hedge sec type (Stock or Future)
-    float hedge_beta_ratio = 301; // auto-hedge ratio [from parent order (if supplied) or computed by SR]
-    HedgeScope hedge_scope = 304; // hedge group scope [RiskGroup or Accnt]
-    MarketSession hedge_session = 603; // market session for the autohedge order
-    string extern_hedge_ex_dest = 607; // external broker exDest (only used if orderHandling=Extern)			# Should match FixRoutingTable.destination type (eg. #Nighthawk)
-    string extern_hedge_params = 313; // external algo names/parameters (usually just an algo name)			# usually copied from the FixRoutingTable.externParams
-    YesNo hedge_fill_uMark_lmt_prc = 609; // set a price limit on the autohedge order based on the most recent option fillUMark
-    string user_data1 = 316; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
-    string user_data2 = 319; // client supplied data field; passes through to parent and child executions and reports as well as FIX drops
+    .spiderrock.protobuf.SpdrRisk risk_limit_desc = 250; // reason for size reduction
+    .spiderrock.protobuf.SpdrRiskLevel risk_limit_level = 601; // risk limit level responsible for reduction
+    string risk_limit_detail = 602; // risk limit detail text
+    double limit_price = 253; // simple limit price
+    double limit_ref_uPrc = 605; // reference underlier price for the limit
+    .spiderrock.protobuf.LimitError limit_err = 256; // limit error enum
+    string limit_err_desc = 259; // limit error detail text
+    float best_limit_offset = 262; // possible price improvement (gap between best price and init/limit price) [Face/Matrix orders]
+    float make_prob_limit = 265; // make probability limit value
+    float make_surf_offset = 268; // make surface offset value
+    double make_limit_price = 271; // make limit price
+    .spiderrock.protobuf.LimitError make_limit_err = 274; // make limit error enum
+    float take_prob_limit = 277; // take probability limit value
+    float take_surf_offset = 280; // take surface offset value
+    double take_limit_price = 283; // take limit price
+    .spiderrock.protobuf.LimitError take_limit_err = 286; // take limit error enum
+    .spiderrock.protobuf.AutoHedge auto_hedge = 289; // auto-hedge type
+    .spiderrock.protobuf.HedgeInst hedge_instrument = 292; // auto-hedge instrument (from parent order)
+    ExpiryKey hedge_sec_key = 295; // auto-hedge security key
+    .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 298; // auto-hedge security type [Stock, Future]
+    float hedge_beta_ratio = 301; // auto-hedge ratio (from parent order if supplied, else computed by SR)
+    .spiderrock.protobuf.HedgeScope hedge_scope = 304; // hedge group scope [RiskGroup, Accnt]
+    .spiderrock.protobuf.MarketSession hedge_session = 603; // market session for the autohedge order
+    string extern_hedge_ex_dest = 607; // external broker exDest (only used if orderHandling=Extern); should match FixRoutingTable.destination type (e.g. #Nighthawk)
+    string extern_hedge_params = 313; // external algo names/parameters (usually an algo name); copied from FixRoutingTable.externParams
+    .spiderrock.protobuf.YesNo hedge_fill_uMark_lmt_prc = 609; // set a price limit on the autohedge order based on the most recent option fillUMark
+    string user_data1 = 316; // client-supplied data field (255 char); passes through FIX/SRSE order entry
+    string user_data2 = 319; // client-supplied data field (255 char); passes through FIX/SRSE order entry
     string future_spread_description = 622; // server-composed human-readable spread description for future spreads (populated by ToolServerV2)
-    MaxProgress max_progress = 322; // maximum point of progress for most recent parent order
+    .spiderrock.protobuf.MaxProgress max_progress = 322; // maximum point of progress for most recent parent order
     string max_progress_detail = 325; // additional detail on point of maximum progress
     google.protobuf.Timestamp max_progress_time = 328; // time of last max progress advance
-    BrokerState broker_state = 331; // broker monitor state
-    int32 broker_counter = 334; // number of times order checked by broker monitor (note: most checks result in no action)]
-    AlgoState make_state = 337; // [enum] current state of non-marketable order handler (maker)
-    int32 make_counter = 340; // number of times order checked by post handler (note: most checks result in no action)
-    AlgoState take_state = 343; // [enum] current state of marketable order handler (taker)
-    int32 take_counter = 346; // number of times order checked by take handler (note: most checks result in no action)
-    MktRespState mkt_resp_state = 349; // [enum] current state of response handler (if any)
-    int32 mkt_resp_counter = 352; // number of times order checked by market response handler (note: most checks result in no action)
-    MktCrossState mkt_cross_state = 355; // [enum] current state of mkt cross handler (if any)
-    int32 mkt_cross_counter = 358; // number of times order checked by market cross handler (note: most checks result in no action)
+    .spiderrock.protobuf.BrokerState broker_state = 331; // broker monitor state
+    int32 broker_counter = 334; // number of times order checked by broker monitor (most checks result in no action)
+    .spiderrock.protobuf.AlgoState make_state = 337; // current state of non-marketable order handler (maker)
+    int32 make_counter = 340; // number of times order checked by post handler (most checks result in no action)
+    .spiderrock.protobuf.AlgoState take_state = 343; // current state of marketable order handler (taker)
+    int32 take_counter = 346; // number of times order checked by take handler (most checks result in no action)
+    .spiderrock.protobuf.MktRespState mkt_resp_state = 349; // current state of market response handler (if any)
+    int32 mkt_resp_counter = 352; // number of times order checked by market response handler (most checks result in no action)
+    .spiderrock.protobuf.MktCrossState mkt_cross_state = 355; // current state of market cross handler (if any)
+    int32 mkt_cross_counter = 358; // number of times order checked by market cross handler (most checks result in no action)
     string progress_rule_detail = 361; // Twap/Vwap progress detail
-    ChildEvent last_child_event = 364; // [enum] last event code from broker/child order handler(s)
-    google.protobuf.Timestamp last_child_reject_dttm = 367; // last child order reject dttm (if any)
+    .spiderrock.protobuf.ChildEvent last_child_event = 364; // last event code from broker/child order handler(s)
+    google.protobuf.Timestamp last_child_reject_dttm = 367; // last child order reject timestamp (if any)
     string last_child_reject_text = 370; // last child order reject reason/text (if any)
-    SpdrMarketState spdr_mkt_state = 373; // [enum] market state
+    .spiderrock.protobuf.SpdrMarketState spdr_mkt_state = 373; // SR market state
     float cpx1 = 376; // child price level #1
-    int32 csz1 = 379; // cumulative size represented at this price
-    int64 cex1 = 610; // bit mask of all exchanges where we are at this price
+    int32 csz1 = 379; // cumulative size represented at price level #1
+    int64 cex1 = 610; // bit mask of all exchanges where we are at price level #1
     int32 cnt1 = 385; // number of child orders at price level #1
     float cpx2 = 388; // child price level #2
-    int32 csz2 = 391; // cumulative size represented at this price
-    int64 cex2 = 611; // bit mask of all exchanges where we are at this price
+    int32 csz2 = 391; // cumulative size represented at price level #2
+    int64 cex2 = 611; // bit mask of all exchanges where we are at price level #2
     int32 cnt2 = 397; // number of child orders at price level #2
     int32 c_more = 400; // number of additional child orders at inferior prices (if any)
-    float cn_vol = 406;
-    float cn_yrs = 409;
-    float cn_uPrc = 412;
+    float cn_vol = 406; // option implied volatility (per contract)
+    float cn_yrs = 409; // years to expiry
+    float cn_uPrc = 412; // underlier price used for option greeks
     float cn_de = 415; // delta per contract
     float cn_dd = 418; // $delta per contract
     float cn_ve = 421; // vega per contract
-    float cn_ga = 424;
-    float cn_th = 427;
+    float cn_ga = 424; // gamma per contract
+    float cn_th = 427; // theta per contract
     float cn_pr = 430; // premium per contract
-    float dd_mult = 433;
-    PriceFormat price_format = 436; // option price format code
-    PriceFormat u_price_format = 439; // underlier price format code
+    float dd_mult = 433; // $delta multiplier
+    .spiderrock.protobuf.PriceFormat price_format = 436; // option price display format code
+    .spiderrock.protobuf.PriceFormat u_price_format = 439; // underlier price display format code
     int32 underliers_per_cn = 442; // option delivery underliers per contract
-    UnderlierType underlier_type = 445; // type of underlier (affects $greek calculations)
-    float tick_value = 448; // $NLV value of a single tick change in display premium	(pointValue = tickValue / tickSize)
-    float point_value = 451; // $NLV value of a single point change in display premium (pointValue = tickValue / tickSize)
-    Currency point_currency = 454;
-    float theo_vol = 511;
-    float theo_prc = 514;
+    .spiderrock.protobuf.UnderlierType underlier_type = 445; // type of underlier [None, Equity, Other, FX]
+    float tick_value = 448; // $NLV value of a single tick change in display premium; pointValue = tickValue / tickSize
+    float point_value = 451; // $NLV value of a single point change in display premium; pointValue = tickValue / tickSize
+    .spiderrock.protobuf.Currency point_currency = 454; // point value currency
+    float theo_vol = 511; // SR theoretical volatility
+    float theo_prc = 514; // SR theoretical price
     int32 num_new_orders = 517; // number of child orders generated by this broker (all parent orders)
     uint32 num_parent_limits = 520; // number of parent limit messages received for this broker
-    float broker_vwap_mark = 523; // trade weighted average price (duration of parent order)
-    float broker_vwap_uMark = 526; // option-trade weighted average underlier price (duration of parent order)
+    float broker_vwap_mark = 523; // trade-weighted average price (duration of parent order)
+    float broker_vwap_uMark = 526; // option-trade-weighted average underlier price (duration of parent order)
     float broker_qwap_mark = 529; // average quote mid-market (duration of parent order)
     float broker_qwap_uMark = 532; // average underlier quote mid-market (duration of parent order)
     float vwap_pn_l = 535; // dir * qty * (brokerVwapMark - avgFillPrice)
     float vwap_dn_pn_l = 538; // vwapPnL - uDriftVwapPnL
-    float u_drift_vwap_pn_l = 541; // (dir * (de * qty * (brokerVwapUMark - avgFillUPrice)))
+    float u_drift_vwap_pn_l = 541; // dir * de * qty * (brokerVwapUMark - avgFillUPrice)
     float qwap_pn_l = 544; // dir * qty * (brokerQwapMark - avgFillPrice)
     float qwap_dn_pn_l = 547; // qwapPnL - uDriftQwapPnL
-    float u_drift_qwap_pn_l = 550; // (dir * (de * qty * (brokerQwapUMark - avgFillUPrice)))
+    float u_drift_qwap_pn_l = 550; // dir * de * qty * (brokerQwapUMark - avgFillUPrice)
     int32 num_imprv_chld = 553; // number of child orders that improved an existing market
     float active_seconds = 556; // number of seconds that the parent order was active
-    float with_seconds = 559; // number of seconds with one or more working child orders that are with of nbbo
+    float with_seconds = 559; // number of seconds with one or more working child orders that are with NBBO
     float alone_seconds = 562; // number of seconds with one or more working child orders that make up 100% of nbbo
-    float working_seconds = 565; // number of child order seconds (can be greater than activeSeconds if working on more than one exchange)
-    int32 num_risk_cancels = 568; // number of child orders cancels for risk reasons
+    float working_seconds = 565; // number of child order seconds (can exceed activeSeconds if working on more than one exchange)
+    int32 num_risk_cancels = 568; // number of child order cancels for risk reasons
     float risk_hold_seconds = 571; // number of seconds with parent order active but on risk hold (zero child order risk size)
     float risk_thrtl_seconds = 574; // number of seconds with parent order active but in risk throttle condition (temporary hold after fast/mass risk cancel)
-    int32 num_make_throttle_skips = 577; // number of childs orders not send to market dues to outbound lines being in a queued/throttled state
-    float sum_make_throttle_delay = 580; // cumulative seconds of queue skip delay (seconds that a child order was not in the market dues to outbound lines being in a queued/throttled state)
-    float u_prc_drift = 583; // underlier drift (since parent order start)
-    float s_vol_drift = 586; // surface vol drift (since parent order start)
-    UpdateSource update_src = 589;
+    int32 num_make_throttle_skips = 577; // number of child orders not sent to market due to outbound lines being queued/throttled
+    float sum_make_throttle_delay = 580; // cumulative seconds of queue skip delay (child order not in market due to outbound lines queued/throttled)
+    float u_prc_drift = 583; // underlier drift since parent order start
+    float s_vol_drift = 586; // surface vol drift since parent order start
+    .spiderrock.protobuf.UpdateSource update_src = 589; // source of the most recent record update
     int32 num_updates = 592; // number of record updates (cumulative for the day)
-    google.protobuf.Timestamp timestamp = 595; // SR system timestamp
-    TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
+    google.protobuf.Timestamp timestamp = 595; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
-    AltLimitType alt_limit_type = 954; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
+    .spiderrock.protobuf.AltLimitType alt_limit_type = 954; // None = no alt limit; Prc = static price; Vol = live vol (options only); Theo = live client theo surface vol (options only; account primary theoModel)
     double alt_prc_limit = 957; // Applies if altLimitType = Prc
     float alt_vol_limit = 960; // Applies if altLimitType = Vol; repriced live at the underlier reference
     float alt_vol_offset = 963; // Applies if altLimitType = Theo; toward the market like the surface offsets: Buy = theo vol + offset, Sell = theo vol - offset (negative tightens both sides)
     double alt_prc_offset = 966; // Applies if altLimitType = Theo; toward the market: Buy = price + offset, Sell = price - offset, after altVolOffset
-    AltLimitURef alt_limit_uRef = 969; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
+    .spiderrock.protobuf.AltLimitURef alt_limit_uRef = 969; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
     double alt_limit_price = 972; // live alt limit price (-1 = not resolvable; see altLimitErr)
     float alt_limit_vol = 975; // live alt vol after altVolOffset (Vol/Theo only)
-    LimitError alt_limit_err = 978; // None when altLimitPrice is valid; a non-None value holds the order
-    URefType alt_limit_uRef_type = 981; // underlier reference actually used
+    .spiderrock.protobuf.LimitError alt_limit_err = 978; // None when altLimitPrice is valid; a non-None value holds the order
+    .spiderrock.protobuf.URefType alt_limit_uRef_type = 981; // underlier reference actually used
     string alt_theo_model = 984; // theo model resolved from the account (Theo only)
-    RiskGroupType risk_group_type = 987;
+    .spiderrock.protobuf.RiskGroupType risk_group_type = 987; // how the riskGroupId set was formed: Basket = basket member, Hedge = auto-hedge linkage, Legger = legger child; one type per group
+    float exp_day_wt_vega_offset = 999; // accnt+expiry day wtVega offset (target position) as set on the parent order; 0 = none
+    float sym_day_dDelta_offset = 1002; // accnt+symbol day $delta offset (target position) as set on the parent order; 0 = none
+    float sym_day_vega_offset = 1005; // accnt+symbol day vega offset (target position) as set on the parent order; 0 = none
+    float sym_day_wt_vega_offset = 1008; // accnt+symbol day wtVega offset (target position) as set on the parent order; 0 = none
+    float acc_day_wt_vega_offset = 1011; // accnt day (time weighted) vega offset (target position) as set on the parent order; 0 = none
+    float acc_day_dDelta_offset = 1014; // accnt day $delta offset (target position) as set on the parent order; 0 = none
 }
 
 

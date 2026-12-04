@@ -14,38 +14,39 @@ message SpreadBookQuote {
     message PKey {
         
         ContentKey spread_iD = 10; // the content key (SPREAD_CONTENT_KEY.md): SpreadId tag + 15 bytes of the leg-set hash
-        YesNo is_test = 11; // Yes indicates that response is made of entirely of isTest=Yes SpreadExchOrders
+        .spiderrock.protobuf.YesNo is_test = 11; // Yes indicates that response is made of entirely of isTest=Yes SpreadExchOrders
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // common spread underlier
+    TickerKey ticker = 100; // underlying stock or product ticker; shared by every leg
     double bid_price1 = 103; // bid price
-    YesNo is_bid_price1_valid = 106;
+    .spiderrock.protobuf.YesNo is_bid_price1_valid = 106;
     double ask_price1 = 109; // ask price
-    YesNo is_ask_price1_valid = 112;
+    .spiderrock.protobuf.YesNo is_ask_price1_valid = 112;
     int32 bid_size1 = 115; // cumulative size at bidPrice
     int32 ask_size1 = 118; // cumulative size at askPrice
     double bid_price2 = 121; // 2nd best bid price
-    YesNo is_bid_price2_valid = 124;
+    .spiderrock.protobuf.YesNo is_bid_price2_valid = 124;
     double ask_price2 = 127; // 2nd best ask price
-    YesNo is_ask_price2_valid = 130;
+    .spiderrock.protobuf.YesNo is_ask_price2_valid = 130;
     int32 bid_size2 = 133; // cumulative size at 2nd price
     int32 ask_size2 = 136; // cumulative size at 2nd price
-    OptExch bid_exch1 = 139; // exchange at bid price with the largest size (if any)
-    OptExch ask_exch1 = 142; // exchange at ask price with the largest size (if any)
+    .spiderrock.protobuf.OptExch bid_exch1 = 139; // exchange at bid price with the largest size (if any)
+    .spiderrock.protobuf.OptExch ask_exch1 = 142; // exchange at ask price with the largest size (if any)
     int64 bid_mask1 = 169; // exchange bid bit mask (OptExch mask for NMS spreads; zero for single exchange spreads)
     int64 ask_mask1 = 170; // exchange ask bit mask (OptExch mask for NMS spreads; zero for single exchange spreads)
     google.protobuf.Timestamp bid_time = 151; // last bid price or size change
     google.protobuf.Timestamp ask_time = 154; // last ask price or size change
     int32 print_volume = 168;
-    UpdateType update_type = 157;
+    .spiderrock.protobuf.UpdateType update_type = 157;
     int64 src_timestamp = 160; // source high precision timestamp (if available)
     int64 net_timestamp = 163; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with facility grandfather clock
-    google.protobuf.Timestamp timestamp = 166;
-    SpreadScope scope_flags = 171; // what the leg set spans; MultiTicker = cross-complex
+    google.protobuf.Timestamp timestamp = 166; // SR system timestamp of the most recent record update
+    .spiderrock.protobuf.SpreadScope scope_flags = 171; // what the leg set spans; MultiTicker = cross-complex
+    int64 exch_timestamp = 174; // the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none
 }
 
 

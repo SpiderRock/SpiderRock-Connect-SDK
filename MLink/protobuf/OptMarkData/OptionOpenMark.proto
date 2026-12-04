@@ -13,23 +13,23 @@ import "google/protobuf/timestamp.proto";
 message OptionOpenMark {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    DateKey trade_date = 100;
-    OpnMarkState opn_mark_state = 191; // Preview or Final (note: preview is not corp action adjusted)
+    DateKey trade_date = 100; // trade date
+    .spiderrock.protobuf.OpnMarkState opn_mark_state = 191; // Preview or Final (note: preview is not corp action adjusted)
     double u_sr_cls = 109; // SR open uMark; [SR close uMark (C - 5m) overnight adjusted]
     double u_close = 112; // exchange open uMark; [exchange close uMark overnight adjusted]
     double sr_cls_prc = 121; // SR open mark; [SR close mark (close - 5m) overnight adjusted]
     double close_prc = 124; // exchange open mark; [exchange close mark overnight adjusted] [if available]
     float sr_prc = 133; // SR open surface price; [SR close surface price overnight adjusted]
     float sr_vol = 136; // SR surface volatility
-    MarkSource sr_src = 139;
-    double syn_spot = 152; // Synthetic spot price (market-derived spot when the underlying is not a traded instrument)
+    .spiderrock.protobuf.MarkSource sr_src = 139;
+    double syn_spot = 152; // synthetic spot price (market-derived spot when the underlying is not a traded instrument)
     float atm_vol = 143; // atm vol (xAxis = 0)
     float atm_cen = 144; // atm vol (xAxis = 0) (eMove/earnCntAdj censored)
     float k_adj = 140; // adjusted strike
@@ -53,7 +53,7 @@ message OptionOpenMark {
     int32 error = 184; // pricing calc error (0 = none)
     string corp_action = 187;
     google.protobuf.Timestamp config_now = 193; // timestamp in the trading period local timezone
-    google.protobuf.Timestamp timestamp = 190;
+    google.protobuf.Timestamp timestamp = 190; // SR system timestamp of the most recent record update
 }
 
 

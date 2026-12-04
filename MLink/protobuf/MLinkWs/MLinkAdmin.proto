@@ -12,8 +12,8 @@ message MLinkAdmin {
 
     MessageMetadata _meta = 1;
     
-    HttpSessionState state = 100;
-    string detail = 103;
+    .spiderrock.protobuf.HttpSessionState state = 100; // current HTTP/WebSocket session state
+    string detail = 103; // session state detail or error description
 }
 
 

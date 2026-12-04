@@ -7,26 +7,28 @@ package spiderrock.protobuf;
 
 
 /*
+    Prices are adjusted for the option expiry, so they are comparable with a listed future of the same expiry.
+    bidSource and askSource say which market each side of the implied quote was derived from.
     Live synthetic future quotes are SpiderRock implied futures quotes derived from roll prices.
 */    
 message SyntheticFutureQuote {
     message PKey {
         
-        ExpiryKey fkey = 10; // ccode + expiry
+        ExpiryKey fkey = 10; // future expiry key (ticker + expiry date); ccode + expiry for a synthetic future
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    double bid_price = 100; // best implied future bid price (adjusted for option expiry)
-    double ask_price = 103; // best implied future ask price (adjusted for option expiry)
-    int32 bid_size = 106; // best implied future bid size
-    int32 ask_size = 109; // best implied future ask size
-    SyntheticSource bid_source = 112;
-    SyntheticSource ask_source = 115;
-    MarketStatus market_status = 118; // composite market status of all dependent markets
-    int64 net_timestamp = 121; // most recent net timestamp of any market affecting this record
+    double bid_price = 100; // bid price; best implied future bid, adjusted for option expiry
+    double ask_price = 103; // ask price; best implied future ask, adjusted for option expiry
+    int32 bid_size = 106; // bid size in contracts; best implied future bid size
+    int32 ask_size = 109; // ask size in contracts; best implied future ask size
+    .spiderrock.protobuf.SyntheticSource bid_source = 112; // source the implied bid was derived from
+    .spiderrock.protobuf.SyntheticSource ask_source = 115; // source the implied ask was derived from
+    .spiderrock.protobuf.MarketStatus market_status = 118; // composite market status of all dependent markets
+    int64 net_timestamp = 121; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock; taken from the most recent input market behind this implied quote
 }
 
 

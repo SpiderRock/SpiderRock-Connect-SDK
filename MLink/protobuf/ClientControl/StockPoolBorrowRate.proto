@@ -13,7 +13,7 @@ import "google/protobuf/timestamp.proto";
 message StockPoolBorrowRate {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
         string client_firm = 11; // SR client firm
     }
 
@@ -23,7 +23,7 @@ message StockPoolBorrowRate {
     PKey pkey = 2;
     float borrow_rate = 100; // overnight borrow rate for this ticker
     string source = 103;
-    google.protobuf.Timestamp timestamp = 106;
+    google.protobuf.Timestamp timestamp = 106; // SR system timestamp of the most recent record update
 }
 
 

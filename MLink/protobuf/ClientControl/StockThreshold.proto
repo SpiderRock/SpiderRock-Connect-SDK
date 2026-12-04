@@ -8,21 +8,22 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    StockThreshold records contain information about whether and how long a stock has been on the REG SRO threshold list.
+    thresholdFlag is Yes while the stock is listed; thresholdDays counts consecutive days on the list and thresholdDate is the day it joined.
+    StockThreshold records contain information about whether and how long a stock has been on the Reg SHO threshold list.
 */    
 message StockThreshold {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    YesNo threshold_flag = 100;
-    int32 threshold_days = 103;
-    google.protobuf.Timestamp threshold_date = 106;
+    .spiderrock.protobuf.YesNo threshold_flag = 100; // Yes when the stock is on the threshold securities list
+    int32 threshold_days = 103; // number of consecutive days on the threshold securities list
+    google.protobuf.Timestamp threshold_date = 106; // date the stock joined the threshold securities list
 }
 
 

@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message HedgePolicyAlgoConfig {
     message PKey {
         
-        string client_firm = 10;
+        string client_firm = 10; // SR client firm acronym
     }
 
 
@@ -19,7 +19,7 @@ message HedgePolicyAlgoConfig {
     
     PKey pkey = 2;
     string modified_by = 103; // user who last modified this record
-    SysEnvironment modified_in = 104;
+    .spiderrock.protobuf.SysEnvironment modified_in = 104; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 105; // timestamp of last modification
 }
 

@@ -13,42 +13,42 @@ import "google/protobuf/timestamp.proto";
 message LiveAtmVol {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        SurfaceCurveType surface_type = 11;
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // underlying tickerKey (stock or product group) that this option expiration is associated with
+    TickerKey ticker = 100; // underlying stock or product ticker
     double u_prc = 103; // effective underlier price
     float years = 106; // SR years to expiry metric
     float rate = 109; // average expected interest rate to expiry (SR global rate curve)
     float ddiv = 112; // (expected) cumulative discrete dividend $ amounts prior to expiration (if any)
     float ddiv_pv = 115; // (expected) cumulative npv of discrete dividend $ amounts prior to expiration (SR global rate curve) (if any)
-    DDivSource ddiv_source = 118; // Forecast if any of the dividends prior to expiry are forecast rather than announced
+    .spiderrock.protobuf.DDivSource ddiv_source = 118; // forecast if any of the dividends prior to expiry are forecast rather than announced
     float atm_vol = 121; // atm vol (xAxis = 0)
     float atm_eMA = 124; // atm vol exp moving average (half-life ~ 30 seconds)
     double u_prc_ratio = 127; // uPrc = uPrcDriver * uPrcRatio (when priceType = Future); uPrc = uPrcDriver (when priceType = Equity)
     double u_prc_ratio_eMA = 130; // time smoothed implied uPrcRatio (half-life ~ 30 seconds)
     float sdiv = 133; // stock dividend (borrow rate) (derived from call/put balance when priceType=Stock; =rate otherwise)
     float sdiv_eMA = 136; // sdiv exp moving average (half-life ~ 30 seconds)
-    double min_cPAdj_val = 139; // minimum cpAdjVal (sdiv or uPrcRatio)
-    double max_cPAdj_val = 142; // minimum cpAdjVal (sdiv or uPrcRatio)
-    CPAdjType cp_adj_type = 145; // adjustment used to align calls/puts
-    PricingFramework prc_framework = 148; // Spot (Equity), Forward (Cash), Future, Physical
+    double min_cPAdj_val = 139; // minimum CP adjust value (sdiv or uPrcRatio)
+    double max_cPAdj_val = 142; // maximum CP adjust value (sdiv or uPrcRatio)
+    .spiderrock.protobuf.CPAdjType cp_adj_type = 145; // adjustment used to align calls/puts
+    .spiderrock.protobuf.PricingFramework prc_framework = 148; // Spot (Equity), Forward (Cash), Future, Physical
     ExpiryKey u_prc_driver_key = 151; // underlier driver key
-    SpdrKeyType u_prc_driver_type = 154; // underlier driver key type (stock or future)
+    .spiderrock.protobuf.SpdrKeyType u_prc_driver_type = 154; // underlier driver key type (stock or future)
     double u_prc_driver = 157; // underlier driver (mid-market)
     float axis_fUPrc = 160; // forward underlier price;  also at-the-money (xAxis = 0) synthetic strike
-    double syn_spot = 163; // Synthetic spot price (market-derived spot when the underlying is not a traded instrument)
+    double syn_spot = 163; // synthetic spot price (market-derived spot when the underlying is not a traded instrument)
     float v_width = 166; // atm volatility market width (estimated from near expiries)
     int32 num_atm_strikes = 169;
-    TradeableStatus tradeable_status = 172; // indicates whether the surface is currently tradeable or not (all server surface integrity checks pass)
-    SurfaceAdjResult surface_result = 175;
+    .spiderrock.protobuf.TradeableStatus tradeable_status = 172; // indicates whether the surface is currently tradeable or not (all server surface integrity checks pass)
+    .spiderrock.protobuf.SurfaceAdjResult surface_result = 175;
     int64 net_timestamp = 178; // most recent unix timestamp (all option quotes)
-    google.protobuf.Timestamp timestamp = 181;
+    google.protobuf.Timestamp timestamp = 181; // SR system timestamp of the most recent record update
 }
 
 

@@ -10,18 +10,18 @@ package spiderrock.protobuf;
 message OptionPrintProbability {
     message PKey {
         
-        OptionKey okey = 10;
-        StateModel state_model = 11;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
+        .spiderrock.protobuf.StateModel state_model = 11;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    float prt_price = 100;
-    int32 prt_size = 103;
+    float prt_price = 100; // print price
+    int32 prt_size = 103; // print size [contracts]
     float prt_prob = 106; // probability that this print will result in positive PnL
-    BuySell prt_side = 109;
+    .spiderrock.protobuf.BuySell prt_side = 109;
     float bid_price = 112; // nbbo bid price
     float ask_price = 115; // nbbo ask price
     int32 bid_size = 118; // cumulative size @ bid price

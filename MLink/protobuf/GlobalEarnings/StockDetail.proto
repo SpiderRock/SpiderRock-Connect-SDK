@@ -8,12 +8,13 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    One record per ticker, refreshed as earnings and dividend information changes.
     This table contains a ticker level summary of some earnings related information.  This information is also available in other records but is collected here for convenience.
 */    
 message StockDetail {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
     }
 
 
@@ -26,11 +27,11 @@ message StockDetail {
     int32 near_earn_days = 109; // estimated days to next earnings event (resets to next event 2 days after the most recent event has passed)
     string next_earn_time = 112; // estimated time of day of next earnings event
     DateKey next_earn_date = 115; // estimated next earnings date (note that implied adjustements to this day are available in LiveSurfaceTerm)
-    YesNo is_next_earn_date_confirmed = 118; // next date has been confirmed (usually by the company)
+    .spiderrock.protobuf.YesNo is_next_earn_date_confirmed = 118; // next date has been confirmed (usually by the company)
     float next_dDiv_amt = 121; // next dividend payment amount
     int32 next_dDiv_days = 124; // next dividend payment date
     int32 num_options = 127; // number of listed options on this underlier (if any)
-    google.protobuf.Timestamp timestamp = 130;
+    google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
 
 

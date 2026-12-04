@@ -231,6 +231,7 @@ public partial class FutureBookQuote : IMessage
 		public ushort askOrders4;
 		public long srcTimestamp;
 		public long netTimestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -291,6 +292,8 @@ public partial class FutureBookQuote : IMessage
     public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
      /// <summary>inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock</summary>
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // FutureBookQuote
@@ -503,6 +506,7 @@ public partial class FuturePrint : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -543,6 +547,8 @@ public partial class FuturePrint : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // FuturePrint
@@ -1231,6 +1237,7 @@ public partial class IndexQuote : IMessage
 		public long netTimestamp;
 		public MarketStatus marketStatus;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -1251,6 +1258,8 @@ public partial class IndexQuote : IMessage
     public MarketStatus MarketStatus { get => body.marketStatus; set => body.marketStatus = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // IndexQuote
@@ -2183,493 +2192,6 @@ public partial class LiveRevConQuote : IMessage
 
 
 /// <summary>
-/// LiveSurfaceAtm:1030
-/// </summary>
-/// <remarks>
-/// </remarks>
-
-public partial class LiveSurfaceAtm : IMessage
-{
-    #region IMessage implementation
-
-    public DateTime Received => new(unchecked(ReceivedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public DateTime Published => new(unchecked(PublishedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public long ReceivedNsecsSinceUnixEpoch { get; internal set; }
-    
-    public long PublishedNsecsSinceUnixEpoch => header.sentts;
-
-    public bool FromCache
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (header.bits & HeaderBits.FromCache) == HeaderBits.FromCache;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal set
-        {
-            if (value)
-            {
-                header.bits |= HeaderBits.FromCache;
-            }
-            else
-            {
-                header.bits &= ~HeaderBits.FromCache;
-            }
-        }
-    }
-
-    public ushort Type => header.msgtype;
-
-    #endregion
-
-    public LiveSurfaceAtm()
-    {
-    }
-    
-    public LiveSurfaceAtm(PKey pkey)
-    {
-        this.pkey.body = pkey.body;
-    }
-    
-    public LiveSurfaceAtm(LiveSurfaceAtm source)
-    {
-        source.CopyTo(this);
-    }
-    
-    internal LiveSurfaceAtm(PKeyLayout pkey)
-    {
-        this.pkey.body = pkey;
-    }
-
-    public override bool Equals(object other)
-    {
-        return Equals(other as LiveSurfaceAtm);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(LiveSurfaceAtm other)
-    {
-        if (ReferenceEquals(other, null)) return false;
-        if (ReferenceEquals(other, this)) return true;
-        return pkey.Equals(other.pkey);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode()
-    {
-        return pkey.GetHashCode();
-    }
-    
-    public override string ToString()
-    {
-        return TabRecord;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void CopyTo(LiveSurfaceAtm target)
-    {			
-        target.header = header;
-         pkey.CopyTo(target.pkey);
-         target.body = body;
-
-    }
-
-    public void Clear()
-    {
-        pkey.Clear();
-         body = new BodyLayout();
-
-    }
-
-    public PKey Key => pkey;
-    
-    internal SourceId SourceId => header.sourceid;
-
-    internal Header header = new() {msgtype = MessageType.LiveSurfaceAtm};
-    
-     public sealed class PKey : IEquatable<PKey>, ICloneable
-    {
-
-        internal PKeyLayout body;
-        
-        public PKey()					{ }
-
-        internal PKey(PKeyLayout body)	=> this.body = body;
-
-        public PKey(PKey other)
-        {
-            if (other is null) throw new ArgumentNullException(nameof(other));
-            body = other.body;
-				
-        }
-        
-        /// <summary>expiry key (ticker + expiry date)</summary>
-        public ExpiryKey Ekey { get => ExpiryKey.GetCreateExpiryKey(body.ekey); set => body.ekey = value.Layout; }
-         
-        public SurfaceCurveType SurfaceType { get => body.surfaceType; set => body.surfaceType = value; }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void Clear()
-        {
-            body = new PKeyLayout();
-
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void CopyTo(PKey target)
-        {
-            target.body = body;
-
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public object Clone()
-        {
-            var target = new PKey(body);
-
-            return target;
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKey other && Equals(other);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKey other) => other is not null && body.Equals(other.body);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode() => body.GetHashCode();
-    } 
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct PKeyLayout : IEquatable<PKeyLayout>
-    {
-        public ExpiryKeyLayout ekey;
-         public SurfaceCurveType surfaceType;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKeyLayout other)
-        {
-            return	ekey.Equals(other.ekey) &&
-					 	surfaceType.Equals(other.surfaceType);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKeyLayout other && Equals(other);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                var hashCode = ekey.GetHashCode();
-                 hashCode = (hashCode*397) ^ ((int) surfaceType);
-
-                return hashCode;
-            }
-        }
-    }
-
-    internal readonly PKey pkey = new();
-     
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct BodyLayout
-    {
-        public TickerKeyLayout ticker;
-		public ExpiryKeyLayout fkey;
-		public double uBid;
-		public double uAsk;
-		public float years;
-		public float rate;
-		public float sdiv;
-		public float ddiv;
-		public byte exType;
-		public byte modelType;
-		public float earnCnt;
-		public float earnCntAdj;
-		public float axisVolRT;
-		public float axisFUPrc;
-		public MoneynessType moneynessType;
-		public UnderlierMode underlierMode;
-		public PriceQuoteType priceQuoteType;
-		public float atmVol;
-		public float atmCen;
-		public float atmVolHist;
-		public float atmCenHist;
-		public float minAtmVol;
-		public float maxAtmVol;
-		public float iEMove;
-		public float hEMove;
-		public float atmMove;
-		public float atmCenMove;
-		public float atmPhi;
-		public float atmVega;
-		public float slope;
-		public float varSwapFV;
-		public GridType gridType;
-		public float minXAxis;
-		public float maxXAxis;
-		public float minCurvValue;
-		public float minCurvXAxis;
-		public float maxCurvValue;
-		public float maxCurvXAxis;
-		public float skewMinX;
-		public float skewMinY;
-		public float skewD11;
-		public float skewD10;
-		public float skewD9;
-		public float skewD8;
-		public float skewD7;
-		public float skewD6;
-		public float skewD5;
-		public float skewD4;
-		public float skewD3;
-		public float skewD2;
-		public float skewD1;
-		public float skewC0;
-		public float skewU1;
-		public float skewU2;
-		public float skewU3;
-		public float skewU4;
-		public float skewU5;
-		public float skewU6;
-		public float skewU7;
-		public float skewU8;
-		public float skewU9;
-		public float skewU10;
-		public float skewU11;
-		public float sdivD3;
-		public float sdivD2;
-		public float sdivD1;
-		public float sdivU1;
-		public float sdivU2;
-		public float sdivU3;
-		public float pwidth;
-		public float vwidth;
-		public byte cCnt;
-		public byte pCnt;
-		public byte cBidMiss;
-		public byte cAskMiss;
-		public byte pBidMiss;
-		public byte pAskMiss;
-		public float fitAvgErr;
-		public float fitAvgAbsErr;
-		public float fitMaxPrcErr;
-		public float fitErrXX;
-		public CallPut fitErrCP;
-		public float fitErrDe;
-		public float fitErrBid;
-		public float fitErrAsk;
-		public float fitErrPrc;
-		public float fitErrVol;
-		public int counter;
-		public int skewCounter;
-		public int sdivCounter;
-		public TradingSession tradingSession;
-		public TradeableStatus tradeableStatus;
-		public SurfaceResult surfaceResult;
-		public DateTimeLayout timestamp;
-		public float ssr;
-    }
-
-    internal BodyLayout body;
-
-    /// <summary>underlying stock or product ticker</summary>
-    public TickerKey Ticker { get => TickerKey.GetCreateTickerKey(body.ticker); set => body.ticker = value.Layout; }
-     /// <summary>future that this option expiration month written on (if any)</summary>
-    public ExpiryKey Fkey { get => ExpiryKey.GetCreateExpiryKey(body.fkey); set => body.fkey = value.Layout; }
-     /// <summary>underlier bid price</summary>
-    public double UBid { get => body.uBid; set => body.uBid = value; }
-     /// <summary>underlier ask price</summary>
-    public double UAsk { get => body.uAsk; set => body.uAsk = value; }
-     /// <summary>time to expiration (in years)</summary>
-    public float Years { get => body.years; set => body.years = value; }
-     /// <summary>interest rate</summary>
-    public float Rate { get => body.rate; set => body.rate = value; }
-     /// <summary>stock dividend (borrow rate)</summary>
-    public float Sdiv { get => body.sdiv; set => body.sdiv = value; }
-     /// <summary>present value of discrete dividend stream</summary>
-    public float Ddiv { get => body.ddiv; set => body.ddiv = value; }
-     /// <summary>exercise type of the options used to compute this surface</summary>
-    public byte ExType { get => body.exType; set => body.exType = value; }
-     /// <summary>option pricing model used for price calcs</summary>
-    public byte ModelType { get => body.modelType; set => body.modelType = value; }
-     /// <summary>number of qualifying earnings events prior to expiration [can be fractional] (from StockEarningsCalendar)</summary>
-    public float EarnCnt { get => body.earnCnt; set => body.earnCnt = value; }
-     /// <summary>number of qualifying earnings events prior to expiration [adjusted] (from StockEarningsCalendar + LiveSurfaceTerm)</summary>
-    public float EarnCntAdj { get => body.earnCntAdj; set => body.earnCntAdj = value; }
-     /// <summary>axis volatility x sqrt(years) (used to compute xAxis) [usually 4m atm vol]</summary>
-    public float AxisVolRT { get => body.axisVolRT; set => body.axisVolRT = value; }
-     /// <summary>axis FwdUPrc (fwd underlying price used to compute xAxis)</summary>
-    public float AxisFUPrc { get => body.axisFUPrc; set => body.axisFUPrc = value; }
-     /// <summary>moneyness (xAxis) convention</summary>
-    public MoneynessType MoneynessType { get => body.moneynessType; set => body.moneynessType = value; }
-     /// <summary>underlier pricing mode (None=use spot/stock market; FrontMonth=use front month future market * uPrcRatio; Actual = use actual underlier future market)</summary>
-    public UnderlierMode UnderlierMode { get => body.underlierMode; set => body.underlierMode = value; }
-     /// <summary>Price or Vol</summary>
-    public PriceQuoteType PriceQuoteType { get => body.priceQuoteType; set => body.priceQuoteType = value; }
-     /// <summary>atm vol (xAxis = 0)</summary>
-    public float AtmVol { get => body.atmVol; set => body.atmVol = value; }
-     /// <summary>atm vol (xAxis = 0) (eMove/earnCntAdj censored)</summary>
-    public float AtmCen { get => body.atmCen; set => body.atmCen = value; }
-     /// <summary>historical realized volatility (includes eMoveHist x earnCntAdj adjustment).  Note that this is the default atmVol if no implied markets existed previous day.</summary>
-    public float AtmVolHist { get => body.atmVolHist; set => body.atmVolHist = value; }
-     /// <summary>censored (earnings events removed) historical realized volatility.  Trailing periods is 2x forward time to expiration.  From HistoricalVolatility(windowType=hlCen).mv_nnn</summary>
-    public float AtmCenHist { get => body.atmCenHist; set => body.atmCenHist = value; }
-     /// <summary>minimum estimated atm vol</summary>
-    public float MinAtmVol { get => body.minAtmVol; set => body.minAtmVol = value; }
-     /// <summary>maximum estimated atm vol</summary>
-    public float MaxAtmVol { get => body.maxAtmVol; set => body.maxAtmVol = value; }
-     /// <summary>implied earnings move (from LiveSurfaceTerm)</summary>
-    public float IEMove { get => body.iEMove; set => body.iEMove = value; }
-     /// <summary>historical earnings move (avg of trailing 8 moves). From StockEarningsCalendar.eMoveHist</summary>
-    public float HEMove { get => body.hEMove; set => body.hEMove = value; }
-     /// <summary>fixed strike atm move from prior period</summary>
-    public float AtmMove { get => body.atmMove; set => body.atmMove = value; }
-     /// <summary>fixed strike atm (censored) move from prior period</summary>
-    public float AtmCenMove { get => body.atmCenMove; set => body.atmCenMove = value; }
-     /// <summary>surface phi @ xAxis = 0</summary>
-    public float AtmPhi { get => body.atmPhi; set => body.atmPhi = value; }
-     /// <summary>surface vega @ xAxis = 0</summary>
-    public float AtmVega { get => body.atmVega; set => body.atmVega = value; }
-     /// <summary>volatility surface slope (dVol / dXAxis) @ ATM (xAxis=0)</summary>
-    public float Slope { get => body.slope; set => body.slope = value; }
-     /// <summary>variance swap fair value (estimated by numerical integration over OTM price surface)</summary>
-    public float VarSwapFV { get => body.varSwapFV; set => body.varSwapFV = value; }
-     /// <summary>gridType defines D11 - U12 xAxis points + spline type</summary>
-    public GridType GridType { get => body.gridType; set => body.gridType = value; }
-     /// <summary>minimum xAxis value; xAxis values to the left extrapolate horizontally</summary>
-    public float MinXAxis { get => body.minXAxis; set => body.minXAxis = value; }
-     /// <summary>maximum xAxis value; xAxis values to the right extrapolate horizontally</summary>
-    public float MaxXAxis { get => body.maxXAxis; set => body.maxXAxis = value; }
-     /// <summary>minimum curvature (2nd derivative) of skew curve (can be negative if curve is not strictly convex)</summary>
-    public float MinCurvValue { get => body.minCurvValue; set => body.minCurvValue = value; }
-     /// <summary>xAxis of minimum curvature point</summary>
-    public float MinCurvXAxis { get => body.minCurvXAxis; set => body.minCurvXAxis = value; }
-     /// <summary>maximum curvature (2nd derivative) of skew curve</summary>
-    public float MaxCurvValue { get => body.maxCurvValue; set => body.maxCurvValue = value; }
-     /// <summary>xAxis of maximum curvature point</summary>
-    public float MaxCurvXAxis { get => body.maxCurvXAxis; set => body.maxCurvXAxis = value; }
-     /// <summary>xAxis = (effStrike / effAxisFUPrc - 1.0) / axisVolRT; effStrike = strike * strikeRatio; effAxisFUPrc = axisFUPrc * symbolRatio</summary>
-    public float SkewMinX { get => body.skewMinX; set => body.skewMinX = value; }
-     /// <summary>skewMinX / skewMinY are the skew curve minimum point (usually a positive x value and a negative y value)</summary>
-    public float SkewMinY { get => body.skewMinY; set => body.skewMinY = value; }
-     /// <summary>skew @ D11 point (volatility skew curve)</summary>
-    public float SkewD11 { get => body.skewD11; set => body.skewD11 = value; }
-     /// <summary>skew @ D10 point</summary>
-    public float SkewD10 { get => body.skewD10; set => body.skewD10 = value; }
-     /// <summary>skew @ D9 point</summary>
-    public float SkewD9 { get => body.skewD9; set => body.skewD9 = value; }
-     /// <summary>skew @ D8 point</summary>
-    public float SkewD8 { get => body.skewD8; set => body.skewD8 = value; }
-     /// <summary>skew @ D7 point</summary>
-    public float SkewD7 { get => body.skewD7; set => body.skewD7 = value; }
-     /// <summary>skew @ D6 point</summary>
-    public float SkewD6 { get => body.skewD6; set => body.skewD6 = value; }
-     /// <summary>skew @ D5 point</summary>
-    public float SkewD5 { get => body.skewD5; set => body.skewD5 = value; }
-     /// <summary>skew @ D4 point</summary>
-    public float SkewD4 { get => body.skewD4; set => body.skewD4 = value; }
-     /// <summary>skew @ D3 point</summary>
-    public float SkewD3 { get => body.skewD3; set => body.skewD3 = value; }
-     /// <summary>skew @ D2 point</summary>
-    public float SkewD2 { get => body.skewD2; set => body.skewD2 = value; }
-     /// <summary>skew @ D1 point</summary>
-    public float SkewD1 { get => body.skewD1; set => body.skewD1 = value; }
-     /// <summary>central value (@xAxis = 0) [usually zero]</summary>
-    public float SkewC0 { get => body.skewC0; set => body.skewC0 = value; }
-     /// <summary>skew @ U1 point</summary>
-    public float SkewU1 { get => body.skewU1; set => body.skewU1 = value; }
-     /// <summary>skew @ U2 point</summary>
-    public float SkewU2 { get => body.skewU2; set => body.skewU2 = value; }
-     /// <summary>skew @ U3 point</summary>
-    public float SkewU3 { get => body.skewU3; set => body.skewU3 = value; }
-     /// <summary>skew @ U4 point</summary>
-    public float SkewU4 { get => body.skewU4; set => body.skewU4 = value; }
-     /// <summary>skew @ U5 point</summary>
-    public float SkewU5 { get => body.skewU5; set => body.skewU5 = value; }
-     /// <summary>skew @ U6 point</summary>
-    public float SkewU6 { get => body.skewU6; set => body.skewU6 = value; }
-     /// <summary>skew @ U7 point</summary>
-    public float SkewU7 { get => body.skewU7; set => body.skewU7 = value; }
-     /// <summary>skew @ U8 point</summary>
-    public float SkewU8 { get => body.skewU8; set => body.skewU8 = value; }
-     /// <summary>skew @ U9 point</summary>
-    public float SkewU9 { get => body.skewU9; set => body.skewU9 = value; }
-     /// <summary>skew @ U10 point</summary>
-    public float SkewU10 { get => body.skewU10; set => body.skewU10 = value; }
-     /// <summary>skew @ U11 point</summary>
-    public float SkewU11 { get => body.skewU11; set => body.skewU11 = value; }
-     /// <summary>sdiv @ D3 point</summary>
-    public float SdivD3 { get => body.sdivD3; set => body.sdivD3 = value; }
-     /// <summary>sdiv @ D2 point</summary>
-    public float SdivD2 { get => body.sdivD2; set => body.sdivD2 = value; }
-     /// <summary>sdiv @ D1 point</summary>
-    public float SdivD1 { get => body.sdivD1; set => body.sdivD1 = value; }
-     /// <summary>sdiv @ U1 point</summary>
-    public float SdivU1 { get => body.sdivU1; set => body.sdivU1 = value; }
-     /// <summary>sdiv @ U2 point</summary>
-    public float SdivU2 { get => body.sdivU2; set => body.sdivU2 = value; }
-     /// <summary>sdiv @ U3 point</summary>
-    public float SdivU3 { get => body.sdivU3; set => body.sdivU3 = value; }
-     /// <summary>minimum mkt premium width</summary>
-    public float Pwidth { get => body.pwidth; set => body.pwidth = value; }
-     /// <summary>minimum mkt volatility width</summary>
-    public float Vwidth { get => body.vwidth; set => body.vwidth = value; }
-     /// <summary>num call strikes</summary>
-    public byte CCnt { get => body.cCnt; set => body.cCnt = value; }
-     /// <summary>num put strikes</summary>
-    public byte PCnt { get => body.pCnt; set => body.pCnt = value; }
-     /// <summary>number of call bid violations (surface outside the market)</summary>
-    public byte CBidMiss { get => body.cBidMiss; set => body.cBidMiss = value; }
-     /// <summary>number of call ask violations (surface outside the market)</summary>
-    public byte CAskMiss { get => body.cAskMiss; set => body.cAskMiss = value; }
-     /// <summary>number of put bid violations (surface outside the market)</summary>
-    public byte PBidMiss { get => body.pBidMiss; set => body.pBidMiss = value; }
-     /// <summary>number of put ask violations (surface outside the market)</summary>
-    public byte PAskMiss { get => body.pAskMiss; set => body.pAskMiss = value; }
-     /// <summary>surface fit R2 (mid-market values)</summary>
-    public float FitAvgErr { get => body.fitAvgErr; set => body.fitAvgErr = value; }
-     /// <summary>mean square error (mid-market values)</summary>
-    public float FitAvgAbsErr { get => body.fitAvgAbsErr; set => body.fitAvgAbsErr = value; }
-     /// <summary>worst case surface premium violation</summary>
-    public float FitMaxPrcErr { get => body.fitMaxPrcErr; set => body.fitMaxPrcErr = value; }
-     /// <summary>okey_xx of the option with the largest fit error in this expiration</summary>
-    public float FitErrXX { get => body.fitErrXX; set => body.fitErrXX = value; }
-     /// <summary>okey_cp of the option with the largest fit error in this expiration</summary>
-    public CallPut FitErrCP { get => body.fitErrCP; set => body.fitErrCP = value; }
-     /// <summary>delta of the option with the largest fit error in this expiration</summary>
-    public float FitErrDe { get => body.fitErrDe; set => body.fitErrDe = value; }
-     /// <summary>bid of the option with the largest fit error in this expiration</summary>
-    public float FitErrBid { get => body.fitErrBid; set => body.fitErrBid = value; }
-     /// <summary>ask of the option with the largest fit error in this expiration</summary>
-    public float FitErrAsk { get => body.fitErrAsk; set => body.fitErrAsk = value; }
-     /// <summary>surface prc of the option with the largest fit error in this expiration</summary>
-    public float FitErrPrc { get => body.fitErrPrc; set => body.fitErrPrc = value; }
-     /// <summary>surface vol of the option with the largest fit error in this expiration</summary>
-    public float FitErrVol { get => body.fitErrVol; set => body.fitErrVol = value; }
-     /// <summary>message counter - number of surface fits today</summary>
-    public int Counter { get => body.counter; set => body.counter = value; }
-     /// <summary>skew surface fit counter</summary>
-    public int SkewCounter { get => body.skewCounter; set => body.skewCounter = value; }
-     /// <summary>sdiv surface fit counter</summary>
-    public int SdivCounter { get => body.sdivCounter; set => body.sdivCounter = value; }
-     /// <summary>trading session this surface is from</summary>
-    public TradingSession TradingSession { get => body.tradingSession; set => body.tradingSession = value; }
-     /// <summary>indicates whether the surface is currently tradeable or not (all server surface integrity checks pass)</summary>
-    public TradeableStatus TradeableStatus { get => body.tradeableStatus; set => body.tradeableStatus = value; }
-     
-    public SurfaceResult SurfaceResult { get => body.surfaceResult; set => body.surfaceResult = value; }
-     /// <summary>SR system timestamp of the most recent record update</summary>
-    public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
-     /// <summary>house skew-stickiness ratio (sticky strike = 1, sticky delta = 0); atm vol change per unit underlier = ssr * fixed-strike skew slope at the atm strike; -99 = not estimated</summary>
-    public float Ssr { get => body.ssr; set => body.ssr = value; }
-
-
-} // LiveSurfaceAtm
-
-
-/// <summary>
 /// MarketFeedStatus:5710
 /// </summary>
 /// <remarks>
@@ -2795,7 +2317,7 @@ public partial class MarketFeedStatus : IMessage
         public string ChannelLabel { get => body.channelLabel; set => body.channelLabel = value; }
          /// <summary>market feed type</summary>
         public DataType DataType { get => body.dataType; set => body.dataType = value; }
-         /// <summary>publishing gateway: its -stripe (e.g. H1, M3M4), or opra:&lt;channels&gt; for a dynamic gateway</summary>
+         /// <summary>publishing gateway: its -stripe (e.g. H1, M3M4) or opra:[channels]; a longer name is fitted to the width with a hash tail</summary>
         public string Gateway { get => body.gateway; set => body.gateway = value; }
 
         [MethodImpl(MethodImplOptions.AggressiveOptimization)]
@@ -2896,7 +2418,7 @@ public partial class MarketFeedStatus : IMessage
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
      /// <summary>Yes when this message was published because of an upstream heartbeat</summary>
     public YesNo IsHeartbeat { get => body.isHeartbeat; set => body.isHeartbeat = value; }
-     /// <summary>native stripes this gateway feeds from the line, comma separated</summary>
+     /// <summary>native stripes this gateway feeds from the line, comma separated; a list past the width is cut at a comma</summary>
     public string Stripes { get => body.stripes; set => body.stripes = value; }
 
 
@@ -3737,6 +3259,7 @@ public partial class OptionExchOrder : IMessage
 		public long srcTimestamp;
 		public long netTimestamp;
 		public long dgwTimestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -3775,6 +3298,8 @@ public partial class OptionExchOrder : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SpiderRock data gateway timestamp</summary>
     public long DgwTimestamp { get => body.dgwTimestamp; set => body.dgwTimestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // OptionExchOrder
@@ -3979,6 +3504,7 @@ public partial class OptionExchPrint : IMessage
 		public long netTimestamp;
 		public long dgwTimestamp;
 		public DateTimeLayout timestamp;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -4003,6 +3529,8 @@ public partial class OptionExchPrint : IMessage
     public long DgwTimestamp { get => body.dgwTimestamp; set => body.dgwTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // OptionExchPrint
@@ -4971,6 +4499,7 @@ public partial class OptionPrint : IMessage
 		public long netTimestamp;
 		public long oqNetTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -5047,6 +4576,8 @@ public partial class OptionPrint : IMessage
     public long OqNetTimestamp { get => body.oqNetTimestamp; set => body.oqNetTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // OptionPrint
@@ -5273,6 +4804,7 @@ public partial class OptionPrint2 : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -5341,6 +4873,8 @@ public partial class OptionPrint2 : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // OptionPrint2
@@ -6315,253 +5849,6 @@ public partial class ProductDefinitionV2 : IMessage
 
 
 /// <summary>
-/// ProductExchMappingV3:9130
-/// </summary>
-/// <remarks>
-	/// EXCHANGE-ASSIGNED IDENTIFIERS - one row per (instrument, venue). The ephemeral, hot half of what
-	/// was one ProductMapping table.
-	/// | THIS RECORD (exchange)          | ProductMapping (registry/vendor)
-	/// lifecycle    | EPHEMERAL - intraday to weekly  | PERMANENT identity
-	/// residency    | HOT, resident in every routing  | reference data
-	/// | and ingest process              |
-	/// writers      | PER-EXCHANGE FEED HANDLERS      | vendor loaders (EDI, GLEIF, OpenFIGI)
-	/// volume       | 10^4 - 10^5, churning daily     | one ISIN per instrument
-	/// The writer axis is the one that forces it rather than merely favours it - the same reason
-	/// SpreadExchID exists as rows instead of a repeater. A table written by per-venue handlers and by
-	/// vendor loaders together has two purge horizons and two hot/cold profiles in one resident set.
-	/// THERE IS NO extKeyType HERE, AND THAT IS THE POINT. For an exchange-assigned identifier the TYPE
-	/// AND THE AUTHORITY ARE THE SAME FACT - 'CBOE's id for this thing' - so the venue IS the type. mic is
-	/// key material and no separate type field is needed. That collapses the old venue-scoped-versus-global
-	/// question rather than answering it./// </remarks>
-
-public partial class ProductExchMappingV3 : IMessage
-{
-    #region IMessage implementation
-
-    public DateTime Received => new(unchecked(ReceivedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public DateTime Published => new(unchecked(PublishedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public long ReceivedNsecsSinceUnixEpoch { get; internal set; }
-    
-    public long PublishedNsecsSinceUnixEpoch => header.sentts;
-
-    public bool FromCache
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (header.bits & HeaderBits.FromCache) == HeaderBits.FromCache;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal set
-        {
-            if (value)
-            {
-                header.bits |= HeaderBits.FromCache;
-            }
-            else
-            {
-                header.bits &= ~HeaderBits.FromCache;
-            }
-        }
-    }
-
-    public ushort Type => header.msgtype;
-
-    #endregion
-
-    public ProductExchMappingV3()
-    {
-    }
-    
-    public ProductExchMappingV3(PKey pkey)
-    {
-        this.pkey.body = pkey.body;
-    }
-    
-    public ProductExchMappingV3(ProductExchMappingV3 source)
-    {
-        source.CopyTo(this);
-    }
-    
-    internal ProductExchMappingV3(PKeyLayout pkey)
-    {
-        this.pkey.body = pkey;
-    }
-
-    public override bool Equals(object other)
-    {
-        return Equals(other as ProductExchMappingV3);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(ProductExchMappingV3 other)
-    {
-        if (ReferenceEquals(other, null)) return false;
-        if (ReferenceEquals(other, this)) return true;
-        return pkey.Equals(other.pkey);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode()
-    {
-        return pkey.GetHashCode();
-    }
-    
-    public override string ToString()
-    {
-        return TabRecord;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void CopyTo(ProductExchMappingV3 target)
-    {			
-        target.header = header;
-         pkey.CopyTo(target.pkey);
-         target.body = body;
-
-    }
-
-    public void Clear()
-    {
-        pkey.Clear();
-         body = new BodyLayout();
-
-    }
-
-    public PKey Key => pkey;
-    
-    internal SourceId SourceId => header.sourceid;
-
-    internal Header header = new() {msgtype = MessageType.ProductExchMappingV3};
-    
-     public sealed class PKey : IEquatable<PKey>, ICloneable
-    {
-
-        internal PKeyLayout body;
-        
-        public PKey()					{ }
-
-        internal PKey(PKeyLayout body)	=> this.body = body;
-
-        public PKey(PKey other)
-        {
-            if (other is null) throw new ArgumentNullException(nameof(other));
-            body = other.body;
-				
-        }
-        
-        /// <summary>as much of the key as instKeyType says is meaningful</summary>
-        public OptionKey InstKey { get => OptionKey.GetCreateOptionKey(body.instKey); set => body.instKey = value.Layout; }
-         /// <summary>THE RUNG: Stock = ticker only / Future = + expiry / Option = full key</summary>
-        public SpdrKeyType InstKeyType { get => body.instKeyType; set => body.instKeyType = value; }
-         /// <summary>THE ROLE of the ticker portion: Ticker / CCode / Root</summary>
-        public TickerClass TickerClass { get => body.tickerClass; set => body.tickerClass = value; }
-         /// <summary>ISO 10383 - the venue that assigned the id, and the id's TYPE</summary>
-        public string Mic { get => body.mic; set => body.mic = value; }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void Clear()
-        {
-            body = new PKeyLayout();
-
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void CopyTo(PKey target)
-        {
-            target.body = body;
-
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public object Clone()
-        {
-            var target = new PKey(body);
-
-            return target;
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKey other && Equals(other);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKey other) => other is not null && body.Equals(other.body);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode() => body.GetHashCode();
-    } 
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct PKeyLayout : IEquatable<PKeyLayout>
-    {
-        public OptionKeyLayout instKey;
-         public SpdrKeyType instKeyType;
-         public TickerClass tickerClass;
-         public MicString mic;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKeyLayout other)
-        {
-            return	instKey.Equals(other.instKey) &&
-					 	instKeyType.Equals(other.instKeyType) &&
-					 	tickerClass.Equals(other.tickerClass) &&
-					 	mic.Equals(other.mic);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKeyLayout other && Equals(other);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                var hashCode = instKey.GetHashCode();
-                 hashCode = (hashCode*397) ^ ((int) instKeyType);
-                 hashCode = (hashCode*397) ^ ((int) tickerClass);
-                 hashCode = (hashCode*397) ^ (mic.GetHashCode());
-
-                return hashCode;
-            }
-        }
-    }
-
-    internal readonly PKey pkey = new();
-     
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct BodyLayout
-    {
-        public VenueSymbolString exchID;
-		public DateKeyLayout validFrom;
-		public DateKeyLayout validTo;
-		public YesNo pendingDelete;
-		public V3Source v3Source;
-		public DateTimeLayout timestamp;
-		public VenueSymbolString exchSymbol;
-    }
-
-    internal BodyLayout body;
-
-    /// <summary>the venue's own identifier for this instrument</summary>
-    public string ExchID { get => body.exchID; set => body.exchID = value; }
-     /// <summary>exchange ids are REASSIGNED, so a mapping is a window</summary>
-    public DateKey ValidFrom { get => DateKey.GetCreateDateKey(body.validFrom); set => body.validFrom = value.Layout; }
-     /// <summary>last date this mapping holds; empty means still current</summary>
-    public DateKey ValidTo { get => DateKey.GetCreateDateKey(body.validTo); set => body.validTo = value.Layout; }
-     /// <summary>Yes = queued for removal; stop resolving against this row</summary>
-    public YesNo PendingDelete { get => body.pendingDelete; set => body.pendingDelete = value; }
-     /// <summary>Bridge = projected from a legacy record; Loader = written natively. None reads as Loader</summary>
-    public V3Source V3Source { get => body.v3Source; set => body.v3Source = value; }
-     /// <summary>when this row was last written</summary>
-    public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
-     /// <summary>the venue's text symbol for this instrument; empty when the venue assigns none</summary>
-    public string ExchSymbol { get => body.exchSymbol; set => body.exchSymbol = value; }
-
-
-} // ProductExchMappingV3
-
-
-/// <summary>
 /// RootDefinition:4365
 /// </summary>
 /// <remarks>
@@ -6695,28 +5982,6 @@ public partial class RootDefinition : IMessage
         {
             target.UnderlyingList = null;
         }
- 
-        if ((Underlying_V7List?.Length ?? 0) > 0)
-        {
-            if ((target.Underlying_V7List?.Length ?? 0) != Underlying_V7List.Length)
-            {
-                target.Underlying_V7List = new Underlying_V7Item[Underlying_V7List.Length];
-            }
-
-            for (int i = 0; i < Underlying_V7List.Length; i++)
-            {
-                var src = Underlying_V7List[i];
-                var dest = target.Underlying_V7List[i] ?? new Underlying_V7Item();
-				dest.Ticker_V7 = src.Ticker_V7;
- 				dest.Spc_V7 = src.Spc_V7;
-
-                target.Underlying_V7List[i] = dest;
-            }
-        }
-        else if ((target.Underlying_V7List?.Length ?? 0) > 0)
-        {
-            target.Underlying_V7List = null;
-        }
 
     }
 
@@ -6726,7 +5991,6 @@ public partial class RootDefinition : IMessage
          body = new BodyLayout();
          ExchangeList = null;
          UnderlyingList = null;
-         Underlying_V7List = null;
 
     }
 
@@ -6853,25 +6117,6 @@ public partial class RootDefinition : IMessage
     }
 
     public UnderlyingItem[] UnderlyingList { get; set; }
- 
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    public class Underlying_V7Item
-    {
-        public const int Length = 19;
-
-        public Underlying_V7Item() { }
-        
-        public Underlying_V7Item(TickerKey ticker_V7, float spc_V7)
-        {
-            this.Ticker_V7 = ticker_V7;
-			this.Spc_V7 = spc_V7;
-        }
-
-        public TickerKey Ticker_V7 { get; internal set; }
-		public float Spc_V7 { get; internal set; }
-    }
-
-    public Underlying_V7Item[] Underlying_V7List { get; set; }
 
      
     [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
@@ -6927,9 +6172,6 @@ public partial class RootDefinition : IMessage
 		public double hftTaxTriggerTime;
 		public FixedString80Layout description;
 		public DateTimeLayout timestamp;
-		public PricingSource_V7 pricingSource_V7;
-		public int underliersPerCn_V7;
-		public FixedString6Layout ricCode_V7;
     }
 
     internal BodyLayout body;
@@ -7034,435 +6276,9 @@ public partial class RootDefinition : IMessage
     public string Description { get => body.description; set => body.description = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
-     /// <summary>only v7: enum values do not match with v8: V7[None=0,Native=1,SyntheticExpiry=2], V8[Does Not Exist]</summary>
-    public PricingSource_V7 PricingSource_V7 { get => body.pricingSource_V7; set => body.pricingSource_V7 = value; }
-     /// <summary>only V7: Field name [underliersPerCn] matched but type did not: double != int</summary>
-    public int UnderliersPerCn_V7 { get => body.underliersPerCn_V7; set => body.underliersPerCn_V7 = value; }
-     /// <summary>only V7</summary>
-    public string RicCode_V7 { get => body.ricCode_V7; set => body.ricCode_V7 = value; }
 
 
 } // RootDefinition
-
-
-/// <summary>
-/// RootDefinitionV3:9112
-/// </summary>
-/// <remarks>
-	/// One row per option root: its underlier, its delivery and exercise terms, and its pricing conventions. Sourced from the listing exchange for future options and from OCC for US equity options, and updated as SpiderRock receives changes.
-	/// Field 100 `ticker` is the MASTER UNDERLYING - the containing complex - which is not the same key as the root itself./// </remarks>
-
-public partial class RootDefinitionV3 : IMessage
-{
-    #region IMessage implementation
-
-    public DateTime Received => new(unchecked(ReceivedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public DateTime Published => new(unchecked(PublishedNsecsSinceUnixEpoch/100 + DateTime.UnixEpoch.Ticks), DateTimeKind.Utc);
-
-    public long ReceivedNsecsSinceUnixEpoch { get; internal set; }
-    
-    public long PublishedNsecsSinceUnixEpoch => header.sentts;
-
-    public bool FromCache
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => (header.bits & HeaderBits.FromCache) == HeaderBits.FromCache;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        internal set
-        {
-            if (value)
-            {
-                header.bits |= HeaderBits.FromCache;
-            }
-            else
-            {
-                header.bits &= ~HeaderBits.FromCache;
-            }
-        }
-    }
-
-    public ushort Type => header.msgtype;
-
-    #endregion
-
-    public RootDefinitionV3()
-    {
-    }
-    
-    public RootDefinitionV3(PKey pkey)
-    {
-        this.pkey.body = pkey.body;
-    }
-    
-    public RootDefinitionV3(RootDefinitionV3 source)
-    {
-        source.CopyTo(this);
-    }
-    
-    internal RootDefinitionV3(PKeyLayout pkey)
-    {
-        this.pkey.body = pkey;
-    }
-
-    public override bool Equals(object other)
-    {
-        return Equals(other as RootDefinitionV3);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(RootDefinitionV3 other)
-    {
-        if (ReferenceEquals(other, null)) return false;
-        if (ReferenceEquals(other, this)) return true;
-        return pkey.Equals(other.pkey);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode()
-    {
-        return pkey.GetHashCode();
-    }
-    
-    public override string ToString()
-    {
-        return TabRecord;
-    }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void CopyTo(RootDefinitionV3 target)
-    {			
-        target.header = header;
-         pkey.CopyTo(target.pkey);
-         target.body = body;
- 
-        if ((ExchangeList?.Length ?? 0) > 0)
-        {
-            if ((target.ExchangeList?.Length ?? 0) != ExchangeList.Length)
-            {
-                target.ExchangeList = new ExchangeItem[ExchangeList.Length];
-            }
-
-            for (int i = 0; i < ExchangeList.Length; i++)
-            {
-                var src = ExchangeList[i];
-                var dest = target.ExchangeList[i] ?? new ExchangeItem();
-				dest.Mic = src.Mic;
- 				dest.MarketSegmentId = src.MarketSegmentId;
- 				dest.ProductGroup = src.ProductGroup;
- 				dest.SecurityGroup = src.SecurityGroup;
- 				dest.Root = src.Root;
-
-                target.ExchangeList[i] = dest;
-            }
-        }
-        else if ((target.ExchangeList?.Length ?? 0) > 0)
-        {
-            target.ExchangeList = null;
-        }
-
-    }
-
-    public void Clear()
-    {
-        pkey.Clear();
-         body = new BodyLayout();
-         ExchangeList = null;
-
-    }
-
-    public PKey Key => pkey;
-    
-    internal SourceId SourceId => header.sourceid;
-
-    internal Header header = new() {msgtype = MessageType.RootDefinitionV3};
-    
-     public sealed class PKey : IEquatable<PKey>, ICloneable
-    {
-
-        internal PKeyLayout body;
-        
-        public PKey()					{ }
-
-        internal PKey(PKeyLayout body)	=> this.body = body;
-
-        public PKey(PKey other)
-        {
-            if (other is null) throw new ArgumentNullException(nameof(other));
-            body = other.body;
-				
-        }
-        
-        /// <summary>the option root; AT and TS identify the universe it belongs to</summary>
-        public TickerKey Root { get => TickerKey.GetCreateTickerKey(body.root); set => body.root = value.Layout; }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void Clear()
-        {
-            body = new PKeyLayout();
-
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public void CopyTo(PKey target)
-        {
-            target.body = body;
-
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveOptimization)]
-        public object Clone()
-        {
-            var target = new PKey(body);
-
-            return target;
-        }
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKey other && Equals(other);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKey other) => other is not null && body.Equals(other.body);
-        
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode() => body.GetHashCode();
-    } 
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct PKeyLayout : IEquatable<PKeyLayout>
-    {
-        public TickerKeyLayout root;
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Equals(PKeyLayout other)
-        {
-            return	root.Equals(other.root);
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override bool Equals(object obj) => obj is PKeyLayout other && Equals(other);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public override int GetHashCode()
-        {
-            unchecked
-            {
-                var hashCode = root.GetHashCode();
-
-                return hashCode;
-            }
-        }
-    }
-
-    internal readonly PKey pkey = new();
-     
-
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    public class ExchangeItem
-    {
-        public const int Length = 55;
-
-        public ExchangeItem() { }
-        
-        public ExchangeItem(string mic, string marketSegmentId, string productGroup, string securityGroup, TickerKey root)
-        {
-            this.Mic = mic;
-			this.MarketSegmentId = marketSegmentId;
-			this.ProductGroup = productGroup;
-			this.SecurityGroup = securityGroup;
-			this.Root = root;
-        }
-
-        private MicString _mic;
-		public string Mic { get { return _mic; } internal set { _mic = value; } }
-		private FixedString24Layout _marketSegmentId;
-		public string MarketSegmentId { get { return _marketSegmentId; } internal set { _marketSegmentId = value; } }
-		private FixedString6Layout _productGroup;
-		public string ProductGroup { get { return _productGroup; } internal set { _productGroup = value; } }
-		private FixedString6Layout _securityGroup;
-		public string SecurityGroup { get { return _securityGroup; } internal set { _securityGroup = value; } }
-		public TickerKey Root { get; internal set; }
-    }
-
-    public ExchangeItem[] ExchangeList { get; set; }
-
-     
-    [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
-    internal struct BodyLayout
-    {
-        public TickerKeyLayout ticker;
-		public FixedString8Layout osiRoot;
-		public TickerKeyLayout ccode;
-		public ExpiryKeyLayout uPrcDriverKey;
-		public SpdrKeyType uPrcDriverType;
-		public ExpiryKeyLayout uPrcDriverKey2;
-		public SpdrKeyType uPrcDriverType2;
-		public YesNo uPrcBoundCCode;
-		public ExpirationMap expirationMap;
-		public UnderlierMode underlierMode;
-		public OptionType optionType;
-		public Multihedge multihedge;
-		public ExerciseTime exerciseTime;
-		public ExerciseType exerciseType;
-		public TimeMetric timeMetric;
-		public TradingPeriod tradingPeriod;
-		public PricingModel pricingModel;
-		public CalcModelType calcModelType;
-		public PricingFramework prcFramework;
-		public MoneynessType moneynessType;
-		public PriceQuoteType priceQuoteType;
-		public VolumeTier volumeTier;
-		public int positionLimit;
-		public float tickValue;
-		public float pointValue;
-		public CurrencyString pointCurrency;
-		public double strikeScale;
-		public float strikeRatio;
-		public float cashOnExercise;
-		public double underliersPerCn;
-		public double premiumMult;
-		public float symbolRatio;
-		public AdjConvention adjConvention;
-		public OptPriceInc optPriceInc;
-		public PriceFormat priceFormat;
-		public double minTickSize;
-		public CurrencyString tradeCurr;
-		public CurrencyString settleCurr;
-		public CurrencyString strikeCurr;
-		public TickerKeyLayout defaultSurfaceRoot;
-		public TickerKeyLayout regionalCompositeRoot;
-		public YesNo isHftTaxLiable;
-		public double hftTaxTriggerTime;
-		public FixedString80Layout description;
-		public FlexType flexType;
-		public ClearVenueString clearVenue;
-		public V3Source v3Source;
-		public DateTimeLayout timestamp;
-		public ScheduleGroupString scheduleGroup;
-		public byte settlementDays;
-		public BbgYrCode bbgYrCode;
-		public TickerKeyLayout liveRateKey;
-		public TickerKeyLayout basisKey;
-		public YesNo reverseSkew;
-		public TickerKeyLayout uPrcDriverFxPair;
-    }
-
-    internal BodyLayout body;
-
-    /// <summary>the line this root hangs on, or its product for an option on a future; a delivery basket only when it delivers more than one line</summary>
-    public TickerKey Ticker { get => TickerKey.GetCreateTickerKey(body.ticker); set => body.ticker = value.Layout; }
-     /// <summary>long version of the root.  the short version is used in the TickerKey (for example RYAAY1, not RYAA1)</summary>
-    public string OsiRoot { get => body.osiRoot; set => body.osiRoot = value; }
-     /// <summary>the futures product code this root lists against, where the underlier is a future</summary>
-    public TickerKey Ccode { get => TickerKey.GetCreateTickerKey(body.ccode); set => body.ccode = value.Layout; }
-     /// <summary>(optional) option underlier price driver (all option expiries) (overrides optExpiryDefinition); on a line with composites a market or currency composite, empty = the primary market's</summary>
-    public ExpiryKey UPrcDriverKey { get => ExpiryKey.GetCreateExpiryKey(body.uPrcDriverKey); set => body.uPrcDriverKey = value.Layout; }
-     /// <summary>Stock or Future (note: if Future and uPrcDriverKey does not have an expiry month then FrontMonth will be used)</summary>
-    public SpdrKeyType UPrcDriverType { get => body.uPrcDriverType; set => body.uPrcDriverType = value; }
-     /// <summary>(optional) alternate option underlier price driver (all option expiries) (overrides optExpiryDefinition)</summary>
-    public ExpiryKey UPrcDriverKey2 { get => ExpiryKey.GetCreateExpiryKey(body.uPrcDriverKey2); set => body.uPrcDriverKey2 = value.Layout; }
-     /// <summary>Stock or Future (note: if Future and uPrcDriverKey does not have an expiry month then FrontMonth will be used)</summary>
-    public SpdrKeyType UPrcDriverType2 { get => body.uPrcDriverType2; set => body.uPrcDriverType2 = value; }
-     /// <summary>if Yes and if a future exists with ccode=CCode and futExpiry = optExpiry the use this future as a pricing bound</summary>
-    public YesNo UPrcBoundCCode { get => body.uPrcBoundCCode; set => body.uPrcBoundCCode = value; }
-     /// <summary>determines the underlying future (if any)</summary>
-    public ExpirationMap ExpirationMap { get => body.expirationMap; set => body.expirationMap = value; }
-     /// <summary>how the underlier price for this root is formed</summary>
-    public UnderlierMode UnderlierMode { get => body.underlierMode; set => body.underlierMode = value; }
-     /// <summary>indicator for option type</summary>
-    public OptionType OptionType { get => body.optionType; set => body.optionType = value; }
-     /// <summary>indicates type of multihedge (None = standard root; all other root types are not None)</summary>
-    public Multihedge Multihedge { get => body.multihedge; set => body.multihedge = value; }
-     /// <summary>Exercise time type</summary>
-    public ExerciseTime ExerciseTime { get => body.exerciseTime; set => body.exerciseTime = value; }
-     /// <summary>Exercise style</summary>
-    public ExerciseType ExerciseType { get => body.exerciseType; set => body.exerciseType = value; }
-     /// <summary>trading time metric - 252 or 365 trading days or a weekly cycle type</summary>
-    public TimeMetric TimeMetric { get => body.timeMetric; set => body.timeMetric = value; }
-     /// <summary>the rotation rule that sets this product's trade date - TradingPeriodDefinitionV3 9015</summary>
-    public TradingPeriod TradingPeriod { get => body.tradingPeriod; set => body.tradingPeriod = value; }
-     /// <summary>non-functional. temporarily added back for binary compatibility with mars</summary>
-    public PricingModel PricingModel { get => body.pricingModel; set => body.pricingModel = value; }
-     /// <summary>[LogNormal or Normal] - default is determined by product characteristics and is usually correct. for binary compatibility with new quant package</summary>
-    public CalcModelType CalcModelType { get => body.calcModelType; set => body.calcModelType = value; }
-     /// <summary>[Spot or Forward] (override; default is usually ok). for binary compatibility with new quant package</summary>
-    public PricingFramework PrcFramework { get => body.prcFramework; set => body.prcFramework = value; }
-     /// <summary>moneyness (xAxis) convention: PctStd = (K / fUPrc - 1) / (axisVol * RT), LogStd = LOG(K/fUPrc) / (axisVol * RT), NormStd = (K - fUPrc) / (axisVol * RT)</summary>
-    public MoneynessType MoneynessType { get => body.moneynessType; set => body.moneynessType = value; }
-     /// <summary>quoting style for the option series on the exchange, price (standard price quote) or volatility quoted (vol points)</summary>
-    public PriceQuoteType PriceQuoteType { get => body.priceQuoteType; set => body.priceQuoteType = value; }
-     /// <summary>liquidity tier for this root, used to scale quoting and surface work</summary>
-    public VolumeTier VolumeTier { get => body.volumeTier; set => body.volumeTier = value; }
-     /// <summary>max contract limit</summary>
-    public int PositionLimit { get => body.positionLimit; set => body.positionLimit = value; }
-     /// <summary>$NLV value of a single tick change in display premium	(pointValue = tickValue / tickSize)</summary>
-    public float TickValue { get => body.tickValue; set => body.tickValue = value; }
-     /// <summary>$NLV value of a single point change in display premium (pointValue = tickValue / tickSize)</summary>
-    public float PointValue { get => body.pointValue; set => body.pointValue = value; }
-     /// <summary>ISO 4217 currency pointValue is denominated in</summary>
-    public string PointCurrency { get => body.pointCurrency; set => body.pointCurrency = value; }
-     /// <summary>manual strike price adjustment multiplier (used for some CME products if set, otherwise displayFactor is used) (okey_xx = strikePrice * manualStrikeScale)</summary>
-    public double StrikeScale { get => body.strikeScale; set => body.strikeScale = value; }
-     /// <summary>note: effective strike = strike * strikeRatio - cashOnExercise</summary>
-    public float StrikeRatio { get => body.strikeRatio; set => body.strikeRatio = value; }
-     /// <summary>cash delivered per contract; positive decreases the effective strike. Cash alone: multihedge AllCash, ticker stays on the line</summary>
-    public float CashOnExercise { get => body.cashOnExercise; set => body.cashOnExercise = value; }
-     /// <summary>shares per contract; for a delivery-basket root, the contract's share count (100, or 1000 on a 1000-share contract)</summary>
-    public double UnderliersPerCn { get => body.underliersPerCn; set => body.underliersPerCn = value; }
-     /// <summary>note: OCC premium/strike multiplier (usually 100)</summary>
-    public double PremiumMult { get => body.premiumMult; set => body.premiumMult = value; }
-     /// <summary>note: currently used when AdjConvention is None, value of 0 implies symbolRatio is 1</summary>
-    public float SymbolRatio { get => body.symbolRatio; set => body.symbolRatio = value; }
-     /// <summary>how the root was adjusted for a corporate action; symbolRatio applies when this is None</summary>
-    public AdjConvention AdjConvention { get => body.adjConvention; set => body.adjConvention = value; }
-     /// <summary>the premium tick regime for series on this root</summary>
-    public OptPriceInc OptPriceInc { get => body.optPriceInc; set => body.optPriceInc = value; }
-     /// <summary>price display format</summary>
-    public PriceFormat PriceFormat { get => body.priceFormat; set => body.priceFormat = value; }
-     /// <summary>min tick size used for European native exchange options</summary>
-    public double MinTickSize { get => body.minTickSize; set => body.minTickSize = value; }
-     /// <summary>unit the option is quoted in: ISO 4217, or GBX where the venue quotes pence; money is pointCurrency</summary>
-    public string TradeCurr { get => body.tradeCurr; set => body.tradeCurr = value; }
-     /// <summary>ISO 4217 currency the option settles in</summary>
-    public string SettleCurr { get => body.settleCurr; set => body.settleCurr = value; }
-     /// <summary>unit strikes are quoted in: ISO 4217, or GBX for pence strikes</summary>
-    public string StrikeCurr { get => body.strikeCurr; set => body.strikeCurr = value; }
-     /// <summary>fallback ticker to use for option surfaces if no native surfaces are available</summary>
-    public TickerKey DefaultSurfaceRoot { get => TickerKey.GetCreateTickerKey(body.defaultSurfaceRoot); set => body.defaultSurfaceRoot = value.Layout; }
-     /// <summary>regional composite ticker - set on European contributor products only</summary>
-    public TickerKey RegionalCompositeRoot { get => TickerKey.GetCreateTickerKey(body.regionalCompositeRoot); set => body.regionalCompositeRoot = value.Layout; }
-     /// <summary>if Yes options on this root are liable for high frequency taxation and require hft throttling for maker algos</summary>
-    public YesNo IsHftTaxLiable { get => body.isHftTaxLiable; set => body.isHftTaxLiable = value; }
-     /// <summary>value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)</summary>
-    public double HftTaxTriggerTime { get => body.hftTaxTriggerTime; set => body.hftTaxTriggerTime = value; }
-     /// <summary>product description (sourced from Activ FidName)</summary>
-    public string Description { get => body.description; set => body.description = value; }
-     /// <summary>the FLEX type this root was minted as; Listed for a listed root. May-mint lives on the underlier (9106/9115/9109)</summary>
-    public FlexType FlexType { get => body.flexType; set => body.flexType = value; }
-     /// <summary>ClearVenueDefinitionV3 - where options on this root clear</summary>
-    public string ClearVenue { get => body.clearVenue; set => body.clearVenue = value; }
-     /// <summary>Bridge = projected from a legacy record; Loader = written natively. None reads as Loader</summary>
-    public V3Source V3Source { get => body.v3Source; set => body.v3Source = value; }
-     /// <summary>when this row was last written</summary>
-    public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
-     /// <summary>-&gt; ScheduleDefinitionV3 9057; an option-on-future root carries its product's code; empty = '*'</summary>
-    public string ScheduleGroup { get => body.scheduleGroup; set => body.scheduleGroup = value; }
-     /// <summary>T+n of the current regime; 0 means T+0, never unknown</summary>
-    public byte SettlementDays { get => body.settlementDays; set => body.settlementDays = value; }
-     /// <summary>Bloomberg year-code and weekly rendering the drop-copy symbol builders key on; a counterparty rendering policy until one exists</summary>
-    public BbgYrCode BbgYrCode { get => body.bbgYrCode; set => body.bbgYrCode = value; }
-     /// <summary>empty = $MRGN-&lt;pointCurrency&gt;-RATE</summary>
-    public TickerKey LiveRateKey { get => TickerKey.GetCreateTickerKey(body.liveRateKey); set => body.liveRateKey = value.Layout; }
-     /// <summary>skew basis function key; empty = $SPX</summary>
-    public TickerKey BasisKey { get => TickerKey.GetCreateTickerKey(body.basisKey); set => body.basisKey = value.Layout; }
-     /// <summary>None = auto-determine the skew orientation from data</summary>
-    public YesNo ReverseSkew { get => body.reverseSkew; set => body.reverseSkew = value; }
-     /// <summary>the CUR pair (FxSpotDefinitionV3 9124) converting uPrcDriverKey's composite into the root's currency when its currency has no composite; empty otherwise</summary>
-    public TickerKey UPrcDriverFxPair { get => TickerKey.GetCreateTickerKey(body.uPrcDriverFxPair); set => body.uPrcDriverFxPair = value.Layout; }
-
-
-} // RootDefinitionV3
 
 
 /// <summary>
@@ -8044,6 +6860,7 @@ public partial class SpreadBookQuote : IMessage
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8098,6 +6915,8 @@ public partial class SpreadBookQuote : IMessage
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadBookQuote
@@ -8327,6 +7146,7 @@ public partial class SpreadExchOrder : IMessage
 		public DateTimeLayout timestamp;
 		public FixedString30Layout exchSprID;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8373,6 +7193,8 @@ public partial class SpreadExchOrder : IMessage
     public string ExchSprID { get => body.exchSprID; set => body.exchSprID = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadExchOrder
@@ -8646,6 +7468,7 @@ public partial class SpreadExchPrint : IMessage
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
 		public SpreadScope scopeFlags;
+		public long exchTimestamp;
     }
 
     internal BodyLayout body;
@@ -8694,6 +7517,8 @@ public partial class SpreadExchPrint : IMessage
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
      /// <summary>what the leg set spans; MultiTicker = cross-complex</summary>
     public SpreadScope ScopeFlags { get => body.scopeFlags; set => body.scopeFlags = value; }
+     /// <summary>the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none</summary>
+    public long ExchTimestamp { get => body.exchTimestamp; set => body.exchTimestamp = value; }
 
 
 } // SpreadExchPrint
@@ -8909,6 +7734,7 @@ public partial class StockBookQuote : IMessage
 		public long haltMask;
 		public long srcTimestamp;
 		public long netTimestamp;
+		public TradingSession tradingSession;
     }
 
     internal BodyLayout body;
@@ -8955,6 +7781,8 @@ public partial class StockBookQuote : IMessage
     public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
      /// <summary>inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock</summary>
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
+     /// <summary>session this quote was taken in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]</summary>
+    public TradingSession TradingSession { get => body.tradingSession; set => body.tradingSession = value; }
 
 
 } // StockBookQuote
@@ -9935,6 +8763,8 @@ public partial class StockPrint : IMessage
 		public long prtTimestamp;
 		public long netTimestamp;
 		public DateTimeLayout timestamp;
+		public TradingSession tradingSession;
+		public long srcTimestamp;
     }
 
     internal BodyLayout body;
@@ -9993,6 +8823,10 @@ public partial class StockPrint : IMessage
     public long NetTimestamp { get => body.netTimestamp; set => body.netTimestamp = value; }
      /// <summary>SR system timestamp of the most recent record update</summary>
     public DateTime Timestamp { get => body.timestamp; set => body.timestamp = value; }
+     /// <summary>session this print occurred in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]</summary>
+    public TradingSession TradingSession { get => body.tradingSession; set => body.tradingSession = value; }
+     /// <summary>source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none</summary>
+    public long SrcTimestamp { get => body.srcTimestamp; set => body.srcTimestamp = value; }
 
 
 } // StockPrint
@@ -11134,7 +9968,6 @@ internal partial class MLinkCacheRequest : IMessage
         public AppNameString queryLabel;
 		public long highwaterTs;
 		public ushort sourceId;
-		public FixedString32Layout stripe;
     }
 
     internal BodyLayout body;
@@ -11146,7 +9979,7 @@ internal partial class MLinkCacheRequest : IMessage
      /// <summary>if greater than 0, message.appId must match this value</summary>
     public ushort SourceId { get => body.sourceId; set => body.sourceId = value; }
      /// <summary>message.stripe must be in this stripe list (if supplied)</summary>
-    public string Stripe { get => body.stripe; set => body.stripe = value; }
+    public string Stripe { get; set; } = string.Empty;
 
 
 } // MLinkCacheRequest

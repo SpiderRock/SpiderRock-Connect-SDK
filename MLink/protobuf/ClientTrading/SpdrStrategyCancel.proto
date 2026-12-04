@@ -8,27 +8,27 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    Records inserted into this table causes all orders for a given strategy to be cancelled
+    Records inserted into this table cancel all active/cancelable parent orders for the given strategy + user + account + clientFirm combination.
 */    
 message SpdrStrategyCancel {
     message PKey {
         
-        string strategy = 10; // Strategy to cancel for this User/Accnt/ClientFirm
-        string user_name = 11; // SR User
+        string strategy = 10; // client-supplied strategy string to cancel
+        string user_name = 11; // SR user associated with this record
         string accnt = 12; // SR trading account
-        string client_firm = 13; // SR client firm
+        string client_firm = 13; // SR client firm acronym
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SpdrSource spdr_source = 100;
-    string cxl_reason = 101;
-    string engine_name = 102;
-    string modified_by = 103;
-    SysEnvironment modified_in = 104;
-    google.protobuf.Timestamp timestamp = 105;
+    .spiderrock.protobuf.SpdrSource spdr_source = 100; // source of this record [FIX, SRSE, SpdrTool, etc.]
+    string cxl_reason = 101; // free-text cancel reason code
+    string engine_name = 102; // name of the engine handling this event
+    string modified_by = 103; // user who last modified this record
+    .spiderrock.protobuf.SysEnvironment modified_in = 104; // environment in which this record was last modified
+    google.protobuf.Timestamp timestamp = 105; // SR system timestamp of the most recent record update
 }
 
 

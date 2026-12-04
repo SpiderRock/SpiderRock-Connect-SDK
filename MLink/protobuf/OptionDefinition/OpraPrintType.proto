@@ -6,11 +6,14 @@ import "spiderrock_common.proto";
 package spiderrock.protobuf;
 
 
-    
+/*
+    OpraPrintType records define the OPRA print type codes used in option print messages, one record per code.
+    They are reference data rather than a market data stream, and change only when the OPRA specification does.
+*/    
 message OpraPrintType {
     message PKey {
         
-        int32 opra_print_type = 10;
+        int32 opra_print_type = 10; // OPRA print type code this record defines
     }
 
 

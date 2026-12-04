@@ -8,27 +8,27 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
-    Records inserted into this table causes the corresponding parent broker to cancel the current underlying parent order if active and cancellable.
+    Records inserted into this table cancel all active/cancelable parent orders sharing the given riskGroupId + accnt + clientFirm.
 */    
 message SpdrRiskGroupCancel {
     message PKey {
         
-        int64 risk_group_id = 10; // all orders with the same riskGroupId share a common set of risk counters;.Grp. risk limits apply to these shared counters
+        int64 risk_group_id = 10; // risk group ID; shared risk counter
         string accnt = 11; // SR trading account
-        string client_firm = 12; // SR client firm
+        string client_firm = 12; // SR client firm acronym
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
-    RunStatus run_status = 103; // original (source) run status [Prod,Beta]
-    SpdrSource spdr_source = 106;
-    string cxl_reason = 109;
-    string alt_cancel_id = 112;
-    string user_name = 115;
-    google.protobuf.Timestamp timestamp = 118;
+    .spiderrock.protobuf.SysEnvironment sys_environment = 100; // source system environment [Stable, Current, etc.]
+    .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
+    .spiderrock.protobuf.SpdrSource spdr_source = 106; // source of this record [FIX, SRSE, SpdrTool, etc.]
+    string cxl_reason = 109; // free-text cancel reason code
+    string alt_cancel_id = 112; // alternate cancel ID (usually client FIX clOrdId of the inbound OrderCancel request)
+    string user_name = 115; // SR user associated with this record
+    google.protobuf.Timestamp timestamp = 118; // SR system timestamp of the most recent record update
 }
 
 

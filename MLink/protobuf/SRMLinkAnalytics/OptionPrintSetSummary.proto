@@ -7,32 +7,33 @@ package spiderrock.protobuf;
 
 
 /*
+    Keyed by option, exchange, print side, print type and trading period; one record per combination per period.
     OptionPrintSetSummary records are created at the end of each trading period and contain a summary of the activity for the period; Summary of OptionPrintSet records
 */    
 message OptionPrintSetSummary {
     message PKey {
         
-        OptionKey okey = 10;
-        OptExch prt_exch = 11;
-        BuySell prt_side = 12;
-        PrtType prt_type = 13;
-        DateKey trading_period = 14;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
+        .spiderrock.protobuf.OptExch prt_exch = 11; // exchange reporting the prints
+        .spiderrock.protobuf.BuySell prt_side = 12; // side of the prints [None, Buy, Sell]
+        .spiderrock.protobuf.PrtType prt_type = 13; // OPRA message type (from OPRA spec)
+        DateKey trading_period = 14; // trading period this summary covers
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    int32 num_prints = 100;
-    int32 sum_print_size = 103;
+    int32 num_prints = 100; // number of prints in the period
+    int32 sum_print_size = 103; // total print size in the period [contracts]
     int32 sum_exch_quote_size = 106; // exch quote size at the time of print
-    float sum_print_m1_pn_l = 109;
-    float sum_print_m10_pn_l = 112;
-    float avg_vol = 115;
-    float avg_vega = 118;
-    float avg_delta = 121;
-    float avg_print_prob = 124;
-    float sum_surface_edge = 127;
+    float sum_print_m1_pn_l = 109; // total PnL across the prints measured 1 minute after each print
+    float sum_print_m10_pn_l = 112; // total PnL across the prints measured 10 minutes after each print
+    float avg_vol = 115; // average implied volatility across the prints
+    float avg_vega = 118; // average vega across the prints
+    float avg_delta = 121; // average delta across the prints
+    float avg_print_prob = 124; // average SR print probability across the prints
+    float sum_surface_edge = 127; // total surface edge across the prints
 }
 
 

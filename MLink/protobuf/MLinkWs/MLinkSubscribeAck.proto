@@ -11,24 +11,24 @@ message MLinkSubscribeAck {
     message Subscribe {
         
         string msg_name = 142; // (required) a SpiderRock message name (topic channel)
-        string msg_pKey = 145; // (required) must be an existing message.pkey; can be in either flat string or JSON format
-        SubscribeMsgResult result = 148;
-        string detail = 151;
+        string msg_pKey = 145; // (required) an existing message.pkey; can be in either flat string or JSON format
+        .spiderrock.protobuf.SubscribeMsgResult result = 148; // per-message subscribe result code
+        string detail = 151; // per-message subscribe result detail
     }
 
     message Unsubscribe {
         
         string msg_name = 130; // (required) a SpiderRock message name (topic channel)
         string msg_pKey = 133; // an existing message.pkey; can be in either flat string or JSON format; if missing/empty all active msgName subscriptions will be removed
-        SubscribeMsgResult result = 136;
+        .spiderrock.protobuf.SubscribeMsgResult result = 136; // per-message unsubscribe result code
     }
 
     message View {
         
         string msg_name = 115; // a SpiderRock message name (topic channel) (can be string name or protobuf message number)
         string view = 118; // the view as received (MLinkSubscribe.View.view)
-        SubscribeMsgResult result = 121;
-        string detail = 124;
+        .spiderrock.protobuf.SubscribeMsgResult result = 121; // per-message subscribe result code
+        string detail = 124; // per-message subscribe result detail
     }
 
 
@@ -36,10 +36,10 @@ message MLinkSubscribeAck {
     
     int32 session_iD = 100; // from MLinkSubscribe.sessionID
     int64 subscribe_iD = 103; // from MLinkSubscribe.subscribeID
-    YesNo succeeded = 152; // did the subscribe succeed?
+    .spiderrock.protobuf.YesNo succeeded = 152; // if Yes, the subscribe request succeeded
     string error_msg = 153; // populated if the subscribe did not succeed; on success may carry a warning (eg unknown fields in the request)
-    int32 num_active_subscriptions = 106;
-    YesNo did_reset = 109; // if Yes all current subscriptions were removed prior to applying the actions below
+    int32 num_active_subscriptions = 106; // total number of active subscriptions on this session after applying these changes
+    .spiderrock.protobuf.YesNo did_reset = 109; // if Yes, all prior subscriptions were removed before applying the actions below
     repeated Subscribe subscribe = 139;
     repeated Unsubscribe unsubscribe = 127;
     repeated View view = 112;

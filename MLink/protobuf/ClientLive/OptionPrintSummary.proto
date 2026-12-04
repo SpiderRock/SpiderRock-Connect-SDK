@@ -8,20 +8,21 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    prtSummaryType distinguishes the live running total from the prior day's final figures.
     Root/Expiration trading summaries.  Includes contracts and vega trade in total and on the public bid or offer.  Records update live as public trades occur.
 */    
 message OptionPrintSummary {
     message PKey {
         
-        ExpiryKey ekey = 10;
-        PrtSummaryType prt_summary_type = 11;
+        ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
+        .spiderrock.protobuf.PrtSummaryType prt_summary_type = 11; // print summary type [None, Live, PriorDay]
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100;
+    TickerKey ticker = 100; // underlying stock or product ticker
     int32 cn_prt = 103; // total contracts printed
     int32 cn_bot = 106; // total contracts bot (print price closer to bid)
     int32 cn_sld = 109; // total contracts sld (print price closer to ask)
@@ -44,8 +45,8 @@ message OptionPrintSummary {
     float ve_up_sld = 160; // sum(abs(cn * upc * ve)) | side > 0 & fuzzy bucket
     float ve_du_sld = 163; // sum(abs(cn * upc * ve)) | side > 0 & fuzzy bucket
     int32 rec_cnt = 166; // number of print reports included in totals
-    int64 net_timestamp = 169; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with facility grandfather clock
-    google.protobuf.Timestamp timestamp = 170;
+    int64 net_timestamp = 169; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
+    google.protobuf.Timestamp timestamp = 170; // SR system timestamp of the most recent record update
 }
 
 

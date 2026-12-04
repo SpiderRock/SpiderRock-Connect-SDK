@@ -16,7 +16,7 @@ public partial class FutureBookQuote
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "fkey\tupdateType\tmarketStatus\tbidPrice1\taskPrice1\tbidSize1\taskSize1\tbidOrders1\taskOrders1\tbidPrice2\taskPrice2\tbidSize2\taskSize2\tbidOrders2\taskOrders2\tbidPrice3\taskPrice3\tbidSize3\taskSize3\tbidOrders3\taskOrders3\tbidPrice4\taskPrice4\tbidSize4\taskSize4\tbidOrders4\taskOrders4\tsrcTimestamp\tnetTimestamp";
+    public const string TabHeader = "fkey\tupdateType\tmarketStatus\tbidPrice1\taskPrice1\tbidSize1\taskSize1\tbidOrders1\taskOrders1\tbidPrice2\taskPrice2\tbidSize2\taskSize2\tbidOrders2\taskOrders2\tbidPrice3\taskPrice3\tbidSize3\taskSize3\tbidOrders3\taskOrders3\tbidPrice4\taskPrice4\tbidSize4\taskSize4\tbidOrders4\taskOrders4\tsrcTimestamp\tnetTimestamp\texchTimestamp";
 
     public string TabRecord
     {
@@ -84,6 +84,8 @@ public partial class FutureBookQuote
             recordBuilder.Append(SrcTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.Append(NetTimestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -94,7 +96,7 @@ public partial class FuturePrint
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "fkey\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprtOrders\tprtQuan\tprtVolume\tbid\task\tbsz\tasz\tage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp";
+    public const string TabHeader = "fkey\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprtOrders\tprtQuan\tprtVolume\tbid\task\tbsz\tasz\tage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp\tsrcTimestamp";
 
     public string TabRecord
     {
@@ -142,6 +144,8 @@ public partial class FuturePrint
             recordBuilder.Append(NetTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(SrcTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -256,7 +260,7 @@ public partial class IndexQuote
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "ticker\tpriceSource\tdataSource\tidxBid\tidxAsk\tidxPrice\tnetTimestamp\tmarketStatus\ttimestamp";
+    public const string TabHeader = "ticker\tpriceSource\tdataSource\tidxBid\tidxAsk\tidxPrice\tnetTimestamp\tmarketStatus\ttimestamp\tsrcTimestamp";
 
     public string TabRecord
     {
@@ -284,6 +288,8 @@ public partial class IndexQuote
             recordBuilder.Append(MarketStatus);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(SrcTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -568,220 +574,6 @@ public partial class LiveRevConQuote
             recordBuilder.Append(CpVlm);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
-
-            return recordBuilder.ToString();
-        }
-    }
-}
-
-public partial class LiveSurfaceAtm
-{
-    [ThreadStatic] private static StringBuilder recordBuilder;
-
-    public const string TabHeader = "ekey\tsurfaceType\tticker\tfkey\tuBid\tuAsk\tyears\trate\tsdiv\tddiv\texType\tmodelType\tearnCnt\tearnCntAdj\taxisVolRT\taxisFUPrc\tmoneynessType\tunderlierMode\tpriceQuoteType\tatmVol\tatmCen\tatmVolHist\tatmCenHist\tminAtmVol\tmaxAtmVol\tiEMove\thEMove\tatmMove\tatmCenMove\tatmPhi\tatmVega\tslope\tvarSwapFV\tgridType\tminXAxis\tmaxXAxis\tminCurvValue\tminCurvXAxis\tmaxCurvValue\tmaxCurvXAxis\tskewMinX\tskewMinY\tskewD11\tskewD10\tskewD9\tskewD8\tskewD7\tskewD6\tskewD5\tskewD4\tskewD3\tskewD2\tskewD1\tskewC0\tskewU1\tskewU2\tskewU3\tskewU4\tskewU5\tskewU6\tskewU7\tskewU8\tskewU9\tskewU10\tskewU11\tsdivD3\tsdivD2\tsdivD1\tsdivU1\tsdivU2\tsdivU3\tpwidth\tvwidth\tcCnt\tpCnt\tcBidMiss\tcAskMiss\tpBidMiss\tpAskMiss\tfitAvgErr\tfitAvgAbsErr\tfitMaxPrcErr\tfitErrXX\tfitErrCP\tfitErrDe\tfitErrBid\tfitErrAsk\tfitErrPrc\tfitErrVol\tcounter\tskewCounter\tsdivCounter\ttradingSession\ttradeableStatus\tsurfaceResult\ttimestamp\tssr";
-
-    public string TabRecord
-    {
-        get
-        {
-            recordBuilder?.Clear();
-            recordBuilder ??= new(4096);
-
-            recordBuilder.Append(pkey.Ekey);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(pkey.SurfaceType);
-
-            recordBuilder.Append('\t');
-
-            recordBuilder.Append(Ticker);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Fkey);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UBid);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UAsk);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Years);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Rate);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Sdiv);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Ddiv);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ExType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ModelType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(EarnCnt);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(EarnCntAdj);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AxisVolRT);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AxisFUPrc);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MoneynessType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UnderlierMode);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PriceQuoteType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmVol);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmCen);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmVolHist);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmCenHist);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MinAtmVol);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MaxAtmVol);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(IEMove);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(HEMove);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmMove);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmCenMove);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmPhi);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AtmVega);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Slope);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(VarSwapFV);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(GridType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MinXAxis);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MaxXAxis);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MinCurvValue);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MinCurvXAxis);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MaxCurvValue);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MaxCurvXAxis);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewMinX);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewMinY);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD11);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD10);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD9);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD8);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD7);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD6);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD5);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD4);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD3);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewD1);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewC0);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU1);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU3);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU4);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU5);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU6);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU7);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU8);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU9);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU10);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewU11);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivD3);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivD2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivD1);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivU1);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivU2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivU3);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Pwidth);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Vwidth);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(CCnt);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PCnt);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(CBidMiss);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(CAskMiss);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PBidMiss);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PAskMiss);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitAvgErr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitAvgAbsErr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitMaxPrcErr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrXX);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrCP);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrDe);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrBid);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrAsk);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrPrc);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FitErrVol);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Counter);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SkewCounter);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SdivCounter);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TradingSession);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TradeableStatus);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SurfaceResult);
-            recordBuilder.Append('\t');
-            recordBuilder.AppendInTabRecordFormat(Timestamp);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Ssr);
 
             return recordBuilder.ToString();
         }
@@ -1178,7 +970,7 @@ public partial class OptionExchOrder
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tside\texch\texchOrderID\tsize\tprice\torigOrderSize\torderType\torderStatus\tmarketQualifier\texecQualifier\ttimeInForce\tfirmType\tpositionType\tclearingFirm\tclearingAccnt\totherDetail\tsrcTimestamp\tnetTimestamp\tdgwTimestamp";
+    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tside\texch\texchOrderID\tsize\tprice\torigOrderSize\torderType\torderStatus\tmarketQualifier\texecQualifier\ttimeInForce\tfirmType\tpositionType\tclearingFirm\tclearingAccnt\totherDetail\tsrcTimestamp\tnetTimestamp\tdgwTimestamp\texchTimestamp";
 
     public string TabRecord
     {
@@ -1228,6 +1020,8 @@ public partial class OptionExchOrder
             recordBuilder.Append(NetTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.Append(DgwTimestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -1238,7 +1032,7 @@ public partial class OptionExchPrint
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "srPrintID\tokey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\texch\texchOrderID\tprtSize\tprtPrice\texchPrtType\tsrcTimestamp\tnetTimestamp\tdgwTimestamp\ttimestamp";
+    public const string TabHeader = "srPrintID\tokey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\texch\texchOrderID\tprtSize\tprtPrice\texchPrtType\tsrcTimestamp\tnetTimestamp\tdgwTimestamp\ttimestamp\texchTimestamp";
 
     public string TabRecord
     {
@@ -1270,6 +1064,8 @@ public partial class OptionExchPrint
             recordBuilder.Append(DgwTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -1442,7 +1238,7 @@ public partial class OptionPrint
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprintCodes\tprtOrders\tprtVolume\tcxlVolume\tbidCount\taskCount\tbidVolume\taskVolume\tebid\teask\tebsz\teasz\teage\tbidPrice\taskPrice\tbidPrice2\taskPrice2\tbidSize\taskSize\tcumBidSize\tcumAskSize\tcumBidSize2\tcumAskSize2\tbidMask\taskMask\tprtSide\tprtTimestamp\tnetTimestamp\toqNetTimestamp\ttimestamp";
+    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprintCodes\tprtOrders\tprtVolume\tcxlVolume\tbidCount\taskCount\tbidVolume\taskVolume\tebid\teask\tebsz\teasz\teage\tbidPrice\taskPrice\tbidPrice2\taskPrice2\tbidSize\taskSize\tcumBidSize\tcumAskSize\tcumBidSize2\tcumAskSize2\tbidMask\taskMask\tprtSide\tprtTimestamp\tnetTimestamp\toqNetTimestamp\ttimestamp\tsrcTimestamp";
 
     public string TabRecord
     {
@@ -1526,6 +1322,8 @@ public partial class OptionPrint
             recordBuilder.Append(OqNetTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(SrcTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -1536,7 +1334,7 @@ public partial class OptionPrint2
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprintCodes\tprtOrders\tprtVolume\toosVolume\tisoVolume\tslaVolume\tmlaVolume\tcrxVolume\tflrVolume\tmlgVolume\tuknVolume\tcxlVolume\ttotalVolume\tbidCount\taskCount\tbidVolume\taskVolume\tebid\teask\tebsz\teasz\teage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp";
+    public const string TabHeader = "okey_rt\tokey_ts\tokey_at\tokey_yr\tokey_mn\tokey_dy\tokey_xx\tokey_cp\tprtExch\tprtSize\tprtPrice\tprtClusterNum\tprtClusterSize\tprtType\tprintCodes\tprtOrders\tprtVolume\toosVolume\tisoVolume\tslaVolume\tmlaVolume\tcrxVolume\tflrVolume\tmlgVolume\tuknVolume\tcxlVolume\ttotalVolume\tbidCount\taskCount\tbidVolume\taskVolume\tebid\teask\tebsz\teasz\teage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp\tsrcTimestamp";
 
     public string TabRecord
     {
@@ -1612,6 +1410,8 @@ public partial class OptionPrint2
             recordBuilder.Append(NetTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(SrcTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -1932,53 +1732,11 @@ public partial class ProductDefinitionV2
     }
 }
 
-public partial class ProductExchMappingV3
-{
-    [ThreadStatic] private static StringBuilder recordBuilder;
-
-    public const string TabHeader = "instKey_rt\tinstKey_ts\tinstKey_at\tinstKey_yr\tinstKey_mn\tinstKey_dy\tinstKey_xx\tinstKey_cp\tinstKeyType\ttickerClass\tmic\texchID\tvalidFrom\tvalidTo\tpendingDelete\tv3Source\ttimestamp\texchSymbol";
-
-    public string TabRecord
-    {
-        get
-        {
-            recordBuilder?.Clear();
-            recordBuilder ??= new(4096);
-
-            recordBuilder.Append(pkey.InstKey.TabRecord);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(pkey.InstKeyType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(pkey.TickerClass);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(pkey.Mic);
-
-            recordBuilder.Append('\t');
-
-            recordBuilder.Append(ExchID);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ValidFrom);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ValidTo);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PendingDelete);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(V3Source);
-            recordBuilder.Append('\t');
-            recordBuilder.AppendInTabRecordFormat(Timestamp);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ExchSymbol);
-
-            return recordBuilder.ToString();
-        }
-    }
-}
-
 public partial class RootDefinition
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "root\tticker\tosiRoot\tccode\tuPrcDriverKey\tuPrcDriverType\tuPrcDriverKey2\tuPrcDriverType2\tuPrcBoundCCode\texpirationMap\tunderlierMode\toptionType\tmultihedge\texerciseTime\texerciseType\ttimeMetric\ttradingPeriod\tpricingModel\tcalcModelType\tprcFramework\tmoneynessType\tpriceQuoteType\tvolumeTier\tpositionLimit\texchanges\ttickValue\tpointValue\tpointCurrency\tstrikeScale\tstrikeRatio\tcashOnExercise\tunderliersPerCn\tpremiumMult\tsymbolRatio\tadjConvention\toptPriceInc\tpriceFormat\tminTickSize\ttradeCurr\tsettleCurr\tstrikeCurr\tdefaultSurfaceRoot\tricRoot\tbbgRoot\tbbgYrCode\tbbgGroup\tregionalCompositeRoot\tisHftTaxLiable\thftTaxTriggerTime\tdescription\ttimestamp\tpricingSource_V7\tunderliersPerCn_V7\tricCode_V7\tExchange\tUnderlying\tUnderlying_V7";
+    public const string TabHeader = "root\tticker\tosiRoot\tccode\tuPrcDriverKey\tuPrcDriverType\tuPrcDriverKey2\tuPrcDriverType2\tuPrcBoundCCode\texpirationMap\tunderlierMode\toptionType\tmultihedge\texerciseTime\texerciseType\ttimeMetric\ttradingPeriod\tpricingModel\tcalcModelType\tprcFramework\tmoneynessType\tpriceQuoteType\tvolumeTier\tpositionLimit\texchanges\ttickValue\tpointValue\tpointCurrency\tstrikeScale\tstrikeRatio\tcashOnExercise\tunderliersPerCn\tpremiumMult\tsymbolRatio\tadjConvention\toptPriceInc\tpriceFormat\tminTickSize\ttradeCurr\tsettleCurr\tstrikeCurr\tdefaultSurfaceRoot\tricRoot\tbbgRoot\tbbgYrCode\tbbgGroup\tregionalCompositeRoot\tisHftTaxLiable\thftTaxTriggerTime\tdescription\ttimestamp\tExchange\tUnderlying";
 
     public string TabRecord
     {
@@ -2090,144 +1848,6 @@ public partial class RootDefinition
             recordBuilder.Append(Description);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PricingSource_V7);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UnderliersPerCn_V7);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(RicCode_V7);
-
-            return recordBuilder.ToString();
-        }
-    }
-}
-
-public partial class RootDefinitionV3
-{
-    [ThreadStatic] private static StringBuilder recordBuilder;
-
-    public const string TabHeader = "root\tticker\tosiRoot\tccode\tuPrcDriverKey\tuPrcDriverType\tuPrcDriverKey2\tuPrcDriverType2\tuPrcBoundCCode\texpirationMap\tunderlierMode\toptionType\tmultihedge\texerciseTime\texerciseType\ttimeMetric\ttradingPeriod\tpricingModel\tcalcModelType\tprcFramework\tmoneynessType\tpriceQuoteType\tvolumeTier\tpositionLimit\ttickValue\tpointValue\tpointCurrency\tstrikeScale\tstrikeRatio\tcashOnExercise\tunderliersPerCn\tpremiumMult\tsymbolRatio\tadjConvention\toptPriceInc\tpriceFormat\tminTickSize\ttradeCurr\tsettleCurr\tstrikeCurr\tdefaultSurfaceRoot\tregionalCompositeRoot\tisHftTaxLiable\thftTaxTriggerTime\tdescription\tflexType\tclearVenue\tv3Source\ttimestamp\tscheduleGroup\tsettlementDays\tbbgYrCode\tliveRateKey\tbasisKey\treverseSkew\tuPrcDriverFxPair\tExchange";
-
-    public string TabRecord
-    {
-        get
-        {
-            recordBuilder?.Clear();
-            recordBuilder ??= new(4096);
-
-            recordBuilder.Append(pkey.Root);
-
-            recordBuilder.Append('\t');
-
-            recordBuilder.Append(Ticker);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(OsiRoot);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Ccode);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcDriverKey);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcDriverType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcDriverKey2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcDriverType2);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcBoundCCode);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ExpirationMap);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UnderlierMode);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(OptionType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Multihedge);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ExerciseTime);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ExerciseType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TimeMetric);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TradingPeriod);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PricingModel);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(CalcModelType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PrcFramework);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MoneynessType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PriceQuoteType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(VolumeTier);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PositionLimit);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TickValue);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PointValue);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PointCurrency);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(StrikeScale);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(StrikeRatio);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(CashOnExercise);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UnderliersPerCn);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PremiumMult);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SymbolRatio);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(AdjConvention);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(OptPriceInc);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(PriceFormat);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(MinTickSize);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(TradeCurr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SettleCurr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(StrikeCurr);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(DefaultSurfaceRoot);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(RegionalCompositeRoot);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(IsHftTaxLiable);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(HftTaxTriggerTime);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(Description);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(FlexType);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ClearVenue);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(V3Source);
-            recordBuilder.Append('\t');
-            recordBuilder.AppendInTabRecordFormat(Timestamp);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ScheduleGroup);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(SettlementDays);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(BbgYrCode);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(LiveRateKey);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(BasisKey);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(ReverseSkew);
-            recordBuilder.Append('\t');
-            recordBuilder.Append(UPrcDriverFxPair);
 
             return recordBuilder.ToString();
         }
@@ -2332,7 +1952,7 @@ public partial class SpreadBookQuote
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "spreadID\tisTest\tticker\tbidPrice1\tisBidPrice1Valid\taskPrice1\tisAskPrice1Valid\tbidSize1\taskSize1\tbidPrice2\tisBidPrice2Valid\taskPrice2\tisAskPrice2Valid\tbidSize2\taskSize2\tbidExch1\taskExch1\tbidMask1\taskMask1\tbidTime\taskTime\tprintVolume\tupdateType\tsrcTimestamp\tnetTimestamp\ttimestamp\tscopeFlags";
+    public const string TabHeader = "spreadID\tisTest\tticker\tbidPrice1\tisBidPrice1Valid\taskPrice1\tisAskPrice1Valid\tbidSize1\taskSize1\tbidPrice2\tisBidPrice2Valid\taskPrice2\tisAskPrice2Valid\tbidSize2\taskSize2\tbidExch1\taskExch1\tbidMask1\taskMask1\tbidTime\taskTime\tprintVolume\tupdateType\tsrcTimestamp\tnetTimestamp\ttimestamp\tscopeFlags\texchTimestamp";
 
     public string TabRecord
     {
@@ -2396,6 +2016,8 @@ public partial class SpreadBookQuote
             recordBuilder.AppendInTabRecordFormat(Timestamp);
             recordBuilder.Append('\t');
             recordBuilder.Append(ScopeFlags);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -2406,7 +2028,7 @@ public partial class SpreadExchOrder
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "spreadID\texch\tside\tisTest\tticker\torderID\tsize\tprice\tisPriceValid\tflipSide\torigOrderSize\torderType\torderStatus\tmarketQualifier\texecQualifier\ttimeInForce\tfirmType\tclearingFirm\tclearingAccnt\tsrcTimestamp\tnetTimestamp\tdgwTimestamp\ttimestamp\texchSprID\tscopeFlags";
+    public const string TabHeader = "spreadID\texch\tside\tisTest\tticker\torderID\tsize\tprice\tisPriceValid\tflipSide\torigOrderSize\torderType\torderStatus\tmarketQualifier\texecQualifier\ttimeInForce\tfirmType\tclearingFirm\tclearingAccnt\tsrcTimestamp\tnetTimestamp\tdgwTimestamp\ttimestamp\texchSprID\tscopeFlags\texchTimestamp";
 
     public string TabRecord
     {
@@ -2466,6 +2088,8 @@ public partial class SpreadExchOrder
             recordBuilder.Append(ExchSprID);
             recordBuilder.Append('\t');
             recordBuilder.Append(ScopeFlags);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -2476,7 +2100,7 @@ public partial class SpreadExchPrint
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "printNumber\texch\tspreadID\tstrategyID\tticker\tside\tprintSize\tprintPrice\tisPrintPriceValid\tprintType\tminAnchorSide\tminAnchorLeg_rt\tminAnchorLeg_ts\tminAnchorLeg_at\tminAnchorLeg_yr\tminAnchorLeg_mn\tminAnchorLeg_dy\tminAnchorLeg_xx\tminAnchorLeg_cp\tmaxAnchorSide\tmaxAnchorLeg_rt\tmaxAnchorLeg_ts\tmaxAnchorLeg_at\tmaxAnchorLeg_yr\tmaxAnchorLeg_mn\tmaxAnchorLeg_dy\tmaxAnchorLeg_xx\tmaxAnchorLeg_cp\thasFlexLeg\thasHedgeLeg\tstockLegSide\tfutureLegSide\tstrategyClass\tnumOptLegs\tsrcTimestamp\tnetTimestamp\ttimestamp\tscopeFlags\tLegs";
+    public const string TabHeader = "printNumber\texch\tspreadID\tstrategyID\tticker\tside\tprintSize\tprintPrice\tisPrintPriceValid\tprintType\tminAnchorSide\tminAnchorLeg_rt\tminAnchorLeg_ts\tminAnchorLeg_at\tminAnchorLeg_yr\tminAnchorLeg_mn\tminAnchorLeg_dy\tminAnchorLeg_xx\tminAnchorLeg_cp\tmaxAnchorSide\tmaxAnchorLeg_rt\tmaxAnchorLeg_ts\tmaxAnchorLeg_at\tmaxAnchorLeg_yr\tmaxAnchorLeg_mn\tmaxAnchorLeg_dy\tmaxAnchorLeg_xx\tmaxAnchorLeg_cp\thasFlexLeg\thasHedgeLeg\tstockLegSide\tfutureLegSide\tstrategyClass\tnumOptLegs\tsrcTimestamp\tnetTimestamp\ttimestamp\tscopeFlags\texchTimestamp\tLegs";
 
     public string TabRecord
     {
@@ -2534,6 +2158,8 @@ public partial class SpreadExchPrint
             recordBuilder.AppendInTabRecordFormat(Timestamp);
             recordBuilder.Append('\t');
             recordBuilder.Append(ScopeFlags);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(ExchTimestamp);
 
             return recordBuilder.ToString();
         }
@@ -2544,7 +2170,7 @@ public partial class StockBookQuote
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "ticker\tupdateType\tmarketStatus\tbidPrice1\tbidSize1\tbidExch1\tbidMask1\taskPrice1\taskSize1\taskExch1\taskMask1\tbidPrice2\tbidSize2\tbidExch2\tbidMask2\taskPrice2\taskSize2\taskExch2\taskMask2\thaltMask\tsrcTimestamp\tnetTimestamp";
+    public const string TabHeader = "ticker\tupdateType\tmarketStatus\tbidPrice1\tbidSize1\tbidExch1\tbidMask1\taskPrice1\taskSize1\taskExch1\taskMask1\tbidPrice2\tbidSize2\tbidExch2\tbidMask2\taskPrice2\taskSize2\taskExch2\taskMask2\thaltMask\tsrcTimestamp\tnetTimestamp\ttradingSession";
 
     public string TabRecord
     {
@@ -2598,6 +2224,8 @@ public partial class StockBookQuote
             recordBuilder.Append(SrcTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.Append(NetTimestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(TradingSession);
 
             return recordBuilder.ToString();
         }
@@ -2778,7 +2406,7 @@ public partial class StockPrint
 {
     [ThreadStatic] private static StringBuilder recordBuilder;
 
-    public const string TabHeader = "ticker\tprtExch\tprtSize\tprtSizeFractional\tisPrtSizeFractional\tprtPrice\tprtClusterNum\tprtClusterSize\tprtClusterSizeFractional\tprtVolume\tprtVolumeFractional\tmrkPrice\tclsPrice\tprtType\tprintCodes\tprtCond1\tprtCond2\tprtCond3\tprtCond4\tebid\teask\tebsz\teasz\teage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp";
+    public const string TabHeader = "ticker\tprtExch\tprtSize\tprtSizeFractional\tisPrtSizeFractional\tprtPrice\tprtClusterNum\tprtClusterSize\tprtClusterSizeFractional\tprtVolume\tprtVolumeFractional\tmrkPrice\tclsPrice\tprtType\tprintCodes\tprtCond1\tprtCond2\tprtCond3\tprtCond4\tebid\teask\tebsz\teasz\teage\tprtSide\tprtTimestamp\tnetTimestamp\ttimestamp\ttradingSession\tsrcTimestamp";
 
     public string TabRecord
     {
@@ -2844,6 +2472,10 @@ public partial class StockPrint
             recordBuilder.Append(NetTimestamp);
             recordBuilder.Append('\t');
             recordBuilder.AppendInTabRecordFormat(Timestamp);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(TradingSession);
+            recordBuilder.Append('\t');
+            recordBuilder.Append(SrcTimestamp);
 
             return recordBuilder.ToString();
         }

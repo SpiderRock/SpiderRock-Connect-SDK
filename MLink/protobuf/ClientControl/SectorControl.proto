@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message SectorControl {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         string sector = 11;
         string client_firm = 12; // SR client firm
     }
@@ -22,7 +22,7 @@ message SectorControl {
     PKey pkey = 2;
     string sector_label = 100; // sector label (description)
     string modified_by = 103; // user who last modified this record
-    SysEnvironment modified_in = 106;
+    .spiderrock.protobuf.SysEnvironment modified_in = 106; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 109; // timestamp of last modification
 }
 

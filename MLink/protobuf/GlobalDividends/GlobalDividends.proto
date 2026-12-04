@@ -16,7 +16,7 @@ import "google/protobuf/timestamp.proto";
 message GlobalDividends {
     message PKey {
         
-        TickerKey ticker = 10;
+        TickerKey ticker = 10; // underlying stock or product ticker
     }
 
     message DateAmt {
@@ -24,10 +24,10 @@ message GlobalDividends {
         DateKey div_date = 112; // ex-dividend date
         float div_value = 115; // dividend amount
         string div_currency = 118;
-        DivKind div_kind = 121; // dividend type
-        DivSource div_source = 124; // dividend source
-        DivFreq div_freq = 127;
-        DivOverrideSource div_override_source = 130; // dividend override source if any
+        .spiderrock.protobuf.DivKind div_kind = 121; // dividend type
+        .spiderrock.protobuf.DivSource div_source = 124; // dividend source
+        .spiderrock.protobuf.DivFreq div_freq = 127;
+        .spiderrock.protobuf.DivOverrideSource div_override_source = 130; // dividend override source if any
     }
 
 

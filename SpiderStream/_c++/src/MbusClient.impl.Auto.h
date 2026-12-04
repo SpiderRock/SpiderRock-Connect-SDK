@@ -37,7 +37,6 @@ public:
 	MessageEventSource<LiveImpliedQuote::Key, LiveImpliedQuote> liveimpliedquote;
 	MessageEventSource<LiveImpliedQuoteNG::Key, LiveImpliedQuoteNG> liveimpliedquoteng;
 	MessageEventSource<LiveRevConQuote::Key, LiveRevConQuote> liverevconquote;
-	MessageEventSource<LiveSurfaceAtm::Key, LiveSurfaceAtm> livesurfaceatm;
 	MessageEventSource<MarketFeedStatus::Key, MarketFeedStatus> marketfeedstatus;
 	MessageEventSource<OddLotBookQuote::Key, OddLotBookQuote> oddlotbookquote;
 	MessageEventSource<OptionCloseMark::Key, OptionCloseMark> optionclosemark;
@@ -51,9 +50,7 @@ public:
 	MessageEventSource<OptionPrintMarkup::Key, OptionPrintMarkup> optionprintmarkup;
 	MessageEventSource<OptionRiskFactor::Key, OptionRiskFactor> optionriskfactor;
 	MessageEventSource<ProductDefinitionV2::Key, ProductDefinitionV2> productdefinitionv2;
-	MessageEventSource<ProductExchMappingV3::Key, ProductExchMappingV3> productexchmappingv3;
 	MessageEventSource<RootDefinition::Key, RootDefinition> rootdefinition;
-	MessageEventSource<RootDefinitionV3::Key, RootDefinitionV3> rootdefinitionv3;
 	MessageEventSource<SpdrAuctionState::Key, SpdrAuctionState> spdrauctionstate;
 	MessageEventSource<SpreadBookQuote::Key, SpreadBookQuote> spreadbookquote;
 	MessageEventSource<SpreadExchOrder::Key, SpreadExchOrder> spreadexchorder;

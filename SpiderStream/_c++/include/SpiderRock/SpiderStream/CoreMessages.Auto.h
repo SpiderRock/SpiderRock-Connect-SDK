@@ -81,10 +81,12 @@ private:
 		UShort askOrders4;
 		Long srcTimestamp;
 		Long netTimestamp;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -123,6 +125,7 @@ public:
 	inline UShort askOrders4() const { return layout_.askOrders4; }
 	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -132,6 +135,7 @@ public:
 		layout_ = *reinterpret_cast<FutureBookQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -184,10 +188,12 @@ private:
 		Long prtTimestamp;
 		Long netTimestamp;
 		DateTime timestamp;
+		Long srcTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -216,6 +222,7 @@ public:
 	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -225,6 +232,7 @@ public:
 		layout_ = *reinterpret_cast<FuturePrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -286,6 +294,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -326,6 +335,7 @@ public:
 		layout_ = *reinterpret_cast<FuturePrintMarkup::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -373,6 +383,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -399,6 +410,7 @@ public:
 		layout_ = *reinterpret_cast<IndexPrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -441,10 +453,12 @@ private:
 		Long netTimestamp;
 		MarketStatus marketStatus;
 		DateTime timestamp;
+		Long srcTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -463,6 +477,7 @@ public:
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -472,6 +487,7 @@ public:
 		layout_ = *reinterpret_cast<IndexQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -550,6 +566,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -607,6 +624,7 @@ public:
 		layout_ = *reinterpret_cast<LiveImpliedQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -685,6 +703,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -742,6 +761,7 @@ public:
 		layout_ = *reinterpret_cast<LiveImpliedQuoteNG::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -815,6 +835,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -864,256 +885,6 @@ public:
 		ptr += sizeof(layout_);
 		
 
-	}
-
-};
-
- class LiveSurfaceAtm
-{
-public:
-	class Key
-	{
-		ExpiryKey ekey_;
-		SurfaceCurveType surfaceType_;
-		
-	public:
-		inline const ExpiryKey& ekey() const { return ekey_; }
-		inline SurfaceCurveType surfaceType() const { return surfaceType_; }
-
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.ekey_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.surfaceType_));
-
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ekey_ == b.ekey_
-				&& a.surfaceType_ == b.surfaceType_;
-		}
-	};
-	
-
-private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		ExpiryKey fkey;
-		Double uBid;
-		Double uAsk;
-		Float years;
-		Float rate;
-		Float sdiv;
-		Float ddiv;
-		Byte exType;
-		Byte modelType;
-		Float earnCnt;
-		Float earnCntAdj;
-		Float axisVolRT;
-		Float axisFUPrc;
-		MoneynessType moneynessType;
-		UnderlierMode underlierMode;
-		PriceQuoteType priceQuoteType;
-		Float atmVol;
-		Float atmCen;
-		Float atmVolHist;
-		Float atmCenHist;
-		Float minAtmVol;
-		Float maxAtmVol;
-		Float iEMove;
-		Float hEMove;
-		Float atmMove;
-		Float atmCenMove;
-		Float atmPhi;
-		Float atmVega;
-		Float slope;
-		Float varSwapFV;
-		GridType gridType;
-		Float minXAxis;
-		Float maxXAxis;
-		Float minCurvValue;
-		Float minCurvXAxis;
-		Float maxCurvValue;
-		Float maxCurvXAxis;
-		Float skewMinX;
-		Float skewMinY;
-		Float skewD11;
-		Float skewD10;
-		Float skewD9;
-		Float skewD8;
-		Float skewD7;
-		Float skewD6;
-		Float skewD5;
-		Float skewD4;
-		Float skewD3;
-		Float skewD2;
-		Float skewD1;
-		Float skewC0;
-		Float skewU1;
-		Float skewU2;
-		Float skewU3;
-		Float skewU4;
-		Float skewU5;
-		Float skewU6;
-		Float skewU7;
-		Float skewU8;
-		Float skewU9;
-		Float skewU10;
-		Float skewU11;
-		Float sdivD3;
-		Float sdivD2;
-		Float sdivD1;
-		Float sdivU1;
-		Float sdivU2;
-		Float sdivU3;
-		Float pwidth;
-		Float vwidth;
-		Byte cCnt;
-		Byte pCnt;
-		Byte cBidMiss;
-		Byte cAskMiss;
-		Byte pBidMiss;
-		Byte pAskMiss;
-		Float fitAvgErr;
-		Float fitAvgAbsErr;
-		Float fitMaxPrcErr;
-		Float fitErrXX;
-		CallPut fitErrCP;
-		Float fitErrDe;
-		Float fitErrBid;
-		Float fitErrAsk;
-		Float fitErrPrc;
-		Float fitErrVol;
-		Int counter;
-		Int skewCounter;
-		Int sdivCounter;
-		TradingSession tradingSession;
-		TradeableStatus tradeableStatus;
-		SurfaceResult surfaceResult;
-		DateTime timestamp;
-		Float ssr;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	int64_t time_received_;
-
-public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline const ExpiryKey& fkey() const { return layout_.fkey; }
-	inline Double uBid() const { return layout_.uBid; }
-	inline Double uAsk() const { return layout_.uAsk; }
-	inline Float years() const { return layout_.years; }
-	inline Float rate() const { return layout_.rate; }
-	inline Float sdiv() const { return layout_.sdiv; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Byte exType() const { return layout_.exType; }
-	inline Byte modelType() const { return layout_.modelType; }
-	inline Float earnCnt() const { return layout_.earnCnt; }
-	inline Float earnCntAdj() const { return layout_.earnCntAdj; }
-	inline Float axisVolRT() const { return layout_.axisVolRT; }
-	inline Float axisFUPrc() const { return layout_.axisFUPrc; }
-	inline MoneynessType moneynessType() const { return layout_.moneynessType; }
-	inline UnderlierMode underlierMode() const { return layout_.underlierMode; }
-	inline PriceQuoteType priceQuoteType() const { return layout_.priceQuoteType; }
-	inline Float atmVol() const { return layout_.atmVol; }
-	inline Float atmCen() const { return layout_.atmCen; }
-	inline Float atmVolHist() const { return layout_.atmVolHist; }
-	inline Float atmCenHist() const { return layout_.atmCenHist; }
-	inline Float minAtmVol() const { return layout_.minAtmVol; }
-	inline Float maxAtmVol() const { return layout_.maxAtmVol; }
-	inline Float iEMove() const { return layout_.iEMove; }
-	inline Float hEMove() const { return layout_.hEMove; }
-	inline Float atmMove() const { return layout_.atmMove; }
-	inline Float atmCenMove() const { return layout_.atmCenMove; }
-	inline Float atmPhi() const { return layout_.atmPhi; }
-	inline Float atmVega() const { return layout_.atmVega; }
-	inline Float slope() const { return layout_.slope; }
-	inline Float varSwapFV() const { return layout_.varSwapFV; }
-	inline GridType gridType() const { return layout_.gridType; }
-	inline Float minXAxis() const { return layout_.minXAxis; }
-	inline Float maxXAxis() const { return layout_.maxXAxis; }
-	inline Float minCurvValue() const { return layout_.minCurvValue; }
-	inline Float minCurvXAxis() const { return layout_.minCurvXAxis; }
-	inline Float maxCurvValue() const { return layout_.maxCurvValue; }
-	inline Float maxCurvXAxis() const { return layout_.maxCurvXAxis; }
-	inline Float skewMinX() const { return layout_.skewMinX; }
-	inline Float skewMinY() const { return layout_.skewMinY; }
-	inline Float skewD11() const { return layout_.skewD11; }
-	inline Float skewD10() const { return layout_.skewD10; }
-	inline Float skewD9() const { return layout_.skewD9; }
-	inline Float skewD8() const { return layout_.skewD8; }
-	inline Float skewD7() const { return layout_.skewD7; }
-	inline Float skewD6() const { return layout_.skewD6; }
-	inline Float skewD5() const { return layout_.skewD5; }
-	inline Float skewD4() const { return layout_.skewD4; }
-	inline Float skewD3() const { return layout_.skewD3; }
-	inline Float skewD2() const { return layout_.skewD2; }
-	inline Float skewD1() const { return layout_.skewD1; }
-	inline Float skewC0() const { return layout_.skewC0; }
-	inline Float skewU1() const { return layout_.skewU1; }
-	inline Float skewU2() const { return layout_.skewU2; }
-	inline Float skewU3() const { return layout_.skewU3; }
-	inline Float skewU4() const { return layout_.skewU4; }
-	inline Float skewU5() const { return layout_.skewU5; }
-	inline Float skewU6() const { return layout_.skewU6; }
-	inline Float skewU7() const { return layout_.skewU7; }
-	inline Float skewU8() const { return layout_.skewU8; }
-	inline Float skewU9() const { return layout_.skewU9; }
-	inline Float skewU10() const { return layout_.skewU10; }
-	inline Float skewU11() const { return layout_.skewU11; }
-	inline Float sdivD3() const { return layout_.sdivD3; }
-	inline Float sdivD2() const { return layout_.sdivD2; }
-	inline Float sdivD1() const { return layout_.sdivD1; }
-	inline Float sdivU1() const { return layout_.sdivU1; }
-	inline Float sdivU2() const { return layout_.sdivU2; }
-	inline Float sdivU3() const { return layout_.sdivU3; }
-	inline Float pwidth() const { return layout_.pwidth; }
-	inline Float vwidth() const { return layout_.vwidth; }
-	inline Byte cCnt() const { return layout_.cCnt; }
-	inline Byte pCnt() const { return layout_.pCnt; }
-	inline Byte cBidMiss() const { return layout_.cBidMiss; }
-	inline Byte cAskMiss() const { return layout_.cAskMiss; }
-	inline Byte pBidMiss() const { return layout_.pBidMiss; }
-	inline Byte pAskMiss() const { return layout_.pAskMiss; }
-	inline Float fitAvgErr() const { return layout_.fitAvgErr; }
-	inline Float fitAvgAbsErr() const { return layout_.fitAvgAbsErr; }
-	inline Float fitMaxPrcErr() const { return layout_.fitMaxPrcErr; }
-	inline Float fitErrXX() const { return layout_.fitErrXX; }
-	inline CallPut fitErrCP() const { return layout_.fitErrCP; }
-	inline Float fitErrDe() const { return layout_.fitErrDe; }
-	inline Float fitErrBid() const { return layout_.fitErrBid; }
-	inline Float fitErrAsk() const { return layout_.fitErrAsk; }
-	inline Float fitErrPrc() const { return layout_.fitErrPrc; }
-	inline Float fitErrVol() const { return layout_.fitErrVol; }
-	inline Int counter() const { return layout_.counter; }
-	inline Int skewCounter() const { return layout_.skewCounter; }
-	inline Int sdivCounter() const { return layout_.sdivCounter; }
-	inline TradingSession tradingSession() const { return layout_.tradingSession; }
-	inline TradeableStatus tradeableStatus() const { return layout_.tradeableStatus; }
-	inline SurfaceResult surfaceResult() const { return layout_.surfaceResult; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Float ssr() const { return layout_.ssr; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<LiveSurfaceAtm::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
 
 	}
 
@@ -1170,6 +941,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1197,6 +969,7 @@ public:
 		layout_ = *reinterpret_cast<MarketFeedStatus::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1257,6 +1030,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1296,6 +1070,7 @@ public:
 		layout_ = *reinterpret_cast<OddLotBookQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1388,6 +1163,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1460,6 +1236,7 @@ public:
 		ptr += sizeof(layout_);
 		
 
+
 	}
 
 };
@@ -1518,10 +1295,12 @@ private:
 		Long srcTimestamp;
 		Long netTimestamp;
 		Long dgwTimestamp;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -1549,6 +1328,7 @@ public:
 	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -1558,6 +1338,7 @@ public:
 		layout_ = *reinterpret_cast<OptionExchOrder::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1602,10 +1383,12 @@ private:
 		Long netTimestamp;
 		Long dgwTimestamp;
 		DateTime timestamp;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -1626,6 +1409,7 @@ public:
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -1635,6 +1419,7 @@ public:
 		layout_ = *reinterpret_cast<OptionExchPrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1699,6 +1484,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1742,6 +1528,7 @@ public:
 		layout_ = *reinterpret_cast<OptionMarketSummary::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1802,6 +1589,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1841,6 +1629,7 @@ public:
 		layout_ = *reinterpret_cast<OptionNbboQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1882,6 +1671,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -1902,6 +1692,7 @@ public:
 		layout_ = *reinterpret_cast<OptionOpenInterest::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -1972,10 +1763,12 @@ private:
 		Long netTimestamp;
 		Long oqNetTimestamp;
 		DateTime timestamp;
+		Long srcTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -2022,6 +1815,7 @@ public:
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline Long oqNetTimestamp() const { return layout_.oqNetTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -2031,6 +1825,7 @@ public:
 		layout_ = *reinterpret_cast<OptionPrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -2097,10 +1892,12 @@ private:
 		Long prtTimestamp;
 		Long netTimestamp;
 		DateTime timestamp;
+		Long srcTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -2143,6 +1940,7 @@ public:
 	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -2152,6 +1950,7 @@ public:
 		layout_ = *reinterpret_cast<OptionPrint2::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -2257,6 +2056,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -2342,6 +2142,7 @@ public:
 		ptr += sizeof(layout_);
 		
 
+
 	}
 
 };
@@ -2399,6 +2200,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -2437,6 +2239,7 @@ public:
 		ptr += sizeof(layout_);
 		
 
+
 	}
 
 };
@@ -2474,14 +2277,12 @@ private:
 	struct Layout
 	{
 		Key pkey;
-		String<255> securityID;
 		TickerKey ticker;
 		ProductClass productClass;
 		String<6> productGroup;
 		String<6> securityGroup;
 		Int marketSegmentID;
 		String<32> ricCode;
-		String<255> securityDesc;
 		String<8> exchange;
 		ProductType productType;
 		ProductTerm productTerm;
@@ -2516,6 +2317,8 @@ private:
 	
 	Header header_;
 	Layout layout_;
+	std::string securityID_;
+	std::string securityDesc_;
 	
 	int64_t time_received_;
 
@@ -2526,14 +2329,14 @@ public:
 	inline void time_received(uint64_t value) { time_received_ = value; }
 	inline uint64_t time_received() const { return time_received_; }
 	
-	inline String<255> securityID() const { return layout_.securityID; }
+	inline const std::string& securityID() const { return securityID_; }
 	inline const TickerKey& ticker() const { return layout_.ticker; }
 	inline ProductClass productClass() const { return layout_.productClass; }
 	inline const String<6>& productGroup() const { return layout_.productGroup; }
 	inline const String<6>& securityGroup() const { return layout_.securityGroup; }
 	inline Int marketSegmentID() const { return layout_.marketSegmentID; }
 	inline const String<32>& ricCode() const { return layout_.ricCode; }
-	inline String<255> securityDesc() const { return layout_.securityDesc; }
+	inline const std::string& securityDesc() const { return securityDesc_; }
 	inline const String<8>& exchange() const { return layout_.exchange; }
 	inline ProductType productType() const { return layout_.productType; }
 	inline ProductTerm productTerm() const { return layout_.productTerm; }
@@ -2573,89 +2376,19 @@ public:
 		layout_ = *reinterpret_cast<ProductDefinitionV2::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
-
-	}
-
-};
-
- class ProductExchMappingV3
-{
-public:
-	class Key
-	{
-		OptionKey instKey_;
-		SpdrKeyType instKeyType_;
-		TickerClass tickerClass_;
-		String<4> mic_;
-		
-	public:
-		inline const OptionKey& instKey() const { return instKey_; }
-		inline SpdrKeyType instKeyType() const { return instKeyType_; }
-		inline TickerClass tickerClass() const { return tickerClass_; }
-		inline const String<4>& mic() const { return mic_; }
-
-		inline size_t operator()(const Key& k) const
 		{
-			size_t hash_code = OptionKey()(k.instKey_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.instKeyType_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.tickerClass_));
-			hash_code = (hash_code * 397) ^ String<4>()(k.mic_);
-
-			return hash_code;
+			auto len = *reinterpret_cast<uint8_t*>(ptr);
+			ptr += sizeof(len);
+			securityID_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
 		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
 		{
-			return
-				a.instKey_ == b.instKey_
-				&& a.instKeyType_ == b.instKeyType_
-				&& a.tickerClass_ == b.tickerClass_
-				&& a.mic_ == b.mic_;
+			auto len = *reinterpret_cast<uint8_t*>(ptr);
+			ptr += sizeof(len);
+			securityDesc_.assign(reinterpret_cast<const char*>(ptr), len);
+			ptr += len;
 		}
-	};
-	
 
-private:
-	struct Layout
-	{
-		Key pkey;
-		String<30> exchID;
-		DateKey validFrom;
-		DateKey validTo;
-		YesNo pendingDelete;
-		V3Source v3Source;
-		DateTime timestamp;
-		String<30> exchSymbol;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	int64_t time_received_;
-
-public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const String<30>& exchID() const { return layout_.exchID; }
-	inline DateKey validFrom() const { return layout_.validFrom; }
-	inline DateKey validTo() const { return layout_.validTo; }
-	inline YesNo pendingDelete() const { return layout_.pendingDelete; }
-	inline V3Source v3Source() const { return layout_.v3Source; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline const String<30>& exchSymbol() const { return layout_.exchSymbol; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<ProductExchMappingV3::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
 
 	}
 
@@ -2707,18 +2440,6 @@ public:
 		inline Float undPerCn() const { return undPerCn_; }
 		inline void ticker(const TickerKey& value) { ticker_ = value; }
 		inline void undPerCn(Float value) { undPerCn_ = value; }
-	};
-
-	class Underlying_V7
-	{
-		TickerKey ticker_V7_;
-		Float spc_V7_;
-		
-	public:
-		inline const TickerKey& ticker_V7() const { return ticker_V7_; }
-		inline Float spc_V7() const { return spc_V7_; }
-		inline void ticker_V7(const TickerKey& value) { ticker_V7_ = value; }
-		inline void spc_V7(Float value) { spc_V7_ = value; }
 	};
 
 private:
@@ -2775,16 +2496,13 @@ private:
 		Double hftTaxTriggerTime;
 		String<80> description;
 		DateTime timestamp;
-		PricingSource_V7 pricingSource_V7;
-		Int underliersPerCn_V7;
-		String<6> ricCode_V7;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	vector<Exchange>exchange_;
 	vector<Underlying>underlying_;
-	vector<Underlying_V7>underlying_v7_;
 	int64_t time_received_;
 
 public:
@@ -2844,9 +2562,6 @@ public:
 	inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
 	inline const String<80>& description() const { return layout_.description; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline PricingSource_V7 pricingSource_V7() const { return layout_.pricingSource_V7; }
-	inline Int underliersPerCn_V7() const { return layout_.underliersPerCn_V7; }
-	inline const String<6>& ricCode_V7() const { return layout_.ricCode_V7; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -2856,6 +2571,7 @@ public:
 		layout_ = *reinterpret_cast<RootDefinition::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 		// Exchange Repeat Section
 		auto exchange_count = *reinterpret_cast<uint16_t*>(ptr);
 		ptr += sizeof(exchange_count);
@@ -2878,216 +2594,6 @@ public:
 		{
 			underlying_.push_back(*reinterpret_cast<Underlying*>(ptr));
 			ptr += sizeof(Underlying);
-		}
-
-		// Underlying_V7 Repeat Section
-		auto underlying_v7_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(underlying_v7_count);
-
-		underlying_v7_.clear();
-		
-		for (int i = 0; i < underlying_v7_count; i++)
-		{
-			underlying_v7_.push_back(*reinterpret_cast<Underlying_V7*>(ptr));
-			ptr += sizeof(Underlying_V7);
-		}
-
-	}
-
-};
-
- class RootDefinitionV3
-{
-public:
-	class Key
-	{
-		TickerKey root_;
-		
-	public:
-		inline const TickerKey& root() const { return root_; }
-
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.root_);
-
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.root_ == b.root_;
-		}
-	};
-	
-	class Exchange
-	{
-		String<4> mic_;
-		String<24> marketSegmentId_;
-		String<6> productGroup_;
-		String<6> securityGroup_;
-		TickerKey root_;
-		
-	public:
-		inline const String<4>& mic() const { return mic_; }
-		inline const String<24>& marketSegmentId() const { return marketSegmentId_; }
-		inline const String<6>& productGroup() const { return productGroup_; }
-		inline const String<6>& securityGroup() const { return securityGroup_; }
-		inline const TickerKey& root() const { return root_; }
-		inline void mic(const String<4>& value) { mic_ = value; }
-		inline void marketSegmentId(const String<24>& value) { marketSegmentId_ = value; }
-		inline void productGroup(const String<6>& value) { productGroup_ = value; }
-		inline void securityGroup(const String<6>& value) { securityGroup_ = value; }
-		inline void root(const TickerKey& value) { root_ = value; }
-	};
-
-private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		String<8> osiRoot;
-		TickerKey ccode;
-		ExpiryKey uPrcDriverKey;
-		SpdrKeyType uPrcDriverType;
-		ExpiryKey uPrcDriverKey2;
-		SpdrKeyType uPrcDriverType2;
-		YesNo uPrcBoundCCode;
-		ExpirationMap expirationMap;
-		UnderlierMode underlierMode;
-		OptionType optionType;
-		Multihedge multihedge;
-		ExerciseTime exerciseTime;
-		ExerciseType exerciseType;
-		TimeMetric timeMetric;
-		TradingPeriod tradingPeriod;
-		PricingModel pricingModel;
-		CalcModelType calcModelType;
-		PricingFramework prcFramework;
-		MoneynessType moneynessType;
-		PriceQuoteType priceQuoteType;
-		VolumeTier volumeTier;
-		Int positionLimit;
-		Float tickValue;
-		Float pointValue;
-		String<3> pointCurrency;
-		Double strikeScale;
-		Float strikeRatio;
-		Float cashOnExercise;
-		Double underliersPerCn;
-		Double premiumMult;
-		Float symbolRatio;
-		AdjConvention adjConvention;
-		OptPriceInc optPriceInc;
-		PriceFormat priceFormat;
-		Double minTickSize;
-		String<3> tradeCurr;
-		String<3> settleCurr;
-		String<3> strikeCurr;
-		TickerKey defaultSurfaceRoot;
-		TickerKey regionalCompositeRoot;
-		YesNo isHftTaxLiable;
-		Double hftTaxTriggerTime;
-		String<80> description;
-		FlexType flexType;
-		String<8> clearVenue;
-		V3Source v3Source;
-		DateTime timestamp;
-		String<6> scheduleGroup;
-		Byte settlementDays;
-		BbgYrCode bbgYrCode;
-		TickerKey liveRateKey;
-		TickerKey basisKey;
-		YesNo reverseSkew;
-		TickerKey uPrcDriverFxPair;
-	};
-	
-	Header header_;
-	Layout layout_;
-	vector<Exchange>exchange_;
-	int64_t time_received_;
-
-public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline const String<8>& osiRoot() const { return layout_.osiRoot; }
-	inline const TickerKey& ccode() const { return layout_.ccode; }
-	inline const ExpiryKey& uPrcDriverKey() const { return layout_.uPrcDriverKey; }
-	inline SpdrKeyType uPrcDriverType() const { return layout_.uPrcDriverType; }
-	inline const ExpiryKey& uPrcDriverKey2() const { return layout_.uPrcDriverKey2; }
-	inline SpdrKeyType uPrcDriverType2() const { return layout_.uPrcDriverType2; }
-	inline YesNo uPrcBoundCCode() const { return layout_.uPrcBoundCCode; }
-	inline ExpirationMap expirationMap() const { return layout_.expirationMap; }
-	inline UnderlierMode underlierMode() const { return layout_.underlierMode; }
-	inline OptionType optionType() const { return layout_.optionType; }
-	inline Multihedge multihedge() const { return layout_.multihedge; }
-	inline ExerciseTime exerciseTime() const { return layout_.exerciseTime; }
-	inline ExerciseType exerciseType() const { return layout_.exerciseType; }
-	inline TimeMetric timeMetric() const { return layout_.timeMetric; }
-	inline TradingPeriod tradingPeriod() const { return layout_.tradingPeriod; }
-	inline PricingModel pricingModel() const { return layout_.pricingModel; }
-	inline CalcModelType calcModelType() const { return layout_.calcModelType; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline MoneynessType moneynessType() const { return layout_.moneynessType; }
-	inline PriceQuoteType priceQuoteType() const { return layout_.priceQuoteType; }
-	inline VolumeTier volumeTier() const { return layout_.volumeTier; }
-	inline Int positionLimit() const { return layout_.positionLimit; }
-	inline Float tickValue() const { return layout_.tickValue; }
-	inline Float pointValue() const { return layout_.pointValue; }
-	inline const String<3>& pointCurrency() const { return layout_.pointCurrency; }
-	inline Double strikeScale() const { return layout_.strikeScale; }
-	inline Float strikeRatio() const { return layout_.strikeRatio; }
-	inline Float cashOnExercise() const { return layout_.cashOnExercise; }
-	inline Double underliersPerCn() const { return layout_.underliersPerCn; }
-	inline Double premiumMult() const { return layout_.premiumMult; }
-	inline Float symbolRatio() const { return layout_.symbolRatio; }
-	inline AdjConvention adjConvention() const { return layout_.adjConvention; }
-	inline OptPriceInc optPriceInc() const { return layout_.optPriceInc; }
-	inline PriceFormat priceFormat() const { return layout_.priceFormat; }
-	inline Double minTickSize() const { return layout_.minTickSize; }
-	inline const String<3>& tradeCurr() const { return layout_.tradeCurr; }
-	inline const String<3>& settleCurr() const { return layout_.settleCurr; }
-	inline const String<3>& strikeCurr() const { return layout_.strikeCurr; }
-	inline const TickerKey& defaultSurfaceRoot() const { return layout_.defaultSurfaceRoot; }
-	inline const TickerKey& regionalCompositeRoot() const { return layout_.regionalCompositeRoot; }
-	inline YesNo isHftTaxLiable() const { return layout_.isHftTaxLiable; }
-	inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
-	inline const String<80>& description() const { return layout_.description; }
-	inline FlexType flexType() const { return layout_.flexType; }
-	inline const String<8>& clearVenue() const { return layout_.clearVenue; }
-	inline V3Source v3Source() const { return layout_.v3Source; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline const String<6>& scheduleGroup() const { return layout_.scheduleGroup; }
-	inline Byte settlementDays() const { return layout_.settlementDays; }
-	inline BbgYrCode bbgYrCode() const { return layout_.bbgYrCode; }
-	inline const TickerKey& liveRateKey() const { return layout_.liveRateKey; }
-	inline const TickerKey& basisKey() const { return layout_.basisKey; }
-	inline YesNo reverseSkew() const { return layout_.reverseSkew; }
-	inline const TickerKey& uPrcDriverFxPair() const { return layout_.uPrcDriverFxPair; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<RootDefinitionV3::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
-		// Exchange Repeat Section
-		auto exchange_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(exchange_count);
-
-		exchange_.clear();
-		
-		for (int i = 0; i < exchange_count; i++)
-		{
-			exchange_.push_back(*reinterpret_cast<Exchange*>(ptr));
-			ptr += sizeof(Exchange);
 		}
 
 	}
@@ -3189,6 +2695,7 @@ private:
 	
 	Header header_;
 	Layout layout_;
+	
 	vector<Legs>legs_;
 	int64_t time_received_;
 
@@ -3241,6 +2748,7 @@ public:
 		layout_ = *reinterpret_cast<SpdrAuctionState::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 		// Legs Repeat Section
 		auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
 		ptr += sizeof(legs_count);
@@ -3315,10 +2823,12 @@ private:
 		Long netTimestamp;
 		DateTime timestamp;
 		SpreadScope scopeFlags;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -3354,6 +2864,7 @@ public:
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
 	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -3363,6 +2874,7 @@ public:
 		layout_ = *reinterpret_cast<SpreadBookQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -3430,10 +2942,12 @@ private:
 		DateTime timestamp;
 		String<30> exchSprID;
 		SpreadScope scopeFlags;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -3465,6 +2979,7 @@ public:
 	inline DateTime timestamp() const { return layout_.timestamp; }
 	inline const String<30>& exchSprID() const { return layout_.exchSprID; }
 	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -3474,6 +2989,7 @@ public:
 		layout_ = *reinterpret_cast<SpreadExchOrder::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -3554,10 +3070,12 @@ private:
 		Long netTimestamp;
 		DateTime timestamp;
 		SpreadScope scopeFlags;
+		Long exchTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	vector<Legs>legs_;
 	int64_t time_received_;
 
@@ -3590,6 +3108,7 @@ public:
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
 	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -3599,6 +3118,7 @@ public:
 		layout_ = *reinterpret_cast<SpreadExchPrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 		// Legs Repeat Section
 		auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
 		ptr += sizeof(legs_count);
@@ -3665,10 +3185,12 @@ private:
 		Long haltMask;
 		Long srcTimestamp;
 		Long netTimestamp;
+		TradingSession tradingSession;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -3700,6 +3222,7 @@ public:
 	inline Long haltMask() const { return layout_.haltMask; }
 	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
+	inline TradingSession tradingSession() const { return layout_.tradingSession; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -3709,6 +3232,7 @@ public:
 		layout_ = *reinterpret_cast<StockBookQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -3775,6 +3299,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -3808,6 +3333,7 @@ public:
 		layout_ = *reinterpret_cast<StockExchImbalanceV2::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -3862,6 +3388,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -3891,6 +3418,7 @@ public:
 		layout_ = *reinterpret_cast<StockImbalance::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -3952,6 +3480,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -3992,6 +3521,7 @@ public:
 		layout_ = *reinterpret_cast<StockMarketSummary::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -4053,10 +3583,13 @@ private:
 		Long prtTimestamp;
 		Long netTimestamp;
 		DateTime timestamp;
+		TradingSession tradingSession;
+		Long srcTimestamp;
 	};
 	
 	Header header_;
 	Layout layout_;
+	
 	
 	int64_t time_received_;
 
@@ -4094,6 +3627,8 @@ public:
 	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
 	inline Long netTimestamp() const { return layout_.netTimestamp; }
 	inline DateTime timestamp() const { return layout_.timestamp; }
+	inline TradingSession tradingSession() const { return layout_.tradingSession; }
+	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 	
 	inline void Decode(Header* buf) 
 	{
@@ -4103,6 +3638,7 @@ public:
 		layout_ = *reinterpret_cast<StockPrint::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -4167,6 +3703,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -4210,6 +3747,7 @@ public:
 		layout_ = *reinterpret_cast<StockPrintMarkup::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -4258,6 +3796,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -4285,6 +3824,7 @@ public:
 		layout_ = *reinterpret_cast<SyntheticExpiryQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -4332,6 +3872,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -4358,6 +3899,7 @@ public:
 		layout_ = *reinterpret_cast<SyntheticFutureQuote::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 
@@ -4446,6 +3988,7 @@ private:
 	Header header_;
 	Layout layout_;
 	
+	
 	int64_t time_received_;
 
 public:
@@ -4513,6 +4056,7 @@ public:
 		layout_ = *reinterpret_cast<TickerDefinitionExt::Layout*>(ptr);
 		ptr += sizeof(layout_);
 		
+
 
 	}
 

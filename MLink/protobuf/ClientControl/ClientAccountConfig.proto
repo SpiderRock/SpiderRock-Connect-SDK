@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message ClientAccountConfig {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         string client_firm = 11; // SR assigned client firm acronym
     }
 
@@ -23,13 +23,13 @@ message ClientAccountConfig {
     string proxy_firm1 = 103; // proxy firm #1
     string proxy_firm2 = 106; // proxy firm #2
     string proxy_firm3 = 109; // proxy firm #3
-    string theo_model = 112; // theo model (empty = use default from SR account config)
-    string theo_model2 = 115; // theo model2 (empty = use default from SR account config)
-    HedgeDeltaRule hedge_delta_rule = 118; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (dynamic), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface (dynamic)) [AccountConfig.hedgeDelta]
+    string theo_model = 112; // theo model name (empty = use the default from the SR account config)
+    string theo_model2 = 115; // theo model name #2 (empty = use the default from the SR account config)
+    .spiderrock.protobuf.HedgeDeltaRule hedge_delta_rule = 118; // HedgeDelta Source (IVol = use SR implied surface (sticky strike), IvS = use SR surface (dynamic), TVol = use user supplied theo surface (sticky strike), TvS = use user supplied theo surface (dynamic)) [AccountConfig.hedgeDelta]
     float binary_days = 121; // used to force delta calcs binary prior to expiration (-1 = use SR account config value) (can be overridden by SymbolControl.binaryDays)
     string accnt_color = 124; // color used to display this account
     string modified_by = 127; // user who last modified this record
-    SysEnvironment modified_in = 130;
+    .spiderrock.protobuf.SysEnvironment modified_in = 130; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 133; // timestamp of last modification
     float hedge_ssr = 136; // skew-stickiness ratio for hedgeDeltaRule = IvSsr (sticky strike = 1, sticky delta = 0); -99 = use SR account config value
 }

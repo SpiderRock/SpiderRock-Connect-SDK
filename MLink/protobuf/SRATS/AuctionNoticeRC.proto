@@ -11,48 +11,48 @@ import "google/protobuf/timestamp.proto";
 message AuctionNoticeRC {
     message PKey {
         
-        int64 notice_number = 10;
+        int64 notice_number = 10; // auction notice number (if any)
     }
 
     message DirectedCounterParty {
         
-        string client_firm = 144;
-        InclExclDisclose incl_excl = 145;
-        YesNo is_comm_paying = 146;
+        string client_firm = 144; // SR client firm acronym
+        .spiderrock.protobuf.InclExclDisclose incl_excl = 145;
+        .spiderrock.protobuf.YesNo is_comm_paying = 146;
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // underlier ticker
-    DateKey trade_date = 101;
-    AuctionType auction_type = 102;
-    AuctionEvent auction_event = 103;
+    TickerKey ticker = 100; // underlying stock or product ticker
+    DateKey trade_date = 101; // trade date
+    .spiderrock.protobuf.AuctionType auction_type = 102;
+    .spiderrock.protobuf.AuctionEvent auction_event = 103;
     string src_auction_iD = 104; // auction ID as known by the auction source (empty for SRC)
     string src_auction_type = 105;
-    AuctionSource auction_source = 106; // source of the auction notice (eg. SRC, MIAX, etc.)
-    YesNo is_test_auction = 107; // if yes, auction is a test auction (not a prod/live auction)
-    YesNo contains_flex = 108; // Contains at least one FLEX leg
-    FlexType flex_type = 152; // all legs are of this flex type
+    .spiderrock.protobuf.AuctionSource auction_source = 106; // source of the auction notice (eg. SRC, MIAX, etc.)
+    .spiderrock.protobuf.YesNo is_test_auction = 107; // if yes, auction is a test auction (not a prod/live auction)
+    .spiderrock.protobuf.YesNo contains_flex = 108; // contains at least one FLEX leg
+    .spiderrock.protobuf.FlexType flex_type = 152; // all legs are of this flex type
     string short_code = 147; // auction short code (unique per day) (block auctions only) (can be used to find auctions on SR tools)
     string industry = 110; // industry string
-    SymbolType symbol_type = 111;
+    .spiderrock.protobuf.SymbolType symbol_type = 111; // instrument classification of this symbol
     float u_avg_daily_vlm = 112; // underlier average daily trading volume
     TickerKey root = 113; // option root  (+C/-P/-U)
-    DateKey expiry = 114;
+    DateKey expiry = 114; // option expiration date
     double strike = 115; // rev/con strike
-    BuySell cust_side = 116; // if available
+    .spiderrock.protobuf.BuySell cust_side = 116; // if available
     int32 cust_qty = 117;
     double cust_prc = 118; // public cust price
-    YesNo has_cust_prc = 119;
-    FirmType cust_firm_type = 120; // cust firm type (if disclosed)
+    .spiderrock.protobuf.YesNo has_cust_prc = 119;
+    .spiderrock.protobuf.FirmType cust_firm_type = 120; // cust firm type (if disclosed)
     string cust_agent_mPID = 121; // cust agent exchange member initiating the auction (if disclosed)
     string cust_client_firm = 122; // cust client firm (if disclosed)
     float notice_commission = 151;
-    YesNo has_notice_comm = 153; // noticeCommision contains responder auction commission; otherwise, notice commission is as agreed previously.
-    YesNo cust_comm_paying = 124; // client is commission paying (to the responder)
-    CustQtyCond cust_qty_cond = 125; // UpToQty, AllOrNone, QtyOrMore
+    .spiderrock.protobuf.YesNo has_notice_comm = 153; // noticeCommision contains responder auction commission; otherwise, notice commission is as agreed previously.
+    .spiderrock.protobuf.YesNo cust_comm_paying = 124; // client is commission paying (to the responder)
+    .spiderrock.protobuf.CustQtyCond cust_qty_cond = 125; // UpToQty, AllOrNone, QtyOrMore
     int32 auction_duration = 126; // [expected] auction duration (in milliseconds)
     float pkg_surf_prc = 148; // SR Surface Price (entire package)
     float pkg_bid_prc = 149; // leg market best way price (pkg bid)
@@ -63,16 +63,17 @@ message AuctionNoticeRC {
     double i_years = 130; // iYears = iDays / 360.0
     double money_rate = 131; // effective rate to borrow/lend money to expiry (360 day convention) [compares to globalRate * 360 / 365] [SR Supplied Estimate]
     double ddiv_pv = 132; // present value of any expected dividends to expiry [SR Supplied Estimate]
-    YesNo has_est_dDivs = 133; // Yes if one or more expected ddiv is an estimate (not yet announced) [SR Supplied]
+    .spiderrock.protobuf.YesNo has_est_dDivs = 133; // Yes if one or more expected ddiv is an estimate (not yet announced) [SR Supplied]
     double s_vol = 134; // surface volatility for rev/con strike [SR Supplied Estimate]
     double rc_eEx_prem = 135; // rcEExPrem = (pRv.price - pRvE.price) - (cRv.price - cRvE.price) [american price - european price] [same model parameters; SR supplied parameters including DDivs; is zero for flex revcons]
     double strike_pv = 136; // strikePv = strike * (1.0 - moneyRate * iYears) [moneyRate supplied above]
     double eff_stock_lend_pv = 137; // effStockLendPv = custPrice - strikePv - ddivPv - rcEExPrem  [if cust price is visible]
     double eff_stock_rate = 138; // effStockRate = effStockLendPv / (uMid * iYears) [if cust price is visible]
-    int64 src_timestamp = 139;
-    int64 net_timestamp = 140;
+    int64 src_timestamp = 139; // source exchange high-precision timestamp (if available)
+    int64 net_timestamp = 140; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     google.protobuf.Timestamp timestamp = 141; // from ats / exchange net timestamp if possible
-    InclExclDisclose include_sRNetwork = 142;
+    .spiderrock.protobuf.InclExclDisclose include_sRNetwork = 142;
+    .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     repeated DirectedCounterParty directed_counter_party = 143;
 }
 

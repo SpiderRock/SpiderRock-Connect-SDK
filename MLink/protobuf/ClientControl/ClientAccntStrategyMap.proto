@@ -11,7 +11,7 @@ import "google/protobuf/timestamp.proto";
 message ClientAccntStrategyMap {
     message PKey {
         
-        string accnt = 10;
+        string accnt = 10; // SR trading account
         string strategy = 11;
         string risk_user = 12;
         string client_firm = 13; // SR assigned client firm acronym
@@ -27,9 +27,9 @@ message ClientAccntStrategyMap {
     string user_email = 109;
     string user_phone = 112;
     string legal_entity = 115;
-    YesNo default_strategy = 121; // if yes, UI tools will ignore saved selection and populate strategy dropdown with this item
+    .spiderrock.protobuf.YesNo default_strategy = 121; // if yes, UI tools will ignore saved selection and populate strategy dropdown with this item
     string modified_by = 124; // user who last modified this record
-    SysEnvironment modified_in = 127;
+    .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
 }
 

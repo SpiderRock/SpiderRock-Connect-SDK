@@ -31,7 +31,6 @@ internal sealed partial class MessageCache : IFrameHandler
             /* LiveImpliedQuote */ 1015 => liveImpliedQuote.TryHandle(ref frame),
             /* LiveImpliedQuoteNG */ 1021 => liveImpliedQuoteNG.TryHandle(ref frame),
             /* LiveRevConQuote */ 1125 => liveRevConQuote.TryHandle(ref frame),
-            /* LiveSurfaceAtm */ 1030 => liveSurfaceAtm.TryHandle(ref frame),
             /* MarketFeedStatus */ 5710 => marketFeedStatus.TryHandle(ref frame),
             /* OddLotBookQuote */ 3080 => oddLotBookQuote.TryHandle(ref frame),
             /* OptionCloseMark */ 3140 => optionCloseMark.TryHandle(ref frame),
@@ -45,9 +44,7 @@ internal sealed partial class MessageCache : IFrameHandler
             /* OptionPrintMarkup */ 2810 => optionPrintMarkup.TryHandle(ref frame),
             /* OptionRiskFactor */ 1095 => optionRiskFactor.TryHandle(ref frame),
             /* ProductDefinitionV2 */ 4360 => productDefinitionV2.TryHandle(ref frame),
-            /* ProductExchMappingV3 */ 9130 => productExchMappingV3.TryHandle(ref frame),
             /* RootDefinition */ 4365 => rootDefinition.TryHandle(ref frame),
-            /* RootDefinitionV3 */ 9112 => rootDefinitionV3.TryHandle(ref frame),
             /* SpdrAuctionState */ 2525 => spdrAuctionState.TryHandle(ref frame),
             /* SpreadBookQuote */ 2900 => spreadBookQuote.TryHandle(ref frame),
             /* SpreadExchOrder */ 2915 => spreadExchOrder.TryHandle(ref frame),
@@ -77,7 +74,6 @@ internal sealed partial class MessageCache : IFrameHandler
             if (liveImpliedQuote.HasEventHandlers) yield return (MessageType)1015;
             if (liveImpliedQuoteNG.HasEventHandlers) yield return (MessageType)1021;
             if (liveRevConQuote.HasEventHandlers) yield return (MessageType)1125;
-            if (liveSurfaceAtm.HasEventHandlers) yield return (MessageType)1030;
             if (marketFeedStatus.HasEventHandlers) yield return (MessageType)5710;
             if (oddLotBookQuote.HasEventHandlers) yield return (MessageType)3080;
             if (optionCloseMark.HasEventHandlers) yield return (MessageType)3140;
@@ -91,9 +87,7 @@ internal sealed partial class MessageCache : IFrameHandler
             if (optionPrintMarkup.HasEventHandlers) yield return (MessageType)2810;
             if (optionRiskFactor.HasEventHandlers) yield return (MessageType)1095;
             if (productDefinitionV2.HasEventHandlers) yield return (MessageType)4360;
-            if (productExchMappingV3.HasEventHandlers) yield return (MessageType)9130;
             if (rootDefinition.HasEventHandlers) yield return (MessageType)4365;
-            if (rootDefinitionV3.HasEventHandlers) yield return (MessageType)9112;
             if (spdrAuctionState.HasEventHandlers) yield return (MessageType)2525;
             if (spreadBookQuote.HasEventHandlers) yield return (MessageType)2900;
             if (spreadExchOrder.HasEventHandlers) yield return (MessageType)2915;
@@ -118,7 +112,6 @@ internal sealed partial class MessageCache : IFrameHandler
     private readonly LiveImpliedQuoteCache liveImpliedQuote = new();
     private readonly LiveImpliedQuoteNGCache liveImpliedQuoteNG = new();
     private readonly LiveRevConQuoteCache liveRevConQuote = new();
-    private readonly LiveSurfaceAtmCache liveSurfaceAtm = new();
     private readonly MarketFeedStatusCache marketFeedStatus = new();
     private readonly OddLotBookQuoteCache oddLotBookQuote = new();
     private readonly OptionCloseMarkCache optionCloseMark = new();
@@ -132,9 +125,7 @@ internal sealed partial class MessageCache : IFrameHandler
     private readonly OptionPrintMarkupCache optionPrintMarkup = new();
     private readonly OptionRiskFactorCache optionRiskFactor = new();
     private readonly ProductDefinitionV2Cache productDefinitionV2 = new();
-    private readonly ProductExchMappingV3Cache productExchMappingV3 = new();
     private readonly RootDefinitionCache rootDefinition = new();
-    private readonly RootDefinitionV3Cache rootDefinitionV3 = new();
     private readonly SpdrAuctionStateCache spdrAuctionState = new();
     private readonly SpreadBookQuoteCache spreadBookQuote = new();
     private readonly SpreadExchOrderCache spreadExchOrder = new();
@@ -157,7 +148,6 @@ internal sealed partial class MessageCache : IFrameHandler
     public IMessageEvents<LiveImpliedQuote> LiveImpliedQuote => liveImpliedQuote;
     public IMessageEvents<LiveImpliedQuoteNG> LiveImpliedQuoteNG => liveImpliedQuoteNG;
     public IMessageEvents<LiveRevConQuote> LiveRevConQuote => liveRevConQuote;
-    public IMessageEvents<LiveSurfaceAtm> LiveSurfaceAtm => liveSurfaceAtm;
     public IMessageEvents<MarketFeedStatus> MarketFeedStatus => marketFeedStatus;
     public IMessageEvents<OddLotBookQuote> OddLotBookQuote => oddLotBookQuote;
     public IMessageEvents<OptionCloseMark> OptionCloseMark => optionCloseMark;
@@ -171,9 +161,7 @@ internal sealed partial class MessageCache : IFrameHandler
     public IMessageEvents<OptionPrintMarkup> OptionPrintMarkup => optionPrintMarkup;
     public IMessageEvents<OptionRiskFactor> OptionRiskFactor => optionRiskFactor;
     public IMessageEvents<ProductDefinitionV2> ProductDefinitionV2 => productDefinitionV2;
-    public IMessageEvents<ProductExchMappingV3> ProductExchMappingV3 => productExchMappingV3;
     public IMessageEvents<RootDefinition> RootDefinition => rootDefinition;
-    public IMessageEvents<RootDefinitionV3> RootDefinitionV3 => rootDefinitionV3;
     public IMessageEvents<SpdrAuctionState> SpdrAuctionState => spdrAuctionState;
     public IMessageEvents<SpreadBookQuote> SpreadBookQuote => spreadBookQuote;
     public IMessageEvents<SpreadExchOrder> SpreadExchOrder => spreadExchOrder;
@@ -418,35 +406,6 @@ internal sealed partial class MessageCache : IFrameHandler
         public override MessageType Type => 1125;
         
         public override string ToString() => nameof(LiveRevConQuoteCache); 
-    }
-
-    private sealed class LiveSurfaceAtmCache : MessageTypeCache<LiveSurfaceAtm, LiveSurfaceAtm.PKeyLayout>
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void UpdateFromBuffer(ReadOnlySpan<byte> buffer, LiveSurfaceAtm target, long timestamp)
-        {
-            Formatter.Default.Decode(buffer, target);
-            target.ReceivedNsecsSinceUnixEpoch = timestamp;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void CopyTo(LiveSurfaceAtm fromMessage, LiveSurfaceAtm toMessage) => fromMessage.CopyTo(toMessage);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override LiveSurfaceAtm CreateFromBuffer(ReadOnlySpan<byte> buffer, long timestamp, bool fromCache)
-        {
-            LiveSurfaceAtm message = new();
-
-            UpdateFromBuffer(buffer, message, timestamp);
-
-            message.FromCache = fromCache;
-
-            return message;
-        }
-
-        public override MessageType Type => 1030;
-        
-        public override string ToString() => nameof(LiveSurfaceAtmCache); 
     }
 
     private sealed class MarketFeedStatusCache : MessageTypeCache<MarketFeedStatus, MarketFeedStatus.PKeyLayout>
@@ -826,35 +785,6 @@ internal sealed partial class MessageCache : IFrameHandler
         public override string ToString() => nameof(ProductDefinitionV2Cache); 
     }
 
-    private sealed class ProductExchMappingV3Cache : MessageTypeCache<ProductExchMappingV3, ProductExchMappingV3.PKeyLayout>
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void UpdateFromBuffer(ReadOnlySpan<byte> buffer, ProductExchMappingV3 target, long timestamp)
-        {
-            Formatter.Default.Decode(buffer, target);
-            target.ReceivedNsecsSinceUnixEpoch = timestamp;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void CopyTo(ProductExchMappingV3 fromMessage, ProductExchMappingV3 toMessage) => fromMessage.CopyTo(toMessage);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override ProductExchMappingV3 CreateFromBuffer(ReadOnlySpan<byte> buffer, long timestamp, bool fromCache)
-        {
-            ProductExchMappingV3 message = new();
-
-            UpdateFromBuffer(buffer, message, timestamp);
-
-            message.FromCache = fromCache;
-
-            return message;
-        }
-
-        public override MessageType Type => 9130;
-        
-        public override string ToString() => nameof(ProductExchMappingV3Cache); 
-    }
-
     private sealed class RootDefinitionCache : MessageTypeCache<RootDefinition, RootDefinition.PKeyLayout>
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -882,35 +812,6 @@ internal sealed partial class MessageCache : IFrameHandler
         public override MessageType Type => 4365;
         
         public override string ToString() => nameof(RootDefinitionCache); 
-    }
-
-    private sealed class RootDefinitionV3Cache : MessageTypeCache<RootDefinitionV3, RootDefinitionV3.PKeyLayout>
-    {
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void UpdateFromBuffer(ReadOnlySpan<byte> buffer, RootDefinitionV3 target, long timestamp)
-        {
-            Formatter.Default.Decode(buffer, target);
-            target.ReceivedNsecsSinceUnixEpoch = timestamp;
-        }
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override void CopyTo(RootDefinitionV3 fromMessage, RootDefinitionV3 toMessage) => fromMessage.CopyTo(toMessage);
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        protected override RootDefinitionV3 CreateFromBuffer(ReadOnlySpan<byte> buffer, long timestamp, bool fromCache)
-        {
-            RootDefinitionV3 message = new();
-
-            UpdateFromBuffer(buffer, message, timestamp);
-
-            message.FromCache = fromCache;
-
-            return message;
-        }
-
-        public override MessageType Type => 9112;
-        
-        public override string ToString() => nameof(RootDefinitionV3Cache); 
     }
 
     private sealed class SpdrAuctionStateCache : MessageTypeCache<SpdrAuctionState, SpdrAuctionState.PKeyLayout>

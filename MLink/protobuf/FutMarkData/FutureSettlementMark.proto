@@ -13,7 +13,7 @@ import "google/protobuf/timestamp.proto";
 message FutureSettlementMark {
     message PKey {
         
-        ExpiryKey fkey = 10;
+        ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
 
@@ -21,14 +21,14 @@ message FutureSettlementMark {
     
     PKey pkey = 2;
     DateKey settle_date = 100;
-    double settle_px = 103; // Exchange settlement price
-    double low_lmt_px = 106; // Exchange low limit price
-    double high_lmt_px = 109; // Exchange high limit price
-    int32 open_int = 112; // Exchange open interest (date prior to settle date)
-    double fixing_price = 113; // Exchange fixing price
-    int32 volume = 115; // Exchange volume (date prior to settle date)
-    YesNo early = 118;
-    google.protobuf.Timestamp timestamp = 121;
+    double settle_px = 103; // exchange settlement price
+    double low_lmt_px = 106; // exchange low limit price
+    double high_lmt_px = 109; // exchange high limit price
+    int32 open_int = 112; // exchange open interest (date prior to settle date)
+    double fixing_price = 113; // exchange fixing price
+    int32 volume = 115; // exchange volume (date prior to settle date)
+    .spiderrock.protobuf.YesNo early = 118;
+    google.protobuf.Timestamp timestamp = 121; // SR system timestamp of the most recent record update
 }
 
 

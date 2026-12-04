@@ -11,7 +11,7 @@ namespace SpiderRock.SpiderStream.Mbus;
 public partial struct MessageType
 {
     private static readonly MessageType Lowest = 1015;
-    private static readonly MessageType Highest = 9130;
+    private static readonly MessageType Highest = 5900;
 
     public static readonly MessageType None = 0;
     public static readonly MessageType Max = 11000;
@@ -24,7 +24,6 @@ public partial struct MessageType
     internal static readonly MessageType LiveImpliedQuote = 1015;
     internal static readonly MessageType LiveImpliedQuoteNG = 1021;
     internal static readonly MessageType LiveRevConQuote = 1125;
-    internal static readonly MessageType LiveSurfaceAtm = 1030;
     internal static readonly MessageType MarketFeedStatus = 5710;
     internal static readonly MessageType OddLotBookQuote = 3080;
     internal static readonly MessageType OptionCloseMark = 3140;
@@ -38,9 +37,7 @@ public partial struct MessageType
     internal static readonly MessageType OptionPrintMarkup = 2810;
     internal static readonly MessageType OptionRiskFactor = 1095;
     internal static readonly MessageType ProductDefinitionV2 = 4360;
-    internal static readonly MessageType ProductExchMappingV3 = 9130;
     internal static readonly MessageType RootDefinition = 4365;
-    internal static readonly MessageType RootDefinitionV3 = 9112;
     internal static readonly MessageType SpdrAuctionState = 2525;
     internal static readonly MessageType SpreadBookQuote = 2900;
     internal static readonly MessageType SpreadExchOrder = 2915;
@@ -68,7 +65,7 @@ public partial struct MessageType
             Type = 2580,
             Name = nameof(FutureBookQuote),
             IsCore = true,
-            SchemaHash = 0x1037d8b9c5353901
+            SchemaHash = 0x7f290414d4f35437
         };
 
         attributes[2595] = new()
@@ -76,7 +73,7 @@ public partial struct MessageType
             Type = 2595,
             Name = nameof(FuturePrint),
             IsCore = true,
-            SchemaHash = 0x729659a2b00af374
+            SchemaHash = 0x706953256366f289
         };
 
         attributes[2605] = new()
@@ -100,7 +97,7 @@ public partial struct MessageType
             Type = 2675,
             Name = nameof(IndexQuote),
             IsCore = true,
-            SchemaHash = 0x263ce8ac376ee6ad
+            SchemaHash = 0x38b3f8d9a1fea72
         };
 
         attributes[1015] = new()
@@ -127,20 +124,12 @@ public partial struct MessageType
             SchemaHash = 0x2e8e1edc1adddbe1
         };
 
-        attributes[1030] = new()
-        {
-            Type = 1030,
-            Name = nameof(LiveSurfaceAtm),
-            IsCore = true,
-            SchemaHash = 0x50412536020772d
-        };
-
         attributes[3355] = new()
         {
             Type = 3355,
             Name = nameof(MLinkCacheRequest),
             IsCore = false,
-            SchemaHash = 0x481f662269dbad25
+            SchemaHash = 0x78cbc8a8c4d44433
         };
 
         attributes[3356] = new()
@@ -196,7 +185,7 @@ public partial struct MessageType
             Type = 2765,
             Name = nameof(OptionExchOrder),
             IsCore = true,
-            SchemaHash = 0x6d5197f88032792f
+            SchemaHash = 0x73078dca435f57ea
         };
 
         attributes[2770] = new()
@@ -204,7 +193,7 @@ public partial struct MessageType
             Type = 2770,
             Name = nameof(OptionExchPrint),
             IsCore = true,
-            SchemaHash = 0x6411d6d682a99c8
+            SchemaHash = 0x1b69ee0a41bee060
         };
 
         attributes[2780] = new()
@@ -236,7 +225,7 @@ public partial struct MessageType
             Type = 2800,
             Name = nameof(OptionPrint),
             IsCore = true,
-            SchemaHash = 0x6fb82023ac4daee8
+            SchemaHash = 0x60a5c244c450b145
         };
 
         attributes[2805] = new()
@@ -244,7 +233,7 @@ public partial struct MessageType
             Type = 2805,
             Name = nameof(OptionPrint2),
             IsCore = true,
-            SchemaHash = 0x5afa44512d0a2a06
+            SchemaHash = 0x632a99df70fa1ee6
         };
 
         attributes[2810] = new()
@@ -271,28 +260,12 @@ public partial struct MessageType
             SchemaHash = 0x5fa8399c86ad83f9
         };
 
-        attributes[9130] = new()
-        {
-            Type = 9130,
-            Name = nameof(ProductExchMappingV3),
-            IsCore = true,
-            SchemaHash = 0x401265ce21a185dd
-        };
-
         attributes[4365] = new()
         {
             Type = 4365,
             Name = nameof(RootDefinition),
             IsCore = true,
-            SchemaHash = 0x1b9dc82967d13be1
-        };
-
-        attributes[9112] = new()
-        {
-            Type = 9112,
-            Name = nameof(RootDefinitionV3),
-            IsCore = true,
-            SchemaHash = 0x542de8fee11cce35
+            SchemaHash = 0x656f732b72377446
         };
 
         attributes[2525] = new()
@@ -308,7 +281,7 @@ public partial struct MessageType
             Type = 2900,
             Name = nameof(SpreadBookQuote),
             IsCore = true,
-            SchemaHash = 0x14f448838f2b6a3e
+            SchemaHash = 0x4f775ead3cd86383
         };
 
         attributes[2915] = new()
@@ -316,7 +289,7 @@ public partial struct MessageType
             Type = 2915,
             Name = nameof(SpreadExchOrder),
             IsCore = true,
-            SchemaHash = 0x4e2be5adf1b20da1
+            SchemaHash = 0x2078cd70acaf537e
         };
 
         attributes[2920] = new()
@@ -324,7 +297,7 @@ public partial struct MessageType
             Type = 2920,
             Name = nameof(SpreadExchPrint),
             IsCore = true,
-            SchemaHash = 0x6664509bb5f119ea
+            SchemaHash = 0xfc214cd43f7d85a
         };
 
         attributes[3000] = new()
@@ -332,7 +305,7 @@ public partial struct MessageType
             Type = 3000,
             Name = nameof(StockBookQuote),
             IsCore = true,
-            SchemaHash = 0x3a5952583c4c3a86
+            SchemaHash = 0x2bed708714fd3d37
         };
 
         attributes[3020] = new()
@@ -364,7 +337,7 @@ public partial struct MessageType
             Type = 3045,
             Name = nameof(StockPrint),
             IsCore = true,
-            SchemaHash = 0x69075aa1cd4d0f55
+            SchemaHash = 0x6b85cc24846db9a0
         };
 
         attributes[3055] = new()

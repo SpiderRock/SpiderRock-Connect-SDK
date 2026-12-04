@@ -8,27 +8,28 @@ package spiderrock.protobuf;
 import "google/protobuf/timestamp.proto";
 
 /*
+    One record per active option series, replaced by each new print, so the record always holds the latest trade.
     The most recent (last) print record for each active equity and future option series.  Quote markup represents quote that existed just prior to the print on the reporting exchange.
 */    
 message OptionPrint {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    OptExch prt_exch = 100;
+    .spiderrock.protobuf.OptExch prt_exch = 100; // exchange reporting the print
     int32 prt_size = 103; // print size [contracts]
     float prt_price = 106; // print price
     int32 prt_cluster_num = 109; // incremental print cluster counter (one counter per okey; used to group prints into clusters)
     int32 prt_cluster_size = 112; // cumulative size of prints in this sequence (sequence of prints @ same or more aggressive price with less than 25 ms elapsing since first print; can span exchanges)
-    PrtType prt_type = 115; // print type, NREG is european non-regular print
-    string print_codes = 203; // European trade condition codes
+    .spiderrock.protobuf.PrtType prt_type = 115; // print type, NREG is european non-regular print
+    string print_codes = 203; // european trade condition codes
     uint32 prt_orders = 118; // number of participating orders
-    int32 prt_volume = 121; // day print volume in contracts [this exchange]
+    int32 prt_volume = 121; // day print volume in contracts, all exchanges, net of cancels
     int32 cxl_volume = 124; // day print/cancel volume (num of contracts printed and then cancelled)
     uint32 bid_count = 127; // number of bid prints
     uint32 ask_count = 130; // number of ask prints
@@ -39,8 +40,8 @@ message OptionPrint {
     int32 ebsz = 145; // exchange bid size
     int32 easz = 148; // exchange ask size
     float eage = 151; // age of prevailing quote at time of print
-    float bid_price = 154; // nbbo bid price (@ print time)
-    float ask_price = 157; // nbbo ask price (@ print time)
+    float bid_price = 154; // bid price; nbbo at print time
+    float ask_price = 157; // ask price; nbbo at print time
     float bid_price2 = 160; // 2nd best bid price (@ print time)
     float ask_price2 = 163; // 2nd best ask price (@ print time)
     int32 bid_size = 166; // bid size in contracts (largest exch quote)
@@ -51,11 +52,12 @@ message OptionPrint {
     int32 cum_ask_size2 = 181; // cumulative size at 2nd price
     int64 bid_mask = 204; // exchange bid bit mask
     int64 ask_mask = 205; // exchange ask bit mask
-    PrtSide prt_side = 190; // implied print side (based on ebid/eask and nbbo market)
-    int64 prt_timestamp = 193; // exchange high precision timestamp (if available)
-    int64 net_timestamp = 196; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with facility grandfather clock
+    .spiderrock.protobuf.PrtSide prt_side = 190; // implied print side (based on ebid/eask and nbbo market)
+    int64 prt_timestamp = 193; // the matching engine's or participant's time where the feed carries one, else the sender's stamp
+    int64 net_timestamp = 196; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     int64 oq_net_timestamp = 199; // inbound packet PTP timestamp from SR gateway switch;usually syncronized with facility grandfather clock
-    google.protobuf.Timestamp timestamp = 202;
+    google.protobuf.Timestamp timestamp = 202; // SR system timestamp of the most recent record update
+    int64 src_timestamp = 208; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
 
 

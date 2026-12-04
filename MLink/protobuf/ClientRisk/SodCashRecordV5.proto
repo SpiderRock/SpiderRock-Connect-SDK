@@ -14,24 +14,24 @@ import "google/protobuf/timestamp.proto";
 message SodCashRecordV5 {
     message PKey {
         
-        string accnt = 10;
-        Currency currency = 11;
-        DateKey trade_date = 12;
-        SrcTransaction src_transaction = 13;
-        OptionKey src_sec_key = 14; // prior period sec key that this position record derived from (if any)
-        SpdrKeyType src_sec_type = 15;
+        string accnt = 10; // SR trading account
+        .spiderrock.protobuf.Currency currency = 11; // currency code
+        DateKey trade_date = 12; // trading date
+        .spiderrock.protobuf.SrcTransaction src_transaction = 13; // source transaction type
+        OptionKey src_sec_key = 14; // prior period security key that this position record derived from (if any)
+        .spiderrock.protobuf.SpdrKeyType src_sec_type = 15; // prior period security type
         DateKey src_trade_date = 16; // prior period trade date that this position record derived from
-        string client_firm = 17; // SR assigned client firm
+        string client_firm = 17; // SR assigned client firm identifier
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    double sr_cash_amount = 100;
-    double clr_cash_amount = 103;
+    double sr_cash_amount = 100; // SR cash amount
+    double clr_cash_amount = 103; // CLR cash amount
     string comment = 106; // source description (if any)
-    google.protobuf.Timestamp timestamp = 109;
+    google.protobuf.Timestamp timestamp = 109; // record timestamp
 }
 
 

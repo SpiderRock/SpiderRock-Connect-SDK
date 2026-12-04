@@ -13,10 +13,10 @@ import "google/protobuf/timestamp.proto";
 message SpdrClientFirmRiskMgmt {
     message PKey {
         
-        string client_firm = 10;
-        TickerKey ticker = 11; // will be empty if riskMgmtLevel = ClientFirm
+        string client_firm = 10; // SR client firm acronym
+        TickerKey ticker = 11; // underlying stock or product ticker; empty when riskMgmtLevel = ClientFirm
         string order_ex_dest = 14;
-        RiskMgmtLevel risk_mgmt_level = 13;
+        .spiderrock.protobuf.RiskMgmtLevel risk_mgmt_level = 13;
     }
 
 
@@ -24,13 +24,13 @@ message SpdrClientFirmRiskMgmt {
     
     PKey pkey = 2;
     int32 num_rejects = 100;
-    string accnt = 103; // most recently rejected accnt
-    OptionKey sec_key = 106; // most recently rejected secKey
-    SpdrKeyType sec_type = 109;
-    SpdrSource spdr_source = 112;
-    string user_name = 115;
+    string accnt = 103; // most recently rejected SR trading account
+    OptionKey sec_key = 106; // most recently rejected composite security key (can be stock, future, or option depending on secType)
+    .spiderrock.protobuf.SpdrKeyType sec_type = 109; // security type [Stock, Future, Option]
+    .spiderrock.protobuf.SpdrSource spdr_source = 112; // source of this record [FIX, SRSE, SpdrTool, etc.]
+    string user_name = 115; // SR user associated with this record
     string reject_text = 118; // most recent rejectText
-    google.protobuf.Timestamp timestamp = 121;
+    google.protobuf.Timestamp timestamp = 121; // SR system timestamp of the most recent record update
 }
 
 

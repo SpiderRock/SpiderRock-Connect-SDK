@@ -11,30 +11,30 @@ import "google/protobuf/timestamp.proto";
 message GetOptionPrice {
     message DiscreteDividend {
         
-        google.protobuf.Timestamp date = 133;
-        float amount = 136;
+        google.protobuf.Timestamp date = 133; // ex-dividend date
+        float amount = 136; // dividend amount
     }
 
 
     MessageMetadata _meta = 1;
     
-    OptionKey okey = 100; // can be listed or FLEX
-    double vol = 103; // volatility (will be SR surface volatility if not supplied)
-    double u_prc = 106; // underlying price
-    double years = 109; // years-to-expiration (default uses SR volatility time value)
-    double sdiv = 112; // continuous stock dividend used for pricing
+    OptionKey okey = 100; // option key being priced (can be listed or FLEX)
+    double vol = 103; // volatility to use for pricing (defaults to SR surface volatility if not supplied)
+    double u_prc = 106; // underlying price to use for pricing
+    double years = 109; // years-to-expiration (defaults to SR volatility time value if not supplied)
+    double sdiv = 112; // continuous stock dividend rate used for pricing
     double rate = 115; // discount rate used for pricing
-    ExerciseType ex_type = 118; // exercise type of the option (American or European)
-    ExerciseTime ex_time = 121; // exercise time (AM or PM)
+    .spiderrock.protobuf.ExerciseType ex_type = 118; // exercise type of the option (American or European)
+    .spiderrock.protobuf.ExerciseTime ex_time = 121; // exercise time (AM or PM)
     string calendar_id = 124; // a CalendarDefinitionV3 (9009) name ('XNYS', 'XCME') or a HolidayCalendarV3 (9012) content key (32 hex); empty = resolve from the product
-    TimeMetric time_metric = 127; // time metric (D252, D365, etc.)
-    PricingFramework prc_framework = 139;
-    CalcModelType model_type = 142;
-    CalcEngine calc_engine = 145; // underlying calc engine:  FastHybrid (listed strikes + SR discrtete dividends only).  NumericX works for any strike/expiry + discrete dividend set but is significantly slower.
-    YesNo inc_greeks = 148; // default (No)
-    double price = 151; // price (premium)
-    Currency currency = 197;
-    double eff_strike = 154; // effective strike used to for pricing calc
+    .spiderrock.protobuf.TimeMetric time_metric = 127; // time metric (D252, D365, etc.)
+    .spiderrock.protobuf.PricingFramework prc_framework = 139; // pricing framework (Spot or Forward); controls exercise/settlement interest effects
+    .spiderrock.protobuf.CalcModelType model_type = 142; // pricing model type (LogNormal or Normal)
+    .spiderrock.protobuf.CalcEngine calc_engine = 145; // underlying calc engine: FastHybrid (listed strikes + SR discrete dividends only); NumericX works for any strike/expiry + discrete dividend set but is significantly slower
+    .spiderrock.protobuf.YesNo inc_greeks = 148; // if Yes, include Greeks in response (default No)
+    double price = 151; // calculated option price (premium)
+    .spiderrock.protobuf.Currency currency = 197; // currency of the calculated price
+    double eff_strike = 154; // effective strike price used for pricing calc
     int32 i_days = 157; // interest days to expiry
     float ddiv = 160; // sum of discrete dividend amounts payable prior to exercise (if any) (simple; not net present value)
     float ddiv_pV = 163; // sum of present value of discrete dividend amounts payable prior to exercise (if any)
@@ -42,14 +42,14 @@ message GetOptionPrice {
     float gamma = 169; // gamma
     float theta = 172; // theta
     float vega = 175; // vega
-    float volga = 178; // volga
-    float vanna = 181; // vanna
+    float volga = 178; // volga (dVega/dVol)
+    float vanna = 181; // vanna (dDelta/dVol)
     float rho = 184; // rho
-    float phi = 187; // phi
+    float phi = 187; // phi (dPrice/dSdiv)
     float de_decay = 190; // delta decay
-    string error = 193;
-    string pricer_model = 196;
-    google.protobuf.Timestamp timestamp = 199;
+    string error = 193; // error message if pricing failed
+    string pricer_model = 196; // pricer model identifier used
+    google.protobuf.Timestamp timestamp = 199; // SR system timestamp of the most recent record update
     repeated DiscreteDividend discrete_dividend = 130;
 }
 

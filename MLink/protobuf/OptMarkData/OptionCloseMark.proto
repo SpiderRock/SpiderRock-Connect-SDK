@@ -14,16 +14,16 @@ import "google/protobuf/timestamp.proto";
 message OptionCloseMark {
     message PKey {
         
-        OptionKey okey = 10;
+        OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
 
     MessageMetadata _meta = 1;
     
     PKey pkey = 2;
-    TickerKey ticker = 100; // SR Ticker that this option rolls up to
-    DateKey trade_date = 103;
-    ClsMarkState cls_mark_state = 106; // Preview or Final
+    TickerKey ticker = 100; // underlying stock or product ticker
+    DateKey trade_date = 103; // trade date
+    .spiderrock.protobuf.ClsMarkState cls_mark_state = 106; // Preview or Final
     double u_bid = 109; // SpiderRock closing underlier bid (C - 5m)
     double u_ask = 112; // SpiderRock closing underlier ask (C - 5m)
     double u_sr_cls = 115; // SpiderRock underlier closing mark (C - 5m)
@@ -32,17 +32,17 @@ message OptionCloseMark {
     float ask_prc = 124; // SpiderRock closing option ask (C - 5m)
     double sr_cls_prc = 127; // SpiderRock close mark (close - 5min) [NBBO mid-market]
     double close_prc = 130; // official exchange closing mark (last print;then official close)
-    YesNo has_sRCls_prc = 133;
-    YesNo has_close_prc = 136;
-    YesNo has_uCls_prc = 139;
+    .spiderrock.protobuf.YesNo has_sRCls_prc = 133;
+    .spiderrock.protobuf.YesNo has_close_prc = 136;
+    .spiderrock.protobuf.YesNo has_uCls_prc = 139;
     float bid_iV = 142; // implied vol of SpiderRock closing bid price (C - 5m)
     float ask_iV = 145; // implied vol of SpiderRock closing ask price (C - 5m)
     float sr_prc = 148; // sr close mark price (always within bidPx/askPx) (C - 5m)
     float sr_vol = 151; // sr close mark volatility (C - 5m)
-    double syn_spot = 161; // Synthetic spot price (market-derived spot when the underlying is not a traded instrument)
+    double syn_spot = 161; // synthetic spot price (market-derived spot when the underlying is not a traded instrument)
     float atm_vol = 152; // atm vol (xAxis = 0)
     float atm_cen = 153; // atm vol (xAxis = 0) (eMove/earnCntAdj censored)
-    MarkSource sr_src = 154; // sr close mark source (SRVol is SurfaceVol)
+    .spiderrock.protobuf.MarkSource sr_src = 154; // sr close mark source (SRVol is SurfaceVol)
     float k_adj = 155; // adjusted strike
     float de = 157; // delta
     float ga = 160; // gamma
@@ -54,9 +54,9 @@ message OptionCloseMark {
     float ph = 178; // phi
     float de_decay = 181; // delta decay
     float sr_slope = 184; // surface slope (SR surface)
-    CalcModelType model_type = 230; // option pricing model used for price calcs (Normal, LogNormal, etc.)
-    PricingFramework prc_framework = 233;
-    ExerciseType ex_type = 224; // exercise type
+    .spiderrock.protobuf.CalcModelType model_type = 230; // option pricing model used for price calcs (Normal, LogNormal, etc.)
+    .spiderrock.protobuf.PricingFramework prc_framework = 233;
+    .spiderrock.protobuf.ExerciseType ex_type = 224; // exercise type
     float years = 202; // volatility years to expiration (from SR time/calendar metrics)
     float years_c = 199; // calendar years to expiration
     float rate = 196; // SR interest rate (from global rate curve)
