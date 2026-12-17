@@ -2,20 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrAllocationNotice {
     message PKey {
-        
         int64 alloc_number = 10; // unique number assigned to this allocation notice
     }
 
     message Execs {
-        
         int64 fill_number = 405; // SpdrParentExecution backing this notice
         int64 alloc_frag_id = 406; // the Fragments row it fed
         int32 exec_qty = 407; // quantity from this fill to that fragment (fill scale)
@@ -23,7 +19,6 @@ message SpdrAllocationNotice {
     }
 
     message Fragments {
-        
         string frag_accnt = 172; // SR alloc accnt
         string frag_cFirm = 385; // SR client firm
         string alloc_accnt = 175; // clearing firm alloc accnt (maps to Fix.AllocAccount)
@@ -32,7 +27,6 @@ message SpdrAllocationNotice {
     }
 
     message LegPosType {
-        
         OptionKey sec_key = 395; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 396; // security type [Stock, Future, Option]
         string accnt = 397; // SR trading account for the allocation; matches the fragment
@@ -43,7 +37,6 @@ message SpdrAllocationNotice {
     }
 
     message OrderLegs {
-        
         OptionKey sec_key = 386; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 387; // security type [Stock, Future, Option]
         uint32 mult = 388;
@@ -54,9 +47,8 @@ message SpdrAllocationNotice {
         double sum_leg_mny = 393;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 100; // trade date
     string omni_accnt = 106; // omnibus accnt (SR accnt)
@@ -89,5 +81,3 @@ message SpdrAllocationNotice {
     repeated LegPosType leg_pos_type = 394;
     repeated OrderLegs order_legs = 184;
 }
-
-

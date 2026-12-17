@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,10 +11,9 @@ import "google/protobuf/timestamp.proto";
     Records are published if/when positions change and about once per minute otherwise.
     FutureRiskSummary records contain live future level risk aggregation of OptionPositionRecord and FuturePositionRecord details.
     Records are published if/when positions change and about once per minute otherwise.
-*/    
+*/
 message FutureRiskSummaryV5 {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -23,9 +21,8 @@ message FutureRiskSummaryV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 106; // underlying stock or product ticker
     double u_prc = 109; // current live underlier price (from risk server, tool server, or SRSE)
@@ -224,5 +221,3 @@ message FutureRiskSummaryV5 {
     .spiderrock.protobuf.MktErrFlag opt_mark_flag = 616; // option position error flag
     google.protobuf.Timestamp timestamp = 619; // record publish timestamp
 }
-
-

@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,17 +11,15 @@ import "google/protobuf/timestamp.proto";
     TradeCubeDetail records are published to the SpiderRock Archive Host data pipeline after all markup detail is complete.
     TradeCubeDetail records are published by CoreRiskServers and are visible in SRSE throughout the day.  They are designed to be aggregated and analyzed over time.
     TradeCubeDetail records are published to the SpiderRock Archive Host data pipeline after all markup detail is complete.
-*/    
+*/
 message TradeCubeDetailV5 {
     message PKey {
-        
         int64 fill_number = 10; // SpiderRock execution number (globally unique over trailing 10 days)
         DateKey trade_date = 11; // trading date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.RunStatus run_status = 100; // run status
     .spiderrock.protobuf.SysEnvironment sys_environment = 103; // system environment
@@ -99,6 +96,7 @@ message TradeCubeDetailV5 {
     string clearing_flip_accnt = 310; // clearing flip additional detail (sub-account)
     int64 risk_group_id = 313; // risk group ID (parent order group ID) for this execution report
     .spiderrock.protobuf.RiskGroupType risk_group_type = 314; // how riskGroupId set was formed (copied from the parent execution): Basket = basket member, Hedge = auto-hedge linkage, Legger = legger child. One type per group
+    .spiderrock.protobuf.YesNo visible_in_sV = 732; // whether the parent order is flagged visible in SV (copied from the parent execution); a client order (SRSE, MLink, FIX) is tool-visible only when Yes
     float fill_brkr_rate = 316; // billing brokerage rate (tier 1)
     float fill_routing_rate = 319; // billing routing rate (tier 1)
     .spiderrock.protobuf.BillingSecType billing_sec_type = 322; // SpiderRock billing security type
@@ -234,5 +232,3 @@ message TradeCubeDetailV5 {
     float sym_vol63d = 717; // underlier symbol volatility (term.63d;censored) - 1-day move pin for trdDGamma1d
     float trd_dGamma1d = 718; // expected $delta change for a 1-sigma 1-day underlier move = trade $gamma x symVol63d x 100 / sqrt(252)
 }
-
-

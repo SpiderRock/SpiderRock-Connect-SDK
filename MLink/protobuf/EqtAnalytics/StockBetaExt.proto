@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,16 +10,14 @@ import "google/protobuf/timestamp.proto";
     Covers index and industry references, where StockBeta covers ETFs.
     status says whether enough price points were available to compute the betas.
     Beta values are computed nightly for a few different indexes and industries.
-*/    
+*/
 message StockBetaExt {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.BetaStatus status = 100; // beta calculation status [None, InsuffPrcPts, Ok]
     float beta_ind = 103; // SR beta to IND
@@ -49,5 +46,3 @@ message StockBetaExt {
     float beta_sPY1y__r2 = 172; // SR beta R2 [1 year; weekly (fri - fri)]
     google.protobuf.Timestamp timestamp = 175; // SR system timestamp of the most recent record update
 }
-
-

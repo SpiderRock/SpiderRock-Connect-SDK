@@ -2,23 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrSweepDetail records are published by execution engines when sweep trigger groups are processed
-*/    
+*/
 message SpdrSweepDetail {
     message PKey {
-        
         int64 parent_number = 10; // SPDR parent order number
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string engine_name = 194; // SpiderRock execution engine that handled the parent order
     string accnt = 103; // SR trading account
@@ -53,5 +50,3 @@ message SpdrSweepDetail {
     int64 net_timestamp = 190; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     google.protobuf.Timestamp timestamp = 193; // SR system timestamp of the most recent record update
 }
-
-

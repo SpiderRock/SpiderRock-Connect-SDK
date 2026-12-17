@@ -2,26 +2,23 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     MarRiskControl records are used to establish risk controls within SpiderRock execution engines.  These records are only viewable and editable by users belonging to the same riskFirm as the control records.
-*/    
+*/
 message MarRiskControl {
     message PKey {
-        
         string risk_firm = 12; // if exists, a client firm imposing risk controls (should be an existing SR client ID)
         string risk_group = 11; // the ID of the risk group these rules will apply to
         .spiderrock.protobuf.YesNo is_test_accnt = 14; // if Yes, this control applies only to risk for test accounts
         .spiderrock.protobuf.MarRiskLevel risk_level = 15; // AccountConfig risk level this control binds to; a None record binds to no level and is never enforced; writes require a real level
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.MarState stk_enabled = 158; // enabled or not for equities (None=disabled); CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
     .spiderrock.protobuf.MarState opt_enabled = 160; // enabled or not for options (None=disabled); CloseOnly admits an order only when it reduces the margin increment (close risk), whatever it does to the position
@@ -46,5 +43,3 @@ message MarRiskControl {
     google.protobuf.Timestamp timestamp = 157; // timestamp of this record
     .spiderrock.protobuf.Currency currency = 181; // the currency the money limits are stated in: the realm's (a group control folds every product into it); None reads as the realm's
 }
-
-

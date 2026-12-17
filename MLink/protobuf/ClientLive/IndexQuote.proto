@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     One record per index ticker, covering both exchange-published indexes and SR synthetic indexes.
     Live index levels and quotes including SpiderRock synthetic index levels and quotes.
-*/    
+*/
 message IndexQuote {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.IdxSrc price_source = 100; // price source of the quote (indication print or quote message)
     .spiderrock.protobuf.IdxDataSource data_source = 101; // source feed for this index quote
@@ -31,5 +28,3 @@ message IndexQuote {
     google.protobuf.Timestamp timestamp = 115; // SR system timestamp of the most recent record update
     int64 src_timestamp = 121; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
-
-

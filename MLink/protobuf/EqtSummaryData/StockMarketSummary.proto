@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     One record per active ticker, refreshed through the trading day as the market moves.
     These records represent live market summary snapshots for equity, index, and synthetic markets.
-*/    
+*/
 message StockMarketSummary {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 159; // trade date
     double opn_price = 100; // first print price of the day during regular market hours
@@ -44,5 +41,3 @@ message StockMarketSummary {
     float exp_ask_size = 151; // exponential average ask size (10 minute 1/2 life)
     google.protobuf.Timestamp timestamp = 157; // SR system timestamp of the most recent record update
 }
-
-

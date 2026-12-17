@@ -2,24 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     fairPrice is the underlier price implied by the option market.
     bidSource and askSource say which market each side of the implied quote was derived from.
     Live synthetic expiry quotes are SpiderRock option/expiry underlier quotes.  These can be from synthetic/implied futures quotes or other sources
-*/    
+*/
 message SyntheticExpiryQuote {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date); root + expiry
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double fair_price = 100; // fair price implied by the option market
     double bid_price = 103; // bid price; best implied bid
@@ -31,5 +27,3 @@ message SyntheticExpiryQuote {
     .spiderrock.protobuf.MarketStatus market_status = 121; // composite market status of all dependent markets
     int64 net_timestamp = 124; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock; taken from the most recent input market behind this implied quote
 }
-
-

@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     Each record carries the exchange best quote as it stood at print arrival time alongside the print itself.
     FuturePrintMarkup records are created for all future prints
-*/    
+*/
 message FuturePrintMarkup {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int64 prt_number = 100; // unique print set identifier; will increment but not guaranteed to be sequential.
     TickerKey ticker = 103; // underlying stock or product ticker
@@ -44,5 +41,3 @@ message FuturePrintMarkup {
     int64 net_timestamp = 160; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     google.protobuf.Timestamp timestamp = 163; // SR system timestamp of the most recent record update
 }
-
-

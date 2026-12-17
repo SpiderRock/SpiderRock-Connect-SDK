@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,10 +11,9 @@ import "google/protobuf/timestamp.proto";
     RiskCubeDetail records are published to the SpiderRock Archive Host data pipeline at the end of each trading period.
     RiskCubeDetail records are published by CoreRiskServers and are designed to be aggregated and analyzed over time.
     RiskCubeDetail records are published to the SpiderRock Archive Host data pipeline at the end of each trading period.
-*/    
+*/
 message RiskCubeDetailV5 {
     message PKey {
-        
         string accnt = 10; // SR trading account
         OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SecType sec_type = 12; // security type (Call, Put, Stock, Future, Cash)
@@ -24,9 +22,8 @@ message RiskCubeDetailV5 {
         string client_firm = 15; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.RiskCubeVersion version = 100; // record version
     string clearing_firm = 106; // clearing firm
@@ -197,5 +194,3 @@ message RiskCubeDetailV5 {
     float kstar = 500; // strike that solves BS(Kstar, surfVol, ...) = BS.AMER(K, surfVol, ...)
     google.protobuf.Timestamp timestamp = 502; // record timestamp
 }
-
-

@@ -1,18 +1,9 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace SpiderRock.SpiderStream.Mbus;
 
-    
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<AppNameString>, IEquatable<string>
 {
@@ -23,7 +14,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -33,7 +24,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 64; i++) 
+                    for (int i = 0; i < 64; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -42,14 +33,14 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             }
         }
     }
-    
+
     public int MaxLength { get { return 64; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(AppNameString other)
     {
@@ -63,11 +54,10 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -77,9 +67,9 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 64) 
+                while (i < 64)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -120,7 +110,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -131,7 +121,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 64)
                     {
                         for (int i = 0; i < 64; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -145,7 +135,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -154,7 +144,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 63;
-                
+
                 for (int i = 0; i < 64; i++)
                 {
                     if (*endPtr == 32)
@@ -167,7 +157,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (AppNameString* pfself = &this)
@@ -179,7 +169,6 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -199,7 +188,7 @@ internal unsafe struct AppNameString : IEquatable<AppNameString>, IComparable<Ap
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparable<MessageTypeName>, IEquatable<string>
 {
@@ -210,7 +199,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -220,7 +209,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 32; i++) 
+                    for (int i = 0; i < 32; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -229,14 +218,14 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             }
         }
     }
-    
+
     public int MaxLength { get { return 32; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(MessageTypeName other)
     {
@@ -250,11 +239,10 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -264,9 +252,9 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 32) 
+                while (i < 32)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -307,7 +295,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -318,7 +306,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 32)
                     {
                         for (int i = 0; i < 32; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -332,7 +320,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -341,7 +329,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 31;
-                
+
                 for (int i = 0; i < 32; i++)
                 {
                     if (*endPtr == 32)
@@ -354,7 +342,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (MessageTypeName* pfself = &this)
@@ -366,7 +354,6 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -386,7 +373,7 @@ internal unsafe struct MessageTypeName : IEquatable<MessageTypeName>, IComparabl
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDestString>, IEquatable<string>
 {
@@ -397,7 +384,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -407,7 +394,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 16; i++) 
+                    for (int i = 0; i < 16; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -416,14 +403,14 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             }
         }
     }
-    
+
     public int MaxLength { get { return 16; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(ExDestString other)
     {
@@ -437,11 +424,10 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -451,9 +437,9 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 16) 
+                while (i < 16)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -494,7 +480,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -505,7 +491,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 16)
                     {
                         for (int i = 0; i < 16; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -519,7 +505,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -528,7 +514,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 15;
-                
+
                 for (int i = 0; i < 16; i++)
                 {
                     if (*endPtr == 32)
@@ -541,7 +527,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (ExDestString* pfself = &this)
@@ -553,7 +539,6 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -573,7 +558,7 @@ internal unsafe struct ExDestString : IEquatable<ExDestString>, IComparable<ExDe
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<CurrencyString>, IEquatable<string>
 {
@@ -584,7 +569,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -594,7 +579,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 3; i++) 
+                    for (int i = 0; i < 3; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -603,14 +588,14 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             }
         }
     }
-    
+
     public int MaxLength { get { return 3; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(CurrencyString other)
     {
@@ -619,17 +604,16 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pfself;
             var pByteOther = (byte*) &other;
-     
+
             for (int i = 0; i < 3; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -639,9 +623,9 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 3) 
+                while (i < 3)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -682,7 +666,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -693,7 +677,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 3)
                     {
                         for (int i = 0; i < 3; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -707,7 +691,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -716,7 +700,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 2;
-                
+
                 for (int i = 0; i < 3; i++)
                 {
                     if (*endPtr == 32)
@@ -729,7 +713,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (CurrencyString* pfself = &this)
@@ -737,12 +721,11 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
             int hashCode = 37;
             /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pfself;
-     
+
             for (int i = 0; i < 3; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -762,7 +745,7 @@ internal unsafe struct CurrencyString : IEquatable<CurrencyString>, IComparable<
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>, IEquatable<string>
 {
@@ -773,7 +756,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -783,7 +766,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 4; i++) 
+                    for (int i = 0; i < 4; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -792,14 +775,14 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             }
         }
     }
-    
+
     public int MaxLength { get { return 4; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(MicString other)
     {
@@ -813,11 +796,10 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -827,9 +809,9 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 4) 
+                while (i < 4)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -870,7 +852,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -881,7 +863,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 4)
                     {
                         for (int i = 0; i < 4; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -895,7 +877,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -904,7 +886,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 3;
-                
+
                 for (int i = 0; i < 4; i++)
                 {
                     if (*endPtr == 32)
@@ -917,7 +899,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (MicString* pfself = &this)
@@ -929,7 +911,6 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -949,7 +930,7 @@ internal unsafe struct MicString : IEquatable<MicString>, IComparable<MicString>
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, IComparable<FixedString1Layout>, IEquatable<string>
 {
@@ -960,7 +941,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -970,7 +951,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 1; i++) 
+                    for (int i = 0; i < 1; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -979,14 +960,14 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 1; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString1Layout other)
     {
@@ -995,17 +976,16 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pfself;
             var pByteOther = (byte*) &other;
-     
+
             for (int i = 0; i < 1; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1015,9 +995,9 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 1) 
+                while (i < 1)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -1058,7 +1038,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -1069,7 +1049,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 1)
                     {
                         for (int i = 0; i < 1; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -1083,7 +1063,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -1092,7 +1072,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 0;
-                
+
                 for (int i = 0; i < 1; i++)
                 {
                     if (*endPtr == 32)
@@ -1105,7 +1085,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString1Layout* pfself = &this)
@@ -1113,12 +1093,11 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
             int hashCode = 37;
             /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pfself;
-     
+
             for (int i = 0; i < 1; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -1138,7 +1117,7 @@ internal unsafe struct FixedString1Layout : IEquatable<FixedString1Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IComparable<FixedString10Layout>, IEquatable<string>
 {
@@ -1149,7 +1128,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1159,7 +1138,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 10; i++) 
+                    for (int i = 0; i < 10; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -1168,14 +1147,14 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 10; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString10Layout other)
     {
@@ -1189,20 +1168,19 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             /* -------------- compare as bytes ------------ */
+            /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
             var pByteOther = (byte*) pIntOther;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1212,9 +1190,9 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 10) 
+                while (i < 10)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -1255,7 +1233,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -1266,7 +1244,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 10)
                     {
                         for (int i = 0; i < 10; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -1280,7 +1258,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -1289,7 +1267,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 9;
-                
+
                 for (int i = 0; i < 10; i++)
                 {
                     if (*endPtr == 32)
@@ -1302,7 +1280,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString10Layout* pfself = &this)
@@ -1314,14 +1292,13 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-             /* -------------- hash as bytes ------------ */
+            /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -1341,7 +1318,7 @@ internal unsafe struct FixedString10Layout : IEquatable<FixedString10Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IComparable<FixedString12Layout>, IEquatable<string>
 {
@@ -1352,7 +1329,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1362,7 +1339,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 12; i++) 
+                    for (int i = 0; i < 12; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -1371,14 +1348,14 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 12; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString12Layout other)
     {
@@ -1392,11 +1369,10 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1406,9 +1382,9 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 12) 
+                while (i < 12)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -1449,7 +1425,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -1460,7 +1436,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 12)
                     {
                         for (int i = 0; i < 12; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -1474,7 +1450,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -1483,7 +1459,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 11;
-                
+
                 for (int i = 0; i < 12; i++)
                 {
                     if (*endPtr == 32)
@@ -1496,7 +1472,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString12Layout* pfself = &this)
@@ -1508,7 +1484,6 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -1528,7 +1503,7 @@ internal unsafe struct FixedString12Layout : IEquatable<FixedString12Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IComparable<FixedString16Layout>, IEquatable<string>
 {
@@ -1539,7 +1514,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1549,7 +1524,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 16; i++) 
+                    for (int i = 0; i < 16; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -1558,14 +1533,14 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 16; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString16Layout other)
     {
@@ -1579,11 +1554,10 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1593,9 +1567,9 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 16) 
+                while (i < 16)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -1636,7 +1610,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -1647,7 +1621,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 16)
                     {
                         for (int i = 0; i < 16; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -1661,7 +1635,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -1670,7 +1644,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 15;
-                
+
                 for (int i = 0; i < 16; i++)
                 {
                     if (*endPtr == 32)
@@ -1683,7 +1657,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString16Layout* pfself = &this)
@@ -1695,7 +1669,6 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -1715,7 +1688,7 @@ internal unsafe struct FixedString16Layout : IEquatable<FixedString16Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, IComparable<FixedString2Layout>, IEquatable<string>
 {
@@ -1726,7 +1699,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1736,7 +1709,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 2; i++) 
+                    for (int i = 0; i < 2; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -1745,14 +1718,14 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 2; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString2Layout other)
     {
@@ -1761,17 +1734,16 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pfself;
             var pByteOther = (byte*) &other;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1781,9 +1753,9 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 2) 
+                while (i < 2)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -1824,7 +1796,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -1835,7 +1807,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 2)
                     {
                         for (int i = 0; i < 2; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -1849,7 +1821,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -1858,7 +1830,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 1;
-                
+
                 for (int i = 0; i < 2; i++)
                 {
                     if (*endPtr == 32)
@@ -1871,7 +1843,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString2Layout* pfself = &this)
@@ -1879,12 +1851,11 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
             int hashCode = 37;
             /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pfself;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -1904,7 +1875,7 @@ internal unsafe struct FixedString2Layout : IEquatable<FixedString2Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IComparable<FixedString20Layout>, IEquatable<string>
 {
@@ -1915,7 +1886,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -1925,7 +1896,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 20; i++) 
+                    for (int i = 0; i < 20; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -1934,14 +1905,14 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 20; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString20Layout other)
     {
@@ -1955,11 +1926,10 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -1969,9 +1939,9 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 20) 
+                while (i < 20)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2012,7 +1982,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2023,7 +1993,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 20)
                     {
                         for (int i = 0; i < 20; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2037,7 +2007,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2046,7 +2016,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 19;
-                
+
                 for (int i = 0; i < 20; i++)
                 {
                     if (*endPtr == 32)
@@ -2059,7 +2029,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString20Layout* pfself = &this)
@@ -2071,7 +2041,6 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -2091,7 +2060,7 @@ internal unsafe struct FixedString20Layout : IEquatable<FixedString20Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IComparable<FixedString24Layout>, IEquatable<string>
 {
@@ -2102,7 +2071,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2112,7 +2081,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 24; i++) 
+                    for (int i = 0; i < 24; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -2121,14 +2090,14 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 24; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString24Layout other)
     {
@@ -2142,11 +2111,10 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -2156,9 +2124,9 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 24) 
+                while (i < 24)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2199,7 +2167,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2210,7 +2178,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 24)
                     {
                         for (int i = 0; i < 24; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2224,7 +2192,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2233,7 +2201,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 23;
-                
+
                 for (int i = 0; i < 24; i++)
                 {
                     if (*endPtr == 32)
@@ -2246,7 +2214,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString24Layout* pfself = &this)
@@ -2258,7 +2226,6 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -2278,7 +2245,7 @@ internal unsafe struct FixedString24Layout : IEquatable<FixedString24Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IComparable<FixedString28Layout>, IEquatable<string>
 {
@@ -2289,7 +2256,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2299,7 +2266,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 28; i++) 
+                    for (int i = 0; i < 28; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -2308,14 +2275,14 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 28; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString28Layout other)
     {
@@ -2329,11 +2296,10 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -2343,9 +2309,9 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 28) 
+                while (i < 28)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2386,7 +2352,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2397,7 +2363,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 28)
                     {
                         for (int i = 0; i < 28; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2411,7 +2377,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2420,7 +2386,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 27;
-                
+
                 for (int i = 0; i < 28; i++)
                 {
                     if (*endPtr == 32)
@@ -2433,7 +2399,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString28Layout* pfself = &this)
@@ -2445,7 +2411,6 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -2465,7 +2430,7 @@ internal unsafe struct FixedString28Layout : IEquatable<FixedString28Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, IComparable<FixedString3Layout>, IEquatable<string>
 {
@@ -2476,7 +2441,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2486,7 +2451,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 3; i++) 
+                    for (int i = 0; i < 3; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -2495,14 +2460,14 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 3; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString3Layout other)
     {
@@ -2511,17 +2476,16 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pfself;
             var pByteOther = (byte*) &other;
-     
+
             for (int i = 0; i < 3; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -2531,9 +2495,9 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 3) 
+                while (i < 3)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2574,7 +2538,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2585,7 +2549,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 3)
                     {
                         for (int i = 0; i < 3; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2599,7 +2563,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2608,7 +2572,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 2;
-                
+
                 for (int i = 0; i < 3; i++)
                 {
                     if (*endPtr == 32)
@@ -2621,7 +2585,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString3Layout* pfself = &this)
@@ -2629,12 +2593,11 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
             int hashCode = 37;
             /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pfself;
-     
+
             for (int i = 0; i < 3; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -2654,7 +2617,7 @@ internal unsafe struct FixedString3Layout : IEquatable<FixedString3Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IComparable<FixedString30Layout>, IEquatable<string>
 {
@@ -2665,7 +2628,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2675,7 +2638,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 30; i++) 
+                    for (int i = 0; i < 30; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -2684,14 +2647,14 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 30; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString30Layout other)
     {
@@ -2705,20 +2668,19 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             /* -------------- compare as bytes ------------ */
+            /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
             var pByteOther = (byte*) pIntOther;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -2728,9 +2690,9 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 30) 
+                while (i < 30)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2771,7 +2733,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2782,7 +2744,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 30)
                     {
                         for (int i = 0; i < 30; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2796,7 +2758,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2805,7 +2767,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 29;
-                
+
                 for (int i = 0; i < 30; i++)
                 {
                     if (*endPtr == 32)
@@ -2818,7 +2780,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString30Layout* pfself = &this)
@@ -2830,14 +2792,13 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-             /* -------------- hash as bytes ------------ */
+            /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -2857,7 +2818,7 @@ internal unsafe struct FixedString30Layout : IEquatable<FixedString30Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IComparable<FixedString32Layout>, IEquatable<string>
 {
@@ -2868,7 +2829,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -2878,7 +2839,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 32; i++) 
+                    for (int i = 0; i < 32; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -2887,14 +2848,14 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 32; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString32Layout other)
     {
@@ -2908,11 +2869,10 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -2922,9 +2882,9 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 32) 
+                while (i < 32)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -2965,7 +2925,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -2976,7 +2936,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 32)
                     {
                         for (int i = 0; i < 32; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -2990,7 +2950,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -2999,7 +2959,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 31;
-                
+
                 for (int i = 0; i < 32; i++)
                 {
                     if (*endPtr == 32)
@@ -3012,7 +2972,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString32Layout* pfself = &this)
@@ -3024,7 +2984,6 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3044,7 +3003,7 @@ internal unsafe struct FixedString32Layout : IEquatable<FixedString32Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IComparable<FixedString36Layout>, IEquatable<string>
 {
@@ -3055,7 +3014,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3065,7 +3024,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 36; i++) 
+                    for (int i = 0; i < 36; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -3074,14 +3033,14 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 36; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString36Layout other)
     {
@@ -3095,11 +3054,10 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -3109,9 +3067,9 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 36) 
+                while (i < 36)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -3152,7 +3110,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -3163,7 +3121,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 36)
                     {
                         for (int i = 0; i < 36; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -3177,7 +3135,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -3186,7 +3144,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 35;
-                
+
                 for (int i = 0; i < 36; i++)
                 {
                     if (*endPtr == 32)
@@ -3199,7 +3157,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString36Layout* pfself = &this)
@@ -3211,7 +3169,6 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3231,7 +3188,7 @@ internal unsafe struct FixedString36Layout : IEquatable<FixedString36Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, IComparable<FixedString4Layout>, IEquatable<string>
 {
@@ -3242,7 +3199,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3252,7 +3209,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 4; i++) 
+                    for (int i = 0; i < 4; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -3261,14 +3218,14 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 4; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString4Layout other)
     {
@@ -3282,11 +3239,10 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -3296,9 +3252,9 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 4) 
+                while (i < 4)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -3339,7 +3295,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -3350,7 +3306,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 4)
                     {
                         for (int i = 0; i < 4; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -3364,7 +3320,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -3373,7 +3329,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 3;
-                
+
                 for (int i = 0; i < 4; i++)
                 {
                     if (*endPtr == 32)
@@ -3386,7 +3342,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString4Layout* pfself = &this)
@@ -3398,7 +3354,6 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3418,7 +3373,7 @@ internal unsafe struct FixedString4Layout : IEquatable<FixedString4Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IComparable<FixedString40Layout>, IEquatable<string>
 {
@@ -3429,7 +3384,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3439,7 +3394,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 40; i++) 
+                    for (int i = 0; i < 40; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -3448,14 +3403,14 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 40; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString40Layout other)
     {
@@ -3469,11 +3424,10 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -3483,9 +3437,9 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 40) 
+                while (i < 40)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -3526,7 +3480,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -3537,7 +3491,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 40)
                     {
                         for (int i = 0; i < 40; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -3551,7 +3505,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -3560,7 +3514,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 39;
-                
+
                 for (int i = 0; i < 40; i++)
                 {
                     if (*endPtr == 32)
@@ -3573,7 +3527,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString40Layout* pfself = &this)
@@ -3585,7 +3539,6 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3605,7 +3558,7 @@ internal unsafe struct FixedString40Layout : IEquatable<FixedString40Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IComparable<FixedString48Layout>, IEquatable<string>
 {
@@ -3616,7 +3569,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3626,7 +3579,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 48; i++) 
+                    for (int i = 0; i < 48; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -3635,14 +3588,14 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 48; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString48Layout other)
     {
@@ -3656,11 +3609,10 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -3670,9 +3622,9 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 48) 
+                while (i < 48)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -3713,7 +3665,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -3724,7 +3676,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 48)
                     {
                         for (int i = 0; i < 48; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -3738,7 +3690,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -3747,7 +3699,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 47;
-                
+
                 for (int i = 0; i < 48; i++)
                 {
                     if (*endPtr == 32)
@@ -3760,7 +3712,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString48Layout* pfself = &this)
@@ -3772,7 +3724,6 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3792,7 +3743,7 @@ internal unsafe struct FixedString48Layout : IEquatable<FixedString48Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, IComparable<FixedString5Layout>, IEquatable<string>
 {
@@ -3803,7 +3754,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -3813,7 +3764,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 5; i++) 
+                    for (int i = 0; i < 5; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -3822,14 +3773,14 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 5; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString5Layout other)
     {
@@ -3843,20 +3794,19 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             /* -------------- compare as bytes ------------ */
+            /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
             var pByteOther = (byte*) pIntOther;
-     
+
             for (int i = 0; i < 1; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -3866,9 +3816,9 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 5) 
+                while (i < 5)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -3909,7 +3859,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -3920,7 +3870,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 5)
                     {
                         for (int i = 0; i < 5; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -3934,7 +3884,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -3943,7 +3893,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 4;
-                
+
                 for (int i = 0; i < 5; i++)
                 {
                     if (*endPtr == 32)
@@ -3956,7 +3906,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString5Layout* pfself = &this)
@@ -3968,14 +3918,13 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-             /* -------------- hash as bytes ------------ */
+            /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
-     
+
             for (int i = 0; i < 1; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -3995,7 +3944,7 @@ internal unsafe struct FixedString5Layout : IEquatable<FixedString5Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, IComparable<FixedString6Layout>, IEquatable<string>
 {
@@ -4006,7 +3955,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4016,7 +3965,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 6; i++) 
+                    for (int i = 0; i < 6; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -4025,14 +3974,14 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 6; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString6Layout other)
     {
@@ -4046,20 +3995,19 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             /* -------------- compare as bytes ------------ */
+            /* -------------- compare as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
             var pByteOther = (byte*) pIntOther;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 if (*(pByteSelf++) == *(pByteOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -4069,9 +4017,9 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 6) 
+                while (i < 6)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -4112,7 +4060,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -4123,7 +4071,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 6)
                     {
                         for (int i = 0; i < 6; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -4137,7 +4085,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -4146,7 +4094,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 5;
-                
+
                 for (int i = 0; i < 6; i++)
                 {
                     if (*endPtr == 32)
@@ -4159,7 +4107,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString6Layout* pfself = &this)
@@ -4171,14 +4119,13 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-             /* -------------- hash as bytes ------------ */
+            /* -------------- hash as bytes ------------ */
             var pByteSelf = (byte*) pIntSelf;
-     
+
             for (int i = 0; i < 2; i++)
             {
                 hashCode = (hashCode*397) ^ *(pByteSelf++);
             }
-
             return hashCode;
         }
     }
@@ -4198,7 +4145,7 @@ internal unsafe struct FixedString6Layout : IEquatable<FixedString6Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IComparable<FixedString64Layout>, IEquatable<string>
 {
@@ -4209,7 +4156,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4219,7 +4166,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 64; i++) 
+                    for (int i = 0; i < 64; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -4228,14 +4175,14 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 64; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString64Layout other)
     {
@@ -4249,11 +4196,10 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -4263,9 +4209,9 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 64) 
+                while (i < 64)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -4306,7 +4252,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -4317,7 +4263,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 64)
                     {
                         for (int i = 0; i < 64; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -4331,7 +4277,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -4340,7 +4286,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 63;
-                
+
                 for (int i = 0; i < 64; i++)
                 {
                     if (*endPtr == 32)
@@ -4353,7 +4299,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString64Layout* pfself = &this)
@@ -4365,7 +4311,6 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -4385,7 +4330,7 @@ internal unsafe struct FixedString64Layout : IEquatable<FixedString64Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IComparable<FixedString72Layout>, IEquatable<string>
 {
@@ -4396,7 +4341,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4406,7 +4351,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 72; i++) 
+                    for (int i = 0; i < 72; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -4415,14 +4360,14 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 72; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString72Layout other)
     {
@@ -4436,11 +4381,10 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -4450,9 +4394,9 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 72) 
+                while (i < 72)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -4493,7 +4437,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -4504,7 +4448,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 72)
                     {
                         for (int i = 0; i < 72; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -4518,7 +4462,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -4527,7 +4471,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 71;
-                
+
                 for (int i = 0; i < 72; i++)
                 {
                     if (*endPtr == 32)
@@ -4540,7 +4484,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString72Layout* pfself = &this)
@@ -4552,7 +4496,6 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -4572,7 +4515,7 @@ internal unsafe struct FixedString72Layout : IEquatable<FixedString72Layout>, IC
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, IComparable<FixedString8Layout>, IEquatable<string>
 {
@@ -4583,7 +4526,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4593,7 +4536,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 8; i++) 
+                    for (int i = 0; i < 8; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -4602,14 +4545,14 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             }
         }
     }
-    
+
     public int MaxLength { get { return 8; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString8Layout other)
     {
@@ -4623,11 +4566,10 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -4637,9 +4579,9 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 8) 
+                while (i < 8)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -4680,7 +4622,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -4691,7 +4633,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 8)
                     {
                         for (int i = 0; i < 8; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -4705,7 +4647,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -4714,7 +4656,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 7;
-                
+
                 for (int i = 0; i < 8; i++)
                 {
                     if (*endPtr == 32)
@@ -4727,7 +4669,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString8Layout* pfself = &this)
@@ -4739,7 +4681,6 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -4759,7 +4700,7 @@ internal unsafe struct FixedString8Layout : IEquatable<FixedString8Layout>, ICom
         return r;
     }
 }
-     
+
 [StructLayout(LayoutKind.Sequential, Pack = 1, CharSet = CharSet.Ansi)]
 internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IComparable<FixedString80Layout>, IEquatable<string>
 {
@@ -4770,7 +4711,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
     {
         return Value;
     }
-    
+
     public int Length
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -4780,7 +4721,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             {
                 fixed (byte* charsPtr = chars)
                 {
-                    for (int i = 0; i < 80; i++) 
+                    for (int i = 0; i < 80; i++)
                     {
                         if (charsPtr[i] == 0) return i;
                     }
@@ -4789,14 +4730,14 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             }
         }
     }
-    
+
     public int MaxLength { get { return 80; } }
 
     public bool IsEmpty
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)] get { fixed (byte* pfchars = chars) return *pfchars == 0; }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(FixedString80Layout other)
     {
@@ -4810,11 +4751,10 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
                 if (*(pIntSelf++) == *(pIntOther++)) continue;
                 return false;
             }
-             return true;
-
+            return true;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Equals(string value)
     {
@@ -4824,9 +4764,9 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             fixed (char* valuePtr = value)
             {
                 int i = 0;
-                while (i < 80) 
+                while (i < 80)
                 {
-                    byte mine = charsPtr[i]; 
+                    byte mine = charsPtr[i];
                     byte theirs = (byte) valuePtr[i];
                     if (mine != theirs) return false;
                     if (mine == 0 || theirs == 0) break;
@@ -4867,7 +4807,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
                 return length == 0 ? string.Empty : new string((sbyte*) charsPtr, 0, Length, System.Text.Encoding.ASCII);
             }
         }
-        
+
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -4878,7 +4818,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
                 {
                     char* pstr = valuePtr;
                     byte* pchars = charsPtr;
-                    
+
                     if (value.Length >= 80)
                     {
                         for (int i = 0; i < 80; i++) { *(pchars++) = (byte) *(pstr++); }
@@ -4892,7 +4832,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             }
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void TrimEnd()
     {
@@ -4901,7 +4841,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             fixed (byte* begPtr = chars)
             {
                 byte* endPtr = begPtr + 79;
-                
+
                 for (int i = 0; i < 80; i++)
                 {
                     if (*endPtr == 32)
@@ -4914,7 +4854,7 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             }
         }
     }
-    
+
     public override int GetHashCode()
     {
         fixed (FixedString80Layout* pfself = &this)
@@ -4926,7 +4866,6 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
             {
                 hashCode = (hashCode*397) ^ *(pIntSelf++);
             }
-
             return hashCode;
         }
     }
@@ -4946,4 +4885,3 @@ internal unsafe struct FixedString80Layout : IEquatable<FixedString80Layout>, IC
         return r;
     }
 }
-

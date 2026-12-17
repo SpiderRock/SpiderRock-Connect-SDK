@@ -2,25 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrTheoExp2PtCurve records are used along side SpdrTheoExpSurface records to provide a complete x/y specification of a theoretical skew curve. Spline interpolation is used for values between x/y points
-*/    
+*/
 message SpdrTheoExp2PtCurve {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     .spiderrock.protobuf.XAxisType x_axis_type = 103;
@@ -57,5 +54,3 @@ message SpdrTheoExp2PtCurve {
     float y14 = 196;
     google.protobuf.Timestamp timestamp = 199; // last update dttm (from loader)
 }
-
-

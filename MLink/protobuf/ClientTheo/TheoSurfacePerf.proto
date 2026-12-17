@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,19 +9,17 @@ import "google/protobuf/timestamp.proto";
 /*
     TheoSurfacePerf records are published throughout he day for each active client theoretical model in the SpiderRock system.  They are suitable for tracking performance of a theoretical model surface whether or not it is being traded.
     TheoSurfacePerf records are published to the SpiderRock elastic cluster at the end of each day.
-*/    
+*/
 message TheoSurfacePerf {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
         .spiderrock.protobuf.PerfSurfaceType perf_surf_type = 13;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string date = 100;
     string time = 103;
@@ -45,5 +42,3 @@ message TheoSurfacePerf {
     float prv_pTOpx = 154; // prior period theo call price @ strike = prvStrike
     google.protobuf.Timestamp timestamp = 157; // SR system timestamp of the most recent record update
 }
-
-

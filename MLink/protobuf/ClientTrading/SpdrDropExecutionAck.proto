@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrDropExecutionAck {
     message PKey {
-        
         int64 drop_number = 10; // SR drop record number
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string routing_code = 100;
     OptionKey sec_key = 103; // composite security key (can be stock, future, or option depending on secType)
@@ -30,5 +26,3 @@ message SpdrDropExecutionAck {
     google.protobuf.Timestamp fill_dttm = 127;
     google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
-
-

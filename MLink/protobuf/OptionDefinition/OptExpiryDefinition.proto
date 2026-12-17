@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     This table maps option root/expiration combinations to their deliverable future.  Mappings are sourced fromm listing exchange product definitions.
     BaseObj:Root
-*/    
+*/
 message OptExpiryDefinition {
     message PKey {
-        
         ExpiryKey ekey = 10; // option root+expiration
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     ExpiryKey fkey = 103; // settlement future (if any)
@@ -34,5 +31,3 @@ message OptExpiryDefinition {
     double min_tick_size = 130;
     google.protobuf.Timestamp timestamp = 133; // SR system timestamp of the most recent record update
 }
-
-

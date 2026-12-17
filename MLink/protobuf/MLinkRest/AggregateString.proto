@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message AggregateString {
     message Value {
-        
         string value = 127; // distinct string value
         int32 cnt = 130; // number of occurrences of this value in the bucket
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     string key1 = 100; // bucket key for the 1st field in the 'group' clause
     string key2 = 103; // bucket key for the 2nd field in the 'group' clause
     string key3 = 106; // bucket key for the 3rd field in the 'group' clause
@@ -27,5 +22,3 @@ message AggregateString {
     string error = 121; // error message if aggregation failed for this bucket
     repeated Value value = 124;
 }
-
-

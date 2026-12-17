@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,16 +10,14 @@ import "google/protobuf/timestamp.proto";
     Commodity code (product code) definitions for all futures.  Also maps future ccodes to SpiderRock tickers. Information is sourced from listing exchange product definitions.
     This table also contains definitions for exchange and user-defined spreads including spreads used as option underliers. SpiderRock typically uses a compact form of the exchange (spread) product ID as the ccode for these products if there is no natural (human-readable) exchange spread ticker issued for the spread.  Note that the full spread definition can be found in the ProductDefinition and human-readable version in the description field below.
     Note that SpiderRock tickers below are synthetic and are created for organizational purposes only.  SpiderRock synthetic tickers typically begin with a '@' character.
-*/    
+*/
 message CCodeDefinition {
     message PKey {
-        
         TickerKey ccode = 10;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.FutExch futexch = 100; // listing exchange
     TickerKey ticker = 103; // underlying stock or product ticker
@@ -49,5 +46,3 @@ message CCodeDefinition {
     double hft_tax_trigger_time = 175; // value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)
     google.protobuf.Timestamp timestamp = 163; // SR system timestamp of the most recent record update
 }
-
-

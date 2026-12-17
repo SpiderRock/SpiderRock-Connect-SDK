@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     RiskAggGroupState records are published by AggRiskServer immediately if/when a position update occurs. These records are consumed by execution engines and influence child order position markup.
     RiskAggGroupState records are published by AggRiskServer immediately if/when a position update occurs. These records are consumed by execution engines and influence child order position markup.
-*/    
+*/
 message RiskAggGroupStateV5 {
     message PKey {
-        
         OptionKey sec_key = 10; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type
         string client_firm = 12; // SR assigned client firm identifier
@@ -21,9 +19,8 @@ message RiskAggGroupStateV5 {
         DateKey trade_date = 14; // trading date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.AggGroupType agg_group_type = 100; // aggregation group type
     int32 open_position = 103; // start-of-period position (usually from clearing firm)
@@ -36,5 +33,3 @@ message RiskAggGroupStateV5 {
     string source = 124; // source server
     google.protobuf.Timestamp timestamp = 127; // record timestamp
 }
-
-

@@ -2,16 +2,13 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     Created at the end of a trading period. Summarizes activity across Stk/Fut/Opt/MLeg broker state records for an accnt + secType + tickerSrc + spdrSource + parentOrderHandling + tradingPeriod + clientFirm combination.
-*/    
+*/
 message SpdrParentBrokerSummary {
     message PKey {
-        
         string accnt = 10; // SR trading account
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Stock, Future, Option, MLeg]
         .spiderrock.protobuf.TickerSrc ticker_src = 12; // ticker source exchange
@@ -21,9 +18,8 @@ message SpdrParentBrokerSummary {
         string client_firm = 16; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 num_orders = 103; // number of parent orders in the period
     int32 num_brokers = 106; // number of parent brokers
@@ -39,5 +35,3 @@ message SpdrParentBrokerSummary {
     int32 sum_vwap_qty = 136; // SUM: cumFillQty [if avgVwapPrice exists] (stock and futures only)
     float sum_vwap_pn_l = 139; // SUM: (avgVWapPrice - avgFillPrice) * cumFillQty [if avgVwapPrice exists] (stock and futures only)
 }
-
-

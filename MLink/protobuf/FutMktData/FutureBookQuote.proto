@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     One record per future contract, replaced on each book change; updateType says whether the price, the size or both changed.
     This table contains live future quote records from the listing exchange.  Each record contains up to four price levels and represents a live snapshot of the book for a specific future.
-*/    
+*/
 message FutureBookQuote {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.UpdateType update_type = 100; // what changed on this update [None, PrcChange, SizeOnly, PrevPeriod]
     .spiderrock.protobuf.MarketStatus market_status = 103; // market status (open, halted, etc)
@@ -50,5 +46,3 @@ message FutureBookQuote {
     int64 net_timestamp = 181; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     int64 exch_timestamp = 184; // the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none
 }
-
-

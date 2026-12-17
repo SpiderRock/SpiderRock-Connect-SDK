@@ -2,35 +2,30 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     RootDefinition records are sourced from the listing exchange for future options and from OCC for US equity options.  Records are updated as SpiderRock receives changes.
-*/    
+*/
 message RootDefinition {
     message PKey {
-        
         TickerKey root = 10;
     }
 
     message Exchange {
-        
         .spiderrock.protobuf.OptExch opt_exch = 247;
         TickerKey root = 250;
     }
 
     message Underlying {
-        
         TickerKey ticker = 238; // underlying stock or product ticker
         float und_per_cn = 241; // note: _root basket = sum(undPerCn * ticker) / 100
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     string osi_root = 103; // long version of the root.  the short version is used in the TickerKey (for example RYAAY1, not RYAA1)
@@ -85,5 +80,3 @@ message RootDefinition {
     repeated Exchange exchange = 244;
     repeated Underlying underlying = 235;
 }
-
-

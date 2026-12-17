@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message ExternAggGroupReport {
     message PKey {
-        
         OptionKey sec_key = 10; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Stock, Future, Option]
         string agg_group = 12; // SpiderRock assigned aggGroup identifier (up to 16 characters) [stkAggGroup, futAggGroup, or optAggGroup]
@@ -20,9 +17,8 @@ message ExternAggGroupReport {
         .spiderrock.protobuf.ExternSource extern_source = 16;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 open_position = 100; // start-of-day position (aggregate firm position for all accnts in this aggGroup) [can be truncated if necessary]
     .spiderrock.protobuf.OpenPosType open_pos_type = 103;
@@ -32,5 +28,3 @@ message ExternAggGroupReport {
     int32 ask_leaves = 115; // current (live) open stock orders (sell)
     google.protobuf.Timestamp timestamp = 118; // SR system timestamp of the most recent record update
 }
-
-

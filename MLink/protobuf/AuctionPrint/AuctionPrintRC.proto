@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message AuctionPrintRC {
     message PKey {
-        
         int64 notice_number = 10; // AuctionNotice.noticeNumber
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     DateKey trade_date = 101; // trade date
@@ -79,5 +75,3 @@ message AuctionPrintRC {
     google.protobuf.Timestamp timestamp = 157; // SR system timestamp of the most recent record update
     .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
 }
-
-

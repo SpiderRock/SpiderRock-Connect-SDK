@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrRiskControl records are used to establish supervisory control of equity, and equity option trading in SpiderRock execution engines.  These records are only viewable and editable by RiskAdmin users with access to the control record ClientFirm
-*/    
+*/
 message SpdrRiskControl {
     message PKey {
-        
         TickerKey ticker = 12; // underlying stock or product ticker; "*-ANY-ANY" is the default when no more precise ticker control exists; a futures product key (ES, MES each their own record); an "@" head is read as its namesake product
         string risk_control_key = 13; // must be an SRClientAccnt if riskControlLevel=Accnt; must be an SRUser if riskControlLevel=User; must be a colon separated SRUser and SRClientAccnt if riskControlLevel=UserAccnt; ignored if riskControlLevel=ClientFirm
         .spiderrock.protobuf.RiskControlLevel risk_control_level = 14;
@@ -20,9 +18,8 @@ message SpdrRiskControl {
         .spiderrock.protobuf.YesNo is_test_accnt = 16; // if Yes, this control applies only to risk from test accnts
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.MarState stk_enabled = 197;
     .spiderrock.protobuf.MarState fut_enabled = 198;
@@ -60,5 +57,3 @@ message SpdrRiskControl {
     .spiderrock.protobuf.SysEnvironment modified_in = 175; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 178; // SR system timestamp of the most recent record update
 }
-
-

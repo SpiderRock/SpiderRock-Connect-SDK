@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,19 +9,17 @@ import "google/protobuf/timestamp.proto";
 /*
     ExpirationRiskRecords contain account level position and risk summary detail. These records are published by AggRiskServers throughout the day approximately once per minute.
     ExpirationRiskRecords contain account level position and risk summary detail. These records are published by AggRiskServers throughout the day approximately once per minute.
-*/    
+*/
 message ExpirationRiskRecordV5 {
     message PKey {
-        
         string accnt = 10; // SR trading account
         .spiderrock.protobuf.Currency currency = 11; // currency for positions and PnL values
         DateKey expiration = 12; // option expiration date
         string client_firm = 13; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float vega_long = 106; // sum of long vega symbol positions; =sum(+ors.vega) if ors.vega > 0
     float vega_short = 109; // sum of short vega symbol positions; =sum(-ors.vega) if ors.vega < 0
@@ -99,5 +96,3 @@ message ExpirationRiskRecordV5 {
     google.protobuf.Timestamp last_activity = 322; // last activity timestamp
     google.protobuf.Timestamp timestamp = 325; // record timestamp
 }
-
-

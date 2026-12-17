@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,10 +11,9 @@ import "google/protobuf/timestamp.proto";
     A risk group is typically a group of client accounts that have a common beneficial owner.  A risk firm is a firm with control of the corresponding risk settings for the risk group.
     Values in this table represent current (live) SpiderRock MAR risk counters for a risk group/risk firm combination.
     A risk group is typically a group of client accounts that have a common beneficial owner.  A risk firm is a firm with control of the corresponding risk settings for the risk group.
-*/    
+*/
 message MarRiskCounter {
     message PKey {
-        
         TickerKey ticker = 10; // '*-ANY-ANY' = the entire control group; a product key (ES) is the product row in its own contracts and currency; a family head (@ES) is the family row in Primary contracts and the realm currency
         string risk_group = 11; // risk group ID; accounts with common beneficial owner
         string risk_firm = 12; // client firm with view/edit permissions for this record
@@ -23,9 +21,8 @@ message MarRiskCounter {
         .spiderrock.protobuf.MarRiskLevel risk_level = 14; // AccountConfig risk level this counter aggregates for (engines mint counters at the exact level; None only from pre-level engines)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm (e.g. SRProd, SRTest)
     .spiderrock.protobuf.SysEnvironment sys_environment = 101; // source system environment (e.g. Stable, Current)
@@ -52,5 +49,3 @@ message MarRiskCounter {
     google.protobuf.Timestamp timestamp = 115; // timestamp of most recent update
     .spiderrock.protobuf.Currency currency = 123; // the currency of the money fields: the product's on a product row, the realm's on a family or group row
 }
-
-

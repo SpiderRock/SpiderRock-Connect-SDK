@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     Keyed by expiry, so each record is the at-the-money surface state for one root and expiration.
     OptionAtmMinuteBar records are created once every 10 minutes for all option markets and are visible in SRSE and MLink and are published to the SpiderRock elastic cluster at the same time.
-*/    
+*/
 message OptionAtmMinuteBarSet {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 minute = 100; // minute since 2000-01-01
     DateKey trading_date = 103; // trading session date
@@ -66,5 +63,3 @@ message OptionAtmMinuteBarSet {
     .spiderrock.protobuf.MarketSegment market_segment = 202; // portion of the trading session this bar covers [None, EarlyMarket, RegularMarket, LateMarket]
     google.protobuf.Timestamp timestamp = 205; // SR system timestamp of the most recent record update
 }
-
-

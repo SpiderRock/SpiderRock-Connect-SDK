@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     Published by execution engines upon child order fills. Aggregates fill details, cumulative statistics, and risk/pricing state at time of execution. Updates again at F+1m and F+10m as post-execution mark data becomes available. V2 adds contingent cancel, counterparty, and extended markup detail.
     SpdrParentExecution records are published every time a parent order execution is received.  They also update as additional post execution mark information is available at F+1m and F+10m.
-*/    
+*/
 message SpdrParentExecutionV2 {
     message PKey {
-        
         int64 fill_number = 10; // SR fill number (unique per execution; globally unique over trailing 10 days)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm
     .spiderrock.protobuf.SysEnvironment sys_environment = 103; // source system environment [Stable, Current, etc.]
@@ -50,6 +47,7 @@ message SpdrParentExecutionV2 {
     string src_routing_code = 178; // inbound FIX routing code (if any)
     int64 risk_group_id = 181; // risk group ID; shared risk counter
     .spiderrock.protobuf.RiskGroupType risk_group_type = 182; // how riskGroupId set was formed (copied from the parent order): Basket = basket member, Hedge = auto-hedge linkage, Legger = legger child. One type per group
+    .spiderrock.protobuf.YesNo visible_in_sV = 969; // whether the parent order is flagged visible in SV (copied from the parent order); a client order (SRSE, MLink, FIX) is tool-visible only when Yes
     int64 trigger_group_id = 184; // WaitTrigger group Id
     int64 trigger_timestamp = 187; // WaitTrigger trigger timestamp (nanoseconds since epoch)
     int64 package_id = 190; // SR package Id
@@ -317,5 +315,3 @@ message SpdrParentExecutionV2 {
     .spiderrock.protobuf.AltLimitType alt_limit_type = 954; // alt limit type (None = no alt limit)
     double alt_limit_price = 957; // live alt limit price at fill time (-1 = not resolvable)
 }
-
-

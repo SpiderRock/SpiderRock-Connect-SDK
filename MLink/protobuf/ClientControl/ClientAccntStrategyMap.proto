@@ -2,24 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message ClientAccntStrategyMap {
     message PKey {
-        
         string accnt = 10; // SR trading account
         string strategy = 11;
         string risk_user = 12;
         string client_firm = 13; // SR assigned client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int64 accnt_iD = 100;
     int64 strategy_iD = 103;
@@ -32,5 +28,3 @@ message ClientAccntStrategyMap {
     .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
 }
-
-

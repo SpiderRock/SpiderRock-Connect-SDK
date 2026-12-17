@@ -2,16 +2,11 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message AggregateNumeric {
-
-
     MessageMetadata _meta = 1;
-    
+
     string key1 = 100; // bucket key for the 1st field in the 'group' clause
     string key2 = 103; // bucket key for the 2nd field in the 'group' clause
     string key3 = 106; // bucket key for the 3rd field in the 'group' clause
@@ -26,5 +21,3 @@ message AggregateNumeric {
     double min = 133; // minimum value in this bucket
     double max = 136; // maximum value in this bucket
 }
-
-

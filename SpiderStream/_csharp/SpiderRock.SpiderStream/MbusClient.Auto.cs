@@ -1,14 +1,6 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
+using SpiderRock.SpiderStream.Mbus;
 using System;
 using System.Collections.Generic;
-using SpiderRock.SpiderStream.Mbus;
 
 namespace SpiderRock.SpiderStream;
 

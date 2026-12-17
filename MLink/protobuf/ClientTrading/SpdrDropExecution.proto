@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrDropExecution {
     message PKey {
-        
         int64 drop_number = 10; // SR drop record number
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
     .spiderrock.protobuf.RunStatus run_status = 103; // original (source) run status [Prod,Beta]
@@ -63,5 +59,3 @@ message SpdrDropExecution {
     int64 net_timestamp = 226; // drop gateway arrival timestamp
     google.protobuf.Timestamp timestamp = 229; // SR system timestamp of the most recent record update
 }
-
-

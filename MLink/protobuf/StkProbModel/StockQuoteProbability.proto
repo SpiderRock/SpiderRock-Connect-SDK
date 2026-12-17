@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message StockQuoteProbability {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         .spiderrock.protobuf.StateModel state_model = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float bid_price = 100; // nbbo bid price
     float ask_price = 103; // nbbo ask price
@@ -49,5 +44,3 @@ message StockQuoteProbability {
     int64 net_timestamp = 184; // inbound packet PTP timestamp from SR gateway switch (from StockBookQuote);zero = size only change
     int64 sms_timestamp = 187; // state model server timestamp (just before publish)
 }
-
-

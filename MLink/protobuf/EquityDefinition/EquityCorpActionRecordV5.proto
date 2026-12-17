@@ -2,23 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     corp action record (managed by SR)
-*/    
+*/
 message EquityCorpActionRecordV5 {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker at end-of-day on the trade date
         DateKey ex_date = 11; // ex-date of the action
     }
 
     message Cash {
-        
         double amount = 103; // cash amount
         .spiderrock.protobuf.Currency currency = 106; // currency
         .spiderrock.protobuf.CorpActionCash cash_type = 109; // cash type
@@ -26,7 +23,6 @@ message EquityCorpActionRecordV5 {
     }
 
     message Component {
-        
         TickerKey ticker_sOD = 118; // ticker at start-of-day
         double component_ratio = 121; // price/position adjustment ratio (ratio x closemark -> adjclosemark; default: 1)
         double component_fraction = 124; // position x componentFraction x spinoffMark -> cashInLieu (default: 1)
@@ -35,15 +31,13 @@ message EquityCorpActionRecordV5 {
     }
 
     message OptionDeliverable {
-        
         TickerKey ticker = 144; // underlying stock or product ticker at start-of-day
         double qty = 146; // underlying quantity per option contract
         double allocationpct = 150; // allocation percentage
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string corp_action_text = 133; // descriptive detail (optional)
     .spiderrock.protobuf.YesNo has_option_cA = 136; // has option corporate action flag
@@ -53,5 +47,3 @@ message EquityCorpActionRecordV5 {
     repeated Component component = 115;
     repeated OptionDeliverable option_deliverable = 140;
 }
-
-

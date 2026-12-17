@@ -2,29 +2,24 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Records inserted into this table trigger the release of parent orders submitted with startType=WaitTrigger. All parent orders sharing a triggerGroupId are triggered together.
-*/    
+*/
 message SpdrReleaseWaitTrigger {
     message PKey {
-        
         string accnt = 10; // SR trading account
         int64 trigger_group_id = 11; // trigger group ID identifying the set of WaitTrigger orders to release
         string client_firm = 12; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string modified_by = 100; // user who last modified this record
     .spiderrock.protobuf.SysEnvironment modified_in = 103; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 106; // SR system timestamp of the most recent record update
 }
-
-

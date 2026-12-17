@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     Values in this table represent current (live) SpiderRock supervisory risk counters for a corresponding risk control key.
     Values in this table represent current (live) SpiderRock supervisory risk counters for a corresponding risk control key.
-*/    
+*/
 message SpdrRiskCounter {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker; "*-ANY-ANY" = the entire control group
         string risk_control_key = 11; // SRClientAccnt if Accnt; SRUser if User; SRUser:SRClientAccnt if UserAccnt; '*' if ClientFirm
         .spiderrock.protobuf.RiskControlLevel risk_control_level = 12; // scope of control: ClientFirm, Accnt, User, or UserAccnt
@@ -21,9 +19,8 @@ message SpdrRiskCounter {
         .spiderrock.protobuf.YesNo is_test_accnt = 14; // Yes if this is a test account (risk isolated from production)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm (e.g. SRProd, SRTest)
     .spiderrock.protobuf.SysEnvironment sys_environment = 101; // source system environment (e.g. Stable, Current)
@@ -61,5 +58,3 @@ message SpdrRiskCounter {
     int32 counter = 128; // incremental update counter for change detection
     google.protobuf.Timestamp timestamp = 129; // timestamp of most recent update
 }
-
-

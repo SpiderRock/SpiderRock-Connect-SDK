@@ -2,24 +2,21 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpiderRock normalized exchange futures contract definitions.  An option series is ProductExchMappingV3 (9130) under its RootDefinitionV3 (9112) and OptExpiryDefinitionV3 (9121); a spread is SpreadDefinitionV3 (9300) and SpreadExchIDV3 (9303).  TickerDefinitions, RootDefinitions and CCodeDefinitions are consistent with these records.
-*/    
+*/
 message ProductDefinitionV2 {
     message PKey {
-        
         OptionKey sec_key = 10; // composite security key of the futures contract
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Future]
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string security_iD = 248; // exchange-assigned security identifier
     TickerKey ticker = 103; // underlying stock or product ticker
@@ -60,5 +57,3 @@ message ProductDefinitionV2 {
     double hft_tax_trigger_time = 222; // value in seconds that any order activity (new, cancel, update) needs witheld for to prevent triggering hft (default .5 seconds per Italian tax)
     google.protobuf.Timestamp timestamp = 247; // SR system timestamp of the most recent record update
 }
-
-

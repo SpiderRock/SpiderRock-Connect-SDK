@@ -2,25 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     This table allows custom span risk calculations based on either user or SR supplied input values.
-*/    
+*/
 message SpanRiskCalculator {
     message PKey {
-        
         OptionKey sec_key = 10; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Stock, Future, Option]
         string user_name = 12; // SR user associated with this record
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double vol = 100; // input volatility; default=0 uses SR surface vol
     .spiderrock.protobuf.FieldSrc vol_src = 103; // source of vol value; Default=SR supplied, User=user supplied
@@ -74,5 +71,3 @@ message SpanRiskCalculator {
     string error = 244; // calculation error message, if any
     google.protobuf.Timestamp timestamp = 247; // SR system timestamp
 }
-
-

@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     StockLocateRequest records represent a client locate requests. These originate either from the SRSE AwayStockLocateGateway or from other SR Tools or APIs.
-*/    
+*/
 message StockLocateRequest {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string core_client_firm = 11; // coreClientFirm
         string locate_firm = 15;
@@ -22,9 +20,8 @@ message StockLocateRequest {
         .spiderrock.protobuf.ProdTest lane = 17;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 request_quan = 100; // should be the request quantity for this request
     .spiderrock.protobuf.RequestOrigin request_origin = 103;
@@ -33,5 +30,3 @@ message StockLocateRequest {
     .spiderrock.protobuf.SysEnvironment modified_in = 112; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 115; // timestamp of last modification
 }
-
-

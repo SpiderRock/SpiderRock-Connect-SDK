@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     Live spread quotes with SpiderRock markup details for equity and future option spreads.  Legs details are included in a packed field.  This table contains the most recent market for each spread.
-*/    
+*/
 message RFQQuoteBroadcast {
     message PKey {
-        
         int64 security_iD = 10; // exchange-assigned security identifier for the spread (e.g. CME ProductID, ISE SecurityID)
         .spiderrock.protobuf.ExchSource exch_source = 11;
     }
 
     message QuoteLegs {
-        
         OptionKey leg_key = 226;
         .spiderrock.protobuf.LegKeyType leg_key_type = 229;
         int64 leg_security_iD = 232; // product securityID (if available, 0 otherwise) (can be another spread)
@@ -42,9 +38,8 @@ message RFQQuoteBroadcast {
         float leg_theo_prc_s = 289; // theo sell price
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker; from the first leg
     string security_desc = 103; // SR constructed;blank on broadcast (filled by tool or SRSE proxy)
@@ -89,5 +84,3 @@ message RFQQuoteBroadcast {
     int32 num_legs = 220;
     repeated QuoteLegs quote_legs = 223;
 }
-
-

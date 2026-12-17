@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,16 +11,14 @@ import "google/protobuf/timestamp.proto";
     Note that the underlier price (uPrc) will be the same for all options an underlier when CalcSource=Loop.  This is not true for CalcSource=Tick where uPrc will be the underlier price that prevailed when the option price changed.
     If you are consuming multicast data and only want records with consistent uPrc values for all options you should ignore Tick records. Alternatively, you can use an independent underlier price source (our StockBookQuote feed or some other) and 'adjust' the values in this table to the new underlier value.
     If you are selecting records from SRSE you should note that OptionImpliedQuoteAdj table is a proxy implementation of this table that automatically applies the appropriate underlier adjustments as records are being returned.
-*/    
+*/
 message LiveImpliedQuote {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     float u_prc = 103; // underlier price (usually mid-market)
@@ -63,5 +60,3 @@ message LiveImpliedQuote {
     int64 net_timestamp = 211; // SR timestamp @ publish time
     google.protobuf.Timestamp timestamp = 214; // SR system timestamp of the most recent record update
 }
-
-

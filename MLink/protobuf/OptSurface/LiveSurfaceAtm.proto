@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message LiveSurfaceAtm {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     ExpiryKey fkey = 103; // future that this option expiration month written on (if any)
@@ -115,5 +111,3 @@ message LiveSurfaceAtm {
     google.protobuf.Timestamp timestamp = 379; // SR system timestamp of the most recent record update
     float ssr = 383; // house skew-stickiness ratio (sticky strike = 1, sticky delta = 0); atm vol change per unit underlier = ssr * fixed-strike skew slope at the atm strike; -99 = not estimated
 }
-
-

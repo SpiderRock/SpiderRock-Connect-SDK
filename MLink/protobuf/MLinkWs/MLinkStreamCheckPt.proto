@@ -2,17 +2,13 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message MLinkStreamCheckPt {
-
-
     MessageMetadata _meta = 1;
-    
+
     int32 session_iD = 100; // from MLinkStream.sessionID
     int64 query_iD = 103; // from MLinkStream.queryID
     int64 signal_iD = 106; // from MLinkSignalReady.signalID (if send sequence triggered by an MLinkSignalReady message)
@@ -30,5 +26,3 @@ message MLinkStreamCheckPt {
     int64 replay_pos_ts = 142; // replay sessions: the virtual clock position (ns since the Unix epoch)
     int64 edge_ts = 145; // replay sessions: the edge the window was clamped to (now - delay window)
 }
-
-

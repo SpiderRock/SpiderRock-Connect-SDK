@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message RiskGroupCounter {
     message PKey {
-        
         int64 risk_group_id = 13; // risk group ID; orders with same ID share these risk counters
         string accnt = 11; // SR trading account
         string risk_firm = 12; // client firm with view/edit permissions for this record
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm (e.g. SRProd, SRTest)
     .spiderrock.protobuf.SysEnvironment sys_environment = 101; // source system environment (e.g. Stable, Current)
@@ -53,5 +49,3 @@ message RiskGroupCounter {
     int32 counter = 128; // incremental update counter for change detection
     google.protobuf.Timestamp timestamp = 129; // timestamp of most recent update
 }
-
-

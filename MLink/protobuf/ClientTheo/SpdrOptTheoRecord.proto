@@ -2,25 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrOptTheoRecords can be used to override theoretical volatilities for specific strikes when using SpdrTheoExpSurface records.
-*/    
+*/
 message SpdrOptTheoRecord {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
         string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float theo_vol = 100; // mid-point (fair) volatility
     float bVol = 103; // buy vol
@@ -33,5 +30,3 @@ message SpdrOptTheoRecord {
     .spiderrock.protobuf.TheoStatus theo_status = 124; // indicates where theos for this ticker will be utilized
     google.protobuf.Timestamp timestamp = 127; // SR system timestamp of the most recent record update
 }
-
-

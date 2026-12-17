@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrHedgeAggregation {
     message PKey {
-        
         ExpiryKey sec_key = 10; // risk product [Stock, Future, optExpiry]
         .spiderrock.protobuf.AggregationType agg_type = 11; // MLeg = OptExpiry
         string accnt = 12; // SR trading account
@@ -18,9 +15,8 @@ message SpdrHedgeAggregation {
         DateKey trade_date = 14; // trade date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 pos_sum_qty = 100; // total shares or contracts
     int32 pos_cnt_items = 101; // number of distinct securities
@@ -34,5 +30,3 @@ message SpdrHedgeAggregation {
     string exe_agg_error = 109;
     google.protobuf.Timestamp timestamp = 110; // SR system timestamp of the most recent record update
 }
-
-

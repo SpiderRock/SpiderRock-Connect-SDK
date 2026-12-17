@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     StockCloseMark records are published immediately after the market close - 5 min and again when exchanges publish official marks.
     StockCloseMark records are published to the SpiderRock elastic cluster when clsMarkState=Final
-*/    
+*/
 message StockCloseMark {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 100; // trade date
     .spiderrock.protobuf.ClsMarkState cls_mark_state = 103; // Preview or Final
@@ -42,5 +39,3 @@ message StockCloseMark {
     google.protobuf.Timestamp sr_close_mark_dttm = 151; // (close - 5 min) date/time
     google.protobuf.Timestamp timestamp = 154; // record publish/update timestamp
 }
-
-

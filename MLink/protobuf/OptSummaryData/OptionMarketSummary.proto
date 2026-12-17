@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     One record per active option key, refreshed through the trading day as the market moves.
     These records represent live market summary snapshots for each active option
-*/    
+*/
 message OptionMarketSummary {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 167; // trade date
     double opn_price = 100; // start of day (SR) open mark
@@ -47,5 +44,3 @@ message OptionMarketSummary {
     float avg_ask_size = 160; // (not supported) average ask size (time weighted)
     google.protobuf.Timestamp timestamp = 166; // SR system timestamp of the most recent record update
 }
-
-

@@ -2,24 +2,21 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Published when a new (or cancel/replace) parent order arrives causing a broker to begin working, and again when the parent order terminates and the underlying broker stops working. The initial version contains state and market data from just after the initial risk check and first attempt at generating child orders. Unified across secTypes.
-*/    
+*/
 message SpdrParentBrkrEvent {
     message PKey {
-        
         int64 parent_number = 10; // SPDR parent order number
         .spiderrock.protobuf.EventRecType rec_type = 11; // event record type [New, Modify, Replace, Close, Reject]
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     OptionKey sec_key = 100; // composite security key (can be stock, future, or option depending on secType)
     .spiderrock.protobuf.SpdrKeyType sec_type = 103; // security type [Stock, Future, Option]
@@ -115,5 +112,3 @@ message SpdrParentBrkrEvent {
     .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
 }
-
-

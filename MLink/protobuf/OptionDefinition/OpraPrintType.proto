@@ -2,28 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     OpraPrintType records define the OPRA print type codes used in option print messages, one record per code.
     They are reference data rather than a market data stream, and change only when the OPRA specification does.
-*/    
+*/
 message OpraPrintType {
     message PKey {
-        
         int32 opra_print_type = 10; // OPRA print type code this record defines
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string print_type_char = 100; // character value of printType
     string print_code = 103; // eg, AUTO, CANC
     string print_code_string = 106; // longer string
     string print_code_description = 109; // full description
 }
-
-

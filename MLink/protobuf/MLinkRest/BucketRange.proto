@@ -2,16 +2,11 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message BucketRange {
-
-
     MessageMetadata _meta = 1;
-    
+
     string name = 100; // field name from the 'group' clause
     uint32 f_num = 103; // protobuf field number of the group field
     string key = 106; // bucket key (one of key1, key2, key3, or key4 from an aggregate composite bucket result)
@@ -19,5 +14,3 @@ message BucketRange {
     string max = 112; // bucket range upper bound (exclusive); may be an int, double, string, or datetime encoded as string
     int32 cnt = 115; // number of items in this bucket
 }
-
-

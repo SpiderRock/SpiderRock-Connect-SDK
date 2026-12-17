@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Client-supplied (via SRSE) limit parameters for parent orders with orderLimitType=Aux. Can be updated before or after a parent order begins working; updates do not constitute cancel/replace operations and will influence the limit(s) used when working child orders.
-*/    
+*/
 message SpdrParentLimit {
     message PKey {
-        
         string accnt = 10; // SR trading account
         OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type [Stock, Future, Option]
@@ -22,9 +20,8 @@ message SpdrParentLimit {
         string client_firm = 16; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // source system environment [Stable, Current, etc.]
     .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
@@ -144,5 +141,3 @@ message SpdrParentLimit {
     double alt_prc_offset = 441; // Applies if altLimitType = Theo; toward the market: Buy = price + offset, Sell = price - offset, after altVolOffset
     .spiderrock.protobuf.AltLimitURef alt_limit_uRef = 444; // underlier reference for Vol/Theo pricing: Cross (default) = hedge side, Buy call / Sell put = uBid, Buy put / Sell call = uAsk; Mid = NBBO mid
 }
-
-

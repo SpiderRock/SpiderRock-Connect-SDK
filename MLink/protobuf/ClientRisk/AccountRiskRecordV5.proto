@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     AccountRiskRecords contain account level position and risk summary detail. These records are published by AggRiskServers throughout the day approximately once per minute.
     AccountRiskRecords contain account level position and risk summary detail. These records are published by AggRiskServers throughout the day approximately once per minute.
-*/    
+*/
 message AccountRiskRecordV5 {
     message PKey {
-        
         string accnt = 10; // SR trading account
         .spiderrock.protobuf.Currency currency = 11; // currency for positions and PnL values
         DateKey trade_date = 12; // trading date
@@ -21,9 +19,8 @@ message AccountRiskRecordV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double ln_dDelta = 106; // long net $delta (underlier + options); =sum(+srs.ddelta) if srs.ddelta > 0
     double sh_dDelta = 109; // short net $delta (underlier + options); =sum(-srs.ddelta) if srs.ddelta < 0
@@ -160,5 +157,3 @@ message AccountRiskRecordV5 {
     google.protobuf.Timestamp last_activity = 502; // last activity timestamp
     google.protobuf.Timestamp timestamp = 505; // record publish timestamp
 }
-
-

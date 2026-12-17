@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,16 +10,14 @@ import "google/protobuf/timestamp.proto";
     width is a time-weighted average bid/ask spread over the bar, and bidSz/askSz are weighted averages rather than point-in-time sizes.
     prtVolume is in contracts; bid and ask hold the last qualifying quote of the period.
     FutureMinuteBar records are created once per minute for all future markets (outrights and spreads).  These records are visible in SRSE and are published to the SpiderRock elastic cluster at the same time.
-*/    
+*/
 message FutureMinuteBar {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string date = 100; // trade date
     string time = 103; // trade time end of period (Bar)
@@ -44,5 +41,3 @@ message FutureMinuteBar {
     .spiderrock.protobuf.YesNo is_eOH = 157; // is end-of-hour
     google.protobuf.Timestamp timestamp = 160; // SR system timestamp of the most recent record update; same as date + time
 }
-
-

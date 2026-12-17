@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SymbolControl {
     message PKey {
-        
         string sym_ctrl_accnt = 10; // account these symbol controls apply to [AccountConfig.symCtrlAccnt]
         string client_firm = 11; // SR client firm acronym
         TickerKey ticker = 12; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string sector = 100;
     string risk_class = 103;
@@ -33,5 +29,3 @@ message SymbolControl {
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
     float hedge_ssr = 133; // skew-stickiness ratio for hedgeDeltaRule = IvSsr (sticky strike = 1, sticky delta = 0); -99 = use the account value
 }
-
-

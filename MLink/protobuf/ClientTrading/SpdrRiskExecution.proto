@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrRiskExecution {
     message PKey {
-        
         int64 fill_number = 10; // SpiderRock execution number (globally unique over trailing 10 days)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // original (source) system realm [NMS, CME, etc.]
     .spiderrock.protobuf.SysEnvironment sys_environment = 103; // original (source) sys environment [Stable, Current, etc]
@@ -113,5 +109,3 @@ message SpdrRiskExecution {
     .spiderrock.protobuf.PriceFormat u_price_format = 349; // SpiderRock underlier price display format code
     google.protobuf.Timestamp timestamp = 352; // timestamp of this record [not necessarily the timestamp of the fill itself]
 }
-
-

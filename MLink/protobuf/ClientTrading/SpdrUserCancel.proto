@@ -2,24 +2,21 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Records inserted into this table cancel all active/cancelable parent orders associated with the given cxlUserName + clientFirm combination.
-*/    
+*/
 message SpdrUserCancel {
     message PKey {
-        
         string cxl_user_name = 10; // user name whose parent orders should be cancelled
         string client_firm = 11; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // source system environment [Stable, Current, etc.]
     .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
@@ -29,5 +26,3 @@ message SpdrUserCancel {
     .spiderrock.protobuf.SysEnvironment modified_in = 115; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 118; // SR system timestamp of the most recent record update
 }
-
-

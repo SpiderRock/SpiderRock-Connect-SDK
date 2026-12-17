@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     One record per future contract, replaced by each new print, so the record always holds the latest trade.
     The most recent (last) print record for each active futures market.
-*/    
+*/
 message FuturePrint {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.FutExch prt_exch = 100; // print exchange
     int32 prt_size = 103; // print size [contracts]
@@ -41,5 +38,3 @@ message FuturePrint {
     google.protobuf.Timestamp timestamp = 151; // SR system timestamp of the most recent record update
     int64 src_timestamp = 154; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
-
-

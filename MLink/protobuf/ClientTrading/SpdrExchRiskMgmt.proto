@@ -2,25 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrExchRiskMgmt records are created/published by SpiderRock Execution Engines and show exchange level risk management child order rejects.
-*/    
+*/
 message SpdrExchRiskMgmt {
     message PKey {
-        
         string client_firm = 10; // SR client firm acronym
         string exch = 11;
         string security_group = 12;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.RiskStatus status = 100;
     int32 num_rejects = 103;
@@ -34,5 +31,3 @@ message SpdrExchRiskMgmt {
     .spiderrock.protobuf.SysEnvironment modified_in = 127; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 130; // timestamp of last modification
 }
-
-

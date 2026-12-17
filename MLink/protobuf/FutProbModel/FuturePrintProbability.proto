@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message FuturePrintProbability {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
         .spiderrock.protobuf.StateModel state_model = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double prt_price = 100; // print price
     int32 prt_size = 103; // print size [contracts]
@@ -40,5 +35,3 @@ message FuturePrintProbability {
     int64 net_timestamp = 157; // inbound packet PTP timestamp from SR gateway switch (from FuturePrint)
     int64 sms_timestamp = 160; // state model server timestamp (just before publish)
 }
-
-

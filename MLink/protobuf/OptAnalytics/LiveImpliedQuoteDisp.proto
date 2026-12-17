@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message LiveImpliedQuoteDisp {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     float u_prc = 101; // underlier price (usually mid-market) LiveImpliedQuote
@@ -47,5 +43,3 @@ message LiveImpliedQuoteDisp {
     int64 net_timestamp = 126; // SR timestamp @ publish time
     google.protobuf.Timestamp timestamp = 127; // SR system timestamp of the most recent record update
 }
-
-

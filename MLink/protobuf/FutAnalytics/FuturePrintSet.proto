@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,17 +9,15 @@ import "google/protobuf/timestamp.proto";
 /*
     Keyed by future contract and print number, so every print is retained rather than overwritten.
     FuturePrintSet records are created for all future prints (outrights and spreads) when markup detail is complete (F+10M)
-*/    
+*/
 message FuturePrintSet {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
         int64 prt_number = 11; // unique print set identifier; will increment but not guaranteed to be sequential.
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.PrtUpdateType update_type = 203; // what changed on this update [None, PrcChange, SizeOnly, PrevPeriod]
     TickerKey ticker = 103; // underlying stock or product ticker
@@ -59,5 +56,3 @@ message FuturePrintSet {
     .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // trade date; frozen, publisher-stamped (default 0)
 }
-
-

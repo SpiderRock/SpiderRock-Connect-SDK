@@ -2,27 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message GetFlexSpreadPrice {
     message PKey {
-        
         string user_name = 10; // SR user associated with this record
         int32 calc_id = 11;
     }
 
     message DiscreteDividend {
-        
         google.protobuf.Timestamp date = 136;
         float amount = 137;
     }
 
     message Legs {
-        
         OptionKey okey = 104; // should be in OSI root format; strike can be zero for the variable strike leg
         .spiderrock.protobuf.BuySell side = 105;
         int32 ratio = 106; // leg ratio
@@ -47,9 +42,8 @@ message GetFlexSpreadPrice {
         string error_out = 124; // leg error (if any)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double u_prc = 100; // live uPrc on arrival (if not supplied)
     double fixed_prem_uPct = 101; // premium as a percent of the underlying price. required if a leg with strikeType=PctVariable is included (can be zero).
@@ -72,5 +66,3 @@ message GetFlexSpreadPrice {
     repeated DiscreteDividend discrete_dividend = 135;
     repeated Legs legs = 103;
 }
-
-

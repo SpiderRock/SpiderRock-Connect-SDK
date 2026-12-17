@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     OptionFlexText records carry the raw FLEX event text messages received from OPRA, before parsing.
     OptionFlexPrint carries the parsed form; this record preserves the original text for reference.
-*/    
+*/
 message OptionFlexText {
     message PKey {
-        
         int64 record_id = 10; // unique FLEX text key (guid)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.OptExch opt_exch = 100; // OPRA participant
     string text = 101; // complete OPRA FLEX text line
@@ -28,5 +24,3 @@ message OptionFlexText {
     int64 net_timestamp = 105; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     int64 src_timestamp = 106; // source exchange high-precision timestamp (if available)
 }
-
-

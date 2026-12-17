@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,17 +9,15 @@ import "google/protobuf/timestamp.proto";
 /*
     LiveSurfacePerf records contain current and prior period implied ATM volatilities and greeks and as well as fixed-strike PnL values.  The strike used for the fix-strike calculation is equal to the forward underlier price that prevailed on the open.  Note that this strike price 'resets' each day.
     LiveSurfacePerf records are published to the SpiderRock elastic cluster at the end of the day for each option expiration.  These records are designed to allow fixed strike EOD to EOD attributed PnL to be easily calculated.  These records can also be used to measure atm volatility dynamics.
-*/    
+*/
 message LiveSurfacePerf {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         .spiderrock.protobuf.PerfSurfaceType perf_surf_type = 11; // preferred surface type: None; Live; PriorDay
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string date = 100;
     string time = 103;
@@ -97,5 +94,3 @@ message LiveSurfacePerf {
     float p_ro_pn_l = 316; // prvPRo * (sdiv - prvSDiv)
     google.protobuf.Timestamp timestamp = 319; // SR system timestamp of the most recent record update
 }
-
-

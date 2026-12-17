@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     Each record carries the NBBO quote as it stood at print arrival time alongside the print itself.
     StockPrintMarkup records are created/published for all stock prints
-*/    
+*/
 message StockPrintMarkup {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int64 prt_number = 100; // sequential print number within the trading period
     .spiderrock.protobuf.StkExch prt_exch = 103; // print exch
@@ -47,5 +44,3 @@ message StockPrintMarkup {
     int64 net_timestamp = 169; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
     google.protobuf.Timestamp timestamp = 172; // SR system timestamp of the most recent record update
 }
-
-

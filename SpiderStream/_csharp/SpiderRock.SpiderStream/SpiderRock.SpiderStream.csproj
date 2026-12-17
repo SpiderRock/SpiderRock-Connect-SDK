@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Copied to SpiderRock-Connect-SDK, which has no Directory.Build.props: keep these properties here. -->
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <LangVersion>11.0</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
     <OutputType>Library</OutputType>
-    <RestorePackages>true</RestorePackages>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <WarningLevel>2</WarningLevel>

@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrExchRiskDrop {
     message PKey {
-        
         int64 exch_drop_number = 10; // SR Unique ID
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string routing_code = 100; // drop session routing code
     int32 routing_seq_num = 103; // drop session routingSeqNum
@@ -42,5 +38,3 @@ message SpdrExchRiskDrop {
     int64 net_timestamp = 163; // drop gateway arrival timestamp
     google.protobuf.Timestamp timestamp = 166; // SR system timestamp of the most recent record update
 }
-
-

@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message ResponderMarkupVegaDir {
     message PKey {
-        
         string accnt = 10; // SR trading account
         string client_firm = 11; // SR client firm acronym
         ExpiryKey ekey = 17; // expiry key (ticker + expiry date)
@@ -19,19 +16,18 @@ message ResponderMarkupVegaDir {
     }
 
     message Calibration {
-        
         float c_value = 222; // client surface volatility @ moneyness
         float moneyness = 223; // moneyness = SR xAxis value
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string user_name = 100; // username used for responding to auction notices
     .spiderrock.protobuf.YesNo is_disabled = 101; // if Yes, this auto-responder record is disabled
     google.protobuf.Timestamp enabled_until = 137; // will be enabled up until this time
     .spiderrock.protobuf.YesNo parent_is_deleted = 282; // Yes if the parent AutoResponderVegaDir was deleted (delete time is on markup.timestamp)
+    .spiderrock.protobuf.ResponderMarkupState markup_state = 305; // Active while the expiry market trades; Closed while it is paused (after its last session close of the day, before its first pre-open, or in a gap between its sessions), published once (no further updates until the next session). A Closed record seen in a later trading period reads as Disabled
     .spiderrock.protobuf.YesNo can_include_stock = 103; // if yes, can respond to auction notices that include a stock leg
     .spiderrock.protobuf.YesNo can_respond_sR = 178; // if yes, can respond to auction notices from SR
     .spiderrock.protobuf.YesNo can_respond_exch = 179; // if yes, can respond to auction notices from exchanges
@@ -127,5 +123,3 @@ message ResponderMarkupVegaDir {
     double theo_prc_offset = 299; // responder theo price offset in force
     repeated Calibration calibration = 221;
 }
-
-

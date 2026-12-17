@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     One record per ticker, refreshed as earnings and dividend information changes.
     This table contains a ticker level summary of some earnings related information.  This information is also available in other records but is collected here for convenience.
-*/    
+*/
 message StockDetail {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float i_eMove = 100; // implied earnings move (from LiveSurfaceTerm.eMove)
     float h_eMove = 103; // average historical (trail 8 quarter) earnings move (from LiveSurfaceTerm.eMoveHist)
@@ -33,5 +30,3 @@ message StockDetail {
     int32 num_options = 127; // number of listed options on this underlier (if any)
     google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
-
-
