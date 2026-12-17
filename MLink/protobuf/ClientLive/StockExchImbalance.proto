@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,19 +9,17 @@ import "google/protobuf/timestamp.proto";
 /*
     StockExchImbalance records contain live exchange closing auction imbalance details.  Imbalance information can be available from more than one exchange for each ticker.
     Final StockExchImbalance records are published to the SpiderRock elastic cluster nightly after the auction close.
-*/    
+*/
 message StockExchImbalance {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         google.protobuf.Timestamp auction_time = 11; // projected auction time (hhmm).
         .spiderrock.protobuf.AuctionReason auction_type = 12; // auction type: None; Open; Market; Halt; Closing; RegulatoryImbalance
         .spiderrock.protobuf.PrimaryExchange exchange = 13; // primary exchange reporting the imbalance
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float reference_px = 100; // for pillar-powered markets, the Reference Price is used to calculate the Indicative Match Price.
     int32 paired_qty = 103; // for pillar-powered markets, the number of shares paired off at the Indicative Match Price.
@@ -41,5 +38,3 @@ message StockExchImbalance {
     google.protobuf.Timestamp source_time = 142; // time record was generated in the order book (in seconds)
     int64 net_timestamp = 145; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
 }
-
-

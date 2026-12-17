@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,10 +11,9 @@ import "google/protobuf/timestamp.proto";
     Records are published if/when positions change and about once per minute otherwise.
     ProductRiskSummary records contain live risk aggregation of FutureRiskSummaryV5 records.
     Records are published if/when positions change and about once per minute otherwise.
-*/    
+*/
 message ProductRiskSummaryV5 {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -23,9 +21,8 @@ message ProductRiskSummaryV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double ln_dDelta = 106; // long net $delta (today; SR marks)
     double sh_dDelta = 109; // short net $delta (today; SR marks)
@@ -219,5 +216,3 @@ message ProductRiskSummaryV5 {
     .spiderrock.protobuf.MktErrFlag opt_mark_flag = 577; // option position error flag
     google.protobuf.Timestamp timestamp = 580; // record publish timestamp
 }
-
-

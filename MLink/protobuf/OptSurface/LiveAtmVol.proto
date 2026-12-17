@@ -2,24 +2,21 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     LiveAtmVol records are computed and publish continuously during trading hours
-*/    
+*/
 message LiveAtmVol {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     double u_prc = 103; // effective underlier price
@@ -50,5 +47,3 @@ message LiveAtmVol {
     int64 net_timestamp = 178; // most recent unix timestamp (all option quotes)
     google.protobuf.Timestamp timestamp = 181; // SR system timestamp of the most recent record update
 }
-
-

@@ -2,23 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     GlobalRiskControl records are used to establish ticker specific order size risk control limits
-*/    
+*/
 message GlobalRiskControl {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker; "*-ANY-ANY" is the default when no more precise ticker control exists; a futures product key (ES, MES each their own record); an "@" head is read as its namesake product
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.MarState stk_enabled = 100; // enabled or not for equities (None=disabled)
     .spiderrock.protobuf.MarState fut_enabled = 101; // enabled or not for futures (None=disabled)
@@ -37,5 +34,3 @@ message GlobalRiskControl {
     .spiderrock.protobuf.SysEnvironment modified_in = 114; // environment this record was last updated in
     google.protobuf.Timestamp timestamp = 115; // timestamp of this record
 }
-
-

@@ -2,25 +2,23 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/duration.proto";
+
 import "google/protobuf/timestamp.proto";
 
 /*
     LiveVarSwapFixedTerm records contain a live implied variance term record at standardized days-to-expiration.
-*/    
+*/
 message LiveIVarSwapFixedTerm {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float i_var_swap_5d = 100; // interpolated 5 day integrated surface variance
     float i_var_swap_10d = 103; // interpolated 10 day integrated surface variance
@@ -38,5 +36,3 @@ message LiveIVarSwapFixedTerm {
     google.protobuf.Duration time = 139;
     google.protobuf.Timestamp timestamp = 142; // update timestamp
 }
-
-

@@ -2,22 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrParentReviewResponse records are created when a parent order review request is completed
-*/    
+*/
 message SpdrParentReviewResponse {
     message PKey {
-        
         int64 parent_number = 10; // SPDR order number
     }
 
     message OrderLegs {
-        
         TickerKey ticker = 217; // underlying stock or product ticker
         .spiderrock.protobuf.BuySell stock_side = 220; // [Buy | Sell | None]
         int32 stock_shares = 223; // number of shares included (zero if none)
@@ -75,9 +72,8 @@ message SpdrParentReviewResponse {
         string review_leg_alt_id6 = 379; // client review leg #6 alt Id
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
     .spiderrock.protobuf.RunStatus run_status = 103; // original (source) run status [Prod,Beta]
@@ -120,5 +116,3 @@ message SpdrParentReviewResponse {
     google.protobuf.Timestamp timestamp = 211; // SR system timestamp of the most recent record update
     repeated OrderLegs order_legs = 214;
 }
-
-

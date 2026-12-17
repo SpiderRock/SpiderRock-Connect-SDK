@@ -2,23 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     This table contains the up/dn underlier price slides used in OCC risk calculations.  Note that these values are computed by SpiderRock using similar methods but may not exactly match OCC values.
-*/    
+*/
 message OptionRiskFactor {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     float svol = 103; // option surface volatility
@@ -40,5 +37,3 @@ message OptionRiskFactor {
     .spiderrock.protobuf.CalcSource calc_source = 151;
     google.protobuf.Timestamp timestamp = 154; // SR system timestamp of the most recent record update
 }
-
-

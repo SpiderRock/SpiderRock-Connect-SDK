@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,15 +10,13 @@ import "google/protobuf/timestamp.proto";
     Parsed from the FLEX event text messages carried in OptionFlexText.
     closureType and printClosure track how and whether the FLEX position closes; legsComplete is Yes only once every leg has arrived.
     The most recent (last) record for each active FLEX option.
-*/    
+*/
 message OptionFlexPrint {
     message PKey {
-        
         int64 event_id = 10; // unique FLEX event ID (guid)
     }
 
     message Legs {
-        
         OptionKey okey = 113; // option key (ticker + expiry + strike + call/put); if available
         .spiderrock.protobuf.FlexType flex_type = 114; // European or American exercise, AM or PM exercise time
         int32 quantity = 115; // quantity of contracts in this leg of the event
@@ -32,9 +29,8 @@ message OptionFlexPrint {
         double strike_adj = 122; // final adjusted strike, made available after the event is marked PctAdjApplied
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.OptExch opt_exch = 100; // option exchange reporting the print
     string exchange_id = 101; // identifier associated with this trade assigned by the exchange (may not be 100% reliable)
@@ -51,5 +47,3 @@ message OptionFlexPrint {
     .spiderrock.protobuf.YesNo legs_complete = 111; // Yes when every leg of the multi-leg print has been received
     repeated Legs legs = 112;
 }
-
-

@@ -2,57 +2,46 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message UserAuctionFilter {
     message PKey {
-        
         string user_name = 10; // SR user associated with this record
         string filter_name = 11;
     }
 
     message AuctionSources {
-        
         .spiderrock.protobuf.AuctionSource auction_source = 113;
     }
 
     message AuctionTypes {
-        
         .spiderrock.protobuf.AuctionType auction_type = 111;
     }
 
     message ExcludeTicker {
-        
         TickerKey ticker = 107; // underlying stock or product ticker
     }
 
     message Expiries {
-        
         DateKey expiry = 163; // must match one of expirations included in repeating group, if Expiries repeating group is non-empty
     }
 
     message IncludeTicker {
-        
         TickerKey ticker = 105; // underlying stock or product ticker
     }
 
     message Industry {
-        
         string industry = 103; // industry string prefix (must match left edge)
     }
 
     message SpreadClasses {
-        
         .spiderrock.protobuf.SpreadClass spread_class = 158;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string client_firm = 100; // client firm of the user this filter belongs to
     .spiderrock.protobuf.YesNo disabled = 151; // Yes = none of this preset's notices reach the user's chat line; the trade tool's column and the APIs do not read it
@@ -107,5 +96,3 @@ message UserAuctionFilter {
     repeated Industry industry = 102;
     repeated SpreadClasses spread_classes = 157;
 }
-
-

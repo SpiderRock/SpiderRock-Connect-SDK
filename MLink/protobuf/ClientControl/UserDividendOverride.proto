@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,17 +9,15 @@ import "google/protobuf/timestamp.proto";
 /*
     Records in this table overrides GlobalDividends values in theo option pricing calculations.
     Note: Missing/empty DateAmt strings are interpreted as non-dividend paying
-*/    
+*/
 message UserDividendOverride {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string client_firm = 11; // SR client firm acronym
         .spiderrock.protobuf.DividendSlot dividend_slot = 12;
     }
 
     message DateAmt {
-        
         DateKey div_date = 112; // ex-dividend date
         float div_value = 115; // dividend amount
         string div_currency = 118;
@@ -29,14 +26,11 @@ message UserDividendOverride {
         .spiderrock.protobuf.DivFreq div_freq = 127;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     google.protobuf.Timestamp timestamp = 100; // SR system timestamp of the most recent record update
     string text = 103; // user detail (if any)
     .spiderrock.protobuf.MergeType merge_type = 106;
     repeated DateAmt date_amt = 109;
 }
-
-

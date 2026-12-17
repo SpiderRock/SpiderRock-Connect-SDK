@@ -1,11 +1,3 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
 #pragma once
 
 #include "stdafx.h"
@@ -18,467 +10,439 @@
 
 #pragma pack(1)
 
-namespace SpiderRock { 
+namespace SpiderRock {
 
 namespace SpiderStream {
 
 class MLinkCacheRequest
 {
 public:
-	class MsgType
-	{
-		UShort msgType_;
-		Long schemaHash_;
-		
-	public:
-		inline UShort msgType() const { return msgType_; }
-		inline Long schemaHash() const { return schemaHash_; }
-		inline void msgType(UShort value) { msgType_ = value; }
-		inline void schemaHash(Long value) { schemaHash_ = value; }
-	};
+    class MsgType
+    {
+        UShort msgType_;
+        Long schemaHash_;
 
+    public:
+        inline UShort msgType() const { return msgType_; }
+        inline Long schemaHash() const { return schemaHash_; }
+        inline void msgType(UShort value) { msgType_ = value; }
+        inline void schemaHash(Long value) { schemaHash_ = value; }
+    };
 private:
-	struct Layout
-	{
-		String<64> queryLabel;
-		Long highwaterTs;
-		UShort sourceId;
-	};
-	
-	Header header_;
-	Layout layout_;
-	std::string stripe_;
-	std::vector<MsgType> msgtype_;
-	int64_t time_received_;
-	
+    struct Layout
+    {
+        String<64> queryLabel;
+        Long highwaterTs;
+        UShort sourceId;
+    };
+
+    Header header_;
+    Layout layout_;
+    std::string stripe_;
+    std::vector<MsgType> msgtype_;
+    int64_t time_received_;
+
 public:
-	inline Header& header() { return header_; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const String<64>& queryLabel() const { return layout_.queryLabel; }
-	inline Long highwaterTs() const { return layout_.highwaterTs; }
-	inline UShort sourceId() const { return layout_.sourceId; }
-	inline const std::string& stripe() const { return stripe_; }
-	inline void queryLabel(const String<64>& value) { layout_.queryLabel = value; }
-	inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
-	inline void sourceId(UShort value) { layout_.sourceId = value; }
-	inline void stripe(const std::string& value) { stripe_ = value; }
-	inline void msgtype(const std::vector<MsgType> value) { msgtype_.assign(value.begin(), value.end()); }
-	
-	inline uint16_t Encode(uint8_t* buf) 
-	{
-		uint8_t* start = buf;
-		buf += sizeof(Header);
+    inline Header& header() { return header_; }
 
-		*reinterpret_cast<MLinkCacheRequest::Layout*>(buf) = layout_;
-		buf += sizeof(layout_);
-		
-		{
-			auto len = (uint8_t)(stripe_.size() < 255 ? stripe_.size() : 255);
-			*reinterpret_cast<uint8_t*>(buf) = len;
-			buf += sizeof(len);
-			memcpy(buf, stripe_.data(), len);
-			buf += len;
-		}
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-		// MsgType Repeat Section
-		*reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
-		buf += sizeof(uint16_t);
+    inline const String<64>& queryLabel() const { return layout_.queryLabel; }
+    inline Long highwaterTs() const { return layout_.highwaterTs; }
+    inline UShort sourceId() const { return layout_.sourceId; }
+    inline const std::string& stripe() const { return stripe_; }
+    inline void queryLabel(const String<64>& value) { layout_.queryLabel = value; }
+    inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
+    inline void sourceId(UShort value) { layout_.sourceId = value; }
+    inline void stripe(const std::string& value) { stripe_ = value; }
+    inline void msgtype(const std::vector<MsgType> value) { msgtype_.assign(value.begin(), value.end()); }
 
-		for ( MsgType i : msgtype_ )
-		{
-			*reinterpret_cast<MsgType*>(buf) = i;
-			buf += sizeof(i);
-		}
+    inline uint16_t Encode(uint8_t* buf)
+    {
+        uint8_t* start = buf;
+        buf += sizeof(Header);
 
+        *reinterpret_cast<MLinkCacheRequest::Layout*>(buf) = layout_;
+        buf += sizeof(layout_);
 
-		header_.message_length = (uint16_t)(buf - start);
-		header_.key_length = 0;
-		header_.message_type = MessageType::MLinkCacheRequest;
-		header_.len = sizeof(Header);
-		
-		*reinterpret_cast<Header*>(start) = header_;
-		
-		return header_.message_length;
-	}
+        {
+            auto len = (uint8_t)(stripe_.size() < 255 ? stripe_.size() : 255);
+            *reinterpret_cast<uint8_t*>(buf) = len;
+            buf += sizeof(len);
+            memcpy(buf, stripe_.data(), len);
+            buf += len;
+        }
 
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<MLinkCacheRequest::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
-		{
-			auto len = *reinterpret_cast<uint8_t*>(ptr);
-			ptr += sizeof(len);
-			stripe_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
+        // MsgType Repeat Section
+        *reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
+        buf += sizeof(uint16_t);
 
-		// MsgType Repeat Section
-		auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(msgtype_count);
+        for ( MsgType i : msgtype_ )
+        {
+            *reinterpret_cast<MsgType*>(buf) = i;
+            buf += sizeof(i);
+        }
 
-		msgtype_.clear();
-		
-		for (int i = 0; i < msgtype_count; i++)
-		{
-			msgtype_.push_back(*reinterpret_cast<MsgType*>(ptr));
-			ptr += sizeof(MsgType);
-		}
+        header_.message_length = (uint16_t)(buf - start);
+        header_.key_length = 0;
+        header_.message_type = MessageType::MLinkCacheRequest;
+        header_.len = sizeof(Header);
 
-	}
+        *reinterpret_cast<Header*>(start) = header_;
 
+        return header_.message_length;
+    }
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<MLinkCacheRequest::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        {
+            auto len = *reinterpret_cast<uint8_t*>(ptr);
+            ptr += sizeof(len);
+            stripe_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+
+        // MsgType Repeat Section
+        auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(msgtype_count);
+
+        msgtype_.clear();
+
+        for (int i = 0; i < msgtype_count; i++)
+        {
+            msgtype_.push_back(*reinterpret_cast<MsgType*>(ptr));
+            ptr += sizeof(MsgType);
+        }
+    }
 
 };
 
- class MLinkCacheRequestV2
+class MLinkCacheRequestV2
 {
 public:
-	class MsgType
-	{
-		String<32> msgName_;
-		Long schemaHash_;
-		Long highwaterTs_;
-		
-	public:
-		inline const String<32>& msgName() const { return msgName_; }
-		inline Long schemaHash() const { return schemaHash_; }
-		inline Long highwaterTs() const { return highwaterTs_; }
-		inline void msgName(const String<32>& value) { msgName_ = value; }
-		inline void schemaHash(Long value) { schemaHash_ = value; }
-		inline void highwaterTs(Long value) { highwaterTs_ = value; }
-	};
+    class MsgType
+    {
+        String<32> msgName_;
+        Long schemaHash_;
+        Long highwaterTs_;
 
+    public:
+        inline const String<32>& msgName() const { return msgName_; }
+        inline Long schemaHash() const { return schemaHash_; }
+        inline Long highwaterTs() const { return highwaterTs_; }
+        inline void msgName(const String<32>& value) { msgName_ = value; }
+        inline void schemaHash(Long value) { schemaHash_ = value; }
+        inline void highwaterTs(Long value) { highwaterTs_ = value; }
+    };
 private:
-	struct Layout
-	{
-		String<64> queryLabel;
-		Long highwaterTs;
-		UShort sourceId;
-		YesNo acceptsArrow;
-		Long resumeTs;
-	};
-	
-	Header header_;
-	Layout layout_;
-	std::string stripeFilter_;
-	std::string where_;
-	std::string view_;
-	std::vector<MsgType> msgtype_;
-	int64_t time_received_;
-	
+    struct Layout
+    {
+        String<64> queryLabel;
+        Long highwaterTs;
+        UShort sourceId;
+        YesNo acceptsArrow;
+        Long resumeTs;
+    };
+
+    Header header_;
+    Layout layout_;
+    std::string stripeFilter_;
+    std::string where_;
+    std::string view_;
+    std::vector<MsgType> msgtype_;
+    int64_t time_received_;
+
 public:
-	inline Header& header() { return header_; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const String<64>& queryLabel() const { return layout_.queryLabel; }
-	inline Long highwaterTs() const { return layout_.highwaterTs; }
-	inline UShort sourceId() const { return layout_.sourceId; }
-	inline const std::string& stripeFilter() const { return stripeFilter_; }
-	inline const std::string& where() const { return where_; }
-	inline const std::string& view() const { return view_; }
-	inline YesNo acceptsArrow() const { return layout_.acceptsArrow; }
-	inline Long resumeTs() const { return layout_.resumeTs; }
-	inline void queryLabel(const String<64>& value) { layout_.queryLabel = value; }
-	inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
-	inline void sourceId(UShort value) { layout_.sourceId = value; }
-	inline void stripeFilter(const std::string& value) { stripeFilter_ = value; }
-	inline void where(const std::string& value) { where_ = value; }
-	inline void view(const std::string& value) { view_ = value; }
-	inline void acceptsArrow(YesNo value) { layout_.acceptsArrow = value; }
-	inline void resumeTs(Long value) { layout_.resumeTs = value; }
-	inline void msgtype(const std::vector<MsgType> value) { msgtype_.assign(value.begin(), value.end()); }
-	
-	inline uint16_t Encode(uint8_t* buf) 
-	{
-		uint8_t* start = buf;
-		buf += sizeof(Header);
+    inline Header& header() { return header_; }
 
-		*reinterpret_cast<MLinkCacheRequestV2::Layout*>(buf) = layout_;
-		buf += sizeof(layout_);
-		
-		{
-			auto len = (uint8_t)(stripeFilter_.size() < 255 ? stripeFilter_.size() : 255);
-			*reinterpret_cast<uint8_t*>(buf) = len;
-			buf += sizeof(len);
-			memcpy(buf, stripeFilter_.data(), len);
-			buf += len;
-		}
-		{
-			auto len = (uint16_t)(where_.size() < 10000 ? where_.size() : 10000);
-			*reinterpret_cast<uint16_t*>(buf) = len;
-			buf += sizeof(len);
-			memcpy(buf, where_.data(), len);
-			buf += len;
-		}
-		{
-			auto len = (uint16_t)(view_.size() < 10000 ? view_.size() : 10000);
-			*reinterpret_cast<uint16_t*>(buf) = len;
-			buf += sizeof(len);
-			memcpy(buf, view_.data(), len);
-			buf += len;
-		}
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-		// MsgType Repeat Section
-		*reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
-		buf += sizeof(uint16_t);
+    inline const String<64>& queryLabel() const { return layout_.queryLabel; }
+    inline Long highwaterTs() const { return layout_.highwaterTs; }
+    inline UShort sourceId() const { return layout_.sourceId; }
+    inline const std::string& stripeFilter() const { return stripeFilter_; }
+    inline const std::string& where() const { return where_; }
+    inline const std::string& view() const { return view_; }
+    inline YesNo acceptsArrow() const { return layout_.acceptsArrow; }
+    inline Long resumeTs() const { return layout_.resumeTs; }
+    inline void queryLabel(const String<64>& value) { layout_.queryLabel = value; }
+    inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
+    inline void sourceId(UShort value) { layout_.sourceId = value; }
+    inline void stripeFilter(const std::string& value) { stripeFilter_ = value; }
+    inline void where(const std::string& value) { where_ = value; }
+    inline void view(const std::string& value) { view_ = value; }
+    inline void acceptsArrow(YesNo value) { layout_.acceptsArrow = value; }
+    inline void resumeTs(Long value) { layout_.resumeTs = value; }
+    inline void msgtype(const std::vector<MsgType> value) { msgtype_.assign(value.begin(), value.end()); }
 
-		for ( MsgType i : msgtype_ )
-		{
-			*reinterpret_cast<MsgType*>(buf) = i;
-			buf += sizeof(i);
-		}
+    inline uint16_t Encode(uint8_t* buf)
+    {
+        uint8_t* start = buf;
+        buf += sizeof(Header);
 
+        *reinterpret_cast<MLinkCacheRequestV2::Layout*>(buf) = layout_;
+        buf += sizeof(layout_);
 
-		header_.message_length = (uint16_t)(buf - start);
-		header_.key_length = 0;
-		header_.message_type = MessageType::MLinkCacheRequestV2;
-		header_.len = sizeof(Header);
-		
-		*reinterpret_cast<Header*>(start) = header_;
-		
-		return header_.message_length;
-	}
+        {
+            auto len = (uint8_t)(stripeFilter_.size() < 255 ? stripeFilter_.size() : 255);
+            *reinterpret_cast<uint8_t*>(buf) = len;
+            buf += sizeof(len);
+            memcpy(buf, stripeFilter_.data(), len);
+            buf += len;
+        }
+        {
+            auto len = (uint16_t)(where_.size() < 10000 ? where_.size() : 10000);
+            *reinterpret_cast<uint16_t*>(buf) = len;
+            buf += sizeof(len);
+            memcpy(buf, where_.data(), len);
+            buf += len;
+        }
+        {
+            auto len = (uint16_t)(view_.size() < 10000 ? view_.size() : 10000);
+            *reinterpret_cast<uint16_t*>(buf) = len;
+            buf += sizeof(len);
+            memcpy(buf, view_.data(), len);
+            buf += len;
+        }
 
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<MLinkCacheRequestV2::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
-		{
-			auto len = *reinterpret_cast<uint8_t*>(ptr);
-			ptr += sizeof(len);
-			stripeFilter_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
-		{
-			auto len = *reinterpret_cast<uint16_t*>(ptr);
-			ptr += sizeof(len);
-			where_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
-		{
-			auto len = *reinterpret_cast<uint16_t*>(ptr);
-			ptr += sizeof(len);
-			view_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
+        // MsgType Repeat Section
+        *reinterpret_cast<uint16_t*>(buf) = (uint16_t)msgtype_.size();
+        buf += sizeof(uint16_t);
 
-		// MsgType Repeat Section
-		auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(msgtype_count);
+        for ( MsgType i : msgtype_ )
+        {
+            *reinterpret_cast<MsgType*>(buf) = i;
+            buf += sizeof(i);
+        }
 
-		msgtype_.clear();
-		
-		for (int i = 0; i < msgtype_count; i++)
-		{
-			msgtype_.push_back(*reinterpret_cast<MsgType*>(ptr));
-			ptr += sizeof(MsgType);
-		}
+        header_.message_length = (uint16_t)(buf - start);
+        header_.key_length = 0;
+        header_.message_type = MessageType::MLinkCacheRequestV2;
+        header_.len = sizeof(Header);
 
-	}
+        *reinterpret_cast<Header*>(start) = header_;
 
+        return header_.message_length;
+    }
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<MLinkCacheRequestV2::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        {
+            auto len = *reinterpret_cast<uint8_t*>(ptr);
+            ptr += sizeof(len);
+            stripeFilter_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+        {
+            auto len = *reinterpret_cast<uint16_t*>(ptr);
+            ptr += sizeof(len);
+            where_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+        {
+            auto len = *reinterpret_cast<uint16_t*>(ptr);
+            ptr += sizeof(len);
+            view_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+
+        // MsgType Repeat Section
+        auto msgtype_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(msgtype_count);
+
+        msgtype_.clear();
+
+        for (int i = 0; i < msgtype_count; i++)
+        {
+            msgtype_.push_back(*reinterpret_cast<MsgType*>(ptr));
+            ptr += sizeof(MsgType);
+        }
+    }
 
 };
 
- class MLinkStreamCheckPt
+class MLinkStreamCheckPt
 {
-public:
-
 private:
-	struct Layout
-	{
-		Short sessionID;
-		Long queryID;
-		Long signalID;
-		MLinkStreamState state;
-		Long highwaterTs;
-		Long numBytesSent;
-		Int numMessagesSent;
-		Double waitElapsed;
-		Double queryElapsed;
-		Double tryFwdElapsed;
-		Double sendElapsed;
-		Double flushElapsed;
-		DateTime timestamp;
-		Long replayPosTs;
-		Long edgeTs;
-	};
-	
-	Header header_;
-	Layout layout_;
-	std::string detail_;
-	
-	int64_t time_received_;
-	
+    struct Layout
+    {
+        Short sessionID;
+        Long queryID;
+        Long signalID;
+        MLinkStreamState state;
+        Long highwaterTs;
+        Long numBytesSent;
+        Int numMessagesSent;
+        Double waitElapsed;
+        Double queryElapsed;
+        Double tryFwdElapsed;
+        Double sendElapsed;
+        Double flushElapsed;
+        DateTime timestamp;
+        Long replayPosTs;
+        Long edgeTs;
+    };
+
+    Header header_;
+    Layout layout_;
+    std::string detail_;
+    int64_t time_received_;
+
 public:
-	inline Header& header() { return header_; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Short sessionID() const { return layout_.sessionID; }
-	inline Long queryID() const { return layout_.queryID; }
-	inline Long signalID() const { return layout_.signalID; }
-	inline MLinkStreamState state() const { return layout_.state; }
-	inline const std::string& detail() const { return detail_; }
-	inline Long highwaterTs() const { return layout_.highwaterTs; }
-	inline Long numBytesSent() const { return layout_.numBytesSent; }
-	inline Int numMessagesSent() const { return layout_.numMessagesSent; }
-	inline Double waitElapsed() const { return layout_.waitElapsed; }
-	inline Double queryElapsed() const { return layout_.queryElapsed; }
-	inline Double tryFwdElapsed() const { return layout_.tryFwdElapsed; }
-	inline Double sendElapsed() const { return layout_.sendElapsed; }
-	inline Double flushElapsed() const { return layout_.flushElapsed; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long replayPosTs() const { return layout_.replayPosTs; }
-	inline Long edgeTs() const { return layout_.edgeTs; }
-	inline void sessionID(Short value) { layout_.sessionID = value; }
-	inline void queryID(Long value) { layout_.queryID = value; }
-	inline void signalID(Long value) { layout_.signalID = value; }
-	inline void state(MLinkStreamState value) { layout_.state = value; }
-	inline void detail(const std::string& value) { detail_ = value; }
-	inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
-	inline void numBytesSent(Long value) { layout_.numBytesSent = value; }
-	inline void numMessagesSent(Int value) { layout_.numMessagesSent = value; }
-	inline void waitElapsed(Double value) { layout_.waitElapsed = value; }
-	inline void queryElapsed(Double value) { layout_.queryElapsed = value; }
-	inline void tryFwdElapsed(Double value) { layout_.tryFwdElapsed = value; }
-	inline void sendElapsed(Double value) { layout_.sendElapsed = value; }
-	inline void flushElapsed(Double value) { layout_.flushElapsed = value; }
-	inline void timestamp(DateTime value) { layout_.timestamp = value; }
-	inline void replayPosTs(Long value) { layout_.replayPosTs = value; }
-	inline void edgeTs(Long value) { layout_.edgeTs = value; }
-	
-	
-	inline uint16_t Encode(uint8_t* buf) 
-	{
-		uint8_t* start = buf;
-		buf += sizeof(Header);
+    inline Header& header() { return header_; }
 
-		*reinterpret_cast<MLinkStreamCheckPt::Layout*>(buf) = layout_;
-		buf += sizeof(layout_);
-		
-		{
-			auto len = (uint8_t)(detail_.size() < 255 ? detail_.size() : 255);
-			*reinterpret_cast<uint8_t*>(buf) = len;
-			buf += sizeof(len);
-			memcpy(buf, detail_.data(), len);
-			buf += len;
-		}
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
+    inline Short sessionID() const { return layout_.sessionID; }
+    inline Long queryID() const { return layout_.queryID; }
+    inline Long signalID() const { return layout_.signalID; }
+    inline MLinkStreamState state() const { return layout_.state; }
+    inline const std::string& detail() const { return detail_; }
+    inline Long highwaterTs() const { return layout_.highwaterTs; }
+    inline Long numBytesSent() const { return layout_.numBytesSent; }
+    inline Int numMessagesSent() const { return layout_.numMessagesSent; }
+    inline Double waitElapsed() const { return layout_.waitElapsed; }
+    inline Double queryElapsed() const { return layout_.queryElapsed; }
+    inline Double tryFwdElapsed() const { return layout_.tryFwdElapsed; }
+    inline Double sendElapsed() const { return layout_.sendElapsed; }
+    inline Double flushElapsed() const { return layout_.flushElapsed; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long replayPosTs() const { return layout_.replayPosTs; }
+    inline Long edgeTs() const { return layout_.edgeTs; }
+    inline void sessionID(Short value) { layout_.sessionID = value; }
+    inline void queryID(Long value) { layout_.queryID = value; }
+    inline void signalID(Long value) { layout_.signalID = value; }
+    inline void state(MLinkStreamState value) { layout_.state = value; }
+    inline void detail(const std::string& value) { detail_ = value; }
+    inline void highwaterTs(Long value) { layout_.highwaterTs = value; }
+    inline void numBytesSent(Long value) { layout_.numBytesSent = value; }
+    inline void numMessagesSent(Int value) { layout_.numMessagesSent = value; }
+    inline void waitElapsed(Double value) { layout_.waitElapsed = value; }
+    inline void queryElapsed(Double value) { layout_.queryElapsed = value; }
+    inline void tryFwdElapsed(Double value) { layout_.tryFwdElapsed = value; }
+    inline void sendElapsed(Double value) { layout_.sendElapsed = value; }
+    inline void flushElapsed(Double value) { layout_.flushElapsed = value; }
+    inline void timestamp(DateTime value) { layout_.timestamp = value; }
+    inline void replayPosTs(Long value) { layout_.replayPosTs = value; }
+    inline void edgeTs(Long value) { layout_.edgeTs = value; }
+    
 
+    inline uint16_t Encode(uint8_t* buf)
+    {
+        uint8_t* start = buf;
+        buf += sizeof(Header);
 
-		header_.message_length = (uint16_t)(buf - start);
-		header_.key_length = 0;
-		header_.message_type = MessageType::MLinkStreamCheckPt;
-		header_.len = sizeof(Header);
-		
-		*reinterpret_cast<Header*>(start) = header_;
-		
-		return header_.message_length;
-	}
+        *reinterpret_cast<MLinkStreamCheckPt::Layout*>(buf) = layout_;
+        buf += sizeof(layout_);
 
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<MLinkStreamCheckPt::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
-		{
-			auto len = *reinterpret_cast<uint8_t*>(ptr);
-			ptr += sizeof(len);
-			detail_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
+        {
+            auto len = (uint8_t)(detail_.size() < 255 ? detail_.size() : 255);
+            *reinterpret_cast<uint8_t*>(buf) = len;
+            buf += sizeof(len);
+            memcpy(buf, detail_.data(), len);
+            buf += len;
+        }
 
 
-	}
+        header_.message_length = (uint16_t)(buf - start);
+        header_.key_length = 0;
+        header_.message_type = MessageType::MLinkStreamCheckPt;
+        header_.len = sizeof(Header);
 
+        *reinterpret_cast<Header*>(start) = header_;
+
+        return header_.message_length;
+    }
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<MLinkStreamCheckPt::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        {
+            auto len = *reinterpret_cast<uint8_t*>(ptr);
+            ptr += sizeof(len);
+            detail_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+
+    }
 
 };
 
- class NetPulse
+class NetPulse
 {
-public:
-
 private:
-	struct Layout
-	{
-		TimeSpan frequency;
-		TimeSpan timeout;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
-	
+    struct Layout
+    {
+        TimeSpan frequency;
+        TimeSpan timeout;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
+
 public:
-	inline Header& header() { return header_; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline TimeSpan frequency() const { return layout_.frequency; }
-	inline TimeSpan timeout() const { return layout_.timeout; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline void frequency(TimeSpan value) { layout_.frequency = value; }
-	inline void timeout(TimeSpan value) { layout_.timeout = value; }
-	inline void timestamp(DateTime value) { layout_.timestamp = value; }
-	
-	
-	inline uint16_t Encode(uint8_t* buf) 
-	{
-		uint8_t* start = buf;
-		buf += sizeof(Header);
+    inline Header& header() { return header_; }
 
-		*reinterpret_cast<NetPulse::Layout*>(buf) = layout_;
-		buf += sizeof(layout_);
-		
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
+    inline TimeSpan frequency() const { return layout_.frequency; }
+    inline TimeSpan timeout() const { return layout_.timeout; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline void frequency(TimeSpan value) { layout_.frequency = value; }
+    inline void timeout(TimeSpan value) { layout_.timeout = value; }
+    inline void timestamp(DateTime value) { layout_.timestamp = value; }
+    
+
+    inline uint16_t Encode(uint8_t* buf)
+    {
+        uint8_t* start = buf;
+        buf += sizeof(Header);
+
+        *reinterpret_cast<NetPulse::Layout*>(buf) = layout_;
+        buf += sizeof(layout_);
 
 
-		header_.message_length = (uint16_t)(buf - start);
-		header_.key_length = 0;
-		header_.message_type = MessageType::NetPulse;
-		header_.len = sizeof(Header);
-		
-		*reinterpret_cast<Header*>(start) = header_;
-		
-		return header_.message_length;
-	}
+        header_.message_length = (uint16_t)(buf - start);
+        header_.key_length = 0;
+        header_.message_type = MessageType::NetPulse;
+        header_.len = sizeof(Header);
 
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<NetPulse::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+        *reinterpret_cast<Header*>(start) = header_;
 
+        return header_.message_length;
+    }
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
 
-	}
+        layout_ = *reinterpret_cast<NetPulse::Layout*>(ptr);
+        ptr += sizeof(layout_);
 
+    }
 
 };
-
-
 
 }	// namespace SpiderStream
 

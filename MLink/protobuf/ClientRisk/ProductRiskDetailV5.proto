@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,19 +9,17 @@ import "google/protobuf/timestamp.proto";
 /*
     ProductRiskDetail records contain semi-static markup detail for FutureRiskSummary records.
     ProductRiskDetail records contain semi-static markup detail for FutureRiskSummary records.
-*/    
+*/
 message ProductRiskDetailV5 {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
         string client_firm = 13; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     google.protobuf.Timestamp period_end_time = 100; // DateTime of the end of the current trading period
     string view_group1 = 106; // account group #1 (SR assigned; used to organize account groups) [AccountConfig.viewGroup1]
@@ -52,5 +49,3 @@ message ProductRiskDetailV5 {
     .spiderrock.protobuf.UnderlierType underlier_type = 178; // type of underlier [None, Equity, Other, FX]
     google.protobuf.Timestamp timestamp = 181; // record timestamp
 }
-
-

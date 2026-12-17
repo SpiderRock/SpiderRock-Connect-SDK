@@ -2,27 +2,22 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message AuctionNotice {
     message PKey {
-        
         int64 notice_number = 11; // SR Generated Number
     }
 
     message DirectedCounterParty {
-        
         string client_firm = 159; // SR client firm acronym
         .spiderrock.protobuf.InclExclDisclose incl_excl = 160;
         .spiderrock.protobuf.YesNo is_comm_paying = 161;
     }
 
     message OrderLegs {
-        
         OptionKey sec_key = 132; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 133; // security type [Stock, Future, Option]
         .spiderrock.protobuf.BuySell side = 134;
@@ -55,9 +50,8 @@ message AuctionNotice {
         int64 ask_mask = 197; // bit-mask of participating leg exchanges
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 107; // underlying stock or product ticker
     DateKey trade_date = 106; // trade date
@@ -116,5 +110,3 @@ message AuctionNotice {
     repeated DirectedCounterParty directed_counter_party = 158;
     repeated OrderLegs order_legs = 131;
 }
-
-

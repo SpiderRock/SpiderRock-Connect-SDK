@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message UserMetaData {
     message AccountAccessControl {
-        
         string accnt = 133; // SR trading account
         .spiderrock.protobuf.AccountAccessType access_type = 136; // read/write access level granted on this account
     }
 
     message ApiKeys {
-        
         int32 id = 264; // API key serial number
         string label = 265; // API key name/description (if any; may be client supplied)
         google.protobuf.Timestamp expires = 266; // API key expiration date (if any; may be client supplied)
@@ -24,14 +20,12 @@ message UserMetaData {
     }
 
     message MLinkControl {
-        
         .spiderrock.protobuf.MLinkToken token = 238; // MLink product access token
         google.protobuf.Timestamp expires = 241; // token expiration date (must exist; can be 2100-01-01)
         .spiderrock.protobuf.SysRegion region = 271; // access region; None = no access, All = unrestricted (default)
     }
 
     message MarketDataControl {
-        
         .spiderrock.protobuf.MarketDataToken token = 247; // market data billing authority (either external or internally controlled for billing purposes)
         .spiderrock.protobuf.MarketDataScope scope = 250; // controls whether market data access is live or delayed
         .spiderrock.protobuf.AccessScope access = 269; // SR Platform enabled (display vs. non-display license)
@@ -39,23 +33,20 @@ message UserMetaData {
     }
 
     message WebAppControl {
-        
         .spiderrock.protobuf.WebToken web_token = 275;
         .spiderrock.protobuf.WebAccessType web_access_type = 276;
         google.protobuf.Timestamp web_access_grant_dttm = 277; // grant timestamp; Temporary expiry = grant + policy duration
     }
 
     message WebProductControl {
-        
         .spiderrock.protobuf.WebProductToken token = 226; // web product access token
         google.protobuf.Timestamp expires = 229; // token expiration date (must exist; can be 2100-01-01)
         string value = 232; // billing code/coupon (eg. FREE)
         .spiderrock.protobuf.SysRegion region = 270; // access region; None = no access, All = unrestricted (default)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     string user_name = 100; // SR user name
     string client_firm = 103; // SR client firm acronym
     .spiderrock.protobuf.UserType user_type = 106; // user type classification (e.g. SRUser, SRAdmin, ClientAdmin)
@@ -105,5 +96,3 @@ message UserMetaData {
     repeated WebAppControl web_app_control = 274;
     repeated WebProductControl web_product_control = 223;
 }
-
-

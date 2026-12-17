@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message OptionSettlementMark {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey settle_date = 100;
     float settle_px = 103; // exchange settlement price
@@ -30,5 +26,3 @@ message OptionSettlementMark {
     .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
 }
-
-

@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrAutoHedgeState records are published by autohedge servers and describe the current state of an autohedge controller that is managing RiskGroup autohedge orders.
-*/    
+*/
 message SpdrAutoHedgeState {
     message PKey {
-        
         string accnt = 10; // SR trading account
         int64 risk_group_id = 11; // risk group ID; shared risk counter
         ExpiryKey hedge_sec_key = 12; // execution hedge SecKey (from SpdrAutoHedgeControl.targetSecKey)
@@ -20,9 +18,8 @@ message SpdrAutoHedgeState {
         string client_firm = 14; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int64 grouping_code = 100; // SpiderRock parent broker number [broker pkey]
     TickerKey ticker = 106; // DEPRECATED: legacy V2 value (the line; for a future, @ plus its head code); read product, complexKey and familyHead instead
@@ -90,5 +87,3 @@ message SpdrAutoHedgeState {
     double hedge1m_sh = 277; // hedge pair flattened to zero each minute during market hours
     double hedge1m_mny = 280;
 }
-
-

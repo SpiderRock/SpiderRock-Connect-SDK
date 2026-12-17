@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message ToolCompositeExecution {
     message PKey {
-        
         int64 fill_number = 10; // SpiderRock execution number (globally unique over trailing 10 days)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 100; // trade date
     string accnt = 103; // SR trading account
@@ -182,5 +178,3 @@ message ToolCompositeExecution {
     string day_mark_error = 589; // day mark error code
     google.protobuf.Timestamp timestamp = 592; // SR system timestamp
 }
-
-

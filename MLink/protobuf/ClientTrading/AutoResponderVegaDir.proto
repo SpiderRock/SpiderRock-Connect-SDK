@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message AutoResponderVegaDir {
     message PKey {
-        
         string accnt = 10; // SR trading account
         string client_firm = 14; // SR client firm acronym
         ExpiryKey ekey = 18; // expiry key (ticker + expiry date)
@@ -19,14 +16,12 @@ message AutoResponderVegaDir {
     }
 
     message Calibration {
-        
         float c_value = 162; // client surface volatility @ moneyness
         float moneyness = 163; // moneyness = SR xAxis value
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string user_name = 100; // username used for responding to auction notices
     .spiderrock.protobuf.YesNo is_disabled = 102; // if Yes, this auto-responder record is disabled
@@ -65,5 +60,3 @@ message AutoResponderVegaDir {
     double theo_prc_offset = 176; // [Theo] applied to the theo price after theoVolOffset, same direction
     repeated Calibration calibration = 161;
 }
-
-

@@ -2,16 +2,11 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message FieldDesc {
-
-
     MessageMetadata _meta = 1;
-    
+
     uint32 pos = 100; // position of this field in the message (1...N)
     string name = 103; // field name
     uint32 f_num = 106; // protobuf field number
@@ -40,5 +35,3 @@ message FieldDesc {
     .spiderrock.protobuf.YesNo is_strict_context_query = 167; // if Yes, only values from the context query are allowed in this field
     .spiderrock.protobuf.YesNo client_editable = 168; // YesNo enum. Determines if a client is allowed to edit this field. Defaults to "No" if message tagged with Restricted:NoEdit, otherwise defaults "Yes". Still can be overridden on the def file
 }
-
-

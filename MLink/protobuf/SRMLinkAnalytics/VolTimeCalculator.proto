@@ -2,28 +2,26 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/duration.proto";
+
 import "google/protobuf/timestamp.proto";
 
 /*
     This table computes volatility-adjusted years between two datetime endpoints using SR trading calendars.
     This table allows custom span risk calculations based on either user or SR supplied input values.
-*/    
+*/
 message VolTimeCalculator {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         .spiderrock.protobuf.SpdrKeyType sec_type = 11; // security type [Stock, Future, Option]
         DateKey end_date = 12; // period end date (CST)
         string user_name = 13; // SR user associated with this record
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     google.protobuf.Duration end_time = 100; // period end time (CST); default=16:00 (market close)
     google.protobuf.Timestamp now_dttm = 103; // period start datetime (CST); default uses current clock time
@@ -44,5 +42,3 @@ message VolTimeCalculator {
     string error = 148; // calculation error message, if any
     google.protobuf.Timestamp timestamp = 151; // SR system timestamp
 }
-
-

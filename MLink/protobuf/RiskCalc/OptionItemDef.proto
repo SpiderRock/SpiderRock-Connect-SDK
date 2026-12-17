@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message OptionItemDef {
     message PKey {
-        
         OptionKey okey = 10; // can be listed or FLEX
         int32 okey_number = 13;
         int64 basket_number = 11;
@@ -18,14 +15,12 @@ message OptionItemDef {
     }
 
     message DiscreteDividend {
-        
         google.protobuf.Timestamp date = 112;
         float amount = 113;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string client_firm = 116; // SR client firm acronym
     .spiderrock.protobuf.ExerciseType ex_type = 100; // exercise type of the option (American or European) (default: root definition)
@@ -43,5 +38,3 @@ message OptionItemDef {
     google.protobuf.Timestamp timestamp = 114; // SR system timestamp of the most recent record update
     repeated DiscreteDividend discrete_dividend = 111;
 }
-
-

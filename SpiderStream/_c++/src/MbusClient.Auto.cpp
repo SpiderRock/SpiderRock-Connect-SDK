@@ -1,11 +1,3 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
 #include "SpiderRock/SpiderStream/FrameHandler.h"
 #include "SpiderRock/SpiderStream/MbusClient.Auto.h"
 #include "MbusClient.impl.Auto.h"
@@ -13,43 +5,43 @@
 using namespace SpiderRock::SpiderStream;
 
 MbusClient::MbusClient(SysEnvironment environment, in_addr device_address)
-	: impl_{ new impl(environment, device_address) }
+    : impl_{ new impl(environment, device_address) }
 {
-	impl_->frame_handler.RegisterMessageHandler(&impl_->futurebookquote, { MessageType::FutureBookQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->futureprint, { MessageType::FuturePrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->futureprintmarkup, { MessageType::FuturePrintMarkup });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->indexprint, { MessageType::IndexPrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->indexquote, { MessageType::IndexQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquote, { MessageType::LiveImpliedQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquoteng, { MessageType::LiveImpliedQuoteNG });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->liverevconquote, { MessageType::LiveRevConQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->marketfeedstatus, { MessageType::MarketFeedStatus });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->oddlotbookquote, { MessageType::OddLotBookQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionclosemark, { MessageType::OptionCloseMark });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionexchorder, { MessageType::OptionExchOrder });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionexchprint, { MessageType::OptionExchPrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionmarketsummary, { MessageType::OptionMarketSummary });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionnbboquote, { MessageType::OptionNbboQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionopeninterest, { MessageType::OptionOpenInterest });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionprint, { MessageType::OptionPrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionprint2, { MessageType::OptionPrint2 });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionprintmarkup, { MessageType::OptionPrintMarkup });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->optionriskfactor, { MessageType::OptionRiskFactor });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->productdefinitionv2, { MessageType::ProductDefinitionV2 });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->rootdefinition, { MessageType::RootDefinition });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->spdrauctionstate, { MessageType::SpdrAuctionState });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->spreadbookquote, { MessageType::SpreadBookQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->spreadexchorder, { MessageType::SpreadExchOrder });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->spreadexchprint, { MessageType::SpreadExchPrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockbookquote, { MessageType::StockBookQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockexchimbalancev2, { MessageType::StockExchImbalanceV2 });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockimbalance, { MessageType::StockImbalance });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockmarketsummary, { MessageType::StockMarketSummary });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockprint, { MessageType::StockPrint });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->stockprintmarkup, { MessageType::StockPrintMarkup });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->syntheticexpiryquote, { MessageType::SyntheticExpiryQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->syntheticfuturequote, { MessageType::SyntheticFutureQuote });
-	impl_->frame_handler.RegisterMessageHandler(&impl_->tickerdefinitionext, { MessageType::TickerDefinitionExt });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->futurebookquote, { MessageType::FutureBookQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->futureprint, { MessageType::FuturePrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->futureprintmarkup, { MessageType::FuturePrintMarkup });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->indexprint, { MessageType::IndexPrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->indexquote, { MessageType::IndexQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquote, { MessageType::LiveImpliedQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->liveimpliedquoteng, { MessageType::LiveImpliedQuoteNG });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->liverevconquote, { MessageType::LiveRevConQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->marketfeedstatus, { MessageType::MarketFeedStatus });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->oddlotbookquote, { MessageType::OddLotBookQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionclosemark, { MessageType::OptionCloseMark });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionexchorder, { MessageType::OptionExchOrder });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionexchprint, { MessageType::OptionExchPrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionmarketsummary, { MessageType::OptionMarketSummary });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionnbboquote, { MessageType::OptionNbboQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionopeninterest, { MessageType::OptionOpenInterest });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionprint, { MessageType::OptionPrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionprint2, { MessageType::OptionPrint2 });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionprintmarkup, { MessageType::OptionPrintMarkup });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->optionriskfactor, { MessageType::OptionRiskFactor });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->productdefinitionv2, { MessageType::ProductDefinitionV2 });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->rootdefinition, { MessageType::RootDefinition });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->spdrauctionstate, { MessageType::SpdrAuctionState });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->spreadbookquote, { MessageType::SpreadBookQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->spreadexchorder, { MessageType::SpreadExchOrder });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->spreadexchprint, { MessageType::SpreadExchPrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockbookquote, { MessageType::StockBookQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockexchimbalancev2, { MessageType::StockExchImbalanceV2 });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockimbalance, { MessageType::StockImbalance });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockmarketsummary, { MessageType::StockMarketSummary });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockprint, { MessageType::StockPrint });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->stockprintmarkup, { MessageType::StockPrintMarkup });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->syntheticexpiryquote, { MessageType::SyntheticExpiryQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->syntheticfuturequote, { MessageType::SyntheticFutureQuote });
+    impl_->frame_handler.RegisterMessageHandler(&impl_->tickerdefinitionext, { MessageType::TickerDefinitionExt });
 }
 
 MbusClient::~MbusClient()

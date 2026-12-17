@@ -2,26 +2,24 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/duration.proto";
+
 import "google/protobuf/timestamp.proto";
 
 /*
     LiveSurfaceCurve (surfaceType = 'Live') records are computed and publish continuously during trading hours and represent a current best implied volatility market fit.
     SurfaceType = 'PriorDay' records contain the `closing surface record from the prior trading period (usually from just before the last main session close).
-*/    
+*/
 message LiveSurfaceCurve {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     ExpiryKey fkey = 103; // underlying future (if any)
@@ -166,5 +164,3 @@ message LiveSurfaceCurve {
     google.protobuf.Duration time = 517;
     google.protobuf.Timestamp timestamp = 520; // SR system timestamp of the most recent record update
 }
-
-

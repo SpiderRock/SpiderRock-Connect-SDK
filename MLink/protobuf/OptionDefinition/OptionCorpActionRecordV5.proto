@@ -2,29 +2,24 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message OptionCorpActionRecordV5 {
     message PKey {
-        
         TickerKey root = 10; // root at end-of-day on trading date
         DateKey ex_date = 11; // ex-date of the action
     }
 
     message Deliverable {
-        
         TickerKey ticker = 124; // underlying stock or product ticker at start-of-day
         double qty = 126; // underlying quantity per option contract
         double allocationpct = 130; // allocation percentage
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey sod_root = 100; // new multihedge root post adjustment
     double mark_multiplier = 103; // start-of-day mark = end-of-day mark x markMultiplier
@@ -37,5 +32,3 @@ message OptionCorpActionRecordV5 {
     google.protobuf.Timestamp timestamp = 180; // record timestamp
     repeated Deliverable deliverable = 123;
 }
-
-

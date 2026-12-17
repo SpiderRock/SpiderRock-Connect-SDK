@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -16,10 +15,9 @@ import "google/protobuf/timestamp.proto";
     These records are published by a CoreRiskServer and represent the position and risk markup detail for a single equity or ETF security.
     New records are published immediately when a position changes and about once per minute if no position has changed.
     Note that all stock, future and option records for a single ticker are published simultaneously and records for the same chain should have consistent marks.
-*/    
+*/
 message StockPositionRecordV5 {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -27,9 +25,8 @@ message StockPositionRecordV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string risk_server_code = 103; // risk server code (e.g., RS1, RS2)
     string pri_agg_group = 106; // primary aggregation group
@@ -82,5 +79,3 @@ message StockPositionRecordV5 {
     google.protobuf.Timestamp max_exec_dttm = 226; // maximum activity timestamp of included executions
     google.protobuf.Timestamp timestamp = 229; // record publish timestamp
 }
-
-

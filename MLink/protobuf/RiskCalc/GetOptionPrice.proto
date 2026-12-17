@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message GetOptionPrice {
     message DiscreteDividend {
-        
         google.protobuf.Timestamp date = 133; // ex-dividend date
         float amount = 136; // dividend amount
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     OptionKey okey = 100; // option key being priced (can be listed or FLEX)
     double vol = 103; // volatility to use for pricing (defaults to SR surface volatility if not supplied)
     double u_prc = 106; // underlying price to use for pricing
@@ -52,5 +48,3 @@ message GetOptionPrice {
     google.protobuf.Timestamp timestamp = 199; // SR system timestamp of the most recent record update
     repeated DiscreteDividend discrete_dividend = 130;
 }
-
-

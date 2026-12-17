@@ -1,23 +1,14 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
+using SpiderRock.SpiderStream.Mbus.Layouts;
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using SpiderRock.SpiderStream.Mbus.Layouts;
-
 
 namespace SpiderRock.SpiderStream.Mbus;
 
 internal unsafe partial class Formatter
 {
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, FutureBookQuote dest)
     {
@@ -33,8 +24,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(FutureBookQuote.PKeyLayout) + sizeof(FutureBookQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding FutureBookQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -47,12 +39,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((FutureBookQuote.PKeyLayout*) src); src += sizeof(FutureBookQuote.PKeyLayout);
-             dest.body = *((FutureBookQuote.BodyLayout*) src); src += sizeof(FutureBookQuote.BodyLayout);
-			
+            dest.body = *((FutureBookQuote.BodyLayout*) src); src += sizeof(FutureBookQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, FuturePrint dest)
     {
@@ -68,8 +60,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(FuturePrint.PKeyLayout) + sizeof(FuturePrint.BodyLayout) > max) throw new IOException("Max exceeded decoding FuturePrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -82,12 +75,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((FuturePrint.PKeyLayout*) src); src += sizeof(FuturePrint.PKeyLayout);
-             dest.body = *((FuturePrint.BodyLayout*) src); src += sizeof(FuturePrint.BodyLayout);
-			
+            dest.body = *((FuturePrint.BodyLayout*) src); src += sizeof(FuturePrint.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, FuturePrintMarkup dest)
     {
@@ -103,8 +96,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(FuturePrintMarkup.PKeyLayout) + sizeof(FuturePrintMarkup.BodyLayout) > max) throw new IOException("Max exceeded decoding FuturePrintMarkup");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -117,12 +111,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((FuturePrintMarkup.PKeyLayout*) src); src += sizeof(FuturePrintMarkup.PKeyLayout);
-             dest.body = *((FuturePrintMarkup.BodyLayout*) src); src += sizeof(FuturePrintMarkup.BodyLayout);
-			
+            dest.body = *((FuturePrintMarkup.BodyLayout*) src); src += sizeof(FuturePrintMarkup.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, IndexPrint dest)
     {
@@ -138,8 +132,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(IndexPrint.PKeyLayout) + sizeof(IndexPrint.BodyLayout) > max) throw new IOException("Max exceeded decoding IndexPrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -152,12 +147,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((IndexPrint.PKeyLayout*) src); src += sizeof(IndexPrint.PKeyLayout);
-             dest.body = *((IndexPrint.BodyLayout*) src); src += sizeof(IndexPrint.BodyLayout);
-			
+            dest.body = *((IndexPrint.BodyLayout*) src); src += sizeof(IndexPrint.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, IndexQuote dest)
     {
@@ -173,8 +168,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(IndexQuote.PKeyLayout) + sizeof(IndexQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding IndexQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -187,12 +183,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((IndexQuote.PKeyLayout*) src); src += sizeof(IndexQuote.PKeyLayout);
-             dest.body = *((IndexQuote.BodyLayout*) src); src += sizeof(IndexQuote.BodyLayout);
-			
+            dest.body = *((IndexQuote.BodyLayout*) src); src += sizeof(IndexQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, LiveImpliedQuote dest)
     {
@@ -208,8 +204,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(LiveImpliedQuote.PKeyLayout) + sizeof(LiveImpliedQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding LiveImpliedQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -222,12 +219,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((LiveImpliedQuote.PKeyLayout*) src); src += sizeof(LiveImpliedQuote.PKeyLayout);
-             dest.body = *((LiveImpliedQuote.BodyLayout*) src); src += sizeof(LiveImpliedQuote.BodyLayout);
-			
+            dest.body = *((LiveImpliedQuote.BodyLayout*) src); src += sizeof(LiveImpliedQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, LiveImpliedQuoteNG dest)
     {
@@ -243,8 +240,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(LiveImpliedQuoteNG.PKeyLayout) + sizeof(LiveImpliedQuoteNG.BodyLayout) > max) throw new IOException("Max exceeded decoding LiveImpliedQuoteNG");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -257,12 +255,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((LiveImpliedQuoteNG.PKeyLayout*) src); src += sizeof(LiveImpliedQuoteNG.PKeyLayout);
-             dest.body = *((LiveImpliedQuoteNG.BodyLayout*) src); src += sizeof(LiveImpliedQuoteNG.BodyLayout);
-			
+            dest.body = *((LiveImpliedQuoteNG.BodyLayout*) src); src += sizeof(LiveImpliedQuoteNG.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, LiveRevConQuote dest)
     {
@@ -278,8 +276,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(LiveRevConQuote.PKeyLayout) + sizeof(LiveRevConQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding LiveRevConQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -292,12 +291,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((LiveRevConQuote.PKeyLayout*) src); src += sizeof(LiveRevConQuote.PKeyLayout);
-             dest.body = *((LiveRevConQuote.BodyLayout*) src); src += sizeof(LiveRevConQuote.BodyLayout);
-			
+            dest.body = *((LiveRevConQuote.BodyLayout*) src); src += sizeof(LiveRevConQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, MarketFeedStatus dest)
     {
@@ -313,8 +312,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(MarketFeedStatus.PKeyLayout) + sizeof(MarketFeedStatus.BodyLayout) > max) throw new IOException("Max exceeded decoding MarketFeedStatus");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -327,12 +327,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((MarketFeedStatus.PKeyLayout*) src); src += sizeof(MarketFeedStatus.PKeyLayout);
-             dest.body = *((MarketFeedStatus.BodyLayout*) src); src += sizeof(MarketFeedStatus.BodyLayout);
-			
+            dest.body = *((MarketFeedStatus.BodyLayout*) src); src += sizeof(MarketFeedStatus.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OddLotBookQuote dest)
     {
@@ -348,8 +348,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OddLotBookQuote.PKeyLayout) + sizeof(OddLotBookQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding OddLotBookQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -362,12 +363,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OddLotBookQuote.PKeyLayout*) src); src += sizeof(OddLotBookQuote.PKeyLayout);
-             dest.body = *((OddLotBookQuote.BodyLayout*) src); src += sizeof(OddLotBookQuote.BodyLayout);
-			
+            dest.body = *((OddLotBookQuote.BodyLayout*) src); src += sizeof(OddLotBookQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionCloseMark dest)
     {
@@ -383,8 +384,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionCloseMark.PKeyLayout) + sizeof(OptionCloseMark.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionCloseMark");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -397,12 +399,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionCloseMark.PKeyLayout*) src); src += sizeof(OptionCloseMark.PKeyLayout);
-             dest.body = *((OptionCloseMark.BodyLayout*) src); src += sizeof(OptionCloseMark.BodyLayout);
-			
+            dest.body = *((OptionCloseMark.BodyLayout*) src); src += sizeof(OptionCloseMark.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionExchOrder dest)
     {
@@ -418,8 +420,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionExchOrder.PKeyLayout) + sizeof(OptionExchOrder.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionExchOrder");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -432,12 +435,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionExchOrder.PKeyLayout*) src); src += sizeof(OptionExchOrder.PKeyLayout);
-             dest.body = *((OptionExchOrder.BodyLayout*) src); src += sizeof(OptionExchOrder.BodyLayout);
-			
+            dest.body = *((OptionExchOrder.BodyLayout*) src); src += sizeof(OptionExchOrder.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionExchPrint dest)
     {
@@ -453,8 +456,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionExchPrint.PKeyLayout) + sizeof(OptionExchPrint.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionExchPrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -467,12 +471,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionExchPrint.PKeyLayout*) src); src += sizeof(OptionExchPrint.PKeyLayout);
-             dest.body = *((OptionExchPrint.BodyLayout*) src); src += sizeof(OptionExchPrint.BodyLayout);
-			
+            dest.body = *((OptionExchPrint.BodyLayout*) src); src += sizeof(OptionExchPrint.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionMarketSummary dest)
     {
@@ -488,8 +492,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionMarketSummary.PKeyLayout) + sizeof(OptionMarketSummary.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionMarketSummary");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -502,12 +507,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionMarketSummary.PKeyLayout*) src); src += sizeof(OptionMarketSummary.PKeyLayout);
-             dest.body = *((OptionMarketSummary.BodyLayout*) src); src += sizeof(OptionMarketSummary.BodyLayout);
-			
+            dest.body = *((OptionMarketSummary.BodyLayout*) src); src += sizeof(OptionMarketSummary.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionNbboQuote dest)
     {
@@ -523,8 +528,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionNbboQuote.PKeyLayout) + sizeof(OptionNbboQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionNbboQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -537,12 +543,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionNbboQuote.PKeyLayout*) src); src += sizeof(OptionNbboQuote.PKeyLayout);
-             dest.body = *((OptionNbboQuote.BodyLayout*) src); src += sizeof(OptionNbboQuote.BodyLayout);
-			
+            dest.body = *((OptionNbboQuote.BodyLayout*) src); src += sizeof(OptionNbboQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionOpenInterest dest)
     {
@@ -558,8 +564,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionOpenInterest.PKeyLayout) + sizeof(OptionOpenInterest.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionOpenInterest");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -572,12 +579,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionOpenInterest.PKeyLayout*) src); src += sizeof(OptionOpenInterest.PKeyLayout);
-             dest.body = *((OptionOpenInterest.BodyLayout*) src); src += sizeof(OptionOpenInterest.BodyLayout);
-			
+            dest.body = *((OptionOpenInterest.BodyLayout*) src); src += sizeof(OptionOpenInterest.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionPrint dest)
     {
@@ -593,8 +600,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionPrint.PKeyLayout) + sizeof(OptionPrint.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionPrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -607,12 +615,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionPrint.PKeyLayout*) src); src += sizeof(OptionPrint.PKeyLayout);
-             dest.body = *((OptionPrint.BodyLayout*) src); src += sizeof(OptionPrint.BodyLayout);
-			
+            dest.body = *((OptionPrint.BodyLayout*) src); src += sizeof(OptionPrint.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionPrint2 dest)
     {
@@ -628,8 +636,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionPrint2.PKeyLayout) + sizeof(OptionPrint2.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionPrint2");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -642,12 +651,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionPrint2.PKeyLayout*) src); src += sizeof(OptionPrint2.PKeyLayout);
-             dest.body = *((OptionPrint2.BodyLayout*) src); src += sizeof(OptionPrint2.BodyLayout);
-			
+            dest.body = *((OptionPrint2.BodyLayout*) src); src += sizeof(OptionPrint2.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionPrintMarkup dest)
     {
@@ -663,8 +672,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionPrintMarkup.PKeyLayout) + sizeof(OptionPrintMarkup.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionPrintMarkup");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -677,12 +687,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionPrintMarkup.PKeyLayout*) src); src += sizeof(OptionPrintMarkup.PKeyLayout);
-             dest.body = *((OptionPrintMarkup.BodyLayout*) src); src += sizeof(OptionPrintMarkup.BodyLayout);
-			
+            dest.body = *((OptionPrintMarkup.BodyLayout*) src); src += sizeof(OptionPrintMarkup.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, OptionRiskFactor dest)
     {
@@ -698,8 +708,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(OptionRiskFactor.PKeyLayout) + sizeof(OptionRiskFactor.BodyLayout) > max) throw new IOException("Max exceeded decoding OptionRiskFactor");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -712,12 +723,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((OptionRiskFactor.PKeyLayout*) src); src += sizeof(OptionRiskFactor.PKeyLayout);
-             dest.body = *((OptionRiskFactor.BodyLayout*) src); src += sizeof(OptionRiskFactor.BodyLayout);
-			
+            dest.body = *((OptionRiskFactor.BodyLayout*) src); src += sizeof(OptionRiskFactor.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, ProductDefinitionV2 dest)
     {
@@ -733,8 +744,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(ProductDefinitionV2.PKeyLayout) + sizeof(ProductDefinitionV2.BodyLayout) > max) throw new IOException("Max exceeded decoding ProductDefinitionV2");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -747,14 +759,14 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((ProductDefinitionV2.PKeyLayout*) src); src += sizeof(ProductDefinitionV2.PKeyLayout);
-             dest.body = *((ProductDefinitionV2.BodyLayout*) src); src += sizeof(ProductDefinitionV2.BodyLayout);
-                 dest.SecurityID = DecodeText1(ref src, max, "ProductDefinitionV2.securityID");
-                 dest.SecurityDesc = DecodeText1(ref src, max, "ProductDefinitionV2.securityDesc");
-			
+            dest.body = *((ProductDefinitionV2.BodyLayout*) src); src += sizeof(ProductDefinitionV2.BodyLayout);
+            dest.SecurityID = DecodeText1(ref src, max, "ProductDefinitionV2.securityID");
+            dest.SecurityDesc = DecodeText1(ref src, max, "ProductDefinitionV2.securityDesc");
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, RootDefinition dest)
     {
@@ -770,8 +782,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(RootDefinition.PKeyLayout) + sizeof(RootDefinition.BodyLayout) > max) throw new IOException("Max exceeded decoding RootDefinition");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -784,8 +797,8 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((RootDefinition.PKeyLayout*) src); src += sizeof(RootDefinition.PKeyLayout);
-             dest.body = *((RootDefinition.BodyLayout*) src); src += sizeof(RootDefinition.BodyLayout);
- 
+            dest.body = *((RootDefinition.BodyLayout*) src); src += sizeof(RootDefinition.BodyLayout);
+
             // ExchangeItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding RootDefinition.Exchange length");
@@ -793,16 +806,15 @@ internal unsafe partial class Formatter
             if (src + sizeExchange * RootDefinition.ExchangeItem.Length > max) throw new IOException("Max exceeded decoding RootDefinition.Exchange items");
 
             dest.ExchangeList = new RootDefinition.ExchangeItem[sizeExchange];
-            
+
             for (int i = 0; i < sizeExchange; i++)
             {
                 var item = new RootDefinition.ExchangeItem();
-                    item.OptExch = *((OptExch*) src); src++;
-                     item.Root = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
-
+                item.OptExch = *((OptExch*) src); src++;
+                item.Root = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
                 dest.ExchangeList[i] = item;
             }
- 
+
             // UnderlyingItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying length");
@@ -810,20 +822,19 @@ internal unsafe partial class Formatter
             if (src + sizeUnderlying * RootDefinition.UnderlyingItem.Length > max) throw new IOException("Max exceeded decoding RootDefinition.Underlying items");
 
             dest.UnderlyingList = new RootDefinition.UnderlyingItem[sizeUnderlying];
-            
+
             for (int i = 0; i < sizeUnderlying; i++)
             {
                 var item = new RootDefinition.UnderlyingItem();
-                    item.Ticker = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
-                     item.UndPerCn = *((float*) src); src += sizeof(float);
-
+                item.Ticker = TickerKey.GetCreateTickerKey(*((TickerKeyLayout*) src)); src += sizeof(TickerKeyLayout);
+                item.UndPerCn = *((float*) src); src += sizeof(float);
                 dest.UnderlyingList[i] = item;
             }
-			
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SpdrAuctionState dest)
     {
@@ -839,8 +850,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SpdrAuctionState.PKeyLayout) + sizeof(SpdrAuctionState.BodyLayout) > max) throw new IOException("Max exceeded decoding SpdrAuctionState");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -853,8 +865,8 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SpdrAuctionState.PKeyLayout*) src); src += sizeof(SpdrAuctionState.PKeyLayout);
-             dest.body = *((SpdrAuctionState.BodyLayout*) src); src += sizeof(SpdrAuctionState.BodyLayout);
- 
+            dest.body = *((SpdrAuctionState.BodyLayout*) src); src += sizeof(SpdrAuctionState.BodyLayout);
+
             // LegsItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding SpdrAuctionState.Legs length");
@@ -862,22 +874,21 @@ internal unsafe partial class Formatter
             if (src + sizeLegs * SpdrAuctionState.LegsItem.Length > max) throw new IOException("Max exceeded decoding SpdrAuctionState.Legs items");
 
             dest.LegsList = new SpdrAuctionState.LegsItem[sizeLegs];
-            
+
             for (int i = 0; i < sizeLegs; i++)
             {
                 var item = new SpdrAuctionState.LegsItem();
-                    item.LegSecKey = OptionKey.GetCreateOptionKey(*((OptionKeyLayout*) src)); src += sizeof(OptionKeyLayout);
-                     item.LegSecType = *((SpdrKeyType*) src); src++;
-                     item.LegSide = *((BuySell*) src); src++;
-                     item.LegRatio = *((ushort*) src); src += sizeof(ushort);
-
+                item.LegSecKey = OptionKey.GetCreateOptionKey(*((OptionKeyLayout*) src)); src += sizeof(OptionKeyLayout);
+                item.LegSecType = *((SpdrKeyType*) src); src++;
+                item.LegSide = *((BuySell*) src); src++;
+                item.LegRatio = *((ushort*) src); src += sizeof(ushort);
                 dest.LegsList[i] = item;
             }
-			
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SpreadBookQuote dest)
     {
@@ -893,8 +904,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SpreadBookQuote.PKeyLayout) + sizeof(SpreadBookQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding SpreadBookQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -907,12 +919,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SpreadBookQuote.PKeyLayout*) src); src += sizeof(SpreadBookQuote.PKeyLayout);
-             dest.body = *((SpreadBookQuote.BodyLayout*) src); src += sizeof(SpreadBookQuote.BodyLayout);
-			
+            dest.body = *((SpreadBookQuote.BodyLayout*) src); src += sizeof(SpreadBookQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SpreadExchOrder dest)
     {
@@ -928,8 +940,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SpreadExchOrder.PKeyLayout) + sizeof(SpreadExchOrder.BodyLayout) > max) throw new IOException("Max exceeded decoding SpreadExchOrder");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -942,12 +955,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SpreadExchOrder.PKeyLayout*) src); src += sizeof(SpreadExchOrder.PKeyLayout);
-             dest.body = *((SpreadExchOrder.BodyLayout*) src); src += sizeof(SpreadExchOrder.BodyLayout);
-			
+            dest.body = *((SpreadExchOrder.BodyLayout*) src); src += sizeof(SpreadExchOrder.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SpreadExchPrint dest)
     {
@@ -963,8 +976,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SpreadExchPrint.PKeyLayout) + sizeof(SpreadExchPrint.BodyLayout) > max) throw new IOException("Max exceeded decoding SpreadExchPrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -977,8 +991,8 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SpreadExchPrint.PKeyLayout*) src); src += sizeof(SpreadExchPrint.PKeyLayout);
-             dest.body = *((SpreadExchPrint.BodyLayout*) src); src += sizeof(SpreadExchPrint.BodyLayout);
- 
+            dest.body = *((SpreadExchPrint.BodyLayout*) src); src += sizeof(SpreadExchPrint.BodyLayout);
+
             // LegsItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding SpreadExchPrint.Legs length");
@@ -986,23 +1000,22 @@ internal unsafe partial class Formatter
             if (src + sizeLegs * SpreadExchPrint.LegsItem.Length > max) throw new IOException("Max exceeded decoding SpreadExchPrint.Legs items");
 
             dest.LegsList = new SpreadExchPrint.LegsItem[sizeLegs];
-            
+
             for (int i = 0; i < sizeLegs; i++)
             {
                 var item = new SpreadExchPrint.LegsItem();
-                    item.LegSecKey = OptionKey.GetCreateOptionKey(*((OptionKeyLayout*) src)); src += sizeof(OptionKeyLayout);
-                     item.LegSecType = *((SpdrKeyType*) src); src++;
-                     item.LegSide = *((BuySell*) src); src++;
-                     item.LegRatio = *((uint*) src); src += sizeof(uint);
-                     item.PositionType = *((PositionType*) src); src++;
-
+                item.LegSecKey = OptionKey.GetCreateOptionKey(*((OptionKeyLayout*) src)); src += sizeof(OptionKeyLayout);
+                item.LegSecType = *((SpdrKeyType*) src); src++;
+                item.LegSide = *((BuySell*) src); src++;
+                item.LegRatio = *((uint*) src); src += sizeof(uint);
+                item.PositionType = *((PositionType*) src); src++;
                 dest.LegsList[i] = item;
             }
-			
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockBookQuote dest)
     {
@@ -1018,8 +1031,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockBookQuote.PKeyLayout) + sizeof(StockBookQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding StockBookQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1032,12 +1046,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockBookQuote.PKeyLayout*) src); src += sizeof(StockBookQuote.PKeyLayout);
-             dest.body = *((StockBookQuote.BodyLayout*) src); src += sizeof(StockBookQuote.BodyLayout);
-			
+            dest.body = *((StockBookQuote.BodyLayout*) src); src += sizeof(StockBookQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockExchImbalanceV2 dest)
     {
@@ -1053,8 +1067,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockExchImbalanceV2.PKeyLayout) + sizeof(StockExchImbalanceV2.BodyLayout) > max) throw new IOException("Max exceeded decoding StockExchImbalanceV2");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1067,12 +1082,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockExchImbalanceV2.PKeyLayout*) src); src += sizeof(StockExchImbalanceV2.PKeyLayout);
-             dest.body = *((StockExchImbalanceV2.BodyLayout*) src); src += sizeof(StockExchImbalanceV2.BodyLayout);
-			
+            dest.body = *((StockExchImbalanceV2.BodyLayout*) src); src += sizeof(StockExchImbalanceV2.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockImbalance dest)
     {
@@ -1088,8 +1103,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockImbalance.PKeyLayout) + sizeof(StockImbalance.BodyLayout) > max) throw new IOException("Max exceeded decoding StockImbalance");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1102,12 +1118,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockImbalance.PKeyLayout*) src); src += sizeof(StockImbalance.PKeyLayout);
-             dest.body = *((StockImbalance.BodyLayout*) src); src += sizeof(StockImbalance.BodyLayout);
-			
+            dest.body = *((StockImbalance.BodyLayout*) src); src += sizeof(StockImbalance.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockMarketSummary dest)
     {
@@ -1123,8 +1139,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockMarketSummary.PKeyLayout) + sizeof(StockMarketSummary.BodyLayout) > max) throw new IOException("Max exceeded decoding StockMarketSummary");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1137,12 +1154,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockMarketSummary.PKeyLayout*) src); src += sizeof(StockMarketSummary.PKeyLayout);
-             dest.body = *((StockMarketSummary.BodyLayout*) src); src += sizeof(StockMarketSummary.BodyLayout);
-			
+            dest.body = *((StockMarketSummary.BodyLayout*) src); src += sizeof(StockMarketSummary.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockPrint dest)
     {
@@ -1158,8 +1175,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockPrint.PKeyLayout) + sizeof(StockPrint.BodyLayout) > max) throw new IOException("Max exceeded decoding StockPrint");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1172,12 +1190,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockPrint.PKeyLayout*) src); src += sizeof(StockPrint.PKeyLayout);
-             dest.body = *((StockPrint.BodyLayout*) src); src += sizeof(StockPrint.BodyLayout);
-			
+            dest.body = *((StockPrint.BodyLayout*) src); src += sizeof(StockPrint.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, StockPrintMarkup dest)
     {
@@ -1193,8 +1211,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(StockPrintMarkup.PKeyLayout) + sizeof(StockPrintMarkup.BodyLayout) > max) throw new IOException("Max exceeded decoding StockPrintMarkup");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1207,12 +1226,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((StockPrintMarkup.PKeyLayout*) src); src += sizeof(StockPrintMarkup.PKeyLayout);
-             dest.body = *((StockPrintMarkup.BodyLayout*) src); src += sizeof(StockPrintMarkup.BodyLayout);
-			
+            dest.body = *((StockPrintMarkup.BodyLayout*) src); src += sizeof(StockPrintMarkup.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SyntheticExpiryQuote dest)
     {
@@ -1228,8 +1247,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SyntheticExpiryQuote.PKeyLayout) + sizeof(SyntheticExpiryQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding SyntheticExpiryQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1242,12 +1262,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SyntheticExpiryQuote.PKeyLayout*) src); src += sizeof(SyntheticExpiryQuote.PKeyLayout);
-             dest.body = *((SyntheticExpiryQuote.BodyLayout*) src); src += sizeof(SyntheticExpiryQuote.BodyLayout);
-			
+            dest.body = *((SyntheticExpiryQuote.BodyLayout*) src); src += sizeof(SyntheticExpiryQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, SyntheticFutureQuote dest)
     {
@@ -1263,8 +1283,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(SyntheticFutureQuote.PKeyLayout) + sizeof(SyntheticFutureQuote.BodyLayout) > max) throw new IOException("Max exceeded decoding SyntheticFutureQuote");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1277,12 +1298,12 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((SyntheticFutureQuote.PKeyLayout*) src); src += sizeof(SyntheticFutureQuote.PKeyLayout);
-             dest.body = *((SyntheticFutureQuote.BodyLayout*) src); src += sizeof(SyntheticFutureQuote.BodyLayout);
-			
+            dest.body = *((SyntheticFutureQuote.BodyLayout*) src); src += sizeof(SyntheticFutureQuote.BodyLayout);
+
             return src;
         }
     }
-     
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, TickerDefinitionExt dest)
     {
@@ -1298,8 +1319,9 @@ internal unsafe partial class Formatter
         unchecked
         {
             var sizeOfHeader = *src;
+
             if (src + sizeOfHeader + sizeof(TickerDefinitionExt.PKeyLayout) + sizeof(TickerDefinitionExt.BodyLayout) > max) throw new IOException("Max exceeded decoding TickerDefinitionExt");
-            
+
             if (sizeOfHeader == sizeof(Header))
             {
                 dest.header = *((Header*) src);
@@ -1312,8 +1334,8 @@ internal unsafe partial class Formatter
             src += sizeOfHeader;
 
             dest.pkey.body = *((TickerDefinitionExt.PKeyLayout*) src); src += sizeof(TickerDefinitionExt.PKeyLayout);
-             dest.body = *((TickerDefinitionExt.BodyLayout*) src); src += sizeof(TickerDefinitionExt.BodyLayout);
-			
+            dest.body = *((TickerDefinitionExt.BodyLayout*) src); src += sizeof(TickerDefinitionExt.BodyLayout);
+
             return src;
         }
     }
@@ -1335,40 +1357,40 @@ internal unsafe partial class Formatter
         {
             int length = sizeof(Header) + sizeof(MLinkCacheRequest.BodyLayout) + (sizeof(byte) + (src.Stripe?.Length ?? 0)) + (sizeof(ushort) + (src.MsgTypeList == null ? 0 : src.MsgTypeList.Length * MLinkCacheRequest.MsgTypeItem.Length));
             if (length > (int) (max - dest)) throw new IOException("Cannot encode MLinkCacheRequest because it will exceed the buffer length");
-            
+
             src.header.hdrlen = (byte)sizeof(Header);
             src.header.msgtype = MessageType.MLinkCacheRequest;
             src.header.msglen = (ushort) length;
             src.header.keylen = 0;
             src.header.sentts = System.DateTime.UtcNow.Ticks;
-            
-            *((Header*) dest) =	src.header; dest += sizeof(Header);
-            
+
+            *((Header*) dest) = src.header; dest += sizeof(Header);
+
             *((MLinkCacheRequest.BodyLayout*) dest) = src.body; dest += sizeof(MLinkCacheRequest.BodyLayout);
-             dest = EncodeText1(dest, src.Stripe, "MLinkCacheRequest.stripe");
- 
+            dest = EncodeText1(dest, src.Stripe, "MLinkCacheRequest.stripe");
+
             // MsgTypeItem Repeat Section
 
             if (src.MsgTypeList == null)
             {
                 *((ushort*) dest) = 0;
             }
-            else 
+            else
             {
                 *((ushort*) dest) = (ushort) src.MsgTypeList.Length; dest += sizeof(ushort);
-                
+
                 for (int i = 0; i < src.MsgTypeList.Length; i++)
                 {
                     var item = src.MsgTypeList[i];
                     *((ushort*) dest) = item.MsgType; dest += sizeof(ushort);
-					*((long*) dest) = item.SchemaHash; dest += sizeof(long);
+                    *((long*) dest) = item.SchemaHash; dest += sizeof(long);
                 }
             }
-			
+
             return dest;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, MLinkCacheRequest dest)
     {
@@ -1397,9 +1419,10 @@ internal unsafe partial class Formatter
             }
 
             src += sizeOfHeader;
+
             dest.body = *((MLinkCacheRequest.BodyLayout*) src); src += sizeof(MLinkCacheRequest.BodyLayout);
-             dest.Stripe = DecodeText1(ref src, max, "MLinkCacheRequest.stripe");
- 
+            dest.Stripe = DecodeText1(ref src, max, "MLinkCacheRequest.stripe");
+
             // MsgTypeItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding MLinkCacheRequest.MsgType length");
@@ -1407,19 +1430,19 @@ internal unsafe partial class Formatter
             if (src + sizeMsgType * MLinkCacheRequest.MsgTypeItem.Length > max) throw new IOException("Max exceeded decoding MLinkCacheRequest.MsgType items");
 
             dest.MsgTypeList = new MLinkCacheRequest.MsgTypeItem[sizeMsgType];
-            
+
             for (int i = 0; i < sizeMsgType; i++)
             {
                 var item = new MLinkCacheRequest.MsgTypeItem();
                 item.MsgType = *((ushort*) src); src += sizeof(ushort);
-				item.SchemaHash = *((long*) src); src += sizeof(long);
+                item.SchemaHash = *((long*) src); src += sizeof(long);
                 dest.MsgTypeList[i] = item;
             }
-			
+
             return src;
         }
     }
- 
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int Encode(Span<byte> buffer, MLinkCacheRequestV2 src)
     {
@@ -1436,43 +1459,43 @@ internal unsafe partial class Formatter
         {
             int length = sizeof(Header) + sizeof(MLinkCacheRequestV2.BodyLayout) + (sizeof(byte) + (src.StripeFilter?.Length ?? 0)) + (sizeof(ushort) + (src.Where?.Length ?? 0)) + (sizeof(ushort) + (src.View?.Length ?? 0)) + (sizeof(ushort) + (src.MsgTypeList == null ? 0 : src.MsgTypeList.Length * MLinkCacheRequestV2.MsgTypeItem.Length));
             if (length > (int) (max - dest)) throw new IOException("Cannot encode MLinkCacheRequestV2 because it will exceed the buffer length");
-            
+
             src.header.hdrlen = (byte)sizeof(Header);
             src.header.msgtype = MessageType.MLinkCacheRequestV2;
             src.header.msglen = (ushort) length;
             src.header.keylen = 0;
             src.header.sentts = System.DateTime.UtcNow.Ticks;
-            
-            *((Header*) dest) =	src.header; dest += sizeof(Header);
-            
+
+            *((Header*) dest) = src.header; dest += sizeof(Header);
+
             *((MLinkCacheRequestV2.BodyLayout*) dest) = src.body; dest += sizeof(MLinkCacheRequestV2.BodyLayout);
-             dest = EncodeText1(dest, src.StripeFilter, "MLinkCacheRequestV2.stripeFilter");
-             dest = EncodeText2(dest, src.Where, "MLinkCacheRequestV2.where");
-             dest = EncodeText2(dest, src.View, "MLinkCacheRequestV2.view");
- 
+            dest = EncodeText1(dest, src.StripeFilter, "MLinkCacheRequestV2.stripeFilter");
+            dest = EncodeText2(dest, src.Where, "MLinkCacheRequestV2.where");
+            dest = EncodeText2(dest, src.View, "MLinkCacheRequestV2.view");
+
             // MsgTypeItem Repeat Section
 
             if (src.MsgTypeList == null)
             {
                 *((ushort*) dest) = 0;
             }
-            else 
+            else
             {
                 *((ushort*) dest) = (ushort) src.MsgTypeList.Length; dest += sizeof(ushort);
-                
+
                 for (int i = 0; i < src.MsgTypeList.Length; i++)
                 {
                     var item = src.MsgTypeList[i];
                     *((MessageTypeName*) dest) = item.MsgName; dest += sizeof(MessageTypeName);
-					*((long*) dest) = item.SchemaHash; dest += sizeof(long);
-					*((long*) dest) = item.HighwaterTs; dest += sizeof(long);
+                    *((long*) dest) = item.SchemaHash; dest += sizeof(long);
+                    *((long*) dest) = item.HighwaterTs; dest += sizeof(long);
                 }
             }
-			
+
             return dest;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, MLinkCacheRequestV2 dest)
     {
@@ -1501,11 +1524,12 @@ internal unsafe partial class Formatter
             }
 
             src += sizeOfHeader;
+
             dest.body = *((MLinkCacheRequestV2.BodyLayout*) src); src += sizeof(MLinkCacheRequestV2.BodyLayout);
-             dest.StripeFilter = DecodeText1(ref src, max, "MLinkCacheRequestV2.stripeFilter");
-             dest.Where = DecodeText2(ref src, max, "MLinkCacheRequestV2.where");
-             dest.View = DecodeText2(ref src, max, "MLinkCacheRequestV2.view");
- 
+            dest.StripeFilter = DecodeText1(ref src, max, "MLinkCacheRequestV2.stripeFilter");
+            dest.Where = DecodeText2(ref src, max, "MLinkCacheRequestV2.where");
+            dest.View = DecodeText2(ref src, max, "MLinkCacheRequestV2.view");
+
             // MsgTypeItem Repeat Section
 
             if (src + sizeof(ushort) > max) throw new IOException("Max exceeded decoding MLinkCacheRequestV2.MsgType length");
@@ -1513,20 +1537,20 @@ internal unsafe partial class Formatter
             if (src + sizeMsgType * MLinkCacheRequestV2.MsgTypeItem.Length > max) throw new IOException("Max exceeded decoding MLinkCacheRequestV2.MsgType items");
 
             dest.MsgTypeList = new MLinkCacheRequestV2.MsgTypeItem[sizeMsgType];
-            
+
             for (int i = 0; i < sizeMsgType; i++)
             {
                 var item = new MLinkCacheRequestV2.MsgTypeItem();
                 item.MsgName = *((MessageTypeName*) src); src += sizeof(MessageTypeName);
-				item.SchemaHash = *((long*) src); src += sizeof(long);
-				item.HighwaterTs = *((long*) src); src += sizeof(long);
+                item.SchemaHash = *((long*) src); src += sizeof(long);
+                item.HighwaterTs = *((long*) src); src += sizeof(long);
                 dest.MsgTypeList[i] = item;
             }
-			
+
             return src;
         }
     }
- 
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int Encode(Span<byte> buffer, MLinkStreamCheckPt src)
     {
@@ -1543,22 +1567,22 @@ internal unsafe partial class Formatter
         {
             int length = sizeof(Header) + sizeof(MLinkStreamCheckPt.BodyLayout) + (sizeof(byte) + (src.Detail?.Length ?? 0));
             if (length > (int) (max - dest)) throw new IOException("Cannot encode MLinkStreamCheckPt because it will exceed the buffer length");
-            
+
             src.header.hdrlen = (byte)sizeof(Header);
             src.header.msgtype = MessageType.MLinkStreamCheckPt;
             src.header.msglen = (ushort) length;
             src.header.keylen = 0;
             src.header.sentts = System.DateTime.UtcNow.Ticks;
-            
-            *((Header*) dest) =	src.header; dest += sizeof(Header);
-            
+
+            *((Header*) dest) = src.header; dest += sizeof(Header);
+
             *((MLinkStreamCheckPt.BodyLayout*) dest) = src.body; dest += sizeof(MLinkStreamCheckPt.BodyLayout);
-             dest = EncodeText1(dest, src.Detail, "MLinkStreamCheckPt.detail");
-			
+            dest = EncodeText1(dest, src.Detail, "MLinkStreamCheckPt.detail");
+
             return dest;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, MLinkStreamCheckPt dest)
     {
@@ -1587,13 +1611,14 @@ internal unsafe partial class Formatter
             }
 
             src += sizeOfHeader;
+
             dest.body = *((MLinkStreamCheckPt.BodyLayout*) src); src += sizeof(MLinkStreamCheckPt.BodyLayout);
-             dest.Detail = DecodeText1(ref src, max, "MLinkStreamCheckPt.detail");
-			
+            dest.Detail = DecodeText1(ref src, max, "MLinkStreamCheckPt.detail");
+
             return src;
         }
     }
- 
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public int Encode(Span<byte> buffer, NetPulse src)
     {
@@ -1610,21 +1635,21 @@ internal unsafe partial class Formatter
         {
             int length = sizeof(Header) + sizeof(NetPulse.BodyLayout);
             if (length > (int) (max - dest)) throw new IOException("Cannot encode NetPulse because it will exceed the buffer length");
-            
+
             src.header.hdrlen = (byte)sizeof(Header);
             src.header.msgtype = MessageType.NetPulse;
             src.header.msglen = (ushort) length;
             src.header.keylen = 0;
             src.header.sentts = System.DateTime.UtcNow.Ticks;
-            
-            *((Header*) dest) =	src.header; dest += sizeof(Header);
-            
+
+            *((Header*) dest) = src.header; dest += sizeof(Header);
+
             *((NetPulse.BodyLayout*) dest) = src.body; dest += sizeof(NetPulse.BodyLayout);
-			
+
             return dest;
         }
     }
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Decode(ReadOnlySpan<byte> buffer, NetPulse dest)
     {
@@ -1653,8 +1678,9 @@ internal unsafe partial class Formatter
             }
 
             src += sizeOfHeader;
+
             dest.body = *((NetPulse.BodyLayout*) src); src += sizeof(NetPulse.BodyLayout);
-			
+
             return src;
         }
     }

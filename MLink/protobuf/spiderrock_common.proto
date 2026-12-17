@@ -55,12 +55,10 @@ enum AccessScope {
     ACCESSSCOPE_HISTORICAL = 8;
 }
 
-
 enum AccntAllocMode {
     ACCNTALLOCMODE_UNSPECIFIED = 0;
     ACCNTALLOCMODE_AUTO_ALLOCATE = 1;
 }
-
 
 enum AccntStatus {
     ACCNTSTATUS_UNSPECIFIED = 0;
@@ -70,13 +68,11 @@ enum AccntStatus {
     ACCNTSTATUS_PENDING = 4;
 }
 
-
 enum AccountAccessType {
     ACCOUNTACCESSTYPE_UNSPECIFIED = 0;
     ACCOUNTACCESSTYPE_VIEW_ONLY = 1;
     ACCOUNTACCESSTYPE_FULL_ACCESS = 2;
 }
-
 
 enum AccountType {
     ACCOUNTTYPE_UNSPECIFIED = 0;
@@ -88,13 +84,11 @@ enum AccountType {
     ACCOUNTTYPE_RECONCILE = 6;
 }
 
-
 enum AccountTypeControl {
     ACCOUNTTYPECONTROL_UNSPECIFIED = 0;
     ACCOUNTTYPECONTROL_TEST_ONLY = 1;
     ACCOUNTTYPECONTROL_ALL_ACCNTS = 2;
 }
-
 
 enum AckResult {
     ACKRESULT_UNSPECIFIED = 0;
@@ -106,14 +100,12 @@ enum AckResult {
     ACKRESULT_WARN = 6;
 }
 
-
 enum ActiveHoldState {
     ACTIVEHOLDSTATE_UNSPECIFIED = 0;
     ACTIVEHOLDSTATE_USER = 1;
     ACTIVEHOLDSTATE_ALGO = 2;
     ACTIVEHOLDSTATE_ERROR = 3;
 }
-
 
 enum AdjConvention {
     ADJCONVENTION_UNSPECIFIED = 0;
@@ -122,7 +114,6 @@ enum AdjConvention {
     ADJCONVENTION_SPC_ONLY = 3;
     ADJCONVENTION_OSIALT = 4;
 }
-
 
 enum AdjResult {
     ADJRESULT_UNSPECIFIED = 0;
@@ -134,13 +125,11 @@ enum AdjResult {
     ADJRESULT_STALE_UPRC = 6;
 }
 
-
 enum AggGroupType {
     AGGGROUPTYPE_UNSPECIFIED = 0;
     AGGGROUPTYPE_SOURCE = 1;
     AGGGROUPTYPE_TARGET = 2;
 }
-
 
 enum AggregationType {
     AGGREGATIONTYPE_UNSPECIFIED = 0;
@@ -149,7 +138,6 @@ enum AggregationType {
     AGGREGATIONTYPE_OPT_EXPIRY = 3;
     AGGREGATIONTYPE_PRODUCT = 4;
 }
-
 
 enum AlertCode {
     ALERTCODE_UNSPECIFIED = 0;
@@ -167,13 +155,11 @@ enum AlertCode {
     ALERTCODE_EX_BID_NOW = 12;
 }
 
-
 enum AlertPriority {
     ALERTPRIORITY_UNSPECIFIED = 0;
     ALERTPRIORITY_LOW = 1;
     ALERTPRIORITY_HIGH = 2;
 }
-
 
 enum AlgoState {
     ALGOSTATE_UNSPECIFIED = 0;
@@ -404,7 +390,6 @@ enum AlgoState {
     ALGOSTATE_HFT_THROTTLE = 225;
 }
 
-
 enum AllocDeliveryStatus {
     ALLOCDELIVERYSTATUS_UNSPECIFIED = 0;
     ALLOCDELIVERYSTATUS_PEND = 1;
@@ -414,20 +399,17 @@ enum AllocDeliveryStatus {
     ALLOCDELIVERYSTATUS_ERR = 5;
 }
 
-
 enum AllocMLegRule {
     ALLOCMLEGRULE_UNSPECIFIED = 0;
     ALLOCMLEGRULE_LEGS = 1;
     ALLOCMLEGRULE_PACKAGE = 2;
 }
 
-
 enum AllocMethod {
     ALLOCMETHOD_UNSPECIFIED = 0;
     ALLOCMETHOD_FIX = 1;
     ALLOCMETHOD_FILE_PAS = 2;
 }
-
 
 enum AllocSource {
     ALLOCSOURCE_UNSPECIFIED = 0;
@@ -438,7 +420,6 @@ enum AllocSource {
     ALLOCSOURCE_MANUAL = 5;
 }
 
-
 enum AllocStatus {
     ALLOCSTATUS_UNSPECIFIED = 0;
     ALLOCSTATUS_PENDING = 1;
@@ -447,13 +428,11 @@ enum AllocStatus {
     ALLOCSTATUS_WAITING = 4;
 }
 
-
 enum AllocStyle {
     ALLOCSTYLE_UNSPECIFIED = 0;
     ALLOCSTYLE_EXCH_AMEND = 1;
     ALLOCSTYLE_ALLOC_NOTICE = 2;
 }
-
 
 enum AllocUnitStatus {
     ALLOCUNITSTATUS_UNSPECIFIED = 0;
@@ -462,13 +441,11 @@ enum AllocUnitStatus {
     ALLOCUNITSTATUS_COMPLETE = 3;
 }
 
-
 enum AllocationRule {
     ALLOCATIONRULE_UNSPECIFIED = 0;
     ALLOCATIONRULE_HAMILTON = 1;
     ALLOCATIONRULE_LARGEST_WINS = 2;
 }
-
 
 enum AllocationStatus {
     ALLOCATIONSTATUS_UNSPECIFIED = 0;
@@ -486,7 +463,6 @@ enum AllocationStatus {
     ALLOCATIONSTATUS_EXTERN_DLVRY = 12;
 }
 
-
 enum AlphaType {
     ALPHATYPE_UNSPECIFIED = 0;
     ALPHATYPE_STATIC = 1;
@@ -496,7 +472,6 @@ enum AlphaType {
     ALPHATYPE_RELATIVE = 5;
 }
 
-
 enum AltLimitType {
     ALTLIMITTYPE_UNSPECIFIED = 0;
     ALTLIMITTYPE_PRC = 1;
@@ -504,13 +479,11 @@ enum AltLimitType {
     ALTLIMITTYPE_THEO = 3;
 }
 
-
 enum AltLimitURef {
     ALTLIMITUREF_UNSPECIFIED = 0;
     ALTLIMITUREF_CROSS = 1;
     ALTLIMITUREF_MID = 2;
 }
-
 
 enum AssetType {
     ASSETTYPE_UNSPECIFIED = 0;
@@ -540,13 +513,11 @@ enum AssetType {
     ASSETTYPE_LOAN = 24;
 }
 
-
 enum AtmPublishReason {
     ATMPUBLISHREASON_UNSPECIFIED = 0;
     ATMPUBLISHREASON_CHANGED = 1;
     ATMPUBLISHREASON_HEARTBEAT = 2;
 }
-
 
 enum AtsAuctionEngage {
     ATSAUCTIONENGAGE_UNSPECIFIED = 0;
@@ -555,7 +526,6 @@ enum AtsAuctionEngage {
     ATSAUCTIONENGAGE_BLOCK = 3;
     ATSAUCTIONENGAGE_BOTH = 4;
 }
-
 
 enum AtsAuctionStatus {
     ATSAUCTIONSTATUS_UNSPECIFIED = 0;
@@ -567,14 +537,12 @@ enum AtsAuctionStatus {
     ATSAUCTIONSTATUS_CLOSED = 6;
 }
 
-
 enum AtsDegrossResultStatus {
     ATSDEGROSSRESULTSTATUS_UNSPECIFIED = 0;
     ATSDEGROSSRESULTSTATUS_RECEIVED = 1;
     ATSDEGROSSRESULTSTATUS_PROVISIONAL = 2;
     ATSDEGROSSRESULTSTATUS_FINAL = 3;
 }
-
 
 enum AtsRevConAuctionStatus {
     ATSREVCONAUCTIONSTATUS_UNSPECIFIED = 0;
@@ -584,7 +552,6 @@ enum AtsRevConAuctionStatus {
     ATSREVCONAUCTIONSTATUS_COMPLETED = 4;
     ATSREVCONAUCTIONSTATUS_DONE_FOR_DAY = 5;
 }
-
 
 enum AtsRevConFillStatus {
     ATSREVCONFILLSTATUS_UNSPECIFIED = 0;
@@ -596,14 +563,12 @@ enum AtsRevConFillStatus {
     ATSREVCONFILLSTATUS_EXCHANGE_REJECTED = 6;
 }
 
-
 enum AtsRevConGatewayStatus {
     ATSREVCONGATEWAYSTATUS_UNSPECIFIED = 0;
     ATSREVCONGATEWAYSTATUS_PENDING = 1;
     ATSREVCONGATEWAYSTATUS_ACCEPTED = 2;
     ATSREVCONGATEWAYSTATUS_REJECTED = 3;
 }
-
 
 enum AtsVisibility {
     ATSVISIBILITY_UNSPECIFIED = 0;
@@ -612,7 +577,6 @@ enum AtsVisibility {
     ATSVISIBILITY_SIDE_PRICE = 3;
 }
 
-
 enum AuctionEvent {
     AUCTIONEVENT_UNSPECIFIED = 0;
     AUCTIONEVENT_START = 1;
@@ -620,13 +584,11 @@ enum AuctionEvent {
     AUCTIONEVENT_END = 3;
 }
 
-
 enum AuctionLimitType {
     AUCTIONLIMITTYPE_UNSPECIFIED = 0;
     AUCTIONLIMITTYPE_MARKET = 1;
     AUCTIONLIMITTYPE_LIMIT = 2;
 }
-
 
 enum AuctionReason {
     AUCTIONREASON_UNSPECIFIED = 0;
@@ -637,13 +599,11 @@ enum AuctionReason {
     AUCTIONREASON_REGULATORY_IMBALANCE = 5;
 }
 
-
 enum AuctionResponder {
     AUCTIONRESPONDER_UNSPECIFIED = 0;
     AUCTIONRESPONDER_ANY = 1;
     AUCTIONRESPONDER_DISABLE = 2;
 }
-
 
 enum AuctionSource {
     AUCTIONSOURCE_UNSPECIFIED = 0;
@@ -681,7 +641,6 @@ enum AuctionSource {
     AUCTIONSOURCE_NXLS = 33;
 }
 
-
 enum AuctionStatus {
     AUCTIONSTATUS_UNSPECIFIED = 0;
     AUCTIONSTATUS_WILL_RUN_OPEN_AND_CLOSE = 1;
@@ -689,7 +648,6 @@ enum AuctionStatus {
     AUCTIONSTATUS_WILL_NOT_RUN_IMBALANCE = 3;
     AUCTIONSTATUS_WILL_NOT_RUN_CLS_AUCTION = 4;
 }
-
 
 enum AuctionType {
     AUCTIONTYPE_UNSPECIFIED = 0;
@@ -707,13 +665,11 @@ enum AuctionType {
     AUCTIONTYPE_BLOCK_PCV = 12;
 }
 
-
 enum AuctionView {
     AUCTIONVIEW_UNSPECIFIED = 0;
     AUCTIONVIEW_PROD_ONLY = 1;
     AUCTIONVIEW_TEST_ONLY = 2;
 }
-
 
 enum AuthLocation {
     AUTHLOCATION_UNSPECIFIED = 0;
@@ -722,7 +678,6 @@ enum AuthLocation {
     AUTHLOCATION_SRSE = 3;
     AUTHLOCATION_OTHER = 4;
 }
-
 
 enum AuthType {
     AUTHTYPE_UNSPECIFIED = 0;
@@ -733,14 +688,12 @@ enum AuthType {
     AUTHTYPE_JWT_EXTERN = 5;
 }
 
-
 enum AutoEngineState {
     AUTOENGINESTATE_UNSPECIFIED = 0;
     AUTOENGINESTATE_PRE_OPEN = 1;
     AUTOENGINESTATE_OPEN = 2;
     AUTOENGINESTATE_CLOSED = 3;
 }
-
 
 enum AutoHedge {
     AUTOHEDGE_UNSPECIFIED = 0;
@@ -770,12 +723,10 @@ enum AutoHedge {
     AUTOHEDGE_POLICY = 24;
 }
 
-
 enum AwayExecControl {
     AWAYEXECCONTROL_UNSPECIFIED = 0;
     AWAYEXECCONTROL_INCLUDE_ALL = 1;
 }
-
 
 enum BbgYrCode {
     BBGYRCODE_UNSPECIFIED = 0;
@@ -793,7 +744,6 @@ enum BbgYrCode {
     BBGYRCODE_FOUR_DIGIT_WEEKLY_DEC = 12;
 }
 
-
 enum BetaSource {
     BETASOURCE_UNSPECIFIED = 0;
     BETASOURCE_BETA_SPX = 1;
@@ -802,13 +752,11 @@ enum BetaSource {
     BETASOURCE_CLIENT_BETA = 4;
 }
 
-
 enum BetaStatus {
     BETASTATUS_UNSPECIFIED = 0;
     BETASTATUS_INSUFF_PRC_PTS = 1;
     BETASTATUS_OK = 2;
 }
-
 
 enum BillingCategory {
     BILLINGCATEGORY_UNSPECIFIED = 0;
@@ -839,7 +787,6 @@ enum BillingCategory {
     BILLINGCATEGORY_FLASH_RESPONSE = 25;
 }
 
-
 enum BillingSecType {
     BILLINGSECTYPE_UNSPECIFIED = 0;
     BILLINGSECTYPE_EQUITY = 1;
@@ -848,7 +795,6 @@ enum BillingSecType {
     BILLINGSECTYPE_FUT_OPTION = 4;
 }
 
-
 enum BizDayRoll {
     BIZDAYROLL_UNSPECIFIED = 0;
     BIZDAYROLL_FOLLOWING = 1;
@@ -856,7 +802,6 @@ enum BizDayRoll {
     BIZDAYROLL_PRECEDING = 3;
     BIZDAYROLL_MOD_PRECEDING = 4;
 }
-
 
 enum BookStatus {
     BOOKSTATUS_UNSPECIFIED = 0;
@@ -871,13 +816,11 @@ enum BookStatus {
     BOOKSTATUS_SELL_CLOSE_ONLY = 9;
 }
 
-
 enum BracketRole {
     BRACKETROLE_UNSPECIFIED = 0;
     BRACKETROLE_ENTRY = 1;
     BRACKETROLE_EXIT = 2;
 }
-
 
 enum BrokerState {
     BROKERSTATE_UNSPECIFIED = 0;
@@ -964,15 +907,14 @@ enum BrokerState {
     BROKERSTATE_VWAP_STEP_WAIT = 81;
     BROKERSTATE_MAX_CHILD_ORDERS = 82;
     BROKERSTATE_ACTIVE_HOLD = 83;
+    BROKERSTATE_ENG_NOT_RDY = 84;
 }
-
 
 enum BuySell {
     BUYSELL_UNSPECIFIED = 0;
     BUYSELL_BUY = 1;
     BUYSELL_SELL = 2;
 }
-
 
 enum BuySellConvention {
     BUYSELLCONVENTION_UNSPECIFIED = 0;
@@ -982,7 +924,6 @@ enum BuySellConvention {
     BUYSELLCONVENTION_BSOFFSET_PTS = 4;
     BUYSELLCONVENTION_BSOFFSET_PCT = 5;
 }
-
 
 enum CAType {
     CATYPE_UNSPECIFIED = 0;
@@ -1002,20 +943,17 @@ enum CAType {
     CATYPE_LIQUIDATION = 14;
 }
 
-
 enum CPAdjType {
     CPADJTYPE_UNSPECIFIED = 0;
     CPADJTYPE_SDIV = 1;
     CPADJTYPE_UPRC_RATIO = 2;
 }
 
-
 enum CRClass {
     CRCLASS_UNSPECIFIED = 0;
     CRCLASS_CLIENT_CONFIG = 1;
     CRCLASS_RISK_CONTROL = 2;
 }
-
 
 enum CRState {
     CRSTATE_UNSPECIFIED = 0;
@@ -1024,7 +962,6 @@ enum CRState {
     CRSTATE_REJECTED = 3;
 }
 
-
 enum CalcEngine {
     CALCENGINE_UNSPECIFIED = 0;
     CALCENGINE_FAST_HYBRID = 1;
@@ -1032,7 +969,6 @@ enum CalcEngine {
     CALCENGINE_NUMERIC_STD = 3;
     CALCENGINE_NUMERIC_MAX = 4;
 }
-
 
 enum CalcError {
     CALCERROR_UNSPECIFIED = 0;
@@ -1079,13 +1015,11 @@ enum CalcError {
     CALCERROR_GRID_STALE = 96;
 }
 
-
 enum CalcModelType {
     CALCMODELTYPE_UNSPECIFIED = 0;
     CALCMODELTYPE_LOG_NORMAL = 1;
     CALCMODELTYPE_NORMAL = 2;
 }
-
 
 enum CalcPrecision {
     CALCPRECISION_UNSPECIFIED = 0;
@@ -1095,13 +1029,11 @@ enum CalcPrecision {
     CALCPRECISION_CUSTOM = 4;
 }
 
-
 enum CalcSource {
     CALCSOURCE_UNSPECIFIED = 0;
     CALCSOURCE_TICK = 1;
     CALCSOURCE_LOOP = 2;
 }
-
 
 enum CalendarCode {
     CALENDARCODE_UNSPECIFIED = 0;
@@ -1144,14 +1076,12 @@ enum CalendarCode {
     CALENDARCODE_CA = 37;
 }
 
-
 enum CallPut {
     CALLPUT_UNSPECIFIED = 0;
     CALLPUT_CALL = 1;
     CALLPUT_PUT = 2;
     CALLPUT_PAIR = 3;
 }
-
 
 enum CancelSource {
     CANCELSOURCE_UNSPECIFIED = 0;
@@ -1163,7 +1093,6 @@ enum CancelSource {
     CANCELSOURCE_EDG__CXL_TRIG = 6;
     CANCELSOURCE_EE__CXL_CONT = 7;
 }
-
 
 enum CatAccntType {
     CATACCNTTYPE_UNSPECIFIED = 0;
@@ -1177,7 +1106,6 @@ enum CatAccntType {
     CATACCNTTYPE_ERROR = 8;
 }
 
-
 enum CatCaisCustType {
     CATCAISCUSTTYPE_UNSPECIFIED = 0;
     CATCAISCUSTTYPE_ACCREDITED = 1;
@@ -1189,14 +1117,12 @@ enum CatCaisCustType {
     CATCAISCUSTTYPE_TRUST = 7;
 }
 
-
 enum CatCaisTidType {
     CATCAISTIDTYPE_UNSPECIFIED = 0;
     CATCAISTIDTYPE_EIN = 1;
     CATCAISTIDTYPE_FOREIGN = 2;
     CATCAISTIDTYPE_SSN__ITIN = 3;
 }
-
 
 enum CatDeptType {
     CATDEPTTYPE_UNSPECIFIED = 0;
@@ -1209,7 +1135,6 @@ enum CatDeptType {
     CATDEPTTYPE_OTHER = 7;
 }
 
-
 enum CatFirmType {
     CATFIRMTYPE_UNSPECIFIED = 0;
     CATFIRMTYPE_CLIENT = 1;
@@ -1218,7 +1143,6 @@ enum CatFirmType {
     CATFIRMTYPE_SRFIRM = 4;
 }
 
-
 enum CatReportType {
     CATREPORTTYPE_UNSPECIFIED = 0;
     CATREPORTTYPE_ALL = 1;
@@ -1226,13 +1150,11 @@ enum CatReportType {
     CATREPORTTYPE_OPTIONS = 3;
 }
 
-
 enum ChangeAccess {
     CHANGEACCESS_UNSPECIFIED = 0;
     CHANGEACCESS_PROPOSE = 1;
     CHANGEACCESS_APPLY = 2;
 }
-
 
 enum ChangeReason {
     CHANGEREASON_UNSPECIFIED = 0;
@@ -1243,7 +1165,6 @@ enum ChangeReason {
     CHANGEREASON_ACC_MARGIN = 5;
     CHANGEREASON_FUT_RISK = 6;
 }
-
 
 enum ChildCancelReason {
     CHILDCANCELREASON_UNSPECIFIED = 0;
@@ -1342,7 +1263,6 @@ enum ChildCancelReason {
     CHILDCANCELREASON_TAKER_FILL_CXL = 93;
 }
 
-
 enum ChildCreateReason {
     CHILDCREATEREASON_UNSPECIFIED = 0;
     CHILDCREATEREASON_CHECK_ADD_EXCH = 1;
@@ -1384,7 +1304,6 @@ enum ChildCreateReason {
     CHILDCREATEREASON_QIS_TWAP_CATCH_UP = 37;
 }
 
-
 enum ChildEvent {
     CHILDEVENT_UNSPECIFIED = 0;
     CHILDEVENT_OK = 1;
@@ -1398,7 +1317,6 @@ enum ChildEvent {
     CHILDEVENT_ROLL_VLM = 9;
     CHILDEVENT_MOVE_VLM = 10;
 }
-
 
 enum ChildHandler {
     CHILDHANDLER_UNSPECIFIED = 0;
@@ -1432,7 +1350,6 @@ enum ChildHandler {
     CHILDHANDLER_EDGE_TAKER = 28;
 }
 
-
 enum ChildRejectReason {
     CHILDREJECTREASON_UNSPECIFIED = 0;
     CHILDREJECTREASON_UNKNOWN_SYM = 1;
@@ -1447,7 +1364,6 @@ enum ChildRejectReason {
     CHILDREJECTREASON_OTHER_ERROR = 10;
     CHILDREJECTREASON_SECURITY_CLOSED = 11;
 }
-
 
 enum CitrixProductCode {
     CITRIXPRODUCTCODE_UNSPECIFIED = 0;
@@ -1467,14 +1383,12 @@ enum CitrixProductCode {
     CITRIXPRODUCTCODE_SM = 14;
 }
 
-
 enum ClearingLoadTime {
     CLEARINGLOADTIME_UNSPECIFIED = 0;
     CLEARINGLOADTIME_EARLY = 1;
     CLEARINGLOADTIME_REGULAR = 2;
     CLEARINGLOADTIME_LATE = 3;
 }
-
 
 enum ClientFirmRelationship {
     CLIENTFIRMRELATIONSHIP_UNSPECIFIED = 0;
@@ -1485,14 +1399,12 @@ enum ClientFirmRelationship {
     CLIENTFIRMRELATIONSHIP_OTHER = 32;
 }
 
-
 enum ClientFirmStatus {
     CLIENTFIRMSTATUS_UNSPECIFIED = 0;
     CLIENTFIRMSTATUS_ACTIVE = 1;
     CLIENTFIRMSTATUS_FROZEN = 2;
     CLIENTFIRMSTATUS_PENDING = 3;
 }
-
 
 enum ClientFirmType {
     CLIENTFIRMTYPE_UNSPECIFIED = 0;
@@ -1501,7 +1413,6 @@ enum ClientFirmType {
     CLIENTFIRMTYPE_SPONSOR_CLIENT_FIRM = 3;
 }
 
-
 enum ClientSurface {
     CLIENTSURFACE_UNSPECIFIED = 0;
     CLIENTSURFACE_ATM_VOL_PINNED = 1;
@@ -1509,13 +1420,11 @@ enum ClientSurface {
     CLIENTSURFACE_THEO = 3;
 }
 
-
 enum ClsMarkState {
     CLSMARKSTATE_UNSPECIFIED = 0;
     CLSMARKSTATE_PREVIEW = 1;
     CLSMARKSTATE_FINAL = 2;
 }
-
 
 enum CntrlBalanceView {
     CNTRLBALANCEVIEW_UNSPECIFIED = 0;
@@ -1534,7 +1443,6 @@ enum CntrlBalanceView {
     CNTRLBALANCEVIEW_ACCNT_DELTA = 13;
 }
 
-
 enum CntrlBindLevel {
     CNTRLBINDLEVEL_UNSPECIFIED = 0;
     CNTRLBINDLEVEL_TICKER = 1;
@@ -1544,14 +1452,12 @@ enum CntrlBindLevel {
     CNTRLBINDLEVEL_REGIME = 5;
 }
 
-
 enum CntrlCatType {
     CNTRLCATTYPE_UNSPECIFIED = 0;
     CNTRLCATTYPE_LIQ = 1;
     CNTRLCATTYPE_GAP_DN = 2;
     CNTRLCATTYPE_GAP_UP = 3;
 }
-
 
 enum CntrlExpiryBucket {
     CNTRLEXPIRYBUCKET_UNSPECIFIED = 0;
@@ -1565,14 +1471,12 @@ enum CntrlExpiryBucket {
     CNTRLEXPIRYBUCKET_D180_PLUS = 8;
 }
 
-
 enum CntrlGapCat {
     CNTRLGAPCAT_UNSPECIFIED = 0;
     CNTRLGAPCAT_G1 = 1;
     CNTRLGAPCAT_G2 = 2;
     CNTRLGAPCAT_G3 = 3;
 }
-
 
 enum CntrlLiqCat {
     CNTRLLIQCAT_UNSPECIFIED = 0;
@@ -1592,13 +1496,11 @@ enum CntrlLiqCat {
     CNTRLLIQCAT_CE = 14;
 }
 
-
 enum CntrlRegime {
     CNTRLREGIME_UNSPECIFIED = 0;
     CNTRLREGIME_NORMAL = 1;
     CNTRLREGIME_CLOSE_ONLY = 2;
 }
-
 
 enum CntrlRiskMetric {
     CNTRLRISKMETRIC_UNSPECIFIED = 0;
@@ -1606,13 +1508,11 @@ enum CntrlRiskMetric {
     CNTRLRISKMETRIC_TVEGA = 2;
 }
 
-
 enum CntrlSizeCurveKind {
     CNTRLSIZECURVEKIND_UNSPECIFIED = 0;
     CNTRLSIZECURVEKIND_SIZE_ALLOC = 1;
     CNTRLSIZECURVEKIND_PARTICIPATION = 2;
 }
-
 
 enum CntrlSkewBucket {
     CNTRLSKEWBUCKET_UNSPECIFIED = 0;
@@ -1623,7 +1523,6 @@ enum CntrlSkewBucket {
     CNTRLSKEWBUCKET_DUP = 5;
 }
 
-
 enum CntrlVenueScope {
     CNTRLVENUESCOPE_UNSPECIFIED = 0;
     CNTRLVENUESCOPE_ACCNT = 1;
@@ -1631,13 +1530,11 @@ enum CntrlVenueScope {
     CNTRLVENUESCOPE_TICKER = 3;
 }
 
-
 enum CompletionState {
     COMPLETIONSTATE_UNSPECIFIED = 0;
     COMPLETIONSTATE_PRELIM = 1;
     COMPLETIONSTATE_COMPLETE = 2;
 }
-
 
 enum CompletionType {
     COMPLETIONTYPE_UNSPECIFIED = 0;
@@ -1648,13 +1545,11 @@ enum CompletionType {
     COMPLETIONTYPE_BTIC = 5;
 }
 
-
 enum ConfigAccess {
     CONFIGACCESS_UNSPECIFIED = 0;
     CONFIGACCESS_CREATE = 1;
     CONFIGACCESS_MODIFY = 2;
 }
-
 
 enum ContentKeyType {
     CONTENTKEYTYPE_UNSPECIFIED = 0;
@@ -1663,7 +1558,6 @@ enum ContentKeyType {
     CONTENTKEYTYPE_CALENDAR = 3;
 }
 
-
 enum Contingency {
     CONTINGENCY_UNSPECIFIED = 0;
     CONTINGENCY_MIN_UBID = 1;
@@ -1671,7 +1565,6 @@ enum Contingency {
     CONTINGENCY_MIN_UMID = 3;
     CONTINGENCY_MAX_UMID = 4;
 }
-
 
 enum ContractUnit {
     CONTRACTUNIT_UNSPECIFIED = 0;
@@ -1714,7 +1607,6 @@ enum ContractUnit {
     CONTRACTUNIT_MTONS = 38;
 }
 
-
 enum CorpActionCash {
     CORPACTIONCASH_UNSPECIFIED = 0;
     CORPACTIONCASH_DIVIDEND = 1;
@@ -1723,7 +1615,6 @@ enum CorpActionCash {
     CORPACTIONCASH_DISTRIBUTION = 4;
     CORPACTIONCASH_BONUS = 5;
 }
-
 
 enum CorpActionComponent {
     CORPACTIONCOMPONENT_UNSPECIFIED = 0;
@@ -1741,13 +1632,11 @@ enum CorpActionComponent {
     CORPACTIONCOMPONENT_DELIST = 12;
 }
 
-
 enum CorpActionKind {
     CORPACTIONKIND_UNSPECIFIED = 0;
     CORPACTIONKIND_SCHEDULED = 1;
     CORPACTIONKIND_ANNOUNCED = 2;
 }
-
 
 enum CorpActionStatus {
     CORPACTIONSTATUS_UNSPECIFIED = 0;
@@ -1756,7 +1645,6 @@ enum CorpActionStatus {
     CORPACTIONSTATUS_EFFECTIVE = 3;
     CORPACTIONSTATUS_CANCELLED = 4;
 }
-
 
 enum CorpActionType {
     CORPACTIONTYPE_UNSPECIFIED = 0;
@@ -1782,7 +1670,6 @@ enum CorpActionType {
     CORPACTIONTYPE_REKEY = 20;
 }
 
-
 enum CreditClass {
     CREDITCLASS_UNSPECIFIED = 0;
     CREDITCLASS_MUNICIPAL = 1;
@@ -1790,7 +1677,6 @@ enum CreditClass {
     CREDITCLASS_AGENCY = 3;
     CREDITCLASS_SUPRANATIONAL = 4;
 }
-
 
 enum CreditEventStatus {
     CREDITEVENTSTATUS_UNSPECIFIED = 0;
@@ -1801,13 +1687,11 @@ enum CreditEventStatus {
     CREDITEVENTSTATUS_SETTLED = 5;
 }
 
-
 enum CrossAttr {
     CROSSATTR_UNSPECIFIED = 0;
     CROSSATTR_SWEEP_CROSS = 1;
     CROSSATTR_ISOCROSS = 2;
 }
-
 
 enum CrossAttrFlag {
     CROSSATTRFLAG_UNSPECIFIED = 0;
@@ -1816,7 +1700,6 @@ enum CrossAttrFlag {
     CROSSATTRFLAG_CROSS_ALLOC = 4;
     CROSSATTRFLAG_FLEX_CROSS = 8;
 }
-
 
 enum CrossHandling {
     CROSSHANDLING_UNSPECIFIED = 0;
@@ -1829,8 +1712,8 @@ enum CrossHandling {
     CROSSHANDLING_QCC_STK = 7;
     CROSSHANDLING_STK_CRX = 8;
     CROSSHANDLING_CLIP_IMPR = 9;
+    CROSSHANDLING_CROSS_ANN = 10;
 }
-
 
 enum CrossHandlingFlag {
     CROSSHANDLINGFLAG_UNSPECIFIED = 0;
@@ -1844,13 +1727,11 @@ enum CrossHandlingFlag {
     CROSSHANDLINGFLAG_STK_CRX = 128;
 }
 
-
 enum CrossSide {
     CROSSSIDE_UNSPECIFIED = 0;
     CROSSSIDE_INITIATOR = 1;
     CROSSSIDE_RESPONDER = 2;
 }
-
 
 enum Currency {
     CURRENCY_UNSPECIFIED = 0;
@@ -1894,13 +1775,11 @@ enum Currency {
     CURRENCY_COP = 38;
 }
 
-
 enum CurveStatus {
     CURVESTATUS_UNSPECIFIED = 0;
     CURVESTATUS_NORMAL = 1;
     CURVESTATUS_CLOSED = 2;
 }
-
 
 enum CustQtyCond {
     CUSTQTYCOND_UNSPECIFIED = 0;
@@ -1910,13 +1789,11 @@ enum CustQtyCond {
     CUSTQTYCOND_BALANCE_OR_NONE = 4;
 }
 
-
 enum DDivSource {
     DDIVSOURCE_UNSPECIFIED = 0;
     DDIVSOURCE_ANNOUNCED = 1;
     DDIVSOURCE_FORECAST = 2;
 }
-
 
 enum DataAckResult {
     DATAACKRESULT_UNSPECIFIED = 0;
@@ -1931,7 +1808,6 @@ enum DataAckResult {
     DATAACKRESULT_OTHER_ERROR = 9;
 }
 
-
 enum DataProduct {
     DATAPRODUCT_UNSPECIFIED = 0;
     DATAPRODUCT_STOCK_API = 1;
@@ -1942,7 +1818,6 @@ enum DataProduct {
     DATAPRODUCT_LIVE_IMPLIED_QUOTE_API = 32;
     DATAPRODUCT_EXT_EQT_REF_TABLES = 64;
 }
-
 
 enum DataType {
     DATATYPE_UNSPECIFIED = 0;
@@ -1987,7 +1862,6 @@ enum DataType {
     DATATYPE_CBOEEQT = 39;
 }
 
-
 enum DataVendorToken {
     DATAVENDORTOKEN_UNSPECIFIED = 0;
     DATAVENDORTOKEN_ORATS = 1;
@@ -2001,7 +1875,6 @@ enum DataVendorToken {
     DATAVENDORTOKEN_GICS = 9;
 }
 
-
 enum DayCount {
     DAYCOUNT_UNSPECIFIED = 0;
     DAYCOUNT_ACT360 = 1;
@@ -2012,20 +1885,17 @@ enum DayCount {
     DAYCOUNT_ACT365_FIXED = 6;
 }
 
-
 enum DaySide {
     DAYSIDE_UNSPECIFIED = 0;
     DAYSIDE_START_OF_DAY = 1;
     DAYSIDE_END_OF_DAY = 2;
 }
 
-
 enum DegrossAuctionKind {
     DEGROSSAUCTIONKIND_UNSPECIFIED = 0;
     DEGROSSAUCTIONKIND_TRIAL = 1;
     DEGROSSAUCTIONKIND_REAL = 2;
 }
-
 
 enum DegrossAuctionState {
     DEGROSSAUCTIONSTATE_UNSPECIFIED = 0;
@@ -2034,13 +1904,11 @@ enum DegrossAuctionState {
     DEGROSSAUCTIONSTATE_DONE = 3;
 }
 
-
 enum DegrossRateState {
     DEGROSSRATESTATE_UNSPECIFIED = 0;
     DEGROSSRATESTATE_OK = 1;
     DEGROSSRATESTATE_UNAVAILABLE = 2;
 }
-
 
 enum DegrossTickerStatus {
     DEGROSSTICKERSTATUS_UNSPECIFIED = 0;
@@ -2054,14 +1922,12 @@ enum DegrossTickerStatus {
     DEGROSSTICKERSTATUS_NON_STANDARD_CONTRACT = 8;
 }
 
-
 enum DeliveryCoding {
     DELIVERYCODING_UNSPECIFIED = 0;
     DELIVERYCODING_EXEC_BROKER = 1;
     DELIVERYCODING_CLEARING_FLIP = 2;
     DELIVERYCODING_BROKER_PLUS_FLIP = 3;
 }
-
 
 enum DeliveryMode {
     DELIVERYMODE_UNSPECIFIED = 0;
@@ -2072,13 +1938,11 @@ enum DeliveryMode {
     DELIVERYMODE_BBERG = 5;
 }
 
-
 enum DeliveryState {
     DELIVERYSTATE_UNSPECIFIED = 0;
     DELIVERYSTATE_DELIVERED = 1;
     DELIVERYSTATE_ERROR = 2;
 }
-
 
 enum DeltaDirection {
     DELTADIRECTION_UNSPECIFIED = 0;
@@ -2086,20 +1950,17 @@ enum DeltaDirection {
     DELTADIRECTION_TWO_WAY = 2;
 }
 
-
 enum DestinationType {
     DESTINATIONTYPE_UNSPECIFIED = 0;
     DESTINATIONTYPE_BROKER = 1;
     DESTINATIONTYPE_EXCHANGE = 2;
 }
 
-
 enum DisplaySizeType {
     DISPLAYSIZETYPE_UNSPECIFIED = 0;
     DISPLAYSIZETYPE_ABSOLUTE = 1;
     DISPLAYSIZETYPE_PERCENT = 2;
 }
-
 
 enum DivFreq {
     DIVFREQ_UNSPECIFIED = 0;
@@ -2113,7 +1974,6 @@ enum DivFreq {
     DIVFREQ_BI_WEEKLY = 8;
 }
 
-
 enum DivKind {
     DIVKIND_UNSPECIFIED = 0;
     DIVKIND_REGULAR = 1;
@@ -2124,20 +1984,17 @@ enum DivKind {
     DIVKIND_OTHER = 6;
 }
 
-
 enum DivOverrideSource {
     DIVOVERRIDESOURCE_UNSPECIFIED = 0;
     DIVOVERRIDESOURCE_GLOBAL = 1;
     DIVOVERRIDESOURCE_USER = 2;
 }
 
-
 enum DivPeriodType {
     DIVPERIODTYPE_UNSPECIFIED = 0;
     DIVPERIODTYPE_INTERIM = 1;
     DIVPERIODTYPE_FINAL = 2;
 }
-
 
 enum DivRule {
     DIVRULE_UNSPECIFIED = 0;
@@ -2146,7 +2003,6 @@ enum DivRule {
     DIVRULE_SDIV_OFFSET = 3;
     DIVRULE_MIN_MAX_VALUE = 4;
 }
-
 
 enum DivSource {
     DIVSOURCE_UNSPECIFIED = 0;
@@ -2159,8 +2015,9 @@ enum DivSource {
     DIVSOURCE_ANN_EX_DATE = 7;
     DIVSOURCE_EX_DATE_PENDING = 8;
     DIVSOURCE_PAY_DATE_PENDING = 9;
+    DIVSOURCE_CANCELLED = 10;
+    DIVSOURCE_RESCINDED = 11;
 }
-
 
 enum DividendSlot {
     DIVIDENDSLOT_UNSPECIFIED = 0;
@@ -2168,14 +2025,12 @@ enum DividendSlot {
     DIVIDENDSLOT_TOOL_OVERRIDE = 2;
 }
 
-
 enum DropExecStatus {
     DROPEXECSTATUS_UNSPECIFIED = 0;
     DROPEXECSTATUS_SKIPPED = 1;
     DROPEXECSTATUS_ACCEPTED = 2;
     DROPEXECSTATUS_ERROR = 3;
 }
-
 
 enum EDaysCode {
     EDAYSCODE_UNSPECIFIED = 0;
@@ -2188,7 +2043,6 @@ enum EDaysCode {
     EDAYSCODE_E_DAYS_11_25 = 8;
     EDAYSCODE_E_DAYS_26_65 = 9;
 }
-
 
 enum EETraceCat {
     EETRACECAT_UNSPECIFIED = 0;
@@ -2215,7 +2069,6 @@ enum EETraceCat {
     EETRACECAT_SPDR_RISK = 21;
 }
 
-
 enum EFitCode {
     EFITCODE_UNSPECIFIED = 0;
     EFITCODE_MINIMUM = 1;
@@ -2230,14 +2083,12 @@ enum EFitCode {
     EFITCODE_CENTER_FLAT = 10;
 }
 
-
 enum EarnStatus {
     EARNSTATUS_UNSPECIFIED = 0;
     EARNSTATUS_ACTUAL = 1;
     EARNSTATUS_ANNOUNCED = 2;
     EARNSTATUS_FORECAST = 3;
 }
-
 
 enum EdgeActionClass {
     EDGEACTIONCLASS_UNSPECIFIED = 0;
@@ -2247,14 +2098,12 @@ enum EdgeActionClass {
     EDGEACTIONCLASS_CHASE = 4;
 }
 
-
 enum EdgeAllocationModel {
     EDGEALLOCATIONMODEL_UNSPECIFIED = 0;
     EDGEALLOCATIONMODEL_PRICE_TIME = 1;
     EDGEALLOCATIONMODEL_PRO_RATA = 2;
     EDGEALLOCATIONMODEL_HYBRID = 3;
 }
-
 
 enum EdgeBracketAckStatus {
     EDGEBRACKETACKSTATUS_UNSPECIFIED = 0;
@@ -2263,7 +2112,6 @@ enum EdgeBracketAckStatus {
     EDGEBRACKETACKSTATUS_REJECTED = 3;
     EDGEBRACKETACKSTATUS_DONE = 4;
 }
-
 
 enum EdgeBracketReject {
     EDGEBRACKETREJECT_UNSPECIFIED = 0;
@@ -2287,7 +2135,6 @@ enum EdgeBracketReject {
     EDGEBRACKETREJECT_BAD_STATE = 18;
 }
 
-
 enum EdgeBracketState {
     EDGEBRACKETSTATE_UNSPECIFIED = 0;
     EDGEBRACKETSTATE_RESTING = 1;
@@ -2299,7 +2146,6 @@ enum EdgeBracketState {
     EDGEBRACKETSTATE_DONE = 7;
 }
 
-
 enum EdgeBucketShape {
     EDGEBUCKETSHAPE_UNSPECIFIED = 0;
     EDGEBUCKETSHAPE_EXP_QUOTE = 1;
@@ -2309,7 +2155,6 @@ enum EdgeBucketShape {
     EDGEBUCKETSHAPE_ATM_PAIR = 5;
     EDGEBUCKETSHAPE_PACKAGE = 6;
 }
-
 
 enum EdgeBucketStatus {
     EDGEBUCKETSTATUS_UNSPECIFIED = 0;
@@ -2321,7 +2166,6 @@ enum EdgeBucketStatus {
     EDGEBUCKETSTATUS_REJECTED = 6;
     EDGEBUCKETSTATUS_ORPHANED = 7;
 }
-
 
 enum EdgeCancelTrigger {
     EDGECANCELTRIGGER_UNSPECIFIED = 0;
@@ -2335,13 +2179,11 @@ enum EdgeCancelTrigger {
     EDGECANCELTRIGGER_SAFE_MODE = 8;
 }
 
-
 enum EdgeCapAction {
     EDGECAPACTION_UNSPECIFIED = 0;
     EDGECAPACTION_SET = 1;
     EDGECAPACTION_HALT = 2;
 }
-
 
 enum EdgeCapEnforcer {
     EDGECAPENFORCER_UNSPECIFIED = 0;
@@ -2349,7 +2191,6 @@ enum EdgeCapEnforcer {
     EDGECAPENFORCER_EXCHANGE = 2;
     EDGECAPENFORCER_BOTH = 3;
 }
-
 
 enum EdgeCapExchState {
     EDGECAPEXCHSTATE_UNSPECIFIED = 0;
@@ -2360,14 +2201,12 @@ enum EdgeCapExchState {
     EDGECAPEXCHSTATE_STALE = 5;
 }
 
-
 enum EdgeCapMirror {
     EDGECAPMIRROR_UNSPECIFIED = 0;
     EDGECAPMIRROR_CORE_ONLY = 1;
     EDGECAPMIRROR_EXCHANGE = 2;
     EDGECAPMIRROR_BOTH = 3;
 }
-
 
 enum EdgeCapScope {
     EDGECAPSCOPE_UNSPECIFIED = 0;
@@ -2377,13 +2216,11 @@ enum EdgeCapScope {
     EDGECAPSCOPE_MEMBER_ROOT = 4;
 }
 
-
 enum EdgeClearance {
     EDGECLEARANCE_UNSPECIFIED = 0;
     EDGECLEARANCE_CLEARED = 1;
     EDGECLEARANCE_REFUSED = 2;
 }
-
 
 enum EdgeCmdAck {
     EDGECMDACK_UNSPECIFIED = 0;
@@ -2391,7 +2228,6 @@ enum EdgeCmdAck {
     EDGECMDACK_IGNORED = 2;
     EDGECMDACK_REJECTED = 3;
 }
-
 
 enum EdgeCoreAction {
     EDGECOREACTION_UNSPECIFIED = 0;
@@ -2401,7 +2237,6 @@ enum EdgeCoreAction {
     EDGECOREACTION_RESET_ALL_LATCHES = 4;
     EDGECOREACTION_RELOAD_LIMITS = 5;
 }
-
 
 enum EdgeCoreRunState {
     EDGECORERUNSTATE_UNSPECIFIED = 0;
@@ -2418,7 +2253,6 @@ enum EdgeCoreRunState {
     EDGECORERUNSTATE_READY = 11;
 }
 
-
 enum EdgeDecisionGate {
     EDGEDECISIONGATE_UNSPECIFIED = 0;
     EDGEDECISIONGATE_PASSED = 1;
@@ -2430,7 +2264,6 @@ enum EdgeDecisionGate {
     EDGEDECISIONGATE_NO_ROOM = 7;
 }
 
-
 enum EdgeDecisionKind {
     EDGEDECISIONKIND_UNSPECIFIED = 0;
     EDGEDECISIONKIND_REST = 1;
@@ -2441,7 +2274,6 @@ enum EdgeDecisionKind {
     EDGEDECISIONKIND_CROWD_TAKE = 6;
 }
 
-
 enum EdgeDecisionOutcome {
     EDGEDECISIONOUTCOME_UNSPECIFIED = 0;
     EDGEDECISIONOUTCOME_PENDING = 1;
@@ -2451,7 +2283,6 @@ enum EdgeDecisionOutcome {
     EDGEDECISIONOUTCOME_CANCELLED = 5;
 }
 
-
 enum EdgeDriver {
     EDGEDRIVER_UNSPECIFIED = 0;
     EDGEDRIVER_LIMIT = 1;
@@ -2459,7 +2290,6 @@ enum EdgeDriver {
     EDGEDRIVER_UND_TIED = 3;
     EDGEDRIVER_OPT_MODEL = 4;
 }
-
 
 enum EdgeExDest {
     EDGEEXDEST_UNSPECIFIED = 0;
@@ -2473,6 +2303,12 @@ enum EdgeExDest {
     EDGEEXDEST_OUCH__NSDQ = 8;
 }
 
+enum EdgeExchSessionRole {
+    EDGEEXCHSESSIONROLE_UNSPECIFIED = 0;
+    EDGEEXCHSESSIONROLE_MAKE = 1;
+    EDGEEXCHSESSIONROLE_TAKE = 2;
+    EDGEEXCHSESSIONROLE_BOTH = 3;
+}
 
 enum EdgeFeatureForm {
     EDGEFEATUREFORM_UNSPECIFIED = 0;
@@ -2483,7 +2319,6 @@ enum EdgeFeatureForm {
     EDGEFEATUREFORM_TICKS = 5;
     EDGEFEATUREFORM_CATEGORICAL = 6;
 }
-
 
 enum EdgeFeatureOp {
     EDGEFEATUREOP_UNSPECIFIED = 0;
@@ -2498,14 +2333,12 @@ enum EdgeFeatureOp {
     EDGEFEATUREOP_LEAD_SCORE = 9;
 }
 
-
 enum EdgeFeeShape {
     EDGEFEESHAPE_UNSPECIFIED = 0;
     EDGEFEESHAPE_MAKER = 1;
     EDGEFEESHAPE_TAKER = 2;
     EDGEFEESHAPE_FLAT = 3;
 }
-
 
 enum EdgeFeedCode {
     EDGEFEEDCODE_UNSPECIFIED = 0;
@@ -2519,14 +2352,12 @@ enum EdgeFeedCode {
     EDGEFEEDCODE_CME_MDP3 = 8;
 }
 
-
 enum EdgeGroupScope {
     EDGEGROUPSCOPE_UNSPECIFIED = 0;
     EDGEGROUPSCOPE_UNDERLIER = 1;
     EDGEGROUPSCOPE_ACCOUNT = 2;
     EDGEGROUPSCOPE_CUSTOM = 3;
 }
-
 
 enum EdgeHeadRole {
     EDGEHEADROLE_UNSPECIFIED = 0;
@@ -2547,13 +2378,11 @@ enum EdgeHeadRole {
     EDGEHEADROLE_FILL_ASK = 15;
 }
 
-
 enum EdgeHedgeScope {
     EDGEHEDGESCOPE_UNSPECIFIED = 0;
     EDGEHEDGESCOPE_BUCKET = 1;
     EDGEHEDGESCOPE_GROUP = 2;
 }
-
 
 enum EdgeHostMode {
     EDGEHOSTMODE_UNSPECIFIED = 0;
@@ -2561,12 +2390,10 @@ enum EdgeHostMode {
     EDGEHOSTMODE_LIVE = 2;
 }
 
-
 enum EdgeKernelShape {
     EDGEKERNELSHAPE_UNSPECIFIED = 0;
     EDGEKERNELSHAPE_BOX = 1;
 }
-
 
 enum EdgeLaneState {
     EDGELANESTATE_UNSPECIFIED = 0;
@@ -2576,13 +2403,11 @@ enum EdgeLaneState {
     EDGELANESTATE_LOST = 4;
 }
 
-
 enum EdgeLegBand {
     EDGELEGBAND_UNSPECIFIED = 0;
     EDGELEGBAND_NEAREST_ATM = 1;
     EDGELEGBAND_TARGET_DELTA = 2;
 }
-
 
 enum EdgeLegRole {
     EDGELEGROLE_UNSPECIFIED = 0;
@@ -2590,7 +2415,6 @@ enum EdgeLegRole {
     EDGELEGROLE_LEAD = 2;
     EDGELEGROLE_HEDGE = 3;
 }
-
 
 enum EdgeLegState {
     EDGELEGSTATE_UNSPECIFIED = 0;
@@ -2603,13 +2427,11 @@ enum EdgeLegState {
     EDGELEGSTATE_PULLED = 7;
 }
 
-
 enum EdgeMakeExpose {
     EDGEMAKEEXPOSE_UNSPECIFIED = 0;
     EDGEMAKEEXPOSE_FULL_SIZE = 1;
     EDGEMAKEEXPOSE_RAND_SIZE = 2;
 }
-
 
 enum EdgeMandateLegRole {
     EDGEMANDATELEGROLE_UNSPECIFIED = 0;
@@ -2621,14 +2443,12 @@ enum EdgeMandateLegRole {
     EDGEMANDATELEGROLE_STOP = 6;
 }
 
-
 enum EdgeMandateMode {
     EDGEMANDATEMODE_UNSPECIFIED = 0;
     EDGEMANDATEMODE_MAKE = 1;
     EDGEMANDATEMODE_TAKE = 2;
     EDGEMANDATEMODE_MAKE_TAKE = 3;
 }
-
 
 enum EdgeModelLane {
     EDGEMODELLANE_UNSPECIFIED = 0;
@@ -2641,14 +2461,12 @@ enum EdgeModelLane {
     EDGEMODELLANE_NEXT = 7;
 }
 
-
 enum EdgeModelState {
     EDGEMODELSTATE_UNSPECIFIED = 0;
     EDGEMODELSTATE_NORMAL = 1;
     EDGEMODELSTATE_UNSETTLED = 2;
     EDGEMODELSTATE_EXCEPTION = 3;
 }
-
 
 enum EdgeModelTier {
     EDGEMODELTIER_UNSPECIFIED = 0;
@@ -2657,13 +2475,11 @@ enum EdgeModelTier {
     EDGEMODELTIER_EXPIRY = 3;
 }
 
-
 enum EdgeOptSource {
     EDGEOPTSOURCE_UNSPECIFIED = 0;
     EDGEOPTSOURCE_MODEL1 = 1;
     EDGEOPTSOURCE_MODEL2 = 2;
 }
-
 
 enum EdgeParentReject {
     EDGEPARENTREJECT_UNSPECIFIED = 0;
@@ -2681,7 +2497,6 @@ enum EdgeParentReject {
     EDGEPARENTREJECT_STALE_EPOCH = 12;
 }
 
-
 enum EdgeParentStatus {
     EDGEPARENTSTATUS_UNSPECIFIED = 0;
     EDGEPARENTSTATUS_LIVE = 1;
@@ -2694,14 +2509,12 @@ enum EdgeParentStatus {
     EDGEPARENTSTATUS_ORPHANED = 8;
 }
 
-
 enum EdgePosture {
     EDGEPOSTURE_UNSPECIFIED = 0;
     EDGEPOSTURE_ALONE = 1;
     EDGEPOSTURE_JOINED = 2;
     EDGEPOSTURE_BEHIND = 3;
 }
-
 
 enum EdgeQuoteCoreReject {
     EDGEQUOTECOREREJECT_UNSPECIFIED = 0;
@@ -2712,7 +2525,6 @@ enum EdgeQuoteCoreReject {
     EDGEQUOTECOREREJECT_ALREADY_TERMINATED = 5;
     EDGEQUOTECOREREJECT_UNKNOWN_KEY = 6;
 }
-
 
 enum EdgeQuoteReject {
     EDGEQUOTEREJECT_UNSPECIFIED = 0;
@@ -2737,7 +2549,6 @@ enum EdgeQuoteReject {
     EDGEQUOTEREJECT_NO_CONTROL = 19;
 }
 
-
 enum EdgeQuoteState {
     EDGEQUOTESTATE_UNSPECIFIED = 0;
     EDGEQUOTESTATE_PEND_NEW = 1;
@@ -2747,13 +2558,17 @@ enum EdgeQuoteState {
     EDGEQUOTESTATE_REJECTED = 5;
 }
 
-
 enum EdgeRailClass {
     EDGERAILCLASS_UNSPECIFIED = 0;
     EDGERAILCLASS_UND_NBBO = 1;
     EDGERAILCLASS_UND_OPT_NBBO = 2;
 }
 
+enum EdgeRefKind {
+    EDGEREFKIND_UNSPECIFIED = 0;
+    EDGEREFKIND_SIP_MID = 1;
+    EDGEREFKIND_FAIR_MID = 2;
+}
 
 enum EdgeReflexEventKind {
     EDGEREFLEXEVENTKIND_UNSPECIFIED = 0;
@@ -2763,7 +2578,6 @@ enum EdgeReflexEventKind {
     EDGEREFLEXEVENTKIND_FAILED_CLOSED = 4;
     EDGEREFLEXEVENTKIND_PASSED_THROUGH = 5;
 }
-
 
 enum EdgeRejectCode {
     EDGEREJECTCODE_UNSPECIFIED = 0;
@@ -2777,14 +2591,12 @@ enum EdgeRejectCode {
     EDGEREJECTCODE_ORDER_INVALID = 8;
 }
 
-
 enum EdgeResetScope {
     EDGERESETSCOPE_UNSPECIFIED = 0;
     EDGERESETSCOPE_UNDERLIER = 1;
     EDGERESETSCOPE_SESSION = 2;
     EDGERESETSCOPE_ALL = 3;
 }
-
 
 enum EdgeRiskHold {
     EDGERISKHOLD_UNSPECIFIED = 0;
@@ -2798,7 +2610,6 @@ enum EdgeRiskHold {
     EDGERISKHOLD_MODEL_SET_MISMATCH = 8;
 }
 
-
 enum EdgeRoomLimit {
     EDGEROOMLIMIT_UNSPECIFIED = 0;
     EDGEROOMLIMIT_QUOTE_SIZE = 1;
@@ -2810,14 +2621,12 @@ enum EdgeRoomLimit {
     EDGEROOMLIMIT_CLEARANCE = 7;
 }
 
-
 enum EdgeRoomState {
     EDGEROOMSTATE_UNSPECIFIED = 0;
     EDGEROOMSTATE_OPEN = 1;
     EDGEROOMSTATE_EXHAUSTED = 2;
     EDGEROOMSTATE_UNKNOWN = 3;
 }
-
 
 enum EdgeSessionState {
     EDGESESSIONSTATE_UNSPECIFIED = 0;
@@ -2838,14 +2647,12 @@ enum EdgeSessionState {
     EDGESESSIONSTATE_LINE_INTEGRITY_ERROR = 15;
 }
 
-
 enum EdgeSiteState {
     EDGESITESTATE_UNSPECIFIED = 0;
     EDGESITESTATE_LIVE = 1;
     EDGESITESTATE_DARK = 2;
     EDGESITESTATE_FLATTENED = 3;
 }
-
 
 enum EdgeTacticAction {
     EDGETACTICACTION_UNSPECIFIED = 0;
@@ -2863,13 +2670,11 @@ enum EdgeTacticAction {
     EDGETACTICACTION_TAKE = 12;
 }
 
-
 enum EdgeTakeMode {
     EDGETAKEMODE_UNSPECIFIED = 0;
     EDGETAKEMODE_TAKE_NOW = 1;
     EDGETAKEMODE_STOP_PRINT = 2;
 }
-
 
 enum EdgeTriggerType {
     EDGETRIGGERTYPE_UNSPECIFIED = 0;
@@ -2877,7 +2682,6 @@ enum EdgeTriggerType {
     EDGETRIGGERTYPE_LOCAL_FILL = 2;
     EDGETRIGGERTYPE_REMOTE_FILL = 3;
 }
-
 
 enum EdgeTripAction {
     EDGETRIPACTION_UNSPECIFIED = 0;
@@ -2887,7 +2691,6 @@ enum EdgeTripAction {
     EDGETRIPACTION_PULL_AND_BLOCK = 4;
     EDGETRIPACTION_HALT_SESSION = 5;
 }
-
 
 enum EdgeTripType {
     EDGETRIPTYPE_UNSPECIFIED = 0;
@@ -2906,7 +2709,6 @@ enum EdgeTripType {
     EDGETRIPTYPE_CONTROLLER_HALT = 13;
 }
 
-
 enum EdgeTrustReason {
     EDGETRUSTREASON_UNSPECIFIED = 0;
     EDGETRUSTREASON_WARMING = 1;
@@ -2917,13 +2719,11 @@ enum EdgeTrustReason {
     EDGETRUSTREASON_LEVEL_STALE = 6;
 }
 
-
 enum EdgeTrustWord {
     EDGETRUSTWORD_UNSPECIFIED = 0;
     EDGETRUSTWORD_UNTRUSTED = 1;
     EDGETRUSTWORD_TRUSTED = 2;
 }
-
 
 enum EdgeUndSource {
     EDGEUNDSOURCE_UNSPECIFIED = 0;
@@ -2933,6 +2733,12 @@ enum EdgeUndSource {
     EDGEUNDSOURCE_MODEL2 = 4;
 }
 
+enum EdgeUniverseStatus {
+    EDGEUNIVERSESTATUS_UNSPECIFIED = 0;
+    EDGEUNIVERSESTATUS_APPLIED = 1;
+    EDGEUNIVERSESTATUS_REFUSED = 2;
+    EDGEUNIVERSESTATUS_DRAINING = 3;
+}
 
 enum EdgeUrgency {
     EDGEURGENCY_UNSPECIFIED = 0;
@@ -2940,7 +2746,6 @@ enum EdgeUrgency {
     EDGEURGENCY_NORMAL = 2;
     EDGEURGENCY_URGENT = 3;
 }
-
 
 enum ElectionType {
     ELECTIONTYPE_UNSPECIFIED = 0;
@@ -2950,6 +2755,11 @@ enum ElectionType {
     ELECTIONTYPE_CONVERT = 4;
 }
 
+enum EurexSubBlockCross {
+    EUREXSUBBLOCKCROSS_UNSPECIFIED = 0;
+    EUREXSUBBLOCKCROSS_CROSS_ANNOUNCEMENT = 1;
+    EUREXSUBBLOCKCROSS_CLIP = 2;
+}
 
 enum EventRecType {
     EVENTRECTYPE_UNSPECIFIED = 0;
@@ -2960,13 +2770,11 @@ enum EventRecType {
     EVENTRECTYPE_REJECT = 5;
 }
 
-
 enum EventSource {
     EVENTSOURCE_UNSPECIFIED = 0;
     EVENTSOURCE_LIVE = 1;
     EVENTSOURCE_PRIOR_DAY = 2;
 }
-
 
 enum ExchConnectState {
     EXCHCONNECTSTATE_UNSPECIFIED = 0;
@@ -2991,7 +2799,6 @@ enum ExchConnectState {
     EXCHCONNECTSTATE_NOT_CONFIGURED = 19;
 }
 
-
 enum ExchGroup {
     EXCHGROUP_UNSPECIFIED = 0;
     EXCHGROUP_NMS = 1;
@@ -3006,7 +2813,6 @@ enum ExchGroup {
     EXCHGROUP_ICEFEF = 11;
 }
 
-
 enum ExchOrderStatus {
     EXCHORDERSTATUS_UNSPECIFIED = 0;
     EXCHORDERSTATUS_OPEN = 1;
@@ -3015,14 +2821,12 @@ enum ExchOrderStatus {
     EXCHORDERSTATUS_RETRY = 4;
 }
 
-
 enum ExchOrderType {
     EXCHORDERTYPE_UNSPECIFIED = 0;
     EXCHORDERTYPE_MARKET = 1;
     EXCHORDERTYPE_LIMIT = 2;
     EXCHORDERTYPE_AUCTION = 3;
 }
-
 
 enum ExchSource {
     EXCHSOURCE_UNSPECIFIED = 0;
@@ -3039,7 +2843,6 @@ enum ExchSource {
     EXCHSOURCE_CFE = 11;
 }
 
-
 enum ExecEngineMode {
     EXECENGINEMODE_UNSPECIFIED = 0;
     EXECENGINEMODE_PROD_V8 = 1;
@@ -3050,19 +2853,16 @@ enum ExecEngineMode {
     EXECENGINEMODE_SYS_TEST = 6;
 }
 
-
 enum ExecMode {
     EXECMODE_UNSPECIFIED = 0;
     EXECMODE_OPTIMIZE_PN_L = 1;
     EXECMODE_OPTIMIZE_FEES = 2;
 }
 
-
 enum ExecQualifier {
     EXECQUALIFIER_UNSPECIFIED = 0;
     EXECQUALIFIER_ALL_OR_NONE = 1;
 }
-
 
 enum ExecRole {
     EXECROLE_UNSPECIFIED = 0;
@@ -3074,7 +2874,6 @@ enum ExecRole {
     EXECROLE_RECON_MISS = 6;
 }
 
-
 enum ExecShape {
     EXECSHAPE_UNSPECIFIED = 0;
     EXECSHAPE_SINGLE = 1;
@@ -3085,7 +2884,6 @@ enum ExecShape {
     EXECSHAPE_SINGLE_LEG = 6;
 }
 
-
 enum ExecStatus {
     EXECSTATUS_UNSPECIFIED = 0;
     EXECSTATUS_FILL = 1;
@@ -3095,7 +2893,6 @@ enum ExecStatus {
     EXECSTATUS_SYS_REJ = 5;
 }
 
-
 enum ExecTransType {
     EXECTRANSTYPE_UNSPECIFIED = 0;
     EXECTRANSTYPE_NEW = 1;
@@ -3104,13 +2901,11 @@ enum ExecTransType {
     EXECTRANSTYPE_REPLAY = 4;
 }
 
-
 enum ExerciseTime {
     EXERCISETIME_UNSPECIFIED = 0;
     EXERCISETIME_PM = 1;
     EXERCISETIME_AM = 2;
 }
-
 
 enum ExerciseType {
     EXERCISETYPE_UNSPECIFIED = 0;
@@ -3119,7 +2914,6 @@ enum ExerciseType {
     EXERCISETYPE_ASIAN = 3;
     EXERCISETYPE_CLIQUET = 4;
 }
-
 
 enum ExpCode {
     EXPCODE_UNSPECIFIED = 0;
@@ -3134,13 +2928,11 @@ enum ExpCode {
     EXPCODE_Y2 = 9;
 }
 
-
 enum ExpirationMap {
     EXPIRATIONMAP_UNSPECIFIED = 0;
     EXPIRATIONMAP_EXACT_MATCH = 1;
     EXPIRATIONMAP_UNDERLIER_MAP = 2;
 }
-
 
 enum ExpiryType {
     EXPIRYTYPE_UNSPECIFIED = 0;
@@ -3153,7 +2945,6 @@ enum ExpiryType {
     EXPIRYTYPE_OTHER_EXP = 7;
 }
 
-
 enum ExternSource {
     EXTERNSOURCE_UNSPECIFIED = 0;
     EXTERNSOURCE_EXEC_ENGINE = 1;
@@ -3163,20 +2954,17 @@ enum ExternSource {
     EXTERNSOURCE_MLINK = 5;
 }
 
-
 enum FaceAllocType {
     FACEALLOCTYPE_UNSPECIFIED = 0;
     FACEALLOCTYPE_EXEC_ACCNT = 1;
     FACEALLOCTYPE_ALLOC_ACCNT = 2;
 }
 
-
 enum FaceParticipation {
     FACEPARTICIPATION_UNSPECIFIED = 0;
     FACEPARTICIPATION_MIN = 1;
     FACEPARTICIPATION_MAX = 2;
 }
-
 
 enum FaceShape {
     FACESHAPE_UNSPECIFIED = 0;
@@ -3185,13 +2973,11 @@ enum FaceShape {
     FACESHAPE_CROSS_BOTH = 3;
 }
 
-
 enum FaceSide {
     FACESIDE_UNSPECIFIED = 0;
     FACESIDE_CUST = 1;
     FACESIDE_FACE = 2;
 }
-
 
 enum FalgoBundle {
     FALGOBUNDLE_UNSPECIFIED = 0;
@@ -3201,7 +2987,6 @@ enum FalgoBundle {
     FALGOBUNDLE_ETF = 8;
 }
 
-
 enum FamilyRole {
     FAMILYROLE_UNSPECIFIED = 0;
     FAMILYROLE_PRIMARY = 1;
@@ -3209,7 +2994,6 @@ enum FamilyRole {
     FAMILYROLE_SETTLEMENT = 3;
     FAMILYROLE_MODEL = 4;
 }
-
 
 enum FeatureDisable {
     FEATUREDISABLE_UNSPECIFIED = 0;
@@ -3221,14 +3005,12 @@ enum FeatureDisable {
     FEATUREDISABLE_MASS_QUOTE = 64;
 }
 
-
 enum FeatureName {
     FEATURENAME_UNSPECIFIED = 0;
     FEATURENAME_MIC = 1;
     FEATURENAME_VENUE_CLASS = 2;
     FEATURENAME_MARKET_SOURCE = 3;
 }
-
 
 enum FieldControl {
     FIELDCONTROL_UNSPECIFIED = 0;
@@ -3238,13 +3020,11 @@ enum FieldControl {
     FIELDCONTROL_INIT = 4;
 }
 
-
 enum FieldSrc {
     FIELDSRC_UNSPECIFIED = 0;
     FIELDSRC_DEFAULT = 1;
     FIELDSRC_USER = 2;
 }
-
 
 enum FieldType {
     FIELDTYPE_UNSPECIFIED = 0;
@@ -3275,13 +3055,11 @@ enum FieldType {
     FIELDTYPE_CONTENT_KEY = 25;
 }
 
-
 enum FillMarkState {
     FILLMARKSTATE_UNSPECIFIED = 0;
     FILLMARKSTATE_OK = 1;
     FILLMARKSTATE_ERROR = 2;
 }
-
 
 enum FirmType {
     FIRMTYPE_UNSPECIFIED = 0;
@@ -3295,13 +3073,11 @@ enum FirmType {
     FIRMTYPE_BRKR_DLR_CUST = 8;
 }
 
-
 enum FlexClosureType {
     FLEXCLOSURETYPE_UNSPECIFIED = 0;
     FLEXCLOSURETYPE_DELTA_ADJ_AT_CLOSE = 1;
     FLEXCLOSURETYPE_PCT_ADJ_AT_CLOSE = 2;
 }
-
 
 enum FlexEventType {
     FLEXEVENTTYPE_UNSPECIFIED = 0;
@@ -3313,7 +3089,6 @@ enum FlexEventType {
     FLEXEVENTTYPE_IND = 6;
 }
 
-
 enum FlexPriceType {
     FLEXPRICETYPE_UNSPECIFIED = 0;
     FLEXPRICETYPE_ABSOLUTE = 1;
@@ -3323,14 +3098,12 @@ enum FlexPriceType {
     FLEXPRICETYPE_DELTA_ADJ_APPLIED = 6;
 }
 
-
 enum FlexPrintClosure {
     FLEXPRINTCLOSURE_UNSPECIFIED = 0;
     FLEXPRINTCLOSURE_PENDING_CLOSE = 1;
     FLEXPRINTCLOSURE_CLOSED = 2;
     FLEXPRINTCLOSURE_CANCELLED = 3;
 }
-
 
 enum FlexType {
     FLEXTYPE_UNSPECIFIED = 0;
@@ -3346,7 +3119,6 @@ enum FlexType {
     FLEXTYPE_LISTED = 10;
 }
 
-
 enum FlexTypeFlag {
     FLEXTYPEFLAG_UNSPECIFIED = 0;
     FLEXTYPEFLAG_AM__AMER__CASH = 1;
@@ -3359,7 +3131,6 @@ enum FlexTypeFlag {
     FLEXTYPEFLAG_CLIQUET = 128;
 }
 
-
 enum FlipType {
     FLIPTYPE_UNSPECIFIED = 0;
     FLIPTYPE_CMTA = 1;
@@ -3370,13 +3141,11 @@ enum FlipType {
     FLIPTYPE_BRKR_ACCNT = 6;
 }
 
-
 enum FutClearingRange {
     FUTCLEARINGRANGE_UNSPECIFIED = 0;
     FUTCLEARINGRANGE_CUSTOMER = 1;
     FUTCLEARINGRANGE_FIRM = 2;
 }
-
 
 enum FutCustType {
     FUTCUSTTYPE_UNSPECIFIED = 0;
@@ -3385,7 +3154,6 @@ enum FutCustType {
     FUTCUSTTYPE_OTHER_MEMBER = 3;
     FUTCUSTTYPE_NON_MEMBER = 4;
 }
-
 
 enum FutExch {
     FUTEXCH_UNSPECIFIED = 0;
@@ -3404,8 +3172,8 @@ enum FutExch {
     FUTEXCH_NXP = 14;
     FUTEXCH_ICEFEC = 15;
     FUTEXCH_ICEFEF = 16;
+    FUTEXCH_TMX = 17;
 }
-
 
 enum FutStatus {
     FUTSTATUS_UNSPECIFIED = 0;
@@ -3413,7 +3181,6 @@ enum FutStatus {
     FUTSTATUS_TWO_WAY = 2;
     FUTSTATUS_DAY_HOLD = 3;
 }
-
 
 enum FuturesProductKind {
     FUTURESPRODUCTKIND_UNSPECIFIED = 0;
@@ -3429,7 +3196,6 @@ enum FuturesProductKind {
     FUTURESPRODUCTKIND_BASIS_TRADE_AT_CLOSE = 10;
 }
 
-
 enum GridType {
     GRIDTYPE_UNSPECIFIED = 0;
     GRIDTYPE_UNUSED = 1;
@@ -3439,7 +3205,6 @@ enum GridType {
     GRIDTYPE_BSPLINE2 = 5;
 }
 
-
 enum GuidanceIssued {
     GUIDANCEISSUED_UNSPECIFIED = 0;
     GUIDANCEISSUED_DONT_KNOW = 1;
@@ -3447,13 +3212,11 @@ enum GuidanceIssued {
     GUIDANCEISSUED_NOT_ISSUED = 3;
 }
 
-
 enum HedgeControl {
     HEDGECONTROL_UNSPECIFIED = 0;
     HEDGECONTROL_ENABLED = 1;
     HEDGECONTROL_DISABLE = 2;
 }
-
 
 enum HedgeDeltaRule {
     HEDGEDELTARULE_UNSPECIFIED = 0;
@@ -3469,7 +3232,6 @@ enum HedgeDeltaRule {
     HEDGEDELTARULE_TV_ALL_S = 10;
     HEDGEDELTARULE_IV_SSR = 11;
 }
-
 
 enum HedgeGroupState {
     HEDGEGROUPSTATE_UNSPECIFIED = 0;
@@ -3487,7 +3249,6 @@ enum HedgeGroupState {
     HEDGEGROUPSTATE_ACCUMULATOR_ERROR = 12;
 }
 
-
 enum HedgeInst {
     HEDGEINST_UNSPECIFIED = 0;
     HEDGEINST_DEFAULT = 1;
@@ -3495,7 +3256,6 @@ enum HedgeInst {
     HEDGEINST_STOCK = 3;
     HEDGEINST_FUTURE = 4;
 }
-
 
 enum HedgeObjective {
     HEDGEOBJECTIVE_UNSPECIFIED = 0;
@@ -3511,7 +3271,6 @@ enum HedgeObjective {
     HEDGEOBJECTIVE_POS__EDGE = 10;
 }
 
-
 enum HedgePeriod {
     HEDGEPERIOD_UNSPECIFIED = 0;
     HEDGEPERIOD_OPN05__OPN30 = 1;
@@ -3522,7 +3281,6 @@ enum HedgePeriod {
     HEDGEPERIOD_CLS05__CLS = 6;
 }
 
-
 enum HedgePolicy {
     HEDGEPOLICY_UNSPECIFIED = 0;
     HEDGEPOLICY_A = 1;
@@ -3531,7 +3289,6 @@ enum HedgePolicy {
     HEDGEPOLICY_D = 4;
     HEDGEPOLICY_E = 5;
 }
-
 
 enum HedgePolicyState {
     HEDGEPOLICYSTATE_UNSPECIFIED = 0;
@@ -3545,13 +3302,11 @@ enum HedgePolicyState {
     HEDGEPOLICYSTATE_EXCEPTION = 8;
 }
 
-
 enum HedgeScope {
     HEDGESCOPE_UNSPECIFIED = 0;
     HEDGESCOPE_ACCNT = 1;
     HEDGESCOPE_RISK_GROUP = 2;
 }
-
 
 enum HedgeSlice {
     HEDGESLICE_UNSPECIFIED = 0;
@@ -3561,13 +3316,11 @@ enum HedgeSlice {
     HEDGESLICE_MIN_15 = 4;
 }
 
-
 enum HedgeTarget {
     HEDGETARGET_UNSPECIFIED = 0;
     HEDGETARGET_HEDGE_TO_ZERO = 1;
     HEDGETARGET_HEDGE_TO_BAND = 2;
 }
-
 
 enum HedgeTargetType {
     HEDGETARGETTYPE_UNSPECIFIED = 0;
@@ -3575,7 +3328,6 @@ enum HedgeTargetType {
     HEDGETARGETTYPE_FUTURE = 2;
     HEDGETARGETTYPE_FRONT_MONTH = 3;
 }
-
 
 enum HoldReason {
     HOLDREASON_UNSPECIFIED = 0;
@@ -3595,6 +3347,17 @@ enum HoldReason {
     HOLDREASON_NEG_EDGE = 14;
 }
 
+enum HttpServiceType {
+    HTTPSERVICETYPE_UNSPECIFIED = 0;
+    HTTPSERVICETYPE_MLINK_INTERNAL = 1;
+    HTTPSERVICETYPE_MLINK_EXTERNAL = 2;
+    HTTPSERVICETYPE_MLINK_DELAYED = 3;
+    HTTPSERVICETYPE_MLINK_TEST = 4;
+    HTTPSERVICETYPE_WTS_LIVE = 5;
+    HTTPSERVICETYPE_WTS_TEST = 6;
+    HTTPSERVICETYPE_MLINK_ORDER = 7;
+    HTTPSERVICETYPE_MLINK_REPLAY = 8;
+}
 
 enum HttpSessionState {
     HTTPSESSIONSTATE_UNSPECIFIED = 0;
@@ -3608,7 +3371,6 @@ enum HttpSessionState {
     HTTPSESSIONSTATE_GOOD_NIGHT = 8;
 }
 
-
 enum IdxDataSource {
     IDXDATASOURCE_UNSPECIFIED = 0;
     IDXDATASOURCE_SPIDER_ROCK = 1;
@@ -3619,14 +3381,12 @@ enum IdxDataSource {
     IDXDATASOURCE_MIAX = 6;
 }
 
-
 enum IdxSrc {
     IDXSRC_UNSPECIFIED = 0;
     IDXSRC_UNKNOWN = 1;
     IDXSRC_INDICATION = 2;
     IDXSRC_QUOTE = 3;
 }
-
 
 enum ImbalanceSide {
     IMBALANCESIDE_UNSPECIFIED = 0;
@@ -3636,7 +3396,6 @@ enum ImbalanceSide {
     IMBALANCESIDE_INSUF_ORDS_TO_CALC = 4;
 }
 
-
 enum ImpliedQuoteError {
     IMPLIEDQUOTEERROR_UNSPECIFIED = 0;
     IMPLIEDQUOTEERROR_INVALID_UPRC = 1;
@@ -3644,13 +3403,11 @@ enum ImpliedQuoteError {
     IMPLIEDQUOTEERROR_PRICING_ERROR = 3;
 }
 
-
 enum IncExchFee {
     INCEXCHFEE_UNSPECIFIED = 0;
     INCEXCHFEE_EXCL_FEE = 1;
     INCEXCHFEE_INC_FEE = 2;
 }
-
 
 enum InclExclDisclose {
     INCLEXCLDISCLOSE_UNSPECIFIED = 0;
@@ -3659,19 +3416,16 @@ enum InclExclDisclose {
     INCLEXCLDISCLOSE_DISCLOSE = 3;
 }
 
-
 enum IncludeExclude {
     INCLUDEEXCLUDE_UNSPECIFIED = 0;
     INCLUDEEXCLUDE_INCLUDE = 1;
     INCLUDEEXCLUDE_EXCLUDE = 2;
 }
 
-
 enum IndexDerivation {
     INDEXDERIVATION_UNSPECIFIED = 0;
     INDEXDERIVATION_DIVIDEND_POINTS = 1;
 }
-
 
 enum IndexMarkSource {
     INDEXMARKSOURCE_UNSPECIFIED = 0;
@@ -3679,13 +3433,11 @@ enum IndexMarkSource {
     INDEXMARKSOURCE_SR = 2;
 }
 
-
 enum IndexMarkState {
     INDEXMARKSTATE_UNSPECIFIED = 0;
     INDEXMARKSTATE_PROVISIONAL = 1;
     INDEXMARKSTATE_FINAL = 2;
 }
-
 
 enum IndexType {
     INDEXTYPE_UNSPECIFIED = 0;
@@ -3693,7 +3445,6 @@ enum IndexType {
     INDEXTYPE_DELIVERY_BASKET = 2;
     INDEXTYPE_DIVIDEND = 3;
 }
-
 
 enum IndexWeightType {
     INDEXWEIGHTTYPE_UNSPECIFIED = 0;
@@ -3703,14 +3454,12 @@ enum IndexWeightType {
     INDEXWEIGHTTYPE_PRICE_MULTIPLIER = 4;
 }
 
-
 enum LegKeyType {
     LEGKEYTYPE_UNSPECIFIED = 0;
     LEGKEYTYPE_TICKER_KEY = 1;
     LEGKEYTYPE_EXPIRY_KEY = 2;
     LEGKEYTYPE_OPTION_KEY = 3;
 }
-
 
 enum LegPositionType {
     LEGPOSITIONTYPE_UNSPECIFIED = 0;
@@ -3724,14 +3473,12 @@ enum LegPositionType {
     LEGPOSITIONTYPE_COVER = 8;
 }
 
-
 enum LegSecType {
     LEGSECTYPE_ANY = 0;
     LEGSECTYPE_OPTION = 1;
     LEGSECTYPE_STOCK = 2;
     LEGSECTYPE_FUTURE = 4;
 }
-
 
 enum LimitError {
     LIMITERROR_UNSPECIFIED = 0;
@@ -3834,7 +3581,6 @@ enum LimitError {
     LIMITERROR_ALT_SEC_TYPE = 97;
 }
 
-
 enum LiqRange {
     LIQRANGE_UNSPECIFIED = 0;
     LIQRANGE_VERY_LOW = 1;
@@ -3844,13 +3590,11 @@ enum LiqRange {
     LIQRANGE_VERY_HIGH = 5;
 }
 
-
 enum LocateFragSource {
     LOCATEFRAGSOURCE_UNSPECIFIED = 0;
     LOCATEFRAGSOURCE_NOTICE = 1;
     LOCATEFRAGSOURCE_VENDOR = 2;
 }
-
 
 enum LocateSource {
     LOCATESOURCE_UNSPECIFIED = 0;
@@ -3858,7 +3602,6 @@ enum LocateSource {
     LOCATESOURCE_MLINK = 2;
     LOCATESOURCE_TOOL = 3;
 }
-
 
 enum LocateStatus {
     LOCATESTATUS_UNSPECIFIED = 0;
@@ -3873,20 +3616,25 @@ enum LocateStatus {
     LOCATESTATUS_UNKNOWN = 9;
 }
 
-
 enum LogAmount {
     LOGAMOUNT_UNSPECIFIED = 0;
     LOGAMOUNT_PARTIAL = 1;
     LOGAMOUNT_COMPLETE = 2;
 }
 
+enum MLinkAccessSource {
+    MLINKACCESSSOURCE_UNSPECIFIED = 0;
+    MLINKACCESSSOURCE_DIRECT = 1;
+    MLINKACCESSSOURCE_PROXY = 2;
+    MLINKACCESSSOURCE_POOL = 3;
+    MLINKACCESSSOURCE_SPONSOR = 4;
+}
 
 enum MLinkAclPath {
     MLINKACLPATH_UNSPECIFIED = 0;
     MLINKACLPATH_LEGACY = 1;
     MLINKACLPATH_ACL = 2;
 }
-
 
 enum MLinkActions {
     MLINKACTIONS_UNSPECIFIED = 0;
@@ -3897,12 +3645,31 @@ enum MLinkActions {
     MLINKACTIONS_DELETE = 16;
 }
 
+enum MLinkCacheState {
+    MLINKCACHESTATE_UNSPECIFIED = 0;
+    MLINKCACHESTATE_COLD = 1;
+    MLINKCACHESTATE_WARMING = 2;
+    MLINKCACHESTATE_WARM = 3;
+}
 
 enum MLinkCompression {
     MLINKCOMPRESSION_UNSPECIFIED = 0;
     MLINKCOMPRESSION_FIELD_CHANGES_ONLY = 1;
 }
 
+enum MLinkDenyReason {
+    MLINKDENYREASON_UNSPECIFIED = 0;
+    MLINKDENYREASON_NO_TOKEN = 1;
+    MLINKDENYREASON_TOKEN_EXPIRED = 2;
+    MLINKDENYREASON_REGION = 3;
+    MLINKDENYREASON_FEATURE_NOT_GRANTED = 4;
+}
+
+enum MLinkKeyKind {
+    MLINKKEYKIND_UNSPECIFIED = 0;
+    MLINKKEYKIND_API_KEY = 1;
+    MLINKKEYKIND_SESSION_KEY = 2;
+}
 
 enum MLinkStreamState {
     MLINKSTREAMSTATE_UNSPECIFIED = 0;
@@ -3914,14 +3681,12 @@ enum MLinkStreamState {
     MLINKSTREAMSTATE_GAP = 6;
 }
 
-
 enum MLinkSubscribeState {
     MLINKSUBSCRIBESTATE_UNSPECIFIED = 0;
     MLINKSUBSCRIBESTATE_BEGIN = 1;
     MLINKSUBSCRIBESTATE_ACTIVE = 2;
     MLINKSUBSCRIBESTATE_TERMINATED = 3;
 }
-
 
 enum MLinkToken {
     MLINKTOKEN_UNSPECIFIED = 0;
@@ -3982,7 +3747,6 @@ enum MLinkToken {
     MLINKTOKEN_HIST_V3_TRADE_DATA = 55;
 }
 
-
 enum MakeExchRule {
     MAKEEXCHRULE_UNSPECIFIED = 0;
     MAKEEXCHRULE_MAX_PART = 1;
@@ -3993,13 +3757,11 @@ enum MakeExchRule {
     MAKEEXCHRULE_PRO_RATA_OPTIM = 6;
 }
 
-
 enum MakerTaker {
     MAKERTAKER_UNSPECIFIED = 0;
     MAKERTAKER_MAKER = 1;
     MAKERTAKER_TAKER = 2;
 }
-
 
 enum MarRiskLevel {
     MARRISKLEVEL_UNSPECIFIED = 0;
@@ -4015,7 +3777,6 @@ enum MarRiskLevel {
     MARRISKLEVEL_CFIRM_ON_CORE = 10;
 }
 
-
 enum MarState {
     MARSTATE_UNSPECIFIED = 0;
     MARSTATE_ENABLE = 1;
@@ -4023,14 +3784,12 @@ enum MarState {
     MARSTATE_CLOSE_ONLY = 3;
 }
 
-
 enum MarginType {
     MARGINTYPE_UNSPECIFIED = 0;
     MARGINTYPE_EQUITY = 1;
     MARGINTYPE_INDEX = 2;
     MARGINTYPE_MEDIUM = 3;
 }
-
 
 enum MarkErrorCode {
     MARKERRORCODE_UNSPECIFIED = 0;
@@ -4042,7 +3801,6 @@ enum MarkErrorCode {
     MARKERRORCODE_OLD_OPX = 32;
 }
 
-
 enum MarkSource {
     MARKSOURCE_UNSPECIFIED = 0;
     MARKSOURCE_NBBO_MID = 1;
@@ -4052,7 +3810,6 @@ enum MarkSource {
     MARKSOURCE_OTHER = 5;
 }
 
-
 enum MarketCenter {
     MARKETCENTER_UNSPECIFIED = 0;
     MARKETCENTER_BYX = 1;
@@ -4061,7 +3818,6 @@ enum MarketCenter {
     MARKETCENTER_EDGX = 4;
 }
 
-
 enum MarketDataScope {
     MARKETDATASCOPE_UNSPECIFIED = 0;
     MARKETDATASCOPE_LIVE = 1;
@@ -4069,7 +3825,6 @@ enum MarketDataScope {
     MARKETDATASCOPE_TRIAL = 3;
     MARKETDATASCOPE_PENDING = 4;
 }
-
 
 enum MarketDataToken {
     MARKETDATATOKEN_UNSPECIFIED = 0;
@@ -4121,14 +3876,12 @@ enum MarketDataToken {
     MARKETDATATOKEN_SR__NX__DERIVED = 47;
 }
 
-
 enum MarketDayType {
     MARKETDAYTYPE_UNSPECIFIED = 0;
     MARKETDAYTYPE_REGULAR_DAY = 1;
     MARKETDAYTYPE_MODIFIED_DAY = 2;
     MARKETDAYTYPE_MARKET_CLOSED = 3;
 }
-
 
 enum MarketFeedOperationalState {
     MARKETFEEDOPERATIONALSTATE_UNSPECIFIED = 0;
@@ -4138,14 +3891,12 @@ enum MarketFeedOperationalState {
     MARKETFEEDOPERATIONALSTATE_DOWN = 4;
 }
 
-
 enum MarketFeedSequenceState {
     MARKETFEEDSEQUENCESTATE_UNSPECIFIED = 0;
     MARKETFEEDSEQUENCESTATE_STARTUP = 1;
     MARKETFEEDSEQUENCESTATE_FLOWING = 2;
     MARKETFEEDSEQUENCESTATE_GAPPING = 3;
 }
-
 
 enum MarketPhase {
     MARKETPHASE_UNSPECIFIED = 0;
@@ -4164,7 +3915,6 @@ enum MarketPhase {
     MARKETPHASE_WARMUP = 13;
 }
 
-
 enum MarketQualifier {
     MARKETQUALIFIER_UNSPECIFIED = 0;
     MARKETQUALIFIER_NA = 1;
@@ -4172,14 +3922,12 @@ enum MarketQualifier {
     MARKETQUALIFIER_IMPLIED = 3;
 }
 
-
 enum MarketSegment {
     MARKETSEGMENT_UNSPECIFIED = 0;
     MARKETSEGMENT_EARLY_MARKET = 1;
     MARKETSEGMENT_REGULAR_MARKET = 2;
     MARKETSEGMENT_LATE_MARKET = 3;
 }
-
 
 enum MarketSession {
     MARKETSESSION_UNSPECIFIED = 0;
@@ -4191,7 +3939,6 @@ enum MarketSession {
     MARKETSESSION_ALL_DAY = 6;
 }
 
-
 enum MarketStatus {
     MARKETSTATUS_UNSPECIFIED = 0;
     MARKETSTATUS_PRE_OPEN = 1;
@@ -4202,7 +3949,6 @@ enum MarketStatus {
     MARKETSTATUS_HALTED = 6;
     MARKETSTATUS_AFTER_HOURS = 7;
 }
-
 
 enum MaterialEventCategory {
     MATERIALEVENTCATEGORY_UNSPECIFIED = 0;
@@ -4218,7 +3964,6 @@ enum MaterialEventCategory {
     MATERIALEVENTCATEGORY_SYMBOLOGY = 10;
 }
 
-
 enum MaterialEventStatus {
     MATERIALEVENTSTATUS_UNSPECIFIED = 0;
     MATERIALEVENTSTATUS_FORECAST = 1;
@@ -4226,7 +3971,6 @@ enum MaterialEventStatus {
     MATERIALEVENTSTATUS_OCCURRED = 3;
     MATERIALEVENTSTATUS_CANCELLED = 4;
 }
-
 
 enum MaxProgress {
     MAXPROGRESS_UNSPECIFIED = 0;
@@ -4246,7 +3990,6 @@ enum MaxProgress {
     MAXPROGRESS_HEDGE_HOLD = 14;
 }
 
-
 enum MergeType {
     MERGETYPE_UNSPECIFIED = 0;
     MERGETYPE_FULL_REPLACE = 1;
@@ -4255,13 +3998,11 @@ enum MergeType {
     MERGETYPE_FULL_REPLACE_IF_NEWER = 4;
 }
 
-
 enum MinMaxType {
     MINMAXTYPE_UNSPECIFIED = 0;
     MINMAXTYPE_PRC = 1;
     MINMAXTYPE_PCT = 2;
 }
-
 
 enum MktCrossState {
     MKTCROSSSTATE_UNSPECIFIED = 0;
@@ -4308,13 +4049,11 @@ enum MktCrossState {
     MKTCROSSSTATE_CUST_FILLED = 41;
 }
 
-
 enum MktDataClass {
     MKTDATACLASS_UNSPECIFIED = 0;
     MKTDATACLASS_PRO = 1;
     MKTDATACLASS_NON_PRO = 2;
 }
-
 
 enum MktErrFlag {
     MKTERRFLAG_UNSPECIFIED = 0;
@@ -4324,12 +4063,10 @@ enum MktErrFlag {
     MKTERRFLAG_OLD_MKT = 8;
 }
 
-
 enum MktRespState {
     MKTRESPSTATE_UNSPECIFIED = 0;
     MKTRESPSTATE_CHILD_CXL_HOLD = 1;
 }
-
 
 enum MktSessionFlag {
     MKTSESSIONFLAG_UNSPECIFIED = 0;
@@ -4337,7 +4074,6 @@ enum MktSessionFlag {
     MKTSESSIONFLAG_REG = 2;
     MKTSESSIONFLAG_POST = 4;
 }
-
 
 enum MktStance {
     MKTSTANCE_UNSPECIFIED = 0;
@@ -4350,7 +4086,6 @@ enum MktStance {
     MKTSTANCE_AWAY = 7;
 }
 
-
 enum MktWidthCode {
     MKTWIDTHCODE_UNSPECIFIED = 0;
     MKTWIDTHCODE_NARROW = 1;
@@ -4358,14 +4093,12 @@ enum MktWidthCode {
     MKTWIDTHCODE_WIDE = 3;
 }
 
-
 enum MoneynessType {
     MONEYNESSTYPE_UNSPECIFIED = 0;
     MONEYNESSTYPE_PCT_STD = 1;
     MONEYNESSTYPE_LOG_STD = 2;
     MONEYNESSTYPE_NORM_STD = 3;
 }
-
 
 enum Multihedge {
     MULTIHEDGE_UNSPECIFIED = 0;
@@ -4376,7 +4109,6 @@ enum Multihedge {
     MULTIHEDGE_FRAGMENT = 5;
 }
 
-
 enum NbboCap {
     NBBOCAP_UNSPECIFIED = 0;
     NBBOCAP_NO_CAP = 1;
@@ -4385,7 +4117,6 @@ enum NbboCap {
     NBBOCAP_FIVE_PENNIES = 4;
     NBBOCAP_TEN_PENNIES = 5;
 }
-
 
 enum NoticeMarkupResult {
     NOTICEMARKUPRESULT_UNSPECIFIED = 0;
@@ -4406,7 +4137,6 @@ enum NoticeMarkupResult {
     NOTICEMARKUPRESULT_THEO_SKIP = 15;
 }
 
-
 enum NoticeResult {
     NOTICERESULT_UNSPECIFIED = 0;
     NOTICERESULT_FULL_SIZE = 1;
@@ -4418,13 +4148,11 @@ enum NoticeResult {
     NOTICERESULT_PENDING = 7;
 }
 
-
 enum NoticeShape {
     NOTICESHAPE_UNSPECIFIED = 0;
     NOTICESHAPE_SINGLE = 1;
     NOTICESHAPE_MLEG = 2;
 }
-
 
 enum NoticeState {
     NOTICESTATE_UNSPECIFIED = 0;
@@ -4434,7 +4162,6 @@ enum NoticeState {
     NOTICESTATE_AMEND = 4;
 }
 
-
 enum OTCPrimaryMarket {
     OTCPRIMARYMARKET_UNSPECIFIED = 0;
     OTCPRIMARYMARKET_OTCLINK = 1;
@@ -4443,7 +4170,6 @@ enum OTCPrimaryMarket {
     OTCPRIMARYMARKET_GREY_MARKET = 4;
     OTCPRIMARYMARKET_OTCBONDS = 5;
 }
-
 
 enum OTCTier {
     OTCTIER_UNSPECIFIED = 0;
@@ -4462,12 +4188,10 @@ enum OTCTier {
     OTCTIER_OTCBONDS = 13;
 }
 
-
 enum OddLotFlag {
     ODDLOTFLAG_UNSPECIFIED = 0;
     ODDLOTFLAG_ROUND_LOTS_ONLY = 1;
 }
-
 
 enum OpenAuctionType {
     OPENAUCTIONTYPE_UNSPECIFIED = 0;
@@ -4477,20 +4201,17 @@ enum OpenAuctionType {
     OPENAUCTIONTYPE_VOL_OPEN = 4;
 }
 
-
 enum OpenPosType {
     OPENPOSTYPE_UNSPECIFIED = 0;
     OPENPOSTYPE_EXACT = 1;
     OPENPOSTYPE_TRUNCATED = 2;
 }
 
-
 enum OpnMarkState {
     OPNMARKSTATE_UNSPECIFIED = 0;
     OPNMARKSTATE_PREVIEW = 1;
     OPNMARKSTATE_FINAL = 2;
 }
-
 
 enum OptAuctionOpenCondition {
     OPTAUCTIONOPENCONDITION_UNSPECIFIED = 0;
@@ -4500,7 +4221,6 @@ enum OptAuctionOpenCondition {
     OPTAUCTIONOPENCONDITION_NEED_SELLERS = 4;
     OPTAUCTIONOPENCONDITION_CROSS_CMPST_MRKT = 5;
 }
-
 
 enum OptExch {
     OPTEXCH_UNSPECIFIED = 0;
@@ -4545,7 +4265,6 @@ enum OptExch {
     OPTEXCH_IEXO = 40;
 }
 
-
 enum OptMktType {
     OPTMKTTYPE_UNSPECIFIED = 0;
     OPTMKTTYPE_ROTATION = 1;
@@ -4556,7 +4275,6 @@ enum OptMktType {
     OPTMKTTYPE_AUTO_ELIGIBLE = 32;
     OPTMKTTYPE_REGULAR = 64;
 }
-
 
 enum OptOpnType {
     OPTOPNTYPE_UNSPECIFIED = 0;
@@ -4572,7 +4290,6 @@ enum OptOpnType {
     OPTOPNTYPE_PRC_NOT_IN_BOTR = 10;
 }
 
-
 enum OptPriceInc {
     OPTPRICEINC_UNSPECIFIED = 0;
     OPTPRICEINC_PART_PENNY = 1;
@@ -4580,14 +4297,12 @@ enum OptPriceInc {
     OPTPRICEINC_FULL_PENNY = 3;
 }
 
-
 enum OptRiskClass {
     OPTRISKCLASS_UNSPECIFIED = 0;
     OPTRISKCLASS_BOX = 1;
     OPTRISKCLASS_SYNTHETIC = 2;
     OPTRISKCLASS_WARRANT = 3;
 }
-
 
 enum OptStatus {
     OPTSTATUS_UNSPECIFIED = 0;
@@ -4602,7 +4317,6 @@ enum OptStatus {
     OPTSTATUS_SELL_CLOSE_ONLY = 9;
 }
 
-
 enum OptionType {
     OPTIONTYPE_UNSPECIFIED = 0;
     OPTIONTYPE_EQUITY = 1;
@@ -4614,7 +4328,6 @@ enum OptionType {
     OPTIONTYPE_MAP_ERROR = 99;
 }
 
-
 enum OrderAccess {
     ORDERACCESS_UNSPECIFIED = 0;
     ORDERACCESS_ADD_REPLACE = 1;
@@ -4623,13 +4336,11 @@ enum OrderAccess {
     ORDERACCESS_STAGE_ONLY = 4;
 }
 
-
 enum OrderCancelReason {
     ORDERCANCELREASON_UNSPECIFIED = 0;
     ORDERCANCELREASON_USER_CXL = 1;
     ORDERCANCELREASON_SPDR_CXL = 2;
 }
-
 
 enum OrderCapacity {
     ORDERCAPACITY_UNSPECIFIED = 0;
@@ -4641,7 +4352,6 @@ enum OrderCapacity {
     ORDERCAPACITY_RISKLESS_PRINCIPAL = 6;
     ORDERCAPACITY_MARKET_MAKER = 7;
 }
-
 
 enum OrderStatus {
     ORDERSTATUS_UNSPECIFIED = 0;
@@ -4657,7 +4367,6 @@ enum OrderStatus {
     ORDERSTATUS_REJECTED = 10;
 }
 
-
 enum OtherMsgFlag {
     OTHERMSGFLAG_UNSPECIFIED = 0;
     OTHERMSGFLAG_SEC_DEF_REQ = 1;
@@ -4667,14 +4376,12 @@ enum OtherMsgFlag {
     OTHERMSGFLAG_STOP_LIMIT = 16;
 }
 
-
 enum OverrideCode {
     OVERRIDECODE_UNSPECIFIED = 0;
     OVERRIDECODE_SDIV_ONLY = 1;
     OVERRIDECODE_DDIV_ONLY = 2;
     OVERRIDECODE_BOTH = 3;
 }
-
 
 enum ParentAge {
     PARENTAGE_UNSPECIFIED = 0;
@@ -4687,7 +4394,6 @@ enum ParentAge {
     PARENTAGE_HOUR2 = 7;
     PARENTAGE_LT = 8;
 }
-
 
 enum ParentBalanceHandling {
     PARENTBALANCEHANDLING_UNSPECIFIED = 0;
@@ -4703,7 +4409,6 @@ enum ParentBalanceHandling {
     PARENTBALANCEHANDLING_POST_PEG = 11;
     PARENTBALANCEHANDLING_POST_FLASH_I = 12;
 }
-
 
 enum ParentOrderHandling {
     PARENTORDERHANDLING_UNSPECIFIED = 0;
@@ -4736,13 +4441,11 @@ enum ParentOrderHandling {
     PARENTORDERHANDLING_DEGROSS_AUCTION = 27;
 }
 
-
 enum PerfSurfaceType {
     PERFSURFACETYPE_UNSPECIFIED = 0;
     PERFSURFACETYPE_LIVE = 1;
     PERFSURFACETYPE_PRIOR_DAY = 2;
 }
-
 
 enum PositionSource {
     POSITIONSOURCE_UNSPECIFIED = 0;
@@ -4752,13 +4455,11 @@ enum PositionSource {
     POSITIONSOURCE_CLR__SR = 4;
 }
 
-
 enum PositionSplitOrderSegment {
     POSITIONSPLITORDERSEGMENT_UNSPECIFIED = 0;
     POSITIONSPLITORDERSEGMENT_CLOSING = 1;
     POSITIONSPLITORDERSEGMENT_OPENING = 2;
 }
-
 
 enum PositionType {
     POSITIONTYPE_UNSPECIFIED = 0;
@@ -4766,7 +4467,6 @@ enum PositionType {
     POSITIONTYPE_CLOSING = 2;
     POSITIONTYPE_AUTO = 3;
 }
-
 
 enum PostAckResult {
     POSTACKRESULT_UNSPECIFIED = 0;
@@ -4778,7 +4478,6 @@ enum PostAckResult {
     POSTACKRESULT_OTHER_ERROR = 6;
 }
 
-
 enum PrcSpanType {
     PRCSPANTYPE_UNSPECIFIED = 0;
     PRCSPANTYPE_PCT = 1;
@@ -4787,7 +4486,6 @@ enum PrcSpanType {
     PRCSPANTYPE_SD1D = 4;
     PRCSPANTYPE_EXCH = 5;
 }
-
 
 enum PredictResult {
     PREDICTRESULT_UNSPECIFIED = 0;
@@ -4898,7 +4596,6 @@ enum PredictResult {
     PREDICTRESULT_BAD_UPRC_ADJ = 105;
 }
 
-
 enum PriceFormat {
     PRICEFORMAT_UNSPECIFIED = 0;
     PRICEFORMAT_N0 = 1;
@@ -4990,13 +4687,11 @@ enum PriceFormat {
     PRICEFORMAT_V18 = 87;
 }
 
-
 enum PriceQuoteType {
     PRICEQUOTETYPE_UNSPECIFIED = 0;
     PRICEQUOTETYPE_PRICE = 1;
     PRICEQUOTETYPE_VOL = 2;
 }
-
 
 enum PriceType {
     PRICETYPE_UNSPECIFIED = 0;
@@ -5007,14 +4702,12 @@ enum PriceType {
     PRICETYPE_PCT_ON_CLOSE = 5;
 }
 
-
 enum PricerStyle {
     PRICERSTYLE_UNSPECIFIED = 0;
     PRICERSTYLE_SRGRID_PRICER = 1;
     PRICERSTYLE_SRGRID_PRICER_SDIV = 2;
     PRICERSTYLE_DYNAMIC_PRICER = 3;
 }
-
 
 enum PricingFramework {
     PRICINGFRAMEWORK_UNSPECIFIED = 0;
@@ -5023,7 +4716,6 @@ enum PricingFramework {
     PRICINGFRAMEWORK_FUTURE = 3;
     PRICINGFRAMEWORK_PHYSICAL = 4;
 }
-
 
 enum PricingModel {
     PRICINGMODEL_UNSPECIFIED = 0;
@@ -5034,13 +4726,11 @@ enum PricingModel {
     PRICINGMODEL_NORMAL_EXACT = 5;
 }
 
-
 enum PricingVersion {
     PRICINGVERSION_UNSPECIFIED = 0;
     PRICINGVERSION_TRADITIONAL = 1;
     PRICINGVERSION_NEXT_GEN = 2;
 }
-
 
 enum PrimaryExchange {
     PRIMARYEXCHANGE_UNSPECIFIED = 0;
@@ -5117,13 +4807,11 @@ enum PrimaryExchange {
     PRIMARYEXCHANGE_XTSE = 71;
 }
 
-
 enum ProdTest {
     PRODTEST_UNSPECIFIED = 0;
     PRODTEST_PROD = 1;
     PRODTEST_TEST = 2;
 }
-
 
 enum ProductClass {
     PRODUCTCLASS_UNSPECIFIED = 0;
@@ -5134,7 +4822,6 @@ enum ProductClass {
     PRODUCTCLASS_SPREAD = 5;
 }
 
-
 enum ProductIndexType {
     PRODUCTINDEXTYPE_UNSPECIFIED = 0;
     PRODUCTINDEXTYPE_NEXT_DAY = 1;
@@ -5142,7 +4829,6 @@ enum ProductIndexType {
     PRODUCTINDEXTYPE_VWA = 3;
     PRODUCTINDEXTYPE_RUSSEL = 4;
 }
-
 
 enum ProductTerm {
     PRODUCTTERM_UNSPECIFIED = 0;
@@ -5164,7 +4850,6 @@ enum ProductTerm {
     PRODUCTTERM_IRSAND_CDSTENOR = 16;
     PRODUCTTERM_YEAR = 17;
 }
-
 
 enum ProductType {
     PRODUCTTYPE_UNSPECIFIED = 0;
@@ -5202,13 +4887,11 @@ enum ProductType {
     PRODUCTTYPE_INDEX = 32;
 }
 
-
 enum ProgressCatchUpRule {
     PROGRESSCATCHUPRULE_UNSPECIFIED = 0;
     PROGRESSCATCHUPRULE_IMMEDIATE = 1;
     PROGRESSCATCHUPRULE_DISTRIBUTE = 2;
 }
-
 
 enum ProgressRule {
     PROGRESSRULE_UNSPECIFIED = 0;
@@ -5231,7 +4914,6 @@ enum ProgressRule {
     PROGRESSRULE_QIS_TWAP = 17;
 }
 
-
 enum PrtSide {
     PRTSIDE_UNSPECIFIED = 0;
     PRTSIDE_MID = 1;
@@ -5239,13 +4921,11 @@ enum PrtSide {
     PRTSIDE_ASK = 3;
 }
 
-
 enum PrtSummaryType {
     PRTSUMMARYTYPE_UNSPECIFIED = 0;
     PRTSUMMARYTYPE_LIVE = 1;
     PRTSUMMARYTYPE_PRIOR_DAY = 2;
 }
-
 
 enum PrtType {
     PRTTYPE_UNSPECIFIED = 0;
@@ -5285,13 +4965,11 @@ enum PrtType {
     PRTTYPE_NREG = 34;
 }
 
-
 enum PrtUpdateType {
     PRTUPDATETYPE_UNSPECIFIED = 0;
     PRTUPDATETYPE_PRINT = 1;
     PRTUPDATETYPE_MARKUP = 2;
 }
-
 
 enum PublicSizeHandling {
     PUBLICSIZEHANDLING_UNSPECIFIED = 0;
@@ -5308,13 +4986,11 @@ enum PublicSizeHandling {
     PUBLICSIZEHANDLING_NO_SIZE = 11;
 }
 
-
 enum QPSource {
     QPSOURCE_UNSPECIFIED = 0;
     QPSOURCE_LOOP = 1;
     QPSOURCE_QTE_CHG = 2;
 }
-
 
 enum QResult {
     QRESULT_UNSPECIFIED = 0;
@@ -5326,13 +5002,11 @@ enum QResult {
     QRESULT_TRANSPORT_ERROR = 6;
 }
 
-
 enum QuotePathKind {
     QUOTEPATHKIND_UNSPECIFIED = 0;
     QUOTEPATHKIND_LIVE = 1;
     QUOTEPATHKIND_MODEL = 2;
 }
-
 
 enum QuotePathMethod {
     QUOTEPATHMETHOD_UNSPECIFIED = 0;
@@ -5343,13 +5017,11 @@ enum QuotePathMethod {
     QUOTEPATHMETHOD_PROJECTION = 5;
 }
 
-
 enum R5Source {
     R5SOURCE_UNSPECIFIED = 0;
     R5SOURCE_LOOP = 1;
     R5SOURCE_PRIORITY = 2;
 }
-
 
 enum RFQSourceType {
     RFQSOURCETYPE_ANY = 0;
@@ -5359,7 +5031,6 @@ enum RFQSourceType {
     RFQSOURCETYPE_BROKER_SHOW = 8;
     RFQSOURCETYPE_SINGLE_PRINT = 16;
 }
-
 
 enum RMetricSource {
     RMETRICSOURCE_UNSPECIFIED = 0;
@@ -5383,7 +5054,6 @@ enum RMetricSource {
     RMETRICSOURCE_DDELTA_IV_SSR = 18;
 }
 
-
 enum RateSource {
     RATESOURCE_UNSPECIFIED = 0;
     RATESOURCE_DEFAULT = 1;
@@ -5400,7 +5070,6 @@ enum RateSource {
     RATESOURCE_TEST2 = 12;
 }
 
-
 enum RawDataScope {
     RAWDATASCOPE_UNSPECIFIED = 0;
     RAWDATASCOPE_LIVE = 1;
@@ -5408,7 +5077,6 @@ enum RawDataScope {
     RAWDATASCOPE_PENDING = 3;
     RAWDATASCOPE_TERMINATED = 4;
 }
-
 
 enum RawDataToken {
     RAWDATATOKEN_UNSPECIFIED = 0;
@@ -5418,7 +5086,6 @@ enum RawDataToken {
     RAWDATATOKEN_CTS = 4;
     RAWDATATOKEN_NASDAQ_BOOK = 5;
 }
-
 
 enum ReachRule {
     REACHRULE_UNSPECIFIED = 0;
@@ -5440,13 +5107,11 @@ enum ReachRule {
     REACHRULE_PCT25 = 16;
 }
 
-
 enum ReadyScan {
     READYSCAN_UNSPECIFIED = 0;
     READYSCAN_INCREMENTAL = 2;
     READYSCAN_FULL_SCAN = 3;
 }
-
 
 enum RecordSource {
     RECORDSOURCE_UNSPECIFIED = 0;
@@ -5458,12 +5123,10 @@ enum RecordSource {
     RECORDSOURCE_TERMINAL_REC = 6;
 }
 
-
 enum RegSHOStatus {
     REGSHOSTATUS_UNSPECIFIED = 0;
     REGSHOSTATUS_RESTRICTED = 1;
 }
-
 
 enum RelationshipType {
     RELATIONSHIPTYPE_UNSPECIFIED = 0;
@@ -5475,7 +5138,6 @@ enum RelationshipType {
     RELATIONSHIPTYPE_ADVISOR = 6;
 }
 
-
 enum RequestOrigin {
     REQUESTORIGIN_UNSPECIFIED = 0;
     REQUESTORIGIN_SRSE = 1;
@@ -5483,7 +5145,6 @@ enum RequestOrigin {
     REQUESTORIGIN_TOOL = 3;
     REQUESTORIGIN_AWAY_SYSTEM = 4;
 }
-
 
 enum RequireLocate {
     REQUIRELOCATE_UNSPECIFIED = 0;
@@ -5495,13 +5156,17 @@ enum RequireLocate {
     REQUIRELOCATE_SOFT = 6;
 }
 
-
 enum RespURef {
     RESPUREF_UNSPECIFIED = 0;
     RESPUREF_MID = 1;
     RESPUREF_CROSS = 2;
 }
 
+enum ResponderMarkupState {
+    RESPONDERMARKUPSTATE_UNSPECIFIED = 0;
+    RESPONDERMARKUPSTATE_ACTIVE = 1;
+    RESPONDERMARKUPSTATE_CLOSED = 2;
+}
 
 enum ReviewResult {
     REVIEWRESULT_UNSPECIFIED = 0;
@@ -5511,7 +5176,6 @@ enum ReviewResult {
     REVIEWRESULT_CANCEL_REVIEW = 4;
     REVIEWRESULT_CANCEL_REPLACE_REVIEW = 5;
 }
-
 
 enum RiskCode {
     RISKCODE_UNSPECIFIED = 0;
@@ -5525,7 +5189,6 @@ enum RiskCode {
     RISKCODE_R8 = 8;
 }
 
-
 enum RiskControlLevel {
     RISKCONTROLLEVEL_UNSPECIFIED = 0;
     RISKCONTROLLEVEL_CLIENT_FIRM = 1;
@@ -5534,14 +5197,12 @@ enum RiskControlLevel {
     RISKCONTROLLEVEL_USER_ACCNT = 4;
 }
 
-
 enum RiskCubeVersion {
     RISKCUBEVERSION_UNSPECIFIED = 0;
     RISKCUBEVERSION_LIVE = 1;
     RISKCUBEVERSION_EARLY_ARCHIVE = 2;
     RISKCUBEVERSION_LATE_ARCHIVE = 3;
 }
-
 
 enum RiskGroupControl {
     RISKGROUPCONTROL_UNSPECIFIED = 0;
@@ -5552,7 +5213,6 @@ enum RiskGroupControl {
     RISKGROUPCONTROL_UNCAPPED = 5;
 }
 
-
 enum RiskGroupType {
     RISKGROUPTYPE_UNSPECIFIED = 0;
     RISKGROUPTYPE_BASKET = 1;
@@ -5561,20 +5221,17 @@ enum RiskGroupType {
     RISKGROUPTYPE_UPLOAD = 4;
 }
 
-
 enum RiskMgmtLevel {
     RISKMGMTLEVEL_UNSPECIFIED = 0;
     RISKMGMTLEVEL_CLIENT_FIRM = 1;
     RISKMGMTLEVEL_SYMBOL = 2;
 }
 
-
 enum RiskSession {
     RISKSESSION_UNSPECIFIED = 0;
     RISKSESSION_REGULAR = 1;
     RISKSESSION_POST_CLOSE = 2;
 }
-
 
 enum RiskStatus {
     RISKSTATUS_UNSPECIFIED = 0;
@@ -5584,13 +5241,11 @@ enum RiskStatus {
     RISKSTATUS_RESET_SENT = 4;
 }
 
-
 enum RiskView {
     RISKVIEW_UNSPECIFIED = 0;
     RISKVIEW_LIVE = 1;
     RISKVIEW_CLOSE = 2;
 }
-
 
 enum RoundRule {
     ROUNDRULE_UNSPECIFIED = 0;
@@ -5598,14 +5253,12 @@ enum RoundRule {
     ROUNDRULE_FUZZY = 2;
 }
 
-
 enum RouteAllocRule {
     ROUTEALLOCRULE_UNSPECIFIED = 0;
     ROUTEALLOCRULE_IN_ORDER = 1;
     ROUTEALLOCRULE_ROUND_ROBIN = 2;
     ROUTEALLOCRULE_RAND_ALLOC = 3;
 }
-
 
 enum RouteControl {
     ROUTECONTROL_UNSPECIFIED = 0;
@@ -5616,13 +5269,11 @@ enum RouteControl {
     ROUTECONTROL_HARD_KILL = 5;
 }
 
-
 enum RoutePriority {
     ROUTEPRIORITY_UNSPECIFIED = 0;
     ROUTEPRIORITY_LOW = 1;
     ROUTEPRIORITY_HIGH = 2;
 }
-
 
 enum RouteType {
     ROUTETYPE_UNSPECIFIED = 0;
@@ -5632,13 +5283,11 @@ enum RouteType {
     ROUTETYPE_RISK_RESET = 4;
 }
 
-
 enum RoutingRule {
     ROUTINGRULE_UNSPECIFIED = 0;
     ROUTINGRULE_ROUND_ROBIN = 1;
     ROUTINGRULE_IN_ORDER = 2;
 }
-
 
 enum RunStatus {
     RUNSTATUS_UNSPECIFIED = 0;
@@ -5648,13 +5297,11 @@ enum RunStatus {
     RUNSTATUS_SYS_TEST = 4;
 }
 
-
 enum SDivCode {
     SDIVCODE_UNSPECIFIED = 0;
     SDIVCODE_OK = 1;
     SDIVCODE_INSUFFICIENT_DATA = 2;
 }
-
 
 enum SGContingency {
     SGCONTINGENCY_UNSPECIFIED = 0;
@@ -5669,20 +5316,19 @@ enum SGContingency {
     SGCONTINGENCY_MAX_UMID = 9;
 }
 
-
 enum SGContingentAction {
     SGCONTINGENTACTION_UNSPECIFIED = 0;
     SGCONTINGENTACTION_CONTINGENT_TRIGGER = 1;
     SGCONTINGENTACTION_WAIT_TRIGGER = 2;
+    SGCONTINGENTACTION_STOPPED_UNSENT = 3;
+    SGCONTINGENTACTION_CANCELLED_UNSENT = 4;
 }
-
 
 enum SOQSymbolCondition {
     SOQSYMBOLCONDITION_UNSPECIFIED = 0;
     SOQSYMBOLCONDITION_NORMAL = 1;
     SOQSYMBOLCONDITION_CLOSING_ONLY = 2;
 }
-
 
 enum SRPosType {
     SRPOSTYPE_UNSPECIFIED = 0;
@@ -5694,7 +5340,6 @@ enum SRPosType {
     SRPOSTYPE_AUTO = 6;
     SRPOSTYPE_NA = 7;
 }
-
 
 enum SRTimeZone {
     SRTIMEZONE_UNSPECIFIED = 0;
@@ -5723,7 +5368,6 @@ enum SRTimeZone {
     SRTIMEZONE_PAC__AUCKLAND = 24;
 }
 
-
 enum SecType {
     SECTYPE_UNSPECIFIED = 0;
     SECTYPE_CALL = 1;
@@ -5733,7 +5377,6 @@ enum SecType {
     SECTYPE_CASH = 5;
 }
 
-
 enum SecTypeFlag {
     SECTYPEFLAG_UNSPECIFIED = 0;
     SECTYPEFLAG_STK = 1;
@@ -5742,7 +5385,6 @@ enum SecTypeFlag {
     SECTYPEFLAG_MLEG = 8;
     SECTYPEFLAG_MLEG_TIED = 16;
 }
-
 
 enum SendReason {
     SENDREASON_UNSPECIFIED = 0;
@@ -5756,13 +5398,11 @@ enum SendReason {
     SENDREASON_AUCTION_NOTICE = 8;
 }
 
-
 enum SettleDayType {
     SETTLEDAYTYPE_UNSPECIFIED = 0;
     SETTLEDAYTYPE_SETTLEMENT_OPEN = 1;
     SETTLEDAYTYPE_SETTLEMENT_CLOSED = 2;
 }
-
 
 enum SettleMethod {
     SETTLEMETHOD_UNSPECIFIED = 0;
@@ -5772,13 +5412,11 @@ enum SettleMethod {
     SETTLEMETHOD_EXERCISE = 4;
 }
 
-
 enum SettleTime {
     SETTLETIME_UNSPECIFIED = 0;
     SETTLETIME_PM = 1;
     SETTLETIME_AM = 2;
 }
-
 
 enum ShortSaleFlag {
     SHORTSALEFLAG_UNSPECIFIED = 0;
@@ -5792,7 +5430,6 @@ enum ShortSaleFlag {
     SHORTSALEFLAG_COVER = 8;
 }
 
-
 enum SkewCode {
     SKEWCODE_UNSPECIFIED = 0;
     SKEWCODE_DD = 1;
@@ -5802,7 +5439,6 @@ enum SkewCode {
     SKEWCODE_DU = 5;
 }
 
-
 enum SkewFunc {
     SKEWFUNC_UNSPECIFIED = 0;
     SKEWFUNC_ICURVE = 1;
@@ -5810,7 +5446,6 @@ enum SkewFunc {
     SKEWFUNC_THEO_SPLINE = 3;
     SKEWFUNC_SVI = 4;
 }
-
 
 enum SpanCalcType {
     SPANCALCTYPE_UNSPECIFIED = 0;
@@ -5823,7 +5458,6 @@ enum SpanCalcType {
     SPANCALCTYPE_GAMMA = 7;
     SPANCALCTYPE_THETA = 8;
 }
-
 
 enum SpanPricingModel {
     SPANPRICINGMODEL_UNSPECIFIED = 0;
@@ -5838,14 +5472,12 @@ enum SpanPricingModel {
     SPANPRICINGMODEL_I = 9;
 }
 
-
 enum SpanType {
     SPANTYPE_UNSPECIFIED = 0;
     SPANTYPE_PTS = 1;
     SPANTYPE_PCT = 2;
     SPANTYPE_LOG = 3;
 }
-
 
 enum SparcTabs {
     SPARCTABS_UNSPECIFIED = 0;
@@ -5878,7 +5510,6 @@ enum SparcTabs {
     SPARCTABS_SUPERVISORY_RISK = 27;
 }
 
-
 enum SpdrActionType {
     SPDRACTIONTYPE_UNSPECIFIED = 0;
     SPDRACTIONTYPE_ADD = 1;
@@ -5887,7 +5518,6 @@ enum SpdrActionType {
     SPDRACTIONTYPE_CANCEL = 4;
     SPDRACTIONTYPE_MODIFY = 5;
 }
-
 
 enum SpdrBrokerStatus {
     SPDRBROKERSTATUS_UNSPECIFIED = 0;
@@ -5898,7 +5528,6 @@ enum SpdrBrokerStatus {
     SPDRBROKERSTATUS_REJECTED = 7;
     SPDRBROKERSTATUS_ACTIVE_HOLD = 8;
 }
-
 
 enum SpdrCloseReason {
     SPDRCLOSEREASON_UNSPECIFIED = 0;
@@ -5936,7 +5565,6 @@ enum SpdrCloseReason {
     SPDRCLOSEREASON_CROSS_FAILED = 32;
 }
 
-
 enum SpdrKeyType {
     SPDRKEYTYPE_UNSPECIFIED = 0;
     SPDRKEYTYPE_STOCK = 1;
@@ -5945,7 +5573,6 @@ enum SpdrKeyType {
     SPDRKEYTYPE_MLEG = 4;
 }
 
-
 enum SpdrLimitClass {
     SPDRLIMITCLASS_UNSPECIFIED = 0;
     SPDRLIMITCLASS_SIMPLE = 1;
@@ -5953,7 +5580,6 @@ enum SpdrLimitClass {
     SPDRLIMITCLASS_PROBABILITY = 3;
     SPDRLIMITCLASS_SURF_PROB = 4;
 }
-
 
 enum SpdrLimitType {
     SPDRLIMITTYPE_UNSPECIFIED = 0;
@@ -5991,7 +5617,6 @@ enum SpdrLimitType {
     SPDRLIMITTYPE_ATS_REV_CON = 32;
 }
 
-
 enum SpdrMarketState {
     SPDRMARKETSTATE_UNSPECIFIED = 0;
     SPDRMARKETSTATE_PRE_OPEN = 1;
@@ -6002,7 +5627,6 @@ enum SpdrMarketState {
     SPDRMARKETSTATE_EXCEPTION = 6;
 }
 
-
 enum SpdrOrderShape {
     SPDRORDERSHAPE_UNSPECIFIED = 0;
     SPDRORDERSHAPE_SINGLE = 1;
@@ -6010,7 +5634,6 @@ enum SpdrOrderShape {
     SPDRORDERSHAPE_MLEG = 3;
     SPDRORDERSHAPE_MLEG_CROSS = 4;
 }
-
 
 enum SpdrOrderStatus {
     SPDRORDERSTATUS_UNSPECIFIED = 0;
@@ -6021,7 +5644,6 @@ enum SpdrOrderStatus {
     SPDRORDERSTATUS_REJECTED = 5;
     SPDRORDERSTATUS_SEND_REJECT = 6;
 }
-
 
 enum SpdrOrderType {
     SPDRORDERTYPE_UNSPECIFIED = 0;
@@ -6039,7 +5661,6 @@ enum SpdrOrderType {
     SPDRORDERTYPE_PEG_MKT_OR_LIMIT = 12;
     SPDRORDERTYPE_STOP_LIMIT = 13;
 }
-
 
 enum SpdrRejectReason {
     SPDRREJECTREASON_UNSPECIFIED = 0;
@@ -6212,7 +5833,6 @@ enum SpdrRejectReason {
     SPDRREJECTREASON_WRONG_SEC_TYPE = 255;
 }
 
-
 enum SpdrRisk {
     SPDRRISK_UNSPECIFIED = 0;
     SPDRRISK_NULL_COUNTER = 1;
@@ -6360,7 +5980,6 @@ enum SpdrRisk {
     SPDRRISK_NO_LIMIT = 211;
 }
 
-
 enum SpdrRiskLevel {
     SPDRRISKLEVEL_UNSPECIFIED = 0;
     SPDRRISKLEVEL_MAR_EXS_ON_SPONS_LVL = 1;
@@ -6397,14 +6016,12 @@ enum SpdrRiskLevel {
     SPDRRISKLEVEL_USER_ACCNT_TK_LVL = 32;
 }
 
-
 enum SpdrSecType {
     SPDRSECTYPE_UNSPECIFIED = 0;
     SPDRSECTYPE_STOCK = 1;
     SPDRSECTYPE_FUTURE = 2;
     SPDRSECTYPE_OPTION = 3;
 }
-
 
 enum SpdrSource {
     SPDRSOURCE_UNSPECIFIED = 0;
@@ -6453,13 +6070,11 @@ enum SpdrSource {
     SPDRSOURCE_EDGE_GATEWAY = 45;
 }
 
-
 enum SpdrStageType {
     SPDRSTAGETYPE_UNSPECIFIED = 0;
     SPDRSTAGETYPE_MODIFY_ANY = 1;
     SPDRSTAGETYPE_MODIFY_ALGO = 2;
 }
-
 
 enum SpreadClass {
     SPREADCLASS_UNSPECIFIED = 0;
@@ -6489,13 +6104,11 @@ enum SpreadClass {
     SPREADCLASS_VOL_PAIR = 24;
 }
 
-
 enum SpreadFlavor {
     SPREADFLAVOR_UNSPECIFIED = 0;
     SPREADFLAVOR_NORMAL = 1;
     SPREADFLAVOR_FLIPPED = 2;
 }
-
 
 enum SpreadScope {
     SPREADSCOPE_UNSPECIFIED = 0;
@@ -6505,7 +6118,6 @@ enum SpreadScope {
     SPREADSCOPE_MULTI_SOURCE = 8;
     SPREADSCOPE_MULTI_ASSET = 16;
 }
-
 
 enum SpreadStrategy {
     SPREADSTRATEGY_UNSPECIFIED = 0;
@@ -6563,7 +6175,6 @@ enum SpreadStrategy {
     SPREADSTRATEGY_GENERIC = 52;
 }
 
-
 enum SrcTransaction {
     SRCTRANSACTION_UNSPECIFIED = 0;
     SRCTRANSACTION_EX_AS_TRANS = 1;
@@ -6573,7 +6184,6 @@ enum SrcTransaction {
     SRCTRANSACTION_RETURN_OF_CAPITAL = 5;
     SRCTRANSACTION_DISTRIBUTION = 6;
 }
-
 
 enum SrseProductCode {
     SRSEPRODUCTCODE_UNSPECIFIED = 0;
@@ -6594,8 +6204,9 @@ enum SrseProductCode {
     SRSEPRODUCTCODE_SRREFERENCE = 15;
     SRSEPRODUCTCODE_SRUSER_GATEWAY = 16;
     SRSEPRODUCTCODE_SRPREVIEW = 17;
+    SRSEPRODUCTCODE_SRSCRATCH = 18;
+    SRSEPRODUCTCODE_SRARCHIVE_READ = 19;
 }
-
 
 enum StageReview {
     STAGEREVIEW_UNSPECIFIED = 0;
@@ -6603,13 +6214,11 @@ enum StageReview {
     STAGEREVIEW_NORMAL = 2;
 }
 
-
 enum StartType {
     STARTTYPE_UNSPECIFIED = 0;
     STARTTYPE_WAIT_TRIGGER = 1;
     STARTTYPE_TRIGGER_ALL = 2;
 }
-
 
 enum StateModel {
     STATEMODEL_UNSPECIFIED = 0;
@@ -6618,7 +6227,6 @@ enum StateModel {
     STATEMODEL_M3 = 3;
     STATEMODEL_M4 = 4;
 }
-
 
 enum StkExch {
     STKEXCH_UNSPECIFIED = 0;
@@ -6660,13 +6268,11 @@ enum StkExch {
     STKEXCH_TXSE = 36;
 }
 
-
 enum StkPriceInc {
     STKPRICEINC_UNSPECIFIED = 0;
     STKPRICEINC_FULL_PENNY = 1;
     STKPRICEINC_NICKLE = 2;
 }
-
 
 enum StkPrintType {
     STKPRINTTYPE_UNSPECIFIED = 0;
@@ -6678,7 +6284,6 @@ enum StkPrintType {
     STKPRINTTYPE_ODD_LOT_EXTENDED_HOURS = 6;
 }
 
-
 enum StkStatus {
     STKSTATUS_UNSPECIFIED = 0;
     STKSTATUS_HOLD = 1;
@@ -6686,13 +6291,11 @@ enum StkStatus {
     STKSTATUS_DAY_HOLD = 3;
 }
 
-
 enum StoScope {
     STOSCOPE_UNSPECIFIED = 0;
     STOSCOPE_EU = 1;
     STOSCOPE_UK = 2;
 }
-
 
 enum StockAuctionType {
     STOCKAUCTIONTYPE_UNSPECIFIED = 0;
@@ -6700,13 +6303,11 @@ enum StockAuctionType {
     STOCKAUCTIONTYPE_CLOSING = 2;
 }
 
-
 enum StpInstruction {
     STPINSTRUCTION_UNSPECIFIED = 0;
     STPINSTRUCTION_CANCEL_OLDEST = 1;
     STPINSTRUCTION_CANCEL_NEWEST = 2;
 }
-
 
 enum StrikeFn {
     STRIKEFN_UNSPECIFIED = 0;
@@ -6715,14 +6316,12 @@ enum StrikeFn {
     STRIKEFN_BSRESIDUAL25 = 4;
 }
 
-
 enum StrikeType {
     STRIKETYPE_UNSPECIFIED = 0;
     STRIKETYPE_DOLLAR_AMT = 1;
     STRIKETYPE_PERCENT = 2;
     STRIKETYPE_PCT_VARIABLE = 3;
 }
-
 
 enum SubscribeMsgResult {
     SUBSCRIBEMSGRESULT_UNSPECIFIED = 0;
@@ -6736,7 +6335,6 @@ enum SubscribeMsgResult {
     SUBSCRIBEMSGRESULT_UNAUTH_PKEY = 8;
     SUBSCRIBEMSGRESULT_VIEW_ERR = 9;
 }
-
 
 enum SurfaceAdjResult {
     SURFACEADJRESULT_UNSPECIFIED = 0;
@@ -6765,7 +6363,6 @@ enum SurfaceAdjResult {
     SURFACEADJRESULT_NO_DRIVER_FUTURE = 23;
 }
 
-
 enum SurfaceCurveType {
     SURFACECURVETYPE_UNSPECIFIED = 0;
     SURFACECURVETYPE_LIVE = 1;
@@ -6774,7 +6371,6 @@ enum SurfaceCurveType {
     SURFACECURVETYPE_CLOSE = 4;
     SURFACECURVETYPE_TEST = 5;
 }
-
 
 enum SurfaceFit {
     SURFACEFIT_UNSPECIFIED = 0;
@@ -6790,7 +6386,6 @@ enum SurfaceFit {
     SURFACEFIT_DEFAULT = 10;
 }
 
-
 enum SurfaceFitResult {
     SURFACEFITRESULT_UNSPECIFIED = 0;
     SURFACEFITRESULT_OK = 1;
@@ -6800,7 +6395,6 @@ enum SurfaceFitResult {
     SURFACEFITRESULT_NO_UPRC_DRIVER = 5;
     SURFACEFITRESULT_INVALID_ATM_VOL = 6;
 }
-
 
 enum SurfaceResult {
     SURFACERESULT_UNSPECIFIED = 0;
@@ -6862,12 +6456,10 @@ enum SurfaceResult {
     SURFACERESULT_NO_SDIV_VALUE = 56;
 }
 
-
 enum SwapProvider {
     SWAPPROVIDER_UNSPECIFIED = 0;
     SWAPPROVIDER_MSX = 1;
 }
-
 
 enum SweepResult {
     SWEEPRESULT_UNSPECIFIED = 0;
@@ -6880,7 +6472,6 @@ enum SweepResult {
     SWEEPRESULT_CHILD_QTY = 7;
     SWEEPRESULT_NO_ROUTE = 8;
 }
-
 
 enum SymbolType {
     SYMBOLTYPE_UNSPECIFIED = 0;
@@ -6933,14 +6524,12 @@ enum SymbolType {
     SYMBOLTYPE_CURRENCY_COMPOSITE = 48;
 }
 
-
 enum SyntheticSource {
     SYNTHETICSOURCE_UNSPECIFIED = 0;
     SYNTHETICSOURCE_FUTURE = 1;
     SYNTHETICSOURCE_FUTURE_ROLL = 2;
     SYNTHETICSOURCE_STOCK = 3;
 }
-
 
 enum SysEnvironment {
     SYSENVIRONMENT_UNSPECIFIED = 0;
@@ -6955,7 +6544,6 @@ enum SysEnvironment {
     SYSENVIRONMENT_V7__CURRENT = 9;
 }
 
-
 enum SysRealm {
     SYSREALM_UNSPECIFIED = 0;
     SYSREALM_SYS_TEST = 1;
@@ -6966,14 +6554,12 @@ enum SysRealm {
     SYSREALM_DR = 6;
 }
 
-
 enum SysRegion {
     SYSREGION_UNSPECIFIED = 0;
     SYSREGION_US = 1;
     SYSREGION_EU = 2;
     SYSREGION_ALL = 3;
 }
-
 
 enum SysVersion {
     SYSVERSION_UNSPECIFIED = 0;
@@ -6982,14 +6568,12 @@ enum SysVersion {
     SYSVERSION_BOTH = 3;
 }
 
-
 enum TapeCode {
     TAPECODE_UNSPECIFIED = 0;
     TAPECODE_A = 1;
     TAPECODE_B = 2;
     TAPECODE_C = 3;
 }
-
 
 enum TesLegPriceEntry {
     TESLEGPRICEENTRY_UNSPECIFIED = 0;
@@ -6998,13 +6582,11 @@ enum TesLegPriceEntry {
     TESLEGPRICEENTRY_MANDATORY = 3;
 }
 
-
 enum TheoDynamics {
     THEODYNAMICS_UNSPECIFIED = 0;
     THEODYNAMICS_TV_SLOPE = 1;
     THEODYNAMICS_SSR = 2;
 }
-
 
 enum TheoExtrap {
     THEOEXTRAP_UNSPECIFIED = 0;
@@ -7012,13 +6594,11 @@ enum TheoExtrap {
     THEOEXTRAP_EXTEND = 2;
 }
 
-
 enum TheoInterp {
     THEOINTERP_UNSPECIFIED = 0;
     THEOINTERP_SPLINE = 1;
     THEOINTERP_LINEAR = 2;
 }
-
 
 enum TheoSkewFunc {
     THEOSKEWFUNC_UNSPECIFIED = 0;
@@ -7026,14 +6606,12 @@ enum TheoSkewFunc {
     THEOSKEWFUNC_SVI__EXTENDED = 2;
 }
 
-
 enum TheoSkewSource {
     THEOSKEWSOURCE_UNSPECIFIED = 0;
     THEOSKEWSOURCE_PARAMETRIC = 1;
     THEOSKEWSOURCE_PT_SKEW = 2;
     THEOSKEWSOURCE_SRSURFACE = 3;
 }
-
 
 enum TheoStatus {
     THEOSTATUS_UNSPECIFIED = 0;
@@ -7044,13 +6622,11 @@ enum TheoStatus {
     THEOSTATUS_CLOSE_ONLY = 5;
 }
 
-
 enum TheoSurfaceStatus {
     THEOSURFACESTATUS_UNSPECIFIED = 0;
     THEOSURFACESTATUS_VALID = 1;
     THEOSURFACESTATUS_INVALID = 2;
 }
-
 
 enum TheoXType {
     THEOXTYPE_UNSPECIFIED = 0;
@@ -7061,14 +6637,12 @@ enum TheoXType {
     THEOXTYPE_LOG_STD_MONEY = 5;
 }
 
-
 enum TheoYType {
     THEOYTYPE_UNSPECIFIED = 0;
     THEOYTYPE_VOL = 1;
     THEOYTYPE_ATM_RATIO = 2;
     THEOYTYPE_ATM_DIFF = 3;
 }
-
 
 enum TickerClass {
     TICKERCLASS_UNSPECIFIED = 0;
@@ -7077,13 +6651,12 @@ enum TickerClass {
     TICKERCLASS_ROOT = 3;
 }
 
-
 enum TickerSrc {
     TICKERSRC_UNSPECIFIED = 0;
     TICKERSRC_SR = 1;
     TICKERSRC_NMS = 2;
     TICKERSRC_CME = 3;
-    TICKERSRC_ICE = 4;
+    TICKERSRC_IFUS = 4;
     TICKERSRC_CFE = 5;
     TICKERSRC_CBOT = 6;
     TICKERSRC_NYMEX = 7;
@@ -7099,20 +6672,20 @@ enum TickerSrc {
     TICKERSRC_DJI = 17;
     TICKERSRC_CUSIP = 18;
     TICKERSRC_ISIN = 19;
-    TICKERSRC_BXE = 20;
+    TICKERSRC_BATE = 20;
     TICKERSRC_SCE = 21;
     TICKERSRC_ANY = 22;
-    TICKERSRC_CXE = 23;
-    TICKERSRC_DXE = 24;
-    TICKERSRC_NXAM = 25;
-    TICKERSRC_NXBR = 26;
-    TICKERSRC_NXLS = 27;
-    TICKERSRC_NXML = 28;
-    TICKERSRC_NXOS = 29;
-    TICKERSRC_NXP = 30;
-    TICKERSRC_EUREX = 31;
-    TICKERSRC_ICEFEC = 33;
-    TICKERSRC_ICEFEF = 34;
+    TICKERSRC_CHIX = 23;
+    TICKERSRC_CCXE = 24;
+    TICKERSRC_XAMS = 25;
+    TICKERSRC_XBRU = 26;
+    TICKERSRC_XLIS = 27;
+    TICKERSRC_XMIL = 28;
+    TICKERSRC_XOSL = 29;
+    TICKERSRC_XPAR = 30;
+    TICKERSRC_XEUR = 31;
+    TICKERSRC_IFEU = 33;
+    TICKERSRC_IFLL = 34;
     TICKERSRC_CEQT = 35;
     TICKERSRC_TSX = 36;
     TICKERSRC_TMX = 37;
@@ -7160,13 +6733,11 @@ enum TickerSrc {
     TICKERSRC_COP = 133;
 }
 
-
 enum TiedPriceRounding {
     TIEDPRICEROUNDING_UNSPECIFIED = 0;
     TIEDPRICEROUNDING_LOOSE = 1;
     TIEDPRICEROUNDING_STRICT = 2;
 }
-
 
 enum TimeInForce {
     TIMEINFORCE_UNSPECIFIED = 0;
@@ -7178,14 +6749,12 @@ enum TimeInForce {
     TIMEINFORCE_EXT_WEEK = 6;
 }
 
-
 enum TimeMetric {
     TIMEMETRIC_UNSPECIFIED = 0;
     TIMEMETRIC_D252 = 1;
     TIMEMETRIC_D365 = 2;
     TIMEMETRIC_SRV6 = 3;
 }
-
 
 enum TkDefSource {
     TKDEFSOURCE_UNSPECIFIED = 0;
@@ -7195,13 +6764,11 @@ enum TkDefSource {
     TKDEFSOURCE_EXCHANGE = 4;
 }
 
-
 enum TkStatusFlag {
     TKSTATUSFLAG_UNSPECIFIED = 0;
     TKSTATUSFLAG_ACTIVE = 1;
     TKSTATUSFLAG_DELISTED = 2;
 }
-
 
 enum ToolServerCode {
     TOOLSERVERCODE_UNSPECIFIED = 0;
@@ -7219,7 +6786,6 @@ enum ToolServerCode {
     TOOLSERVERCODE_TS12 = 12;
 }
 
-
 enum TraceType {
     TRACETYPE_UNSPECIFIED = 0;
     TRACETYPE_ALL_AVAIL = 1;
@@ -7232,7 +6798,6 @@ enum TraceType {
     TRACETYPE_STOCK_MARKUP = 8;
     TRACETYPE_RISK_CONTROLS = 9;
 }
-
 
 enum TradeableStatus {
     TRADEABLESTATUS_UNSPECIFIED = 0;
@@ -7259,7 +6824,6 @@ enum TradeableStatus {
     TRADEABLESTATUS_WBID_ASK_MISS = 21;
 }
 
-
 enum TradingPeriod {
     TRADINGPERIOD_UNSPECIFIED = 0;
     TRADINGPERIOD_CHI_1915 = 1;
@@ -7273,7 +6837,6 @@ enum TradingPeriod {
     TRADINGPERIOD_LON_2315 = 9;
 }
 
-
 enum TradingSession {
     TRADINGSESSION_UNSPECIFIED = 0;
     TRADINGSESSION_REGULAR_MKT = 1;
@@ -7285,14 +6848,12 @@ enum TradingSession {
     TRADINGSESSION_ROTATION = 7;
 }
 
-
 enum TradingStatusType {
     TRADINGSTATUSTYPE_UNSPECIFIED = 0;
     TRADINGSTATUSTYPE_PRODUCT_GROUP = 1;
     TRADINGSTATUSTYPE_SECURITY_GROUP = 2;
     TRADINGSTATUSTYPE_INSTRUMENT = 3;
 }
-
 
 enum TransformOp {
     TRANSFORMOP_UNSPECIFIED = 0;
@@ -7304,7 +6865,6 @@ enum TransformOp {
     TRANSFORMOP_RENAME = 6;
 }
 
-
 enum TriggerType {
     TRIGGERTYPE_UNSPECIFIED = 0;
     TRIGGERTYPE_PRINT_PRC = 1;
@@ -7313,7 +6873,6 @@ enum TriggerType {
     TRIGGERTYPE_PRT_SURF_VOL = 4;
     TRIGGERTYPE_EXCHANGE = 5;
 }
-
 
 enum UMarkSource {
     UMARKSOURCE_UNSPECIFIED = 0;
@@ -7324,7 +6883,6 @@ enum UMarkSource {
     UMARKSOURCE_QUOTE_BOUND = 5;
 }
 
-
 enum UPrcCxl {
     UPRCCXL_UNSPECIFIED = 0;
     UPRCCXL_YES = 1;
@@ -7333,13 +6891,11 @@ enum UPrcCxl {
     UPRCCXL_NO_HALT = 4;
 }
 
-
 enum UPrcRatioCode {
     UPRCRATIOCODE_UNSPECIFIED = 0;
     UPRCRATIOCODE_OK = 1;
     UPRCRATIOCODE_INSUFFICIENT_DATA = 2;
 }
-
 
 enum URefType {
     UREFTYPE_UNSPECIFIED = 0;
@@ -7349,14 +6905,12 @@ enum URefType {
     UREFTYPE_INIT = 4;
 }
 
-
 enum UnderlierMode {
     UNDERLIERMODE_UNSPECIFIED = 0;
     UNDERLIERMODE_ACTUAL = 1;
     UNDERLIERMODE_FRONT_MONTH = 2;
     UNDERLIERMODE_UPRC_ADJ = 3;
 }
-
 
 enum UnderlierType {
     UNDERLIERTYPE_UNSPECIFIED = 0;
@@ -7367,7 +6921,6 @@ enum UnderlierType {
     UNDERLIERTYPE_RATE = 5;
     UNDERLIERTYPE_COMMODITY = 6;
 }
-
 
 enum UpdateSource {
     UPDATESOURCE_UNSPECIFIED = 0;
@@ -7386,14 +6939,12 @@ enum UpdateSource {
     UPDATESOURCE_PROGRESS_STEP = 13;
 }
 
-
 enum UpdateType {
     UPDATETYPE_UNSPECIFIED = 0;
     UPDATETYPE_PRC_CHANGE = 1;
     UPDATETYPE_SIZE_ONLY = 2;
     UPDATETYPE_PREV_PERIOD = 3;
 }
-
 
 enum UserAuthAction {
     USERAUTHACTION_UNSPECIFIED = 0;
@@ -7403,7 +6954,6 @@ enum UserAuthAction {
     USERAUTHACTION_RECIND_INVITE = 4;
 }
 
-
 enum UserAuthState {
     USERAUTHSTATE_UNSPECIFIED = 0;
     USERAUTHSTATE_ACTIVE = 1;
@@ -7412,7 +6962,6 @@ enum UserAuthState {
     USERAUTHSTATE_ACCOUNT_SUSPENDED = 4;
 }
 
-
 enum UserStatus {
     USERSTATUS_UNSPECIFIED = 0;
     USERSTATUS_SUSPENDED = 1;
@@ -7420,7 +6969,6 @@ enum UserStatus {
     USERSTATUS_FROZEN = 3;
     USERSTATUS_PENDING = 4;
 }
-
 
 enum UserType {
     USERTYPE_UNSPECIFIED = 0;
@@ -7434,7 +6982,6 @@ enum UserType {
     USERTYPE_M2_MUSER = 8;
 }
 
-
 enum V3Source {
     V3SOURCE_UNSPECIFIED = 0;
     V3SOURCE_HARD_CODE = 1;
@@ -7442,7 +6989,6 @@ enum V3Source {
     V3SOURCE_LOADER = 3;
     V3SOURCE_MANUAL = 4;
 }
-
 
 enum VolSpanType {
     VOLSPANTYPE_UNSPECIFIED = 0;
@@ -7454,26 +7000,22 @@ enum VolSpanType {
     VOLSPANTYPE_EXCH = 6;
 }
 
-
 enum VolTimeUnits {
     VOLTIMEUNITS_UNSPECIFIED = 0;
     VOLTIMEUNITS_DEFAULT = 1;
     VOLTIMEUNITS_V6 = 2;
 }
 
-
 enum VolumeTier {
     VOLUMETIER_UNSPECIFIED = 0;
     VOLUMETIER_TOP50 = 1;
 }
-
 
 enum WebAccessType {
     WEBACCESSTYPE_UNSPECIFIED = 0;
     WEBACCESSTYPE_PERMANENT = 1;
     WEBACCESSTYPE_TEMPORARY = 2;
 }
-
 
 enum WebProductToken {
     WEBPRODUCTTOKEN_UNSPECIFIED = 0;
@@ -7489,14 +7031,12 @@ enum WebProductToken {
     WEBPRODUCTTOKEN_OPTIONS_CALCULATOR = 10;
 }
 
-
 enum WebToken {
     WEBTOKEN_UNSPECIFIED = 0;
     WEBTOKEN_IGNITE = 1;
     WEBTOKEN_SPARC = 2;
     WEBTOKEN_TORCH = 3;
 }
-
 
 enum WebUserRole {
     WEBUSERROLE_UNSPECIFIED = 0;
@@ -7506,7 +7046,6 @@ enum WebUserRole {
     WEBUSERROLE_RISK_WATCHER = 4;
     WEBUSERROLE_MARKET_WATCHER = 5;
 }
-
 
 enum WidthCode {
     WIDTHCODE_UNSPECIFIED = 0;
@@ -7521,7 +7060,6 @@ enum WidthCode {
     WIDTHCODE_WIDE = 9;
 }
 
-
 enum XAxisType {
     XAXISTYPE_UNSPECIFIED = 0;
     XAXISTYPE_STRIKE = 1;
@@ -7532,7 +7070,6 @@ enum XAxisType {
     XAXISTYPE_LOG_STD_MONEY = 6;
     XAXISTYPE_TLOG_STD_MONEY = 7;
 }
-
 
 enum YellowKey {
     YELLOWKEY_UNSPECIFIED = 0;
@@ -7548,20 +7085,17 @@ enum YellowKey {
     YELLOWKEY_CURNCY = 10;
 }
 
-
 enum YesNo {
     YESNO_UNSPECIFIED = 0;
     YESNO_YES = 1;
     YESNO_NO = 2;
 }
 
-
 enum earnChange {
     EARNCHANGE_UNSPECIFIED = 0;
     EARNCHANGE_NEW = 1;
     EARNCHANGE_CHANGED = 2;
 }
-
 
 enum iVolRange {
     IVOLRANGE_UNSPECIFIED = 0;
@@ -7578,11 +7112,8 @@ enum iVolRange {
     IVOLRANGE_I_VOL_RNG_80_UP = 11;
 }
 
-
 enum uPrcRefRule {
     UPRCREFRULE_UNSPECIFIED = 0;
     UPRCREFRULE_NBBO_MID = 1;
     UPRCREFRULE_NBBO_CROSS = 2;
 }
-
-

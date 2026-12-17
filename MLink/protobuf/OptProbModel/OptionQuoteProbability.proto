@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message OptionQuoteProbability {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
         .spiderrock.protobuf.StateModel state_model = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double u_mid = 100; // reference underlier midPrice (0.5 prob price)
     double u_prc = 103; // reference underlier price (mid-quote)
@@ -55,5 +50,3 @@ message OptionQuoteProbability {
     int64 net_timestamp = 202; // inbound packet PTP timestamp from SR gateway switch (from OptionNbboQuote)
     int64 sms_timestamp = 205; // state model server timestamp (just before publish)
 }
-
-

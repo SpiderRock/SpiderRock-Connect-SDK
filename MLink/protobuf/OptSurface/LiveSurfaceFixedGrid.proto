@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,18 +9,16 @@ import "google/protobuf/timestamp.proto";
 /*
     LiveSurfaceFixedGrid records contain live interpolated censored surface volatilities across a range of delta strikes and fixed days to expiration.
     Each record contains the implied and realized earnings move for the ticker, along with the forecasted earnings count, forward, sdiv, skew slope, and vol width correspoding to its days to expiration.
-*/    
+*/
 message LiveSurfaceFixedGrid {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         int32 days = 11; // days to expiration [5, 10, 21, 42, 63, 84, 105, 126, 189, 252, 378, 504]
         .spiderrock.protobuf.SurfaceCurveType surface_type = 12;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string date = 100;
     string time = 103;
@@ -57,5 +54,3 @@ message LiveSurfaceFixedGrid {
     float max_delta = 193; // maximum valid strike delta
     google.protobuf.Timestamp timestamp = 196; // surface fit timestamp
 }
-
-

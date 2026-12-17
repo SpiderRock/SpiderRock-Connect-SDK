@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     Values in this table represent current (live) SpiderRock MAR risk counters and controls for a risk group/risk firm combination. Values are non-editable.
     Values in this table represent current (live) SpiderRock MAR risk counters and controls for a risk group/risk firm combination. Values are non-editable.
-*/    
+*/
 message MarRiskComposite {
     message PKey {
-        
         TickerKey ticker = 10; // '*-ANY-ANY' = the entire control group; a product key (ES) is the product row in its own contracts and currency; a family head (@ES) is the family row in Primary contracts and the realm currency
         string risk_group = 11; // risk group ID; accounts with common beneficial owner
         string risk_firm = 12; // client firm with view/edit permissions for this record
@@ -21,9 +19,8 @@ message MarRiskComposite {
         .spiderrock.protobuf.MarRiskLevel risk_level = 14; // AccountConfig risk level this composite aggregates for (engines mint composites at the exact level; None only from pre-level engines)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // system realm (e.g. SRProd, SRTest)
     .spiderrock.protobuf.SysEnvironment sys_environment = 101; // source system environment (e.g. Stable, Current)
@@ -69,5 +66,3 @@ message MarRiskComposite {
     google.protobuf.Timestamp timestamp = 145; // timestamp of most recent update
     .spiderrock.protobuf.Currency currency = 150; // the currency of the money fields: the product's on a product row, the realm's on a family or group row
 }
-
-

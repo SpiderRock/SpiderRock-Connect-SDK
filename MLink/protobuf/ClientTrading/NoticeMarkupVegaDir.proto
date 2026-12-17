@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message NoticeMarkupVegaDir {
     message PKey {
-        
         string accnt = 10; // SR trading account
         string client_firm = 11; // SR client firm acronym
         ExpiryKey ekey = 12; // expiry key (ticker + expiry date)
@@ -20,7 +17,6 @@ message NoticeMarkupVegaDir {
     }
 
     message OrderLegs {
-        
         OptionKey sec_key = 140; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 141; // security type [Stock, Future, Option]
         .spiderrock.protobuf.BuySell side = 142;
@@ -34,9 +30,8 @@ message NoticeMarkupVegaDir {
         float ask = 150; // leg ask price
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 qty_traded = 100;
     float vega_traded = 101;
@@ -84,5 +79,3 @@ message NoticeMarkupVegaDir {
     google.protobuf.Timestamp timestamp = 153; // from ats / exchange net timestamp if possible
     repeated OrderLegs order_legs = 139;
 }
-
-

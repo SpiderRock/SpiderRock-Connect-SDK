@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     SodCashRecords contain a start-of-day currency position that derived from dividend or corporate action being applied to a prior period position.
     These records are computed and published by SR rotation servers.
-*/    
+*/
 message SodCashRecordV5 {
     message PKey {
-        
         string accnt = 10; // SR trading account
         .spiderrock.protobuf.Currency currency = 11; // currency code
         DateKey trade_date = 12; // trading date
@@ -24,14 +22,11 @@ message SodCashRecordV5 {
         string client_firm = 17; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double sr_cash_amount = 100; // SR cash amount
     double clr_cash_amount = 103; // CLR cash amount
     string comment = 106; // source description (if any)
     google.protobuf.Timestamp timestamp = 109; // record timestamp
 }
-
-

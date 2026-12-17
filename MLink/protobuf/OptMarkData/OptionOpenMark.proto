@@ -2,23 +2,20 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     OptionOpenMark records are created during the end-of-day rotation for each product and intended for use the following trading day.
-*/    
+*/
 message OptionOpenMark {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     DateKey trade_date = 100; // trade date
     .spiderrock.protobuf.OpnMarkState opn_mark_state = 191; // Preview or Final (note: preview is not corp action adjusted)
@@ -55,5 +52,3 @@ message OptionOpenMark {
     google.protobuf.Timestamp config_now = 193; // timestamp in the trading period local timezone
     google.protobuf.Timestamp timestamp = 190; // SR system timestamp of the most recent record update
 }
-
-

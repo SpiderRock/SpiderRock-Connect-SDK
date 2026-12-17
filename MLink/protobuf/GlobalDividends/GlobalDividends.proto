@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,15 +11,13 @@ import "google/protobuf/timestamp.proto";
     These records are the composite of SRVendorDividends and GlobalDividendOverride records and can influence LiveExpiryDividends.
     Option pricing is based off LiveExpiryDividends records (implied from call/put alignment).
     LiveTickerDividends records are a composite of all LiveExpiryDividend records for each ticker
-*/    
+*/
 message GlobalDividends {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
     message DateAmt {
-        
         DateKey div_date = 112; // ex-dividend date
         float div_value = 115; // dividend amount
         string div_currency = 118;
@@ -30,14 +27,11 @@ message GlobalDividends {
         .spiderrock.protobuf.DivOverrideSource div_override_source = 130; // dividend override source if any
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     google.protobuf.Timestamp timestamp = 100; // publish time
     google.protobuf.Timestamp last_modified = 103; // last dividend data modify timestamp
     string text = 106; // extra text (if any)
     repeated DateAmt date_amt = 109;
 }
-
-

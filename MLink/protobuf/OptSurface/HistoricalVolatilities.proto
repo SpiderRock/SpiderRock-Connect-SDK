@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,17 +9,15 @@ import "google/protobuf/timestamp.proto";
 /*
     Values in this table are computed daily and are calculated from end-of-day marks from the previous period.  Official exchange closing values are used where possible.
     HistoricalVolatility records are published to the SpiderRock elastic cluster nightly.
-*/    
+*/
 message HistoricalVolatilities {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string window_type = 11; // eg. cc, ccCen, ccClCen, hl, hlCen, iv63, iv126, etc
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string date = 100; // most recent closing date
     int32 security_iD = 103; // security ID; exchange-assigned
@@ -51,5 +48,3 @@ message HistoricalVolatilities {
     float sd_504d = 178; // historical std dev (504 day window)
     google.protobuf.Timestamp timestamp = 181; // SR system timestamp of the most recent record update
 }
-
-

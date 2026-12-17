@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message CurrencyTransaction {
     message PKey {
-        
         int64 transaction_iD = 10; // transaction identifier
         DateKey trade_date = 11; // trading date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string accnt = 100; // SR trading account
     string client_firm = 103; // SR assigned client firm identifier
@@ -29,5 +25,3 @@ message CurrencyTransaction {
     google.protobuf.Timestamp transaction_dttm = 121; // transaction timestamp
     google.protobuf.Timestamp timestamp = 124; // record timestamp
 }
-
-

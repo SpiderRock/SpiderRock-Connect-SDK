@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
-
 
 /*
     One record per option key, replaced on each NBBO change; updateType says whether the price, the size or both changed.
     This table contains live option quote records from OPRA (equities) or the listing exchange (futures).  Each record contains up to two price levels and represents a live snapshot of the book for a specific option series.  There are typically 1mm+ records in this table if all ticker sources are enabled.
-*/    
+*/
 message OptionNbboQuote {
     message PKey {
-        
         OptionKey okey = 10; // option key (ticker + expiry + strike + call/put)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.UpdateType update_type = 100; // what changed on this update (price, size or both)
     float bid_price = 103; // bid price
@@ -42,5 +38,3 @@ message OptionNbboQuote {
     int64 src_timestamp = 157; // source exchange high-precision timestamp (if available)
     int64 net_timestamp = 160; // inbound packet PTP timestamp from SR gateway switch; synchronized with facility grandfather clock
 }
-
-

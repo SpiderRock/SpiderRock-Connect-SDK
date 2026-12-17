@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,15 +9,13 @@ import "google/protobuf/timestamp.proto";
 /*
     Parent orders received via FIX, SRSE, SpiderRock GUI tools, or third-party vendor systems are all visible in this table immediately after receipt.
     Parent orders can be for stocks, futures, options, or spreads, and can be one-sided (agency) or two-sided (facilitation). Records are immutable (no updates) and are published to the SpiderRock elastic cluster on arrival.
-*/    
+*/
 message SpdrParentOrder {
     message PKey {
-        
         int64 parent_number = 10; // SPDR parent order number
     }
 
     message ClearingFlip {
-        
         string ex_dest = 1053; // exchange destination (e.g. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
         .spiderrock.protobuf.FlipType clr_flip_type = 1054; // type of clearing corp delivery
         string clr_flip_firm = 1055; // deliverTo clearing member (e.g. OCC#, NSCC#, MPID, InstitutionID)
@@ -30,13 +27,11 @@ message SpdrParentOrder {
     }
 
     message DirectedCounterParty {
-        
         string client_firm = 697; // SR client firm acronym
         .spiderrock.protobuf.InclExclDisclose incl_excl = 700; // per-firm override of includeSRNetwork [Include, Exclude, Disclose]; None = use includeSRNetwork
     }
 
     message OrderLegs {
-        
         TickerKey ticker = 754; // underlying stock or product ticker of the stock leg
         .spiderrock.protobuf.BuySell stock_side = 757; // stock leg side when the package is bought [Buy, Sell, None]; flipped when the parent side is Sell
         int32 stock_shares = 760; // stock leg shares per package unit (zero if none; max 1000)
@@ -125,9 +120,8 @@ message SpdrParentOrder {
         .spiderrock.protobuf.StrikeType leg_strike_type6 = 1066; // leg #6 strike type; BlockPOC/PCV: Percent=PctOfClose, PctVariable=PctOfClose (response strike)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // system environment of the producing server
     .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
@@ -353,5 +347,3 @@ message SpdrParentOrder {
     repeated DirectedCounterParty directed_counter_party = 694;
     repeated OrderLegs order_legs = 751;
 }
-
-

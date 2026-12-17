@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,16 +9,14 @@ import "google/protobuf/timestamp.proto";
 /*
     status says whether enough price points were available to compute the betas.
     Beta values are computed weekly for a few different ETFs.
-*/    
+*/
 message StockBeta {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.BetaStatus status = 100; // beta calculation status [None, InsuffPrcPts, Ok]
     float beta = 103; // (depricate)
@@ -31,5 +28,3 @@ message StockBeta {
     float beta_iWM = 121; // SR beta to IWM [2 year; weekly (fri - fri)]
     google.protobuf.Timestamp timestamp = 124; // SR system timestamp of the most recent record update
 }
-
-

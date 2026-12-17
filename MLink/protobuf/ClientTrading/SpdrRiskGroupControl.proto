@@ -2,23 +2,19 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrRiskGroupControl {
     message PKey {
-        
         int64 risk_group_id = 10; // risk group ID; shared risk counter
         string accnt = 11; // SR trading account
         string risk_firm = 12; // SR client firm
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // original (source) sys environment [Stable, Current, etc]
     .spiderrock.protobuf.RunStatus run_status = 101; // original (source) run status [Prod,Beta]
@@ -75,5 +71,3 @@ message SpdrRiskGroupControl {
     .spiderrock.protobuf.SysEnvironment modified_in = 149; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 150; // SR system timestamp of the most recent record update
 }
-
-

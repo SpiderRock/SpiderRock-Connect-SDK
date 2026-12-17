@@ -2,24 +2,21 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     This table contains live spread quote records from the individual equity option exchanges.  Each record contains up to two price levels and represents a live snapshot of the book for a specific spread.
-*/    
+*/
 message SpreadBookQuote {
     message PKey {
-        
         ContentKey spread_iD = 10; // the content key (SPREAD_CONTENT_KEY.md): SpreadId tag + 15 bytes of the leg-set hash
         .spiderrock.protobuf.YesNo is_test = 11; // Yes indicates that response is made of entirely of isTest=Yes SpreadExchOrders
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker; shared by every leg
     double bid_price1 = 103; // bid price
@@ -48,5 +45,3 @@ message SpreadBookQuote {
     .spiderrock.protobuf.SpreadScope scope_flags = 171; // what the leg set spans; MultiTicker = cross-complex
     int64 exch_timestamp = 174; // the matching engine's stamp, or the nearest the feed carries (the participant stamp on CTA and UTP); 0 when the feed carries none
 }
-
-

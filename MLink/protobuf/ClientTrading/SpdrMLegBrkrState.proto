@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrMLegBrkrState records are published by execution engines and describe the current state of a broker that is managing a SpiderRock multi-leg parent order. These records include a description of the active child orders (stock leg and up to six option legs) managed by the broker. Records are updated whenever a child order changes and also at other times, but are not completely live and may not always reflect current market data or limit levels for working orders.
-*/    
+*/
 message SpdrMLegBrkrState {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string accnt = 11; // SR trading account
         .spiderrock.protobuf.SpdrSource spdr_source = 12; // source of this record [FIX, SRSE, SpdrTool, etc.]
@@ -21,9 +19,8 @@ message SpdrMLegBrkrState {
         string client_firm = 15; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string engine_name = 1037; // server stripe handling this broker
     int64 parent_number = 103; // SPDR parent order number (most recent/currently active)
@@ -369,5 +366,3 @@ message SpdrMLegBrkrState {
     .spiderrock.protobuf.TradingPeriod trading_period = 950; // period for trade-date derivation; publisher-stamped (default None)
     DateKey trade_date = 951; // frozen trade date; publisher-stamped (default 0)
 }
-
-

@@ -2,21 +2,17 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message NoticeExecReport {
     message PKey {
-        
         int64 notice_number = 13; // AuctionNotice.noticeNumber
         int64 base_parent_number = 14;
     }
 
     message OrderLegs {
-        
         OptionKey sec_key = 117; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 118; // security type [Stock, Future, Option]
         .spiderrock.protobuf.BuySell side = 119;
@@ -30,9 +26,8 @@ message NoticeExecReport {
         .spiderrock.protobuf.SpdrKeyType leg_cmpl_sec_type = 174; // usually Future or Option (None if not yet valid)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 125; // underlying stock or product ticker
     DateKey trade_date = 126;
@@ -87,5 +82,3 @@ message NoticeExecReport {
     google.protobuf.Timestamp timestamp = 124; // SR system timestamp of the most recent record update
     repeated OrderLegs order_legs = 116;
 }
-
-

@@ -2,17 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     SpdrAutoHedgeControl contains autohedge / risk group control details.  Can be uploaded from SRSE, created from ExecutionEngines, or created by SR tools.
-*/    
+*/
 message SpdrAutoHedgeControl {
     message PKey {
-        
         string accnt = 10; // SR trading account
         int64 risk_group_id = 11; // riskGroupId = 0 means hedgeScope = Accnt
         ExpiryKey hedge_sec_key = 12; // execution hedge SecKey (from SpdrParentExecution.hedgeSecKey)
@@ -20,9 +18,8 @@ message SpdrAutoHedgeControl {
         string client_firm = 14; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string alt_order_id = 103; // alternate order ID (usually clOrdId from client)
     string alt_accnt = 106; // alternate (client assigned) "long" account string (optional) [used to map between client and SR account strings]
@@ -83,5 +80,3 @@ message SpdrAutoHedgeControl {
     string strategy_accnt = 263; // SR strategy account; copied from option parent so autohedge equity hedges can carry it to brokers (e.g. Cubist Street tag 5027)
     google.protobuf.Timestamp timestamp = 250; // record timestamp
 }
-
-

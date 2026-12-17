@@ -2,26 +2,24 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/duration.proto";
+
 import "google/protobuf/timestamp.proto";
 
 /*
     LiveSurfaceFixedTerm records contain interpolated censored at-the-money volatilities at fixed days to expiration.
     These records also include implied and realized earnings moves, forecasted earnings counts, forwards, sdivs, skew slopes, and vol widths.
-*/    
+*/
 message LiveSurfaceFixedTerm {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         .spiderrock.protobuf.SurfaceCurveType surface_type = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double syn_spot = 50; // synthetic spot price (market-derived spot when the underlying is not a traded instrument)
     float h_eMove = 100; // expected forward earnings move (average of the past two years of underlier earnings moves, using a trimmed mean)
@@ -141,5 +139,3 @@ message LiveSurfaceFixedTerm {
     google.protobuf.Duration time = 442;
     google.protobuf.Timestamp timestamp = 445; // update timestamp
 }
-
-

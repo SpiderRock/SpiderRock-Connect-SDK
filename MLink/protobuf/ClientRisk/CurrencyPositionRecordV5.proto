@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -14,19 +13,17 @@ import "google/protobuf/timestamp.proto";
     CurrencyPositionRecords are live risk records that contain start-of-day positions and all subsequent transactions.
     These records are published by a CoreRiskServer and represent the position and risk markup detail for a single currency.
     New records are published immediately when a position changes and about once per minute if no position has changed.
-*/    
+*/
 message CurrencyPositionRecordV5 {
     message PKey {
-        
         .spiderrock.protobuf.Currency currency = 10; // currency code
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
         string client_firm = 13; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int32 mny_opn_pos_prv = 106; // start-of-period currency position (SR view; rotated from prior day record)
     int32 mny_opn_pos_clr = 109; // start-of-period currency position (CLR view; supplied by client/clearing firm via clearing position load)
@@ -38,5 +35,3 @@ message CurrencyPositionRecordV5 {
     google.protobuf.Timestamp max_exec_dttm = 127; // most recent timestamp of qualifying currency transaction (used for risk record integrity)
     google.protobuf.Timestamp timestamp = 130; // record timestamp
 }
-
-

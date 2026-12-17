@@ -2,15 +2,12 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrHedgePolicyState {
     message PKey {
-        
         ExpiryKey hedge_target = 10; // HedgeTarget
         .spiderrock.protobuf.SpdrKeyType hedge_sec_type = 11; // auto-hedge security type [Stock, Future]
         string accnt = 12; // SR trading account
@@ -18,9 +15,8 @@ message SpdrHedgePolicyState {
         DateKey trade_date = 14; // trade date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     float net_opn_dDelta = 100;
     float net_trd_dDelta = 103;
@@ -65,5 +61,3 @@ message SpdrHedgePolicyState {
     double hedge1m_sh = 259; // hedge pair flattened to zero each minute during market hours
     double hedge1m_mny = 262;
 }
-
-

@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message FutureQuoteProbability {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key (ticker + expiry date)
         .spiderrock.protobuf.StateModel state_model = 11;
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     double bid_price = 100; // best bid price
     double ask_price = 103; // best ask price
@@ -49,5 +44,3 @@ message FutureQuoteProbability {
     int64 net_timestamp = 184; // inbound packet PTP timestamp from SR gateway switch (from FutureBookQuote);zero = size only change
     int64 sms_timestamp = 187; // state model server timestamp (just before publish)
 }
-
-

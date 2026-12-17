@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -16,10 +15,9 @@ import "google/protobuf/timestamp.proto";
     These records are published by a CoreRiskServer and represent the position and risk markup detail for a single option series.
     New records are published immediately when a position changes and about once per minute if no position has changed.
     Note that all records for a single underlier are published simultaneously and records for the same chain should have consistent marks.
-*/    
+*/
 message OptionPositionRecordV5 {
     message PKey {
-        
         OptionKey okey = 10; // option key (ends with '$n' if MH allocation fraction, n=1-N)
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -27,9 +25,8 @@ message OptionPositionRecordV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string risk_server_code = 100;
     string agg_group = 103; // SR assigned agg group
@@ -211,5 +208,3 @@ message OptionPositionRecordV5 {
     google.protobuf.Timestamp timestamp = 613; // SR system timestamp of the most recent record update
     float hedge_ssr = 617; // skew-stickiness ratio applied when hedgeDeltaRule = IvSsr (the house ssr when the account sets none)
 }
-
-

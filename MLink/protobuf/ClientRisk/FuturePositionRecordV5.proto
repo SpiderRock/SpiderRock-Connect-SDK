@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -16,10 +15,9 @@ import "google/protobuf/timestamp.proto";
     These records are published by a CoreRiskServer and represent the position and risk markup detail for a single futures contract.
     New records are published immediately when a position changes and about once per minute if no position has changed.
     Note that all stock, future and option records for a chain are published simultaneously and records for the same chain should have consistent marks.
-*/    
+*/
 message FuturePositionRecordV5 {
     message PKey {
-        
         ExpiryKey fkey = 10; // future expiry key
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -27,9 +25,8 @@ message FuturePositionRecordV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string risk_server_code = 103; // risk server code (e.g., RS1, RS2)
     string agg_group = 106; // SR assigned aggregation group
@@ -89,5 +86,3 @@ message FuturePositionRecordV5 {
     google.protobuf.Timestamp max_exec_dttm = 247; // maximum activity timestamp of included executions
     google.protobuf.Timestamp timestamp = 250; // record publish timestamp
 }
-
-

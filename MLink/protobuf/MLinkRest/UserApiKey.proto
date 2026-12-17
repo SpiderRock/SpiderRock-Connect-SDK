@@ -2,17 +2,13 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message UserApiKey {
-
-
     MessageMetadata _meta = 1;
-    
+
     int32 id = 100; // API key serial number identifying this key
     google.protobuf.Timestamp expires = 101; // API key expiration date (default: never; 2100-01-01)
     google.protobuf.Timestamp created = 102; // API key creation date
@@ -22,5 +18,3 @@ message UserApiKey {
     string error_message = 106; // error message if success is No
     .spiderrock.protobuf.MLinkActions action = 107; // actions to take (Insert, Update, Remove, etc.)
 }
-
-

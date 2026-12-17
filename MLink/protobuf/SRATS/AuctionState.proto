@@ -2,35 +2,29 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message AuctionState {
     message PKey {
-        
         int64 notice_number = 10; // auction notice number (if any)
     }
 
     message AskSolution {
-        
         int32 num_responders = 123;
         double match_price = 124; // current auction cross price (in exchange price increments)
         int32 match_size = 125; // current auction size available @ match price
     }
 
     message BidSolution {
-        
         int32 num_responders = 119;
         double match_price = 120; // current auction cross price (in exchange price increments)
         int32 match_size = 121; // current auction size available @ match price
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     DateKey trade_date = 101; // trade date
@@ -55,5 +49,3 @@ message AuctionState {
     repeated AskSolution ask_solution = 122;
     repeated BidSolution bid_solution = 118;
 }
-
-

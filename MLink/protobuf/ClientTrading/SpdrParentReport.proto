@@ -2,28 +2,24 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Tracks the current state of a parent order across its lifecycle. Updated as order state changes; published to the SpiderRock elastic cluster upon reaching a terminal state (closed, rejected, filled, etc.).
-*/    
+*/
 message SpdrParentReport {
     message PKey {
-        
         int64 parent_number = 10; // SPDR parent order number
     }
 
     message DirectedCounterParty {
-        
         string client_firm = 520; // SR client firm acronym
         .spiderrock.protobuf.InclExclDisclose incl_excl = 523; // include/exclude/disclose directive for this counterparty
     }
 
     message OrderLegs {
-        
         int64 last_leg_ref_id = 616; // last leg reference ID
         google.protobuf.Timestamp last_fill_dttm = 619; // timestamp of the most recent fill
         int32 cum_square_qty = 622; // cum spread quantity filled (all legs received)
@@ -157,9 +153,8 @@ message SpdrParentReport {
         .spiderrock.protobuf.SpdrKeyType leg_cmpl_sec_type6 = 1130; // leg #6 completion sec type (usually Future or Option; None if not yet valid)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysRealm sys_realm = 100; // source system realm [NMS, CME, etc.]
     .spiderrock.protobuf.SysEnvironment sys_environment = 103; // source system environment [Stable, Current, etc.]
@@ -382,5 +377,3 @@ message SpdrParentReport {
     repeated DirectedCounterParty directed_counter_party = 517;
     repeated OrderLegs order_legs = 613;
 }
-
-

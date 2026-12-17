@@ -2,26 +2,23 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
 /*
     Records inserted into this table cancel all active/cancelable parent orders for the indicated accnt + secKey + secType + clientFirm combination.
-*/    
+*/
 message SpdrSecKeyCancel {
     message PKey {
-        
         string accnt = 10; // SR trading account
         OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type [Stock, Future, Option, MLeg]
         string client_firm = 13; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.SysEnvironment sys_environment = 100; // source system environment [Stable, Current, etc.]
     .spiderrock.protobuf.RunStatus run_status = 103; // run status [Prod, Beta]
@@ -32,5 +29,3 @@ message SpdrSecKeyCancel {
     .spiderrock.protobuf.SysEnvironment modified_in = 118; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 121; // SR system timestamp of the most recent record update
 }
-
-

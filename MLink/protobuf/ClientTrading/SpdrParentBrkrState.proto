@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     Parent broker state record (unified).
     Published by SpiderRock Execution Engines. Describes the current state of one (or more) parent orders including active child orders, market data snapshot, and progress statistics. If a parent order is cancel/replaced, the entire chain is represented by a single broker state record.
-*/    
+*/
 message SpdrParentBrkrState {
     message PKey {
-        
         string accnt = 10; // SR trading account
         OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type [Stock, Future, Option]
@@ -23,9 +21,8 @@ message SpdrParentBrkrState {
         string client_firm = 16; // SR client firm acronym
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string user_name = 100; // SR user associated with this record
     int64 parent_number = 106; // SPDR parent order number
@@ -218,5 +215,3 @@ message SpdrParentBrkrState {
     float acc_day_wt_vega_offset = 1011; // accnt day (time weighted) vega offset (target position) as set on the parent order; 0 = none
     float acc_day_dDelta_offset = 1014; // accnt day $delta offset (target position) as set on the parent order; 0 = none
 }
-
-

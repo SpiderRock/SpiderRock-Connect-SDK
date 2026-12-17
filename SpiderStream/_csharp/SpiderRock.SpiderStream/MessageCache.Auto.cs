@@ -1,16 +1,8 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
+using SpiderRock.SpiderStream.Mbus;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using SpiderRock.SpiderStream.Mbus;
 
 namespace SpiderRock.SpiderStream;
 
@@ -201,8 +193,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2580;
-        
-        public override string ToString() => nameof(FutureBookQuoteCache); 
+
+        public override string ToString() => nameof(FutureBookQuoteCache);
     }
 
     private sealed class FuturePrintCache : MessageTypeCache<FuturePrint, FuturePrint.PKeyLayout>
@@ -230,8 +222,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2595;
-        
-        public override string ToString() => nameof(FuturePrintCache); 
+
+        public override string ToString() => nameof(FuturePrintCache);
     }
 
     private sealed class FuturePrintMarkupCache : MessageTypeCache<FuturePrintMarkup, FuturePrintMarkup.PKeyLayout>
@@ -259,8 +251,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2605;
-        
-        public override string ToString() => nameof(FuturePrintMarkupCache); 
+
+        public override string ToString() => nameof(FuturePrintMarkupCache);
     }
 
     private sealed class IndexPrintCache : MessageTypeCache<IndexPrint, IndexPrint.PKeyLayout>
@@ -288,8 +280,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2705;
-        
-        public override string ToString() => nameof(IndexPrintCache); 
+
+        public override string ToString() => nameof(IndexPrintCache);
     }
 
     private sealed class IndexQuoteCache : MessageTypeCache<IndexQuote, IndexQuote.PKeyLayout>
@@ -317,8 +309,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2675;
-        
-        public override string ToString() => nameof(IndexQuoteCache); 
+
+        public override string ToString() => nameof(IndexQuoteCache);
     }
 
     private sealed class LiveImpliedQuoteCache : MessageTypeCache<LiveImpliedQuote, LiveImpliedQuote.PKeyLayout>
@@ -346,8 +338,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 1015;
-        
-        public override string ToString() => nameof(LiveImpliedQuoteCache); 
+
+        public override string ToString() => nameof(LiveImpliedQuoteCache);
     }
 
     private sealed class LiveImpliedQuoteNGCache : MessageTypeCache<LiveImpliedQuoteNG, LiveImpliedQuoteNG.PKeyLayout>
@@ -375,8 +367,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 1021;
-        
-        public override string ToString() => nameof(LiveImpliedQuoteNGCache); 
+
+        public override string ToString() => nameof(LiveImpliedQuoteNGCache);
     }
 
     private sealed class LiveRevConQuoteCache : MessageTypeCache<LiveRevConQuote, LiveRevConQuote.PKeyLayout>
@@ -404,8 +396,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 1125;
-        
-        public override string ToString() => nameof(LiveRevConQuoteCache); 
+
+        public override string ToString() => nameof(LiveRevConQuoteCache);
     }
 
     private sealed class MarketFeedStatusCache : MessageTypeCache<MarketFeedStatus, MarketFeedStatus.PKeyLayout>
@@ -433,8 +425,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 5710;
-        
-        public override string ToString() => nameof(MarketFeedStatusCache); 
+
+        public override string ToString() => nameof(MarketFeedStatusCache);
     }
 
     private sealed class OddLotBookQuoteCache : MessageTypeCache<OddLotBookQuote, OddLotBookQuote.PKeyLayout>
@@ -462,8 +454,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3080;
-        
-        public override string ToString() => nameof(OddLotBookQuoteCache); 
+
+        public override string ToString() => nameof(OddLotBookQuoteCache);
     }
 
     private sealed class OptionCloseMarkCache : MessageTypeCache<OptionCloseMark, OptionCloseMark.PKeyLayout>
@@ -491,8 +483,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3140;
-        
-        public override string ToString() => nameof(OptionCloseMarkCache); 
+
+        public override string ToString() => nameof(OptionCloseMarkCache);
     }
 
     private sealed class OptionExchOrderCache : MessageTypeCache<OptionExchOrder, OptionExchOrder.PKeyLayout>
@@ -520,8 +512,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2765;
-        
-        public override string ToString() => nameof(OptionExchOrderCache); 
+
+        public override string ToString() => nameof(OptionExchOrderCache);
     }
 
     private sealed class OptionExchPrintCache : MessageTypeCache<OptionExchPrint, OptionExchPrint.PKeyLayout>
@@ -549,8 +541,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2770;
-        
-        public override string ToString() => nameof(OptionExchPrintCache); 
+
+        public override string ToString() => nameof(OptionExchPrintCache);
     }
 
     private sealed class OptionMarketSummaryCache : MessageTypeCache<OptionMarketSummary, OptionMarketSummary.PKeyLayout>
@@ -578,8 +570,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2780;
-        
-        public override string ToString() => nameof(OptionMarketSummaryCache); 
+
+        public override string ToString() => nameof(OptionMarketSummaryCache);
     }
 
     private sealed class OptionNbboQuoteCache : MessageTypeCache<OptionNbboQuote, OptionNbboQuote.PKeyLayout>
@@ -607,8 +599,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2785;
-        
-        public override string ToString() => nameof(OptionNbboQuoteCache); 
+
+        public override string ToString() => nameof(OptionNbboQuoteCache);
     }
 
     private sealed class OptionOpenInterestCache : MessageTypeCache<OptionOpenInterest, OptionOpenInterest.PKeyLayout>
@@ -636,8 +628,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3230;
-        
-        public override string ToString() => nameof(OptionOpenInterestCache); 
+
+        public override string ToString() => nameof(OptionOpenInterestCache);
     }
 
     private sealed class OptionPrintCache : MessageTypeCache<OptionPrint, OptionPrint.PKeyLayout>
@@ -665,8 +657,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2800;
-        
-        public override string ToString() => nameof(OptionPrintCache); 
+
+        public override string ToString() => nameof(OptionPrintCache);
     }
 
     private sealed class OptionPrint2Cache : MessageTypeCache<OptionPrint2, OptionPrint2.PKeyLayout>
@@ -694,8 +686,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2805;
-        
-        public override string ToString() => nameof(OptionPrint2Cache); 
+
+        public override string ToString() => nameof(OptionPrint2Cache);
     }
 
     private sealed class OptionPrintMarkupCache : MessageTypeCache<OptionPrintMarkup, OptionPrintMarkup.PKeyLayout>
@@ -723,8 +715,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2810;
-        
-        public override string ToString() => nameof(OptionPrintMarkupCache); 
+
+        public override string ToString() => nameof(OptionPrintMarkupCache);
     }
 
     private sealed class OptionRiskFactorCache : MessageTypeCache<OptionRiskFactor, OptionRiskFactor.PKeyLayout>
@@ -752,8 +744,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 1095;
-        
-        public override string ToString() => nameof(OptionRiskFactorCache); 
+
+        public override string ToString() => nameof(OptionRiskFactorCache);
     }
 
     private sealed class ProductDefinitionV2Cache : MessageTypeCache<ProductDefinitionV2, ProductDefinitionV2.PKeyLayout>
@@ -781,8 +773,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 4360;
-        
-        public override string ToString() => nameof(ProductDefinitionV2Cache); 
+
+        public override string ToString() => nameof(ProductDefinitionV2Cache);
     }
 
     private sealed class RootDefinitionCache : MessageTypeCache<RootDefinition, RootDefinition.PKeyLayout>
@@ -810,8 +802,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 4365;
-        
-        public override string ToString() => nameof(RootDefinitionCache); 
+
+        public override string ToString() => nameof(RootDefinitionCache);
     }
 
     private sealed class SpdrAuctionStateCache : MessageTypeCache<SpdrAuctionState, SpdrAuctionState.PKeyLayout>
@@ -839,8 +831,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2525;
-        
-        public override string ToString() => nameof(SpdrAuctionStateCache); 
+
+        public override string ToString() => nameof(SpdrAuctionStateCache);
     }
 
     private sealed class SpreadBookQuoteCache : MessageTypeCache<SpreadBookQuote, SpreadBookQuote.PKeyLayout>
@@ -868,8 +860,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2900;
-        
-        public override string ToString() => nameof(SpreadBookQuoteCache); 
+
+        public override string ToString() => nameof(SpreadBookQuoteCache);
     }
 
     private sealed class SpreadExchOrderCache : MessageTypeCache<SpreadExchOrder, SpreadExchOrder.PKeyLayout>
@@ -897,8 +889,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2915;
-        
-        public override string ToString() => nameof(SpreadExchOrderCache); 
+
+        public override string ToString() => nameof(SpreadExchOrderCache);
     }
 
     private sealed class SpreadExchPrintCache : MessageTypeCache<SpreadExchPrint, SpreadExchPrint.PKeyLayout>
@@ -926,8 +918,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2920;
-        
-        public override string ToString() => nameof(SpreadExchPrintCache); 
+
+        public override string ToString() => nameof(SpreadExchPrintCache);
     }
 
     private sealed class StockBookQuoteCache : MessageTypeCache<StockBookQuote, StockBookQuote.PKeyLayout>
@@ -955,8 +947,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3000;
-        
-        public override string ToString() => nameof(StockBookQuoteCache); 
+
+        public override string ToString() => nameof(StockBookQuoteCache);
     }
 
     private sealed class StockExchImbalanceV2Cache : MessageTypeCache<StockExchImbalanceV2, StockExchImbalanceV2.PKeyLayout>
@@ -984,8 +976,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3020;
-        
-        public override string ToString() => nameof(StockExchImbalanceV2Cache); 
+
+        public override string ToString() => nameof(StockExchImbalanceV2Cache);
     }
 
     private sealed class StockImbalanceCache : MessageTypeCache<StockImbalance, StockImbalance.PKeyLayout>
@@ -1013,8 +1005,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3035;
-        
-        public override string ToString() => nameof(StockImbalanceCache); 
+
+        public override string ToString() => nameof(StockImbalanceCache);
     }
 
     private sealed class StockMarketSummaryCache : MessageTypeCache<StockMarketSummary, StockMarketSummary.PKeyLayout>
@@ -1042,8 +1034,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3040;
-        
-        public override string ToString() => nameof(StockMarketSummaryCache); 
+
+        public override string ToString() => nameof(StockMarketSummaryCache);
     }
 
     private sealed class StockPrintCache : MessageTypeCache<StockPrint, StockPrint.PKeyLayout>
@@ -1071,8 +1063,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3045;
-        
-        public override string ToString() => nameof(StockPrintCache); 
+
+        public override string ToString() => nameof(StockPrintCache);
     }
 
     private sealed class StockPrintMarkupCache : MessageTypeCache<StockPrintMarkup, StockPrintMarkup.PKeyLayout>
@@ -1100,8 +1092,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 3055;
-        
-        public override string ToString() => nameof(StockPrintMarkupCache); 
+
+        public override string ToString() => nameof(StockPrintMarkupCache);
     }
 
     private sealed class SyntheticExpiryQuoteCache : MessageTypeCache<SyntheticExpiryQuote, SyntheticExpiryQuote.PKeyLayout>
@@ -1129,8 +1121,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2700;
-        
-        public override string ToString() => nameof(SyntheticExpiryQuoteCache); 
+
+        public override string ToString() => nameof(SyntheticExpiryQuoteCache);
     }
 
     private sealed class SyntheticFutureQuoteCache : MessageTypeCache<SyntheticFutureQuote, SyntheticFutureQuote.PKeyLayout>
@@ -1158,8 +1150,8 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 2695;
-        
-        public override string ToString() => nameof(SyntheticFutureQuoteCache); 
+
+        public override string ToString() => nameof(SyntheticFutureQuoteCache);
     }
 
     private sealed class TickerDefinitionExtCache : MessageTypeCache<TickerDefinitionExt, TickerDefinitionExt.PKeyLayout>
@@ -1187,8 +1179,7 @@ internal sealed partial class MessageCache : IFrameHandler
         }
 
         public override MessageType Type => 4380;
-        
-        public override string ToString() => nameof(TickerDefinitionExtCache); 
-    }
 
+        public override string ToString() => nameof(TickerDefinitionExtCache);
+    }
 }

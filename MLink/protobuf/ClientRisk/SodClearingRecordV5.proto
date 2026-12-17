@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,10 +9,9 @@ import "google/protobuf/timestamp.proto";
 /*
     SodClearingRecords contain start-of-day option position and mark details.  They can be source directly from a prime broker by SpiderRock or inserted by clients.
     They can also be modified after the start of trading. These records are the source of the CLR side positions in SR risk records.
-*/    
+*/
 message SodClearingRecordV5 {
     message PKey {
-        
         string accnt = 10; // SR trading account
         OptionKey sec_key = 11; // composite security key (can be stock, future, or option depending on secType)
         .spiderrock.protobuf.SpdrKeyType sec_type = 12; // security type
@@ -21,9 +19,8 @@ message SodClearingRecordV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.DaySide day_side = 100; // start-of-day or previous weekday's end-of-day (i.e., corporate action adjusted or not)
     int32 clr_position = 103; // clearing position @ daySide
@@ -31,5 +28,3 @@ message SodClearingRecordV5 {
     string comment = 109; // comment
     google.protobuf.Timestamp timestamp = 112; // upload timestamp (will be identical per account)
 }
-
-

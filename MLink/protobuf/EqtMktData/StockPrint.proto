@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,16 +10,14 @@ import "google/protobuf/timestamp.proto";
     One record per ticker, replaced by each new print, so the record always holds the latest trade.
     prtSize is in shares.
     The most recent (last) print record for CTS/UTDF markets as well as SpiderRock synthetic markets.  Records also incorporate some summary detail and closing mark information as well.
-*/    
+*/
 message StockPrint {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     .spiderrock.protobuf.StkExch prt_exch = 100; // print exch
     int32 prt_size = 103; // print size [shares]
@@ -52,5 +49,3 @@ message StockPrint {
     .spiderrock.protobuf.TradingSession trading_session = 172; // session this print occurred in [RegularMkt, PreMkt, PostMkt, NextDay, MktClosed, Rotation]
     int64 src_timestamp = 169; // source high-precision timestamp (if available): the SIP's, the exchange gateway's or a vendor's; 0 when the feed carries none
 }
-
-

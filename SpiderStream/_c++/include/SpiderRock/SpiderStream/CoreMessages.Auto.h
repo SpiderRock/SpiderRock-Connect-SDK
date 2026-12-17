@@ -1,11 +1,3 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
 #pragma once
 
 #include <functional>
@@ -20,4049 +12,3874 @@ using std::vector;
 
 #pragma pack(1)
 
-namespace SpiderRock { 
+namespace SpiderRock {
 
 namespace SpiderStream {
 
 class FutureBookQuote
 {
 public:
-	class Key
-	{
-		ExpiryKey fkey_;
-		
-	public:
-		inline const ExpiryKey& fkey() const { return fkey_; }
+    class Key
+    {
+        ExpiryKey fkey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.fkey_);
+    public:
+        inline const ExpiryKey& fkey() const { return fkey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.fkey_ == b.fkey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = ExpiryKey()(k.fkey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.fkey_ == b.fkey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		UpdateType updateType;
-		MarketStatus marketStatus;
-		Double bidPrice1;
-		Double askPrice1;
-		Int bidSize1;
-		Int askSize1;
-		UShort bidOrders1;
-		UShort askOrders1;
-		Double bidPrice2;
-		Double askPrice2;
-		Int bidSize2;
-		Int askSize2;
-		UShort bidOrders2;
-		UShort askOrders2;
-		Double bidPrice3;
-		Double askPrice3;
-		Int bidSize3;
-		Int askSize3;
-		UShort bidOrders3;
-		UShort askOrders3;
-		Double bidPrice4;
-		Double askPrice4;
-		Int bidSize4;
-		Int askSize4;
-		UShort bidOrders4;
-		UShort askOrders4;
-		Long srcTimestamp;
-		Long netTimestamp;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        UpdateType updateType;
+        MarketStatus marketStatus;
+        Double bidPrice1;
+        Double askPrice1;
+        Int bidSize1;
+        Int askSize1;
+        UShort bidOrders1;
+        UShort askOrders1;
+        Double bidPrice2;
+        Double askPrice2;
+        Int bidSize2;
+        Int askSize2;
+        UShort bidOrders2;
+        UShort askOrders2;
+        Double bidPrice3;
+        Double askPrice3;
+        Int bidSize3;
+        Int askSize3;
+        UShort bidOrders3;
+        UShort askOrders3;
+        Double bidPrice4;
+        Double askPrice4;
+        Int bidSize4;
+        Int askSize4;
+        UShort bidOrders4;
+        UShort askOrders4;
+        Long srcTimestamp;
+        Long netTimestamp;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline UpdateType updateType() const { return layout_.updateType; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Double bidPrice1() const { return layout_.bidPrice1; }
-	inline Double askPrice1() const { return layout_.askPrice1; }
-	inline Int bidSize1() const { return layout_.bidSize1; }
-	inline Int askSize1() const { return layout_.askSize1; }
-	inline UShort bidOrders1() const { return layout_.bidOrders1; }
-	inline UShort askOrders1() const { return layout_.askOrders1; }
-	inline Double bidPrice2() const { return layout_.bidPrice2; }
-	inline Double askPrice2() const { return layout_.askPrice2; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline UShort bidOrders2() const { return layout_.bidOrders2; }
-	inline UShort askOrders2() const { return layout_.askOrders2; }
-	inline Double bidPrice3() const { return layout_.bidPrice3; }
-	inline Double askPrice3() const { return layout_.askPrice3; }
-	inline Int bidSize3() const { return layout_.bidSize3; }
-	inline Int askSize3() const { return layout_.askSize3; }
-	inline UShort bidOrders3() const { return layout_.bidOrders3; }
-	inline UShort askOrders3() const { return layout_.askOrders3; }
-	inline Double bidPrice4() const { return layout_.bidPrice4; }
-	inline Double askPrice4() const { return layout_.askPrice4; }
-	inline Int bidSize4() const { return layout_.bidSize4; }
-	inline Int askSize4() const { return layout_.askSize4; }
-	inline UShort bidOrders4() const { return layout_.bidOrders4; }
-	inline UShort askOrders4() const { return layout_.askOrders4; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<FutureBookQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline UpdateType updateType() const { return layout_.updateType; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Double bidPrice1() const { return layout_.bidPrice1; }
+    inline Double askPrice1() const { return layout_.askPrice1; }
+    inline Int bidSize1() const { return layout_.bidSize1; }
+    inline Int askSize1() const { return layout_.askSize1; }
+    inline UShort bidOrders1() const { return layout_.bidOrders1; }
+    inline UShort askOrders1() const { return layout_.askOrders1; }
+    inline Double bidPrice2() const { return layout_.bidPrice2; }
+    inline Double askPrice2() const { return layout_.askPrice2; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline UShort bidOrders2() const { return layout_.bidOrders2; }
+    inline UShort askOrders2() const { return layout_.askOrders2; }
+    inline Double bidPrice3() const { return layout_.bidPrice3; }
+    inline Double askPrice3() const { return layout_.askPrice3; }
+    inline Int bidSize3() const { return layout_.bidSize3; }
+    inline Int askSize3() const { return layout_.askSize3; }
+    inline UShort bidOrders3() const { return layout_.bidOrders3; }
+    inline UShort askOrders3() const { return layout_.askOrders3; }
+    inline Double bidPrice4() const { return layout_.bidPrice4; }
+    inline Double askPrice4() const { return layout_.askPrice4; }
+    inline Int bidSize4() const { return layout_.bidSize4; }
+    inline Int askSize4() const { return layout_.askSize4; }
+    inline UShort bidOrders4() const { return layout_.bidOrders4; }
+    inline UShort askOrders4() const { return layout_.askOrders4; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<FutureBookQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class FuturePrint
+class FuturePrint
 {
 public:
-	class Key
-	{
-		ExpiryKey fkey_;
-		
-	public:
-		inline const ExpiryKey& fkey() const { return fkey_; }
+    class Key
+    {
+        ExpiryKey fkey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.fkey_);
+    public:
+        inline const ExpiryKey& fkey() const { return fkey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.fkey_ == b.fkey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = ExpiryKey()(k.fkey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.fkey_ == b.fkey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		FutExch prtExch;
-		Int prtSize;
-		Double prtPrice;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		Byte prtType;
-		UShort prtOrders;
-		Int prtQuan;
-		Int prtVolume;
-		Float bid;
-		Float ask;
-		Int bsz;
-		Int asz;
-		Float age;
-		PrtSide prtSide;
-		Long prtTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-		Long srcTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        FutExch prtExch;
+        Int prtSize;
+        Double prtPrice;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        Byte prtType;
+        UShort prtOrders;
+        Int prtQuan;
+        Int prtVolume;
+        Float bid;
+        Float ask;
+        Int bsz;
+        Int asz;
+        Float age;
+        PrtSide prtSide;
+        Long prtTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+        Long srcTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline FutExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Double prtPrice() const { return layout_.prtPrice; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline Byte prtType() const { return layout_.prtType; }
-	inline UShort prtOrders() const { return layout_.prtOrders; }
-	inline Int prtQuan() const { return layout_.prtQuan; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Float bid() const { return layout_.bid; }
-	inline Float ask() const { return layout_.ask; }
-	inline Int bsz() const { return layout_.bsz; }
-	inline Int asz() const { return layout_.asz; }
-	inline Float age() const { return layout_.age; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<FuturePrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline FutExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Double prtPrice() const { return layout_.prtPrice; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline Byte prtType() const { return layout_.prtType; }
+    inline UShort prtOrders() const { return layout_.prtOrders; }
+    inline Int prtQuan() const { return layout_.prtQuan; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Float bid() const { return layout_.bid; }
+    inline Float ask() const { return layout_.ask; }
+    inline Int bsz() const { return layout_.bsz; }
+    inline Int asz() const { return layout_.asz; }
+    inline Float age() const { return layout_.age; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Long prtTimestamp() const { return layout_.prtTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<FuturePrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class FuturePrintMarkup
+class FuturePrintMarkup
 {
 public:
-	class Key
-	{
-		ExpiryKey fkey_;
-		
-	public:
-		inline const ExpiryKey& fkey() const { return fkey_; }
+    class Key
+    {
+        ExpiryKey fkey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.fkey_);
+    public:
+        inline const ExpiryKey& fkey() const { return fkey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.fkey_ == b.fkey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = ExpiryKey()(k.fkey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.fkey_ == b.fkey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Long prtNumber;
-		TickerKey ticker;
-		FutExch prtExch;
-		Int prtSize;
-		Double prtPrice;
-		Byte prtType;
-		UShort prtOrders;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		Int prtVolume;
-		PrtSide prtSide;
-		Double bidPrice;
-		Double askPrice;
-		Int bidSize;
-		Int askSize;
-		Double bidPrice2;
-		Double askPrice2;
-		Int bidSize2;
-		Int askSize2;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Long prtNumber;
+        TickerKey ticker;
+        FutExch prtExch;
+        Int prtSize;
+        Double prtPrice;
+        Byte prtType;
+        UShort prtOrders;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        Int prtVolume;
+        PrtSide prtSide;
+        Double bidPrice;
+        Double askPrice;
+        Int bidSize;
+        Int askSize;
+        Double bidPrice2;
+        Double askPrice2;
+        Int bidSize2;
+        Int askSize2;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Long prtNumber() const { return layout_.prtNumber; }
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline FutExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Double prtPrice() const { return layout_.prtPrice; }
-	inline Byte prtType() const { return layout_.prtType; }
-	inline UShort prtOrders() const { return layout_.prtOrders; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Double bidPrice() const { return layout_.bidPrice; }
-	inline Double askPrice() const { return layout_.askPrice; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline Double bidPrice2() const { return layout_.bidPrice2; }
-	inline Double askPrice2() const { return layout_.askPrice2; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<FuturePrintMarkup::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Long prtNumber() const { return layout_.prtNumber; }
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline FutExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Double prtPrice() const { return layout_.prtPrice; }
+    inline Byte prtType() const { return layout_.prtType; }
+    inline UShort prtOrders() const { return layout_.prtOrders; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Double bidPrice() const { return layout_.bidPrice; }
+    inline Double askPrice() const { return layout_.askPrice; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline Double bidPrice2() const { return layout_.bidPrice2; }
+    inline Double askPrice2() const { return layout_.askPrice2; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<FuturePrintMarkup::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class IndexPrint
+class IndexPrint
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		StkExch prtExch;
-		IdxDataSource dataSource;
-		Double prtPrice;
-		Double mrkPrice;
-		Double clsPrice;
-		Long prtTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        StkExch prtExch;
+        IdxDataSource dataSource;
+        Double prtPrice;
+        Double mrkPrice;
+        Double clsPrice;
+        Long prtTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline StkExch prtExch() const { return layout_.prtExch; }
-	inline IdxDataSource dataSource() const { return layout_.dataSource; }
-	inline Double prtPrice() const { return layout_.prtPrice; }
-	inline Double mrkPrice() const { return layout_.mrkPrice; }
-	inline Double clsPrice() const { return layout_.clsPrice; }
-	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<IndexPrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline StkExch prtExch() const { return layout_.prtExch; }
+    inline IdxDataSource dataSource() const { return layout_.dataSource; }
+    inline Double prtPrice() const { return layout_.prtPrice; }
+    inline Double mrkPrice() const { return layout_.mrkPrice; }
+    inline Double clsPrice() const { return layout_.clsPrice; }
+    inline Long prtTimestamp() const { return layout_.prtTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<IndexPrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class IndexQuote
+class IndexQuote
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		IdxSrc priceSource;
-		IdxDataSource dataSource;
-		Double idxBid;
-		Double idxAsk;
-		Double idxPrice;
-		Long netTimestamp;
-		MarketStatus marketStatus;
-		DateTime timestamp;
-		Long srcTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        IdxSrc priceSource;
+        IdxDataSource dataSource;
+        Double idxBid;
+        Double idxAsk;
+        Double idxPrice;
+        Long netTimestamp;
+        MarketStatus marketStatus;
+        DateTime timestamp;
+        Long srcTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline IdxSrc priceSource() const { return layout_.priceSource; }
-	inline IdxDataSource dataSource() const { return layout_.dataSource; }
-	inline Double idxBid() const { return layout_.idxBid; }
-	inline Double idxAsk() const { return layout_.idxAsk; }
-	inline Double idxPrice() const { return layout_.idxPrice; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<IndexQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline IdxSrc priceSource() const { return layout_.priceSource; }
+    inline IdxDataSource dataSource() const { return layout_.dataSource; }
+    inline Double idxBid() const { return layout_.idxBid; }
+    inline Double idxAsk() const { return layout_.idxAsk; }
+    inline Double idxPrice() const { return layout_.idxPrice; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<IndexQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class LiveImpliedQuote
+class LiveImpliedQuote
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		Float uPrc;
-		Float uOff;
-		Float years;
-		Float xAxis;
-		Float rate;
-		Float sdiv;
-		Float ddiv;
-		Float oBid;
-		Float oAsk;
-		Float oBidIv;
-		Float oAskIv;
-		Float atmVol;
-		Float sVol;
-		Float sPrc;
-		Float sMark;
-		Float srSlope;
-		Float de;
-		Float ga;
-		Float th;
-		Float ve;
-		Float va;
-		Float vo;
-		Float ro;
-		Float ph;
-		Float deDecay;
-		Float up50;
-		Float dn50;
-		Float up15;
-		Float dn15;
-		Float up06;
-		Float dn08;
-		Double synSpot;
-		PricingFramework prcFramework;
-		ImpliedQuoteError calcErr;
-		CalcSource calcSource;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        Float uPrc;
+        Float uOff;
+        Float years;
+        Float xAxis;
+        Float rate;
+        Float sdiv;
+        Float ddiv;
+        Float oBid;
+        Float oAsk;
+        Float oBidIv;
+        Float oAskIv;
+        Float atmVol;
+        Float sVol;
+        Float sPrc;
+        Float sMark;
+        Float srSlope;
+        Float de;
+        Float ga;
+        Float th;
+        Float ve;
+        Float va;
+        Float vo;
+        Float ro;
+        Float ph;
+        Float deDecay;
+        Float up50;
+        Float dn50;
+        Float up15;
+        Float dn15;
+        Float up06;
+        Float dn08;
+        Double synSpot;
+        PricingFramework prcFramework;
+        ImpliedQuoteError calcErr;
+        CalcSource calcSource;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline Float uPrc() const { return layout_.uPrc; }
-	inline Float uOff() const { return layout_.uOff; }
-	inline Float years() const { return layout_.years; }
-	inline Float xAxis() const { return layout_.xAxis; }
-	inline Float rate() const { return layout_.rate; }
-	inline Float sdiv() const { return layout_.sdiv; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Float oBid() const { return layout_.oBid; }
-	inline Float oAsk() const { return layout_.oAsk; }
-	inline Float oBidIv() const { return layout_.oBidIv; }
-	inline Float oAskIv() const { return layout_.oAskIv; }
-	inline Float atmVol() const { return layout_.atmVol; }
-	inline Float sVol() const { return layout_.sVol; }
-	inline Float sPrc() const { return layout_.sPrc; }
-	inline Float sMark() const { return layout_.sMark; }
-	inline Float srSlope() const { return layout_.srSlope; }
-	inline Float de() const { return layout_.de; }
-	inline Float ga() const { return layout_.ga; }
-	inline Float th() const { return layout_.th; }
-	inline Float ve() const { return layout_.ve; }
-	inline Float va() const { return layout_.va; }
-	inline Float vo() const { return layout_.vo; }
-	inline Float ro() const { return layout_.ro; }
-	inline Float ph() const { return layout_.ph; }
-	inline Float deDecay() const { return layout_.deDecay; }
-	inline Float up50() const { return layout_.up50; }
-	inline Float dn50() const { return layout_.dn50; }
-	inline Float up15() const { return layout_.up15; }
-	inline Float dn15() const { return layout_.dn15; }
-	inline Float up06() const { return layout_.up06; }
-	inline Float dn08() const { return layout_.dn08; }
-	inline Double synSpot() const { return layout_.synSpot; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline ImpliedQuoteError calcErr() const { return layout_.calcErr; }
-	inline CalcSource calcSource() const { return layout_.calcSource; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<LiveImpliedQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline Float uPrc() const { return layout_.uPrc; }
+    inline Float uOff() const { return layout_.uOff; }
+    inline Float years() const { return layout_.years; }
+    inline Float xAxis() const { return layout_.xAxis; }
+    inline Float rate() const { return layout_.rate; }
+    inline Float sdiv() const { return layout_.sdiv; }
+    inline Float ddiv() const { return layout_.ddiv; }
+    inline Float oBid() const { return layout_.oBid; }
+    inline Float oAsk() const { return layout_.oAsk; }
+    inline Float oBidIv() const { return layout_.oBidIv; }
+    inline Float oAskIv() const { return layout_.oAskIv; }
+    inline Float atmVol() const { return layout_.atmVol; }
+    inline Float sVol() const { return layout_.sVol; }
+    inline Float sPrc() const { return layout_.sPrc; }
+    inline Float sMark() const { return layout_.sMark; }
+    inline Float srSlope() const { return layout_.srSlope; }
+    inline Float de() const { return layout_.de; }
+    inline Float ga() const { return layout_.ga; }
+    inline Float th() const { return layout_.th; }
+    inline Float ve() const { return layout_.ve; }
+    inline Float va() const { return layout_.va; }
+    inline Float vo() const { return layout_.vo; }
+    inline Float ro() const { return layout_.ro; }
+    inline Float ph() const { return layout_.ph; }
+    inline Float deDecay() const { return layout_.deDecay; }
+    inline Float up50() const { return layout_.up50; }
+    inline Float dn50() const { return layout_.dn50; }
+    inline Float up15() const { return layout_.up15; }
+    inline Float dn15() const { return layout_.dn15; }
+    inline Float up06() const { return layout_.up06; }
+    inline Float dn08() const { return layout_.dn08; }
+    inline Double synSpot() const { return layout_.synSpot; }
+    inline PricingFramework prcFramework() const { return layout_.prcFramework; }
+    inline ImpliedQuoteError calcErr() const { return layout_.calcErr; }
+    inline CalcSource calcSource() const { return layout_.calcSource; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<LiveImpliedQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class LiveImpliedQuoteNG
+class LiveImpliedQuoteNG
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		Float uPrc;
-		Float uOff;
-		Float years;
-		Float xAxis;
-		Float rate;
-		Float sdiv;
-		Float ddiv;
-		Float oBid;
-		Float oAsk;
-		Float oBidIv;
-		Float oAskIv;
-		Float atmVol;
-		Float sVol;
-		Float sPrc;
-		Float sMark;
-		Float veSlope;
-		Float de;
-		Float ga;
-		Float th;
-		Float ve;
-		Float va;
-		Float vo;
-		Float ro;
-		Float ph;
-		Float deDecay;
-		Float up50;
-		Float dn50;
-		Float up15;
-		Float dn15;
-		Float up06;
-		Float dn08;
-		Double synSpot;
-		PricingFramework prcFramework;
-		ImpliedQuoteError calcErr;
-		CalcSource calcSource;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        Float uPrc;
+        Float uOff;
+        Float years;
+        Float xAxis;
+        Float rate;
+        Float sdiv;
+        Float ddiv;
+        Float oBid;
+        Float oAsk;
+        Float oBidIv;
+        Float oAskIv;
+        Float atmVol;
+        Float sVol;
+        Float sPrc;
+        Float sMark;
+        Float veSlope;
+        Float de;
+        Float ga;
+        Float th;
+        Float ve;
+        Float va;
+        Float vo;
+        Float ro;
+        Float ph;
+        Float deDecay;
+        Float up50;
+        Float dn50;
+        Float up15;
+        Float dn15;
+        Float up06;
+        Float dn08;
+        Double synSpot;
+        PricingFramework prcFramework;
+        ImpliedQuoteError calcErr;
+        CalcSource calcSource;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline Float uPrc() const { return layout_.uPrc; }
-	inline Float uOff() const { return layout_.uOff; }
-	inline Float years() const { return layout_.years; }
-	inline Float xAxis() const { return layout_.xAxis; }
-	inline Float rate() const { return layout_.rate; }
-	inline Float sdiv() const { return layout_.sdiv; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Float oBid() const { return layout_.oBid; }
-	inline Float oAsk() const { return layout_.oAsk; }
-	inline Float oBidIv() const { return layout_.oBidIv; }
-	inline Float oAskIv() const { return layout_.oAskIv; }
-	inline Float atmVol() const { return layout_.atmVol; }
-	inline Float sVol() const { return layout_.sVol; }
-	inline Float sPrc() const { return layout_.sPrc; }
-	inline Float sMark() const { return layout_.sMark; }
-	inline Float veSlope() const { return layout_.veSlope; }
-	inline Float de() const { return layout_.de; }
-	inline Float ga() const { return layout_.ga; }
-	inline Float th() const { return layout_.th; }
-	inline Float ve() const { return layout_.ve; }
-	inline Float va() const { return layout_.va; }
-	inline Float vo() const { return layout_.vo; }
-	inline Float ro() const { return layout_.ro; }
-	inline Float ph() const { return layout_.ph; }
-	inline Float deDecay() const { return layout_.deDecay; }
-	inline Float up50() const { return layout_.up50; }
-	inline Float dn50() const { return layout_.dn50; }
-	inline Float up15() const { return layout_.up15; }
-	inline Float dn15() const { return layout_.dn15; }
-	inline Float up06() const { return layout_.up06; }
-	inline Float dn08() const { return layout_.dn08; }
-	inline Double synSpot() const { return layout_.synSpot; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline ImpliedQuoteError calcErr() const { return layout_.calcErr; }
-	inline CalcSource calcSource() const { return layout_.calcSource; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<LiveImpliedQuoteNG::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline Float uPrc() const { return layout_.uPrc; }
+    inline Float uOff() const { return layout_.uOff; }
+    inline Float years() const { return layout_.years; }
+    inline Float xAxis() const { return layout_.xAxis; }
+    inline Float rate() const { return layout_.rate; }
+    inline Float sdiv() const { return layout_.sdiv; }
+    inline Float ddiv() const { return layout_.ddiv; }
+    inline Float oBid() const { return layout_.oBid; }
+    inline Float oAsk() const { return layout_.oAsk; }
+    inline Float oBidIv() const { return layout_.oBidIv; }
+    inline Float oAskIv() const { return layout_.oAskIv; }
+    inline Float atmVol() const { return layout_.atmVol; }
+    inline Float sVol() const { return layout_.sVol; }
+    inline Float sPrc() const { return layout_.sPrc; }
+    inline Float sMark() const { return layout_.sMark; }
+    inline Float veSlope() const { return layout_.veSlope; }
+    inline Float de() const { return layout_.de; }
+    inline Float ga() const { return layout_.ga; }
+    inline Float th() const { return layout_.th; }
+    inline Float ve() const { return layout_.ve; }
+    inline Float va() const { return layout_.va; }
+    inline Float vo() const { return layout_.vo; }
+    inline Float ro() const { return layout_.ro; }
+    inline Float ph() const { return layout_.ph; }
+    inline Float deDecay() const { return layout_.deDecay; }
+    inline Float up50() const { return layout_.up50; }
+    inline Float dn50() const { return layout_.dn50; }
+    inline Float up15() const { return layout_.up15; }
+    inline Float dn15() const { return layout_.dn15; }
+    inline Float up06() const { return layout_.up06; }
+    inline Float dn08() const { return layout_.dn08; }
+    inline Double synSpot() const { return layout_.synSpot; }
+    inline PricingFramework prcFramework() const { return layout_.prcFramework; }
+    inline ImpliedQuoteError calcErr() const { return layout_.calcErr; }
+    inline CalcSource calcSource() const { return layout_.calcSource; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<LiveImpliedQuoteNG::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class LiveRevConQuote
+class LiveRevConQuote
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		DateKey tradeDate_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
-		inline DateKey tradeDate() const { return tradeDate_; }
+    class Key
+    {
+        OptionKey okey_;
+        DateKey tradeDate_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
-			hash_code = (hash_code * 397) ^ DateKey()(k.tradeDate_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
+        inline DateKey tradeDate() const { return tradeDate_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_
-				&& a.tradeDate_ == b.tradeDate_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+            hash_code = (hash_code * 397) ^ DateKey()(k.tradeDate_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_
+                && a.tradeDate_ == b.tradeDate_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		Float xAxis;
-		Float cDe;
-		Float pDe;
-		Double uPrc;
-		Float atmVol;
-		Float years;
-		Float globalRate;
-		Float ddiv;
-		Float ddivPv;
-		DDivSource ddivSource;
-		Int iDays;
-		Float ddivDisc;
-		Float strikePv;
-		Float fairSVol;
-		Float fairSDiv;
-		Float fairCallPrc;
-		Float fairCallPrcE;
-		Float fairPutPrc;
-		Float fairPutPrcE;
-		Float rcFairPrc;
-		Float rcEExPrem;
-		Float fairLoanPv;
-		Float fairLoanRate;
-		Float rcBidPrc;
-		Float rcAskPrc;
-		String<16> calcError;
-		Int cpOI;
-		Int cpVlm;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        Float xAxis;
+        Float cDe;
+        Float pDe;
+        Double uPrc;
+        Float atmVol;
+        Float years;
+        Float globalRate;
+        Float ddiv;
+        Float ddivPv;
+        DDivSource ddivSource;
+        Int iDays;
+        Float ddivDisc;
+        Float strikePv;
+        Float fairSVol;
+        Float fairSDiv;
+        Float fairCallPrc;
+        Float fairCallPrcE;
+        Float fairPutPrc;
+        Float fairPutPrcE;
+        Float rcFairPrc;
+        Float rcEExPrem;
+        Float fairLoanPv;
+        Float fairLoanRate;
+        Float rcBidPrc;
+        Float rcAskPrc;
+        String<16> calcError;
+        Int cpOI;
+        Int cpVlm;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline Float xAxis() const { return layout_.xAxis; }
-	inline Float cDe() const { return layout_.cDe; }
-	inline Float pDe() const { return layout_.pDe; }
-	inline Double uPrc() const { return layout_.uPrc; }
-	inline Float atmVol() const { return layout_.atmVol; }
-	inline Float years() const { return layout_.years; }
-	inline Float globalRate() const { return layout_.globalRate; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Float ddivPv() const { return layout_.ddivPv; }
-	inline DDivSource ddivSource() const { return layout_.ddivSource; }
-	inline Int iDays() const { return layout_.iDays; }
-	inline Float ddivDisc() const { return layout_.ddivDisc; }
-	inline Float strikePv() const { return layout_.strikePv; }
-	inline Float fairSVol() const { return layout_.fairSVol; }
-	inline Float fairSDiv() const { return layout_.fairSDiv; }
-	inline Float fairCallPrc() const { return layout_.fairCallPrc; }
-	inline Float fairCallPrcE() const { return layout_.fairCallPrcE; }
-	inline Float fairPutPrc() const { return layout_.fairPutPrc; }
-	inline Float fairPutPrcE() const { return layout_.fairPutPrcE; }
-	inline Float rcFairPrc() const { return layout_.rcFairPrc; }
-	inline Float rcEExPrem() const { return layout_.rcEExPrem; }
-	inline Float fairLoanPv() const { return layout_.fairLoanPv; }
-	inline Float fairLoanRate() const { return layout_.fairLoanRate; }
-	inline Float rcBidPrc() const { return layout_.rcBidPrc; }
-	inline Float rcAskPrc() const { return layout_.rcAskPrc; }
-	inline const String<16>& calcError() const { return layout_.calcError; }
-	inline Int cpOI() const { return layout_.cpOI; }
-	inline Int cpVlm() const { return layout_.cpVlm; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<LiveRevConQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline Float xAxis() const { return layout_.xAxis; }
+    inline Float cDe() const { return layout_.cDe; }
+    inline Float pDe() const { return layout_.pDe; }
+    inline Double uPrc() const { return layout_.uPrc; }
+    inline Float atmVol() const { return layout_.atmVol; }
+    inline Float years() const { return layout_.years; }
+    inline Float globalRate() const { return layout_.globalRate; }
+    inline Float ddiv() const { return layout_.ddiv; }
+    inline Float ddivPv() const { return layout_.ddivPv; }
+    inline DDivSource ddivSource() const { return layout_.ddivSource; }
+    inline Int iDays() const { return layout_.iDays; }
+    inline Float ddivDisc() const { return layout_.ddivDisc; }
+    inline Float strikePv() const { return layout_.strikePv; }
+    inline Float fairSVol() const { return layout_.fairSVol; }
+    inline Float fairSDiv() const { return layout_.fairSDiv; }
+    inline Float fairCallPrc() const { return layout_.fairCallPrc; }
+    inline Float fairCallPrcE() const { return layout_.fairCallPrcE; }
+    inline Float fairPutPrc() const { return layout_.fairPutPrc; }
+    inline Float fairPutPrcE() const { return layout_.fairPutPrcE; }
+    inline Float rcFairPrc() const { return layout_.rcFairPrc; }
+    inline Float rcEExPrem() const { return layout_.rcEExPrem; }
+    inline Float fairLoanPv() const { return layout_.fairLoanPv; }
+    inline Float fairLoanRate() const { return layout_.fairLoanRate; }
+    inline Float rcBidPrc() const { return layout_.rcBidPrc; }
+    inline Float rcAskPrc() const { return layout_.rcAskPrc; }
+    inline const String<16>& calcError() const { return layout_.calcError; }
+    inline Int cpOI() const { return layout_.cpOI; }
+    inline Int cpVlm() const { return layout_.cpVlm; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<LiveRevConQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class MarketFeedStatus
+class MarketFeedStatus
 {
 public:
-	class Key
-	{
-		String<16> channelLabel_;
-		DataType dataType_;
-		String<16> gateway_;
-		
-	public:
-		inline const String<16>& channelLabel() const { return channelLabel_; }
-		inline DataType dataType() const { return dataType_; }
-		inline const String<16>& gateway() const { return gateway_; }
+    class Key
+    {
+        String<16> channelLabel_;
+        DataType dataType_;
+        String<16> gateway_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = String<16>()(k.channelLabel_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.dataType_));
-			hash_code = (hash_code * 397) ^ String<16>()(k.gateway_);
+    public:
+        inline const String<16>& channelLabel() const { return channelLabel_; }
+        inline DataType dataType() const { return dataType_; }
+        inline const String<16>& gateway() const { return gateway_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.channelLabel_ == b.channelLabel_
-				&& a.dataType_ == b.dataType_
-				&& a.gateway_ == b.gateway_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = String<16>()(k.channelLabel_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.dataType_));
+            hash_code = (hash_code * 397) ^ String<16>()(k.gateway_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.channelLabel_ == b.channelLabel_
+                && a.dataType_ == b.dataType_
+                && a.gateway_ == b.gateway_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		MarketFeedOperationalState operationState;
-		MarketFeedSequenceState dataState;
-		DateTime operationStateDttm;
-		DateTime dataStateDttm;
-		MarketFeedOperationalState lastOperationState;
-		MarketFeedSequenceState lastDataState;
-		DateTime timestamp;
-		YesNo isHeartbeat;
-		String<48> stripes;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        MarketFeedOperationalState operationState;
+        MarketFeedSequenceState dataState;
+        DateTime operationStateDttm;
+        DateTime dataStateDttm;
+        MarketFeedOperationalState lastOperationState;
+        MarketFeedSequenceState lastDataState;
+        DateTime timestamp;
+        YesNo isHeartbeat;
+        String<48> stripes;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline MarketFeedOperationalState operationState() const { return layout_.operationState; }
-	inline MarketFeedSequenceState dataState() const { return layout_.dataState; }
-	inline DateTime operationStateDttm() const { return layout_.operationStateDttm; }
-	inline DateTime dataStateDttm() const { return layout_.dataStateDttm; }
-	inline MarketFeedOperationalState lastOperationState() const { return layout_.lastOperationState; }
-	inline MarketFeedSequenceState lastDataState() const { return layout_.lastDataState; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline YesNo isHeartbeat() const { return layout_.isHeartbeat; }
-	inline const String<48>& stripes() const { return layout_.stripes; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<MarketFeedStatus::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline MarketFeedOperationalState operationState() const { return layout_.operationState; }
+    inline MarketFeedSequenceState dataState() const { return layout_.dataState; }
+    inline DateTime operationStateDttm() const { return layout_.operationStateDttm; }
+    inline DateTime dataStateDttm() const { return layout_.dataStateDttm; }
+    inline MarketFeedOperationalState lastOperationState() const { return layout_.lastOperationState; }
+    inline MarketFeedSequenceState lastDataState() const { return layout_.lastDataState; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline YesNo isHeartbeat() const { return layout_.isHeartbeat; }
+    inline const String<48>& stripes() const { return layout_.stripes; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<MarketFeedStatus::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OddLotBookQuote
+class OddLotBookQuote
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		UpdateType updateType;
-		MarketStatus marketStatus;
-		Float bidPrice1;
-		Int bidSize1;
-		StkExch bidExch1;
-		Long bidMask1;
-		Float askPrice1;
-		Int askSize1;
-		StkExch askExch1;
-		Long askMask1;
-		Float bidPrice2;
-		Int bidSize2;
-		StkExch bidExch2;
-		Long bidMask2;
-		Float askPrice2;
-		Int askSize2;
-		StkExch askExch2;
-		Long askMask2;
-		Long haltMask;
-		Long srcTimestamp;
-		Long netTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        UpdateType updateType;
+        MarketStatus marketStatus;
+        Float bidPrice1;
+        Int bidSize1;
+        StkExch bidExch1;
+        Long bidMask1;
+        Float askPrice1;
+        Int askSize1;
+        StkExch askExch1;
+        Long askMask1;
+        Float bidPrice2;
+        Int bidSize2;
+        StkExch bidExch2;
+        Long bidMask2;
+        Float askPrice2;
+        Int askSize2;
+        StkExch askExch2;
+        Long askMask2;
+        Long haltMask;
+        Long srcTimestamp;
+        Long netTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline UpdateType updateType() const { return layout_.updateType; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Float bidPrice1() const { return layout_.bidPrice1; }
-	inline Int bidSize1() const { return layout_.bidSize1; }
-	inline StkExch bidExch1() const { return layout_.bidExch1; }
-	inline Long bidMask1() const { return layout_.bidMask1; }
-	inline Float askPrice1() const { return layout_.askPrice1; }
-	inline Int askSize1() const { return layout_.askSize1; }
-	inline StkExch askExch1() const { return layout_.askExch1; }
-	inline Long askMask1() const { return layout_.askMask1; }
-	inline Float bidPrice2() const { return layout_.bidPrice2; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline StkExch bidExch2() const { return layout_.bidExch2; }
-	inline Long bidMask2() const { return layout_.bidMask2; }
-	inline Float askPrice2() const { return layout_.askPrice2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline StkExch askExch2() const { return layout_.askExch2; }
-	inline Long askMask2() const { return layout_.askMask2; }
-	inline Long haltMask() const { return layout_.haltMask; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OddLotBookQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline UpdateType updateType() const { return layout_.updateType; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Float bidPrice1() const { return layout_.bidPrice1; }
+    inline Int bidSize1() const { return layout_.bidSize1; }
+    inline StkExch bidExch1() const { return layout_.bidExch1; }
+    inline Long bidMask1() const { return layout_.bidMask1; }
+    inline Float askPrice1() const { return layout_.askPrice1; }
+    inline Int askSize1() const { return layout_.askSize1; }
+    inline StkExch askExch1() const { return layout_.askExch1; }
+    inline Long askMask1() const { return layout_.askMask1; }
+    inline Float bidPrice2() const { return layout_.bidPrice2; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline StkExch bidExch2() const { return layout_.bidExch2; }
+    inline Long bidMask2() const { return layout_.bidMask2; }
+    inline Float askPrice2() const { return layout_.askPrice2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline StkExch askExch2() const { return layout_.askExch2; }
+    inline Long askMask2() const { return layout_.askMask2; }
+    inline Long haltMask() const { return layout_.haltMask; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OddLotBookQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionCloseMark
+class OptionCloseMark
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		DateKey tradeDate;
-		ClsMarkState clsMarkState;
-		Double uBid;
-		Double uAsk;
-		Double uSrCls;
-		Double uClose;
-		Float bidPrc;
-		Float askPrc;
-		Double srClsPrc;
-		Double closePrc;
-		YesNo hasSRClsPrc;
-		YesNo hasClosePrc;
-		YesNo hasUClsPrc;
-		Float bidIV;
-		Float askIV;
-		Float srPrc;
-		Float srVol;
-		Double synSpot;
-		Float atmVol;
-		Float atmCen;
-		MarkSource srSrc;
-		Float kAdj;
-		Float de;
-		Float ga;
-		Float th;
-		Float ve;
-		Float vo;
-		Float va;
-		Float rh;
-		Float ph;
-		Float deDecay;
-		Float srSlope;
-		CalcModelType modelType;
-		PricingFramework prcFramework;
-		ExerciseType exType;
-		Float years;
-		Float yearsC;
-		Float rate;
-		Float sdiv;
-		Float ddiv;
-		Float ddivPv;
-		Byte sDaysT;
-		Byte sDaysE;
-		Float iEMove;
-		Float earnCntAdj;
-		Byte error;
-		Int openInterest;
-		Int prtCount;
-		Int prtVolume;
-		DateTime srCloseMarkDttm;
-		DateTime configNow;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        DateKey tradeDate;
+        ClsMarkState clsMarkState;
+        Double uBid;
+        Double uAsk;
+        Double uSrCls;
+        Double uClose;
+        Float bidPrc;
+        Float askPrc;
+        Double srClsPrc;
+        Double closePrc;
+        YesNo hasSRClsPrc;
+        YesNo hasClosePrc;
+        YesNo hasUClsPrc;
+        Float bidIV;
+        Float askIV;
+        Float srPrc;
+        Float srVol;
+        Double synSpot;
+        Float atmVol;
+        Float atmCen;
+        MarkSource srSrc;
+        Float kAdj;
+        Float de;
+        Float ga;
+        Float th;
+        Float ve;
+        Float vo;
+        Float va;
+        Float rh;
+        Float ph;
+        Float deDecay;
+        Float srSlope;
+        CalcModelType modelType;
+        PricingFramework prcFramework;
+        ExerciseType exType;
+        Float years;
+        Float yearsC;
+        Float rate;
+        Float sdiv;
+        Float ddiv;
+        Float ddivPv;
+        Byte sDaysT;
+        Byte sDaysE;
+        Float iEMove;
+        Float earnCntAdj;
+        Byte error;
+        Int openInterest;
+        Int prtCount;
+        Int prtVolume;
+        DateTime srCloseMarkDttm;
+        DateTime configNow;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline DateKey tradeDate() const { return layout_.tradeDate; }
-	inline ClsMarkState clsMarkState() const { return layout_.clsMarkState; }
-	inline Double uBid() const { return layout_.uBid; }
-	inline Double uAsk() const { return layout_.uAsk; }
-	inline Double uSrCls() const { return layout_.uSrCls; }
-	inline Double uClose() const { return layout_.uClose; }
-	inline Float bidPrc() const { return layout_.bidPrc; }
-	inline Float askPrc() const { return layout_.askPrc; }
-	inline Double srClsPrc() const { return layout_.srClsPrc; }
-	inline Double closePrc() const { return layout_.closePrc; }
-	inline YesNo hasSRClsPrc() const { return layout_.hasSRClsPrc; }
-	inline YesNo hasClosePrc() const { return layout_.hasClosePrc; }
-	inline YesNo hasUClsPrc() const { return layout_.hasUClsPrc; }
-	inline Float bidIV() const { return layout_.bidIV; }
-	inline Float askIV() const { return layout_.askIV; }
-	inline Float srPrc() const { return layout_.srPrc; }
-	inline Float srVol() const { return layout_.srVol; }
-	inline Double synSpot() const { return layout_.synSpot; }
-	inline Float atmVol() const { return layout_.atmVol; }
-	inline Float atmCen() const { return layout_.atmCen; }
-	inline MarkSource srSrc() const { return layout_.srSrc; }
-	inline Float kAdj() const { return layout_.kAdj; }
-	inline Float de() const { return layout_.de; }
-	inline Float ga() const { return layout_.ga; }
-	inline Float th() const { return layout_.th; }
-	inline Float ve() const { return layout_.ve; }
-	inline Float vo() const { return layout_.vo; }
-	inline Float va() const { return layout_.va; }
-	inline Float rh() const { return layout_.rh; }
-	inline Float ph() const { return layout_.ph; }
-	inline Float deDecay() const { return layout_.deDecay; }
-	inline Float srSlope() const { return layout_.srSlope; }
-	inline CalcModelType modelType() const { return layout_.modelType; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline ExerciseType exType() const { return layout_.exType; }
-	inline Float years() const { return layout_.years; }
-	inline Float yearsC() const { return layout_.yearsC; }
-	inline Float rate() const { return layout_.rate; }
-	inline Float sdiv() const { return layout_.sdiv; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Float ddivPv() const { return layout_.ddivPv; }
-	inline Byte sDaysT() const { return layout_.sDaysT; }
-	inline Byte sDaysE() const { return layout_.sDaysE; }
-	inline Float iEMove() const { return layout_.iEMove; }
-	inline Float earnCntAdj() const { return layout_.earnCntAdj; }
-	inline Byte error() const { return layout_.error; }
-	inline Int openInterest() const { return layout_.openInterest; }
-	inline Int prtCount() const { return layout_.prtCount; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline DateTime srCloseMarkDttm() const { return layout_.srCloseMarkDttm; }
-	inline DateTime configNow() const { return layout_.configNow; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionCloseMark::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline DateKey tradeDate() const { return layout_.tradeDate; }
+    inline ClsMarkState clsMarkState() const { return layout_.clsMarkState; }
+    inline Double uBid() const { return layout_.uBid; }
+    inline Double uAsk() const { return layout_.uAsk; }
+    inline Double uSrCls() const { return layout_.uSrCls; }
+    inline Double uClose() const { return layout_.uClose; }
+    inline Float bidPrc() const { return layout_.bidPrc; }
+    inline Float askPrc() const { return layout_.askPrc; }
+    inline Double srClsPrc() const { return layout_.srClsPrc; }
+    inline Double closePrc() const { return layout_.closePrc; }
+    inline YesNo hasSRClsPrc() const { return layout_.hasSRClsPrc; }
+    inline YesNo hasClosePrc() const { return layout_.hasClosePrc; }
+    inline YesNo hasUClsPrc() const { return layout_.hasUClsPrc; }
+    inline Float bidIV() const { return layout_.bidIV; }
+    inline Float askIV() const { return layout_.askIV; }
+    inline Float srPrc() const { return layout_.srPrc; }
+    inline Float srVol() const { return layout_.srVol; }
+    inline Double synSpot() const { return layout_.synSpot; }
+    inline Float atmVol() const { return layout_.atmVol; }
+    inline Float atmCen() const { return layout_.atmCen; }
+    inline MarkSource srSrc() const { return layout_.srSrc; }
+    inline Float kAdj() const { return layout_.kAdj; }
+    inline Float de() const { return layout_.de; }
+    inline Float ga() const { return layout_.ga; }
+    inline Float th() const { return layout_.th; }
+    inline Float ve() const { return layout_.ve; }
+    inline Float vo() const { return layout_.vo; }
+    inline Float va() const { return layout_.va; }
+    inline Float rh() const { return layout_.rh; }
+    inline Float ph() const { return layout_.ph; }
+    inline Float deDecay() const { return layout_.deDecay; }
+    inline Float srSlope() const { return layout_.srSlope; }
+    inline CalcModelType modelType() const { return layout_.modelType; }
+    inline PricingFramework prcFramework() const { return layout_.prcFramework; }
+    inline ExerciseType exType() const { return layout_.exType; }
+    inline Float years() const { return layout_.years; }
+    inline Float yearsC() const { return layout_.yearsC; }
+    inline Float rate() const { return layout_.rate; }
+    inline Float sdiv() const { return layout_.sdiv; }
+    inline Float ddiv() const { return layout_.ddiv; }
+    inline Float ddivPv() const { return layout_.ddivPv; }
+    inline Byte sDaysT() const { return layout_.sDaysT; }
+    inline Byte sDaysE() const { return layout_.sDaysE; }
+    inline Float iEMove() const { return layout_.iEMove; }
+    inline Float earnCntAdj() const { return layout_.earnCntAdj; }
+    inline Byte error() const { return layout_.error; }
+    inline Int openInterest() const { return layout_.openInterest; }
+    inline Int prtCount() const { return layout_.prtCount; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline DateTime srCloseMarkDttm() const { return layout_.srCloseMarkDttm; }
+    inline DateTime configNow() const { return layout_.configNow; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionCloseMark::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionExchOrder
+class OptionExchOrder
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		BuySell side_;
-		OptExch exch_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
-		inline BuySell side() const { return side_; }
-		inline OptExch exch() const { return exch_; }
+    class Key
+    {
+        OptionKey okey_;
+        BuySell side_;
+        OptExch exch_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.side_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
+    public:
+        inline const OptionKey& okey() const { return okey_; }
+        inline BuySell side() const { return side_; }
+        inline OptExch exch() const { return exch_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_
-				&& a.side_ == b.side_
-				&& a.exch_ == b.exch_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.side_));
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_
+                && a.side_ == b.side_
+                && a.exch_ == b.exch_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Long exchOrderID;
-		Int size;
-		Double price;
-		Int origOrderSize;
-		ExchOrderType orderType;
-		ExchOrderStatus orderStatus;
-		MarketQualifier marketQualifier;
-		ExecQualifier execQualifier;
-		TimeInForce timeInForce;
-		FirmType firmType;
-		PositionType positionType;
-		String<5> clearingFirm;
-		String<8> clearingAccnt;
-		String<16> otherDetail;
-		Long srcTimestamp;
-		Long netTimestamp;
-		Long dgwTimestamp;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Long exchOrderID;
+        Int size;
+        Double price;
+        Int origOrderSize;
+        ExchOrderType orderType;
+        ExchOrderStatus orderStatus;
+        MarketQualifier marketQualifier;
+        ExecQualifier execQualifier;
+        TimeInForce timeInForce;
+        FirmType firmType;
+        PositionType positionType;
+        String<5> clearingFirm;
+        String<8> clearingAccnt;
+        String<16> otherDetail;
+        Long srcTimestamp;
+        Long netTimestamp;
+        Long dgwTimestamp;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Long exchOrderID() const { return layout_.exchOrderID; }
-	inline Int size() const { return layout_.size; }
-	inline Double price() const { return layout_.price; }
-	inline Int origOrderSize() const { return layout_.origOrderSize; }
-	inline ExchOrderType orderType() const { return layout_.orderType; }
-	inline ExchOrderStatus orderStatus() const { return layout_.orderStatus; }
-	inline MarketQualifier marketQualifier() const { return layout_.marketQualifier; }
-	inline ExecQualifier execQualifier() const { return layout_.execQualifier; }
-	inline TimeInForce timeInForce() const { return layout_.timeInForce; }
-	inline FirmType firmType() const { return layout_.firmType; }
-	inline PositionType positionType() const { return layout_.positionType; }
-	inline const String<5>& clearingFirm() const { return layout_.clearingFirm; }
-	inline const String<8>& clearingAccnt() const { return layout_.clearingAccnt; }
-	inline const String<16>& otherDetail() const { return layout_.otherDetail; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionExchOrder::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Long exchOrderID() const { return layout_.exchOrderID; }
+    inline Int size() const { return layout_.size; }
+    inline Double price() const { return layout_.price; }
+    inline Int origOrderSize() const { return layout_.origOrderSize; }
+    inline ExchOrderType orderType() const { return layout_.orderType; }
+    inline ExchOrderStatus orderStatus() const { return layout_.orderStatus; }
+    inline MarketQualifier marketQualifier() const { return layout_.marketQualifier; }
+    inline ExecQualifier execQualifier() const { return layout_.execQualifier; }
+    inline TimeInForce timeInForce() const { return layout_.timeInForce; }
+    inline FirmType firmType() const { return layout_.firmType; }
+    inline PositionType positionType() const { return layout_.positionType; }
+    inline const String<5>& clearingFirm() const { return layout_.clearingFirm; }
+    inline const String<8>& clearingAccnt() const { return layout_.clearingAccnt; }
+    inline const String<16>& otherDetail() const { return layout_.otherDetail; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionExchOrder::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionExchPrint
+class OptionExchPrint
 {
 public:
-	class Key
-	{
-		Long srPrintID_;
-		
-	public:
-		inline Long srPrintID() const { return srPrintID_; }
+    class Key
+    {
+        Long srPrintID_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = std::hash<Long>()(k.srPrintID_);
+    public:
+        inline Long srPrintID() const { return srPrintID_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.srPrintID_ == b.srPrintID_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = std::hash<Long>()(k.srPrintID_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.srPrintID_ == b.srPrintID_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		OptionKey okey;
-		OptExch exch;
-		Long exchOrderID;
-		Int prtSize;
-		Double prtPrice;
-		ExchPrtType exchPrtType;
-		Long srcTimestamp;
-		Long netTimestamp;
-		Long dgwTimestamp;
-		DateTime timestamp;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        OptionKey okey;
+        OptExch exch;
+        Long exchOrderID;
+        Int prtSize;
+        Double prtPrice;
+        ExchPrtType exchPrtType;
+        Long srcTimestamp;
+        Long netTimestamp;
+        Long dgwTimestamp;
+        DateTime timestamp;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const OptionKey& okey() const { return layout_.okey; }
-	inline OptExch exch() const { return layout_.exch; }
-	inline Long exchOrderID() const { return layout_.exchOrderID; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Double prtPrice() const { return layout_.prtPrice; }
-	inline ExchPrtType exchPrtType() const { return layout_.exchPrtType; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionExchPrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const OptionKey& okey() const { return layout_.okey; }
+    inline OptExch exch() const { return layout_.exch; }
+    inline Long exchOrderID() const { return layout_.exchOrderID; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Double prtPrice() const { return layout_.prtPrice; }
+    inline ExchPrtType exchPrtType() const { return layout_.exchPrtType; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionExchPrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionMarketSummary
+class OptionMarketSummary
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		DateKey tradeDate;
-		Double opnPrice;
-		Double opnVolatility;
-		Double clsPrice;
-		Double clsVolatility;
-		Double minPrtPrc;
-		Double minPrtVol;
-		Double maxPrtPrc;
-		Double maxPrtVol;
-		Int openInterest;
-		Int bidCount;
-		Int bidVolume;
-		Int askCount;
-		Int askVolume;
-		Int midCount;
-		Int midVolume;
-		Int prtCount;
-		Int prtVolume;
-		Double lastPrtPrice;
-		DateTime lastPrtDttm;
-		Float lastPrtVolatility;
-		Double avgWidth;
-		Float avgBidSize;
-		Float avgAskSize;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        DateKey tradeDate;
+        Double opnPrice;
+        Double opnVolatility;
+        Double clsPrice;
+        Double clsVolatility;
+        Double minPrtPrc;
+        Double minPrtVol;
+        Double maxPrtPrc;
+        Double maxPrtVol;
+        Int openInterest;
+        Int bidCount;
+        Int bidVolume;
+        Int askCount;
+        Int askVolume;
+        Int midCount;
+        Int midVolume;
+        Int prtCount;
+        Int prtVolume;
+        Double lastPrtPrice;
+        DateTime lastPrtDttm;
+        Float lastPrtVolatility;
+        Double avgWidth;
+        Float avgBidSize;
+        Float avgAskSize;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline DateKey tradeDate() const { return layout_.tradeDate; }
-	inline Double opnPrice() const { return layout_.opnPrice; }
-	inline Double opnVolatility() const { return layout_.opnVolatility; }
-	inline Double clsPrice() const { return layout_.clsPrice; }
-	inline Double clsVolatility() const { return layout_.clsVolatility; }
-	inline Double minPrtPrc() const { return layout_.minPrtPrc; }
-	inline Double minPrtVol() const { return layout_.minPrtVol; }
-	inline Double maxPrtPrc() const { return layout_.maxPrtPrc; }
-	inline Double maxPrtVol() const { return layout_.maxPrtVol; }
-	inline Int openInterest() const { return layout_.openInterest; }
-	inline Int bidCount() const { return layout_.bidCount; }
-	inline Int bidVolume() const { return layout_.bidVolume; }
-	inline Int askCount() const { return layout_.askCount; }
-	inline Int askVolume() const { return layout_.askVolume; }
-	inline Int midCount() const { return layout_.midCount; }
-	inline Int midVolume() const { return layout_.midVolume; }
-	inline Int prtCount() const { return layout_.prtCount; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Double lastPrtPrice() const { return layout_.lastPrtPrice; }
-	inline DateTime lastPrtDttm() const { return layout_.lastPrtDttm; }
-	inline Float lastPrtVolatility() const { return layout_.lastPrtVolatility; }
-	inline Double avgWidth() const { return layout_.avgWidth; }
-	inline Float avgBidSize() const { return layout_.avgBidSize; }
-	inline Float avgAskSize() const { return layout_.avgAskSize; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionMarketSummary::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline DateKey tradeDate() const { return layout_.tradeDate; }
+    inline Double opnPrice() const { return layout_.opnPrice; }
+    inline Double opnVolatility() const { return layout_.opnVolatility; }
+    inline Double clsPrice() const { return layout_.clsPrice; }
+    inline Double clsVolatility() const { return layout_.clsVolatility; }
+    inline Double minPrtPrc() const { return layout_.minPrtPrc; }
+    inline Double minPrtVol() const { return layout_.minPrtVol; }
+    inline Double maxPrtPrc() const { return layout_.maxPrtPrc; }
+    inline Double maxPrtVol() const { return layout_.maxPrtVol; }
+    inline Int openInterest() const { return layout_.openInterest; }
+    inline Int bidCount() const { return layout_.bidCount; }
+    inline Int bidVolume() const { return layout_.bidVolume; }
+    inline Int askCount() const { return layout_.askCount; }
+    inline Int askVolume() const { return layout_.askVolume; }
+    inline Int midCount() const { return layout_.midCount; }
+    inline Int midVolume() const { return layout_.midVolume; }
+    inline Int prtCount() const { return layout_.prtCount; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Double lastPrtPrice() const { return layout_.lastPrtPrice; }
+    inline DateTime lastPrtDttm() const { return layout_.lastPrtDttm; }
+    inline Float lastPrtVolatility() const { return layout_.lastPrtVolatility; }
+    inline Double avgWidth() const { return layout_.avgWidth; }
+    inline Float avgBidSize() const { return layout_.avgBidSize; }
+    inline Float avgAskSize() const { return layout_.avgAskSize; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionMarketSummary::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionNbboQuote
+class OptionNbboQuote
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		UpdateType updateType;
-		Float bidPrice;
-		Float askPrice;
-		Int bidSize;
-		Int askSize;
-		Int cumBidSize;
-		Int cumAskSize;
-		OptExch bidExch;
-		OptExch askExch;
-		Long bidMask;
-		Long askMask;
-		OptMktType bidMktType;
-		OptMktType askMktType;
-		Float bidPrice2;
-		Float askPrice2;
-		Int cumBidSize2;
-		Int cumAskSize2;
-		Int bidTime;
-		Int askTime;
-		Long srcTimestamp;
-		Long netTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        UpdateType updateType;
+        Float bidPrice;
+        Float askPrice;
+        Int bidSize;
+        Int askSize;
+        Int cumBidSize;
+        Int cumAskSize;
+        OptExch bidExch;
+        OptExch askExch;
+        Long bidMask;
+        Long askMask;
+        OptMktType bidMktType;
+        OptMktType askMktType;
+        Float bidPrice2;
+        Float askPrice2;
+        Int cumBidSize2;
+        Int cumAskSize2;
+        Int bidTime;
+        Int askTime;
+        Long srcTimestamp;
+        Long netTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline UpdateType updateType() const { return layout_.updateType; }
-	inline Float bidPrice() const { return layout_.bidPrice; }
-	inline Float askPrice() const { return layout_.askPrice; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline Int cumBidSize() const { return layout_.cumBidSize; }
-	inline Int cumAskSize() const { return layout_.cumAskSize; }
-	inline OptExch bidExch() const { return layout_.bidExch; }
-	inline OptExch askExch() const { return layout_.askExch; }
-	inline Long bidMask() const { return layout_.bidMask; }
-	inline Long askMask() const { return layout_.askMask; }
-	inline OptMktType bidMktType() const { return layout_.bidMktType; }
-	inline OptMktType askMktType() const { return layout_.askMktType; }
-	inline Float bidPrice2() const { return layout_.bidPrice2; }
-	inline Float askPrice2() const { return layout_.askPrice2; }
-	inline Int cumBidSize2() const { return layout_.cumBidSize2; }
-	inline Int cumAskSize2() const { return layout_.cumAskSize2; }
-	inline Int bidTime() const { return layout_.bidTime; }
-	inline Int askTime() const { return layout_.askTime; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionNbboQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline UpdateType updateType() const { return layout_.updateType; }
+    inline Float bidPrice() const { return layout_.bidPrice; }
+    inline Float askPrice() const { return layout_.askPrice; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline Int cumBidSize() const { return layout_.cumBidSize; }
+    inline Int cumAskSize() const { return layout_.cumAskSize; }
+    inline OptExch bidExch() const { return layout_.bidExch; }
+    inline OptExch askExch() const { return layout_.askExch; }
+    inline Long bidMask() const { return layout_.bidMask; }
+    inline Long askMask() const { return layout_.askMask; }
+    inline OptMktType bidMktType() const { return layout_.bidMktType; }
+    inline OptMktType askMktType() const { return layout_.askMktType; }
+    inline Float bidPrice2() const { return layout_.bidPrice2; }
+    inline Float askPrice2() const { return layout_.askPrice2; }
+    inline Int cumBidSize2() const { return layout_.cumBidSize2; }
+    inline Int cumAskSize2() const { return layout_.cumAskSize2; }
+    inline Int bidTime() const { return layout_.bidTime; }
+    inline Int askTime() const { return layout_.askTime; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionNbboQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionOpenInterest
+class OptionOpenInterest
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Int openInt;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Int openInt;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Int openInt() const { return layout_.openInt; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionOpenInterest::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Int openInt() const { return layout_.openInt; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionOpenInterest::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionPrint
+class OptionPrint
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		OptExch prtExch;
-		Int prtSize;
-		Float prtPrice;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		PrtType prtType;
-		String<36> printCodes;
-		UShort prtOrders;
-		Int prtVolume;
-		Int cxlVolume;
-		UShort bidCount;
-		UShort askCount;
-		Int bidVolume;
-		Int askVolume;
-		Float ebid;
-		Float eask;
-		Int ebsz;
-		Int easz;
-		Float eage;
-		Float bidPrice;
-		Float askPrice;
-		Float bidPrice2;
-		Float askPrice2;
-		Int bidSize;
-		Int askSize;
-		Int cumBidSize;
-		Int cumAskSize;
-		Int cumBidSize2;
-		Int cumAskSize2;
-		Long bidMask;
-		Long askMask;
-		PrtSide prtSide;
-		Long prtTimestamp;
-		Long netTimestamp;
-		Long oqNetTimestamp;
-		DateTime timestamp;
-		Long srcTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        OptExch prtExch;
+        Int prtSize;
+        Float prtPrice;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        PrtType prtType;
+        String<36> printCodes;
+        UShort prtOrders;
+        Int prtVolume;
+        Int cxlVolume;
+        UShort bidCount;
+        UShort askCount;
+        Int bidVolume;
+        Int askVolume;
+        Float ebid;
+        Float eask;
+        Int ebsz;
+        Int easz;
+        Float eage;
+        Float bidPrice;
+        Float askPrice;
+        Float bidPrice2;
+        Float askPrice2;
+        Int bidSize;
+        Int askSize;
+        Int cumBidSize;
+        Int cumAskSize;
+        Int cumBidSize2;
+        Int cumAskSize2;
+        Long bidMask;
+        Long askMask;
+        PrtSide prtSide;
+        Long prtTimestamp;
+        Long netTimestamp;
+        Long oqNetTimestamp;
+        DateTime timestamp;
+        Long srcTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline OptExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Float prtPrice() const { return layout_.prtPrice; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline PrtType prtType() const { return layout_.prtType; }
-	inline const String<36>& printCodes() const { return layout_.printCodes; }
-	inline UShort prtOrders() const { return layout_.prtOrders; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Int cxlVolume() const { return layout_.cxlVolume; }
-	inline UShort bidCount() const { return layout_.bidCount; }
-	inline UShort askCount() const { return layout_.askCount; }
-	inline Int bidVolume() const { return layout_.bidVolume; }
-	inline Int askVolume() const { return layout_.askVolume; }
-	inline Float ebid() const { return layout_.ebid; }
-	inline Float eask() const { return layout_.eask; }
-	inline Int ebsz() const { return layout_.ebsz; }
-	inline Int easz() const { return layout_.easz; }
-	inline Float eage() const { return layout_.eage; }
-	inline Float bidPrice() const { return layout_.bidPrice; }
-	inline Float askPrice() const { return layout_.askPrice; }
-	inline Float bidPrice2() const { return layout_.bidPrice2; }
-	inline Float askPrice2() const { return layout_.askPrice2; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline Int cumBidSize() const { return layout_.cumBidSize; }
-	inline Int cumAskSize() const { return layout_.cumAskSize; }
-	inline Int cumBidSize2() const { return layout_.cumBidSize2; }
-	inline Int cumAskSize2() const { return layout_.cumAskSize2; }
-	inline Long bidMask() const { return layout_.bidMask; }
-	inline Long askMask() const { return layout_.askMask; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long oqNetTimestamp() const { return layout_.oqNetTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionPrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline OptExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Float prtPrice() const { return layout_.prtPrice; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline PrtType prtType() const { return layout_.prtType; }
+    inline const String<36>& printCodes() const { return layout_.printCodes; }
+    inline UShort prtOrders() const { return layout_.prtOrders; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Int cxlVolume() const { return layout_.cxlVolume; }
+    inline UShort bidCount() const { return layout_.bidCount; }
+    inline UShort askCount() const { return layout_.askCount; }
+    inline Int bidVolume() const { return layout_.bidVolume; }
+    inline Int askVolume() const { return layout_.askVolume; }
+    inline Float ebid() const { return layout_.ebid; }
+    inline Float eask() const { return layout_.eask; }
+    inline Int ebsz() const { return layout_.ebsz; }
+    inline Int easz() const { return layout_.easz; }
+    inline Float eage() const { return layout_.eage; }
+    inline Float bidPrice() const { return layout_.bidPrice; }
+    inline Float askPrice() const { return layout_.askPrice; }
+    inline Float bidPrice2() const { return layout_.bidPrice2; }
+    inline Float askPrice2() const { return layout_.askPrice2; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline Int cumBidSize() const { return layout_.cumBidSize; }
+    inline Int cumAskSize() const { return layout_.cumAskSize; }
+    inline Int cumBidSize2() const { return layout_.cumBidSize2; }
+    inline Int cumAskSize2() const { return layout_.cumAskSize2; }
+    inline Long bidMask() const { return layout_.bidMask; }
+    inline Long askMask() const { return layout_.askMask; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Long prtTimestamp() const { return layout_.prtTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long oqNetTimestamp() const { return layout_.oqNetTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionPrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionPrint2
+class OptionPrint2
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		OptExch prtExch;
-		Int prtSize;
-		Float prtPrice;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		PrtType prtType;
-		String<36> printCodes;
-		UShort prtOrders;
-		Int prtVolume;
-		Int oosVolume;
-		Int isoVolume;
-		Int slaVolume;
-		Int mlaVolume;
-		Int crxVolume;
-		Int flrVolume;
-		Int mlgVolume;
-		Int uknVolume;
-		Int cxlVolume;
-		Int totalVolume;
-		UShort bidCount;
-		UShort askCount;
-		Int bidVolume;
-		Int askVolume;
-		Float ebid;
-		Float eask;
-		Int ebsz;
-		Int easz;
-		Float eage;
-		PrtSide prtSide;
-		Long prtTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-		Long srcTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        OptExch prtExch;
+        Int prtSize;
+        Float prtPrice;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        PrtType prtType;
+        String<36> printCodes;
+        UShort prtOrders;
+        Int prtVolume;
+        Int oosVolume;
+        Int isoVolume;
+        Int slaVolume;
+        Int mlaVolume;
+        Int crxVolume;
+        Int flrVolume;
+        Int mlgVolume;
+        Int uknVolume;
+        Int cxlVolume;
+        Int totalVolume;
+        UShort bidCount;
+        UShort askCount;
+        Int bidVolume;
+        Int askVolume;
+        Float ebid;
+        Float eask;
+        Int ebsz;
+        Int easz;
+        Float eage;
+        PrtSide prtSide;
+        Long prtTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+        Long srcTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline OptExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Float prtPrice() const { return layout_.prtPrice; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline PrtType prtType() const { return layout_.prtType; }
-	inline const String<36>& printCodes() const { return layout_.printCodes; }
-	inline UShort prtOrders() const { return layout_.prtOrders; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Int oosVolume() const { return layout_.oosVolume; }
-	inline Int isoVolume() const { return layout_.isoVolume; }
-	inline Int slaVolume() const { return layout_.slaVolume; }
-	inline Int mlaVolume() const { return layout_.mlaVolume; }
-	inline Int crxVolume() const { return layout_.crxVolume; }
-	inline Int flrVolume() const { return layout_.flrVolume; }
-	inline Int mlgVolume() const { return layout_.mlgVolume; }
-	inline Int uknVolume() const { return layout_.uknVolume; }
-	inline Int cxlVolume() const { return layout_.cxlVolume; }
-	inline Int totalVolume() const { return layout_.totalVolume; }
-	inline UShort bidCount() const { return layout_.bidCount; }
-	inline UShort askCount() const { return layout_.askCount; }
-	inline Int bidVolume() const { return layout_.bidVolume; }
-	inline Int askVolume() const { return layout_.askVolume; }
-	inline Float ebid() const { return layout_.ebid; }
-	inline Float eask() const { return layout_.eask; }
-	inline Int ebsz() const { return layout_.ebsz; }
-	inline Int easz() const { return layout_.easz; }
-	inline Float eage() const { return layout_.eage; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionPrint2::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline OptExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Float prtPrice() const { return layout_.prtPrice; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline PrtType prtType() const { return layout_.prtType; }
+    inline const String<36>& printCodes() const { return layout_.printCodes; }
+    inline UShort prtOrders() const { return layout_.prtOrders; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Int oosVolume() const { return layout_.oosVolume; }
+    inline Int isoVolume() const { return layout_.isoVolume; }
+    inline Int slaVolume() const { return layout_.slaVolume; }
+    inline Int mlaVolume() const { return layout_.mlaVolume; }
+    inline Int crxVolume() const { return layout_.crxVolume; }
+    inline Int flrVolume() const { return layout_.flrVolume; }
+    inline Int mlgVolume() const { return layout_.mlgVolume; }
+    inline Int uknVolume() const { return layout_.uknVolume; }
+    inline Int cxlVolume() const { return layout_.cxlVolume; }
+    inline Int totalVolume() const { return layout_.totalVolume; }
+    inline UShort bidCount() const { return layout_.bidCount; }
+    inline UShort askCount() const { return layout_.askCount; }
+    inline Int bidVolume() const { return layout_.bidVolume; }
+    inline Int askVolume() const { return layout_.askVolume; }
+    inline Float ebid() const { return layout_.ebid; }
+    inline Float eask() const { return layout_.eask; }
+    inline Int ebsz() const { return layout_.ebsz; }
+    inline Int easz() const { return layout_.easz; }
+    inline Float eage() const { return layout_.eage; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Long prtTimestamp() const { return layout_.prtTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionPrint2::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionPrintMarkup
+class OptionPrintMarkup
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Long prtNumber;
-		ExpiryKey fkey;
-		TickerKey ticker;
-		OptExch prtExch;
-		Int prtSize;
-		Float prtPrice;
-		PrtType prtType;
-		UShort prtOrders;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		Int prtVolume;
-		Int cxlVolume;
-		UShort bidCount;
-		UShort askCount;
-		Int bidVolume;
-		Int askVolume;
-		Float ebid;
-		Float eask;
-		Int ebsz;
-		Int easz;
-		Float eage;
-		PrtSide prtSide;
-		Float oBid;
-		Float oAsk;
-		Int oBidSz;
-		Int oAskSz;
-		OptExch oBidEx;
-		OptExch oAskEx;
-		Int oBidExSz;
-		Int oAskExSz;
-		Byte oBidCnt;
-		Byte oAskCnt;
-		Float oBid2;
-		Float oAsk2;
-		Int oBidSz2;
-		Int oAskSz2;
-		Double uBid;
-		Double uAsk;
-		Double uPrc;
-		CalcModelType modelType;
-		PricingFramework prcFramework;
-		ExerciseType exType;
-		Float years;
-		Float yearsC;
-		Float rate;
-		Float sdiv;
-		Float ddiv;
-		Float ddivPv;
-		Byte sDaysT;
-		Byte sDaysE;
-		Float xDe;
-		Float xAxis;
-		Multihedge multihedge;
-		Float prtIv;
-		Float prtDe;
-		Float prtGa;
-		Float prtTh;
-		Float prtVe;
-		Float prtRo;
-		String<24> calcErr;
-		Float surfVol;
-		Float surfOpx;
-		Float surfAtm;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Long prtNumber;
+        ExpiryKey fkey;
+        TickerKey ticker;
+        OptExch prtExch;
+        Int prtSize;
+        Float prtPrice;
+        PrtType prtType;
+        UShort prtOrders;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        Int prtVolume;
+        Int cxlVolume;
+        UShort bidCount;
+        UShort askCount;
+        Int bidVolume;
+        Int askVolume;
+        Float ebid;
+        Float eask;
+        Int ebsz;
+        Int easz;
+        Float eage;
+        PrtSide prtSide;
+        Float oBid;
+        Float oAsk;
+        Int oBidSz;
+        Int oAskSz;
+        OptExch oBidEx;
+        OptExch oAskEx;
+        Int oBidExSz;
+        Int oAskExSz;
+        Byte oBidCnt;
+        Byte oAskCnt;
+        Float oBid2;
+        Float oAsk2;
+        Int oBidSz2;
+        Int oAskSz2;
+        Double uBid;
+        Double uAsk;
+        Double uPrc;
+        CalcModelType modelType;
+        PricingFramework prcFramework;
+        ExerciseType exType;
+        Float years;
+        Float yearsC;
+        Float rate;
+        Float sdiv;
+        Float ddiv;
+        Float ddivPv;
+        Byte sDaysT;
+        Byte sDaysE;
+        Float xDe;
+        Float xAxis;
+        Multihedge multihedge;
+        Float prtIv;
+        Float prtDe;
+        Float prtGa;
+        Float prtTh;
+        Float prtVe;
+        Float prtRo;
+        String<24> calcErr;
+        Float surfVol;
+        Float surfOpx;
+        Float surfAtm;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Long prtNumber() const { return layout_.prtNumber; }
-	inline const ExpiryKey& fkey() const { return layout_.fkey; }
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline OptExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Float prtPrice() const { return layout_.prtPrice; }
-	inline PrtType prtType() const { return layout_.prtType; }
-	inline UShort prtOrders() const { return layout_.prtOrders; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Int cxlVolume() const { return layout_.cxlVolume; }
-	inline UShort bidCount() const { return layout_.bidCount; }
-	inline UShort askCount() const { return layout_.askCount; }
-	inline Int bidVolume() const { return layout_.bidVolume; }
-	inline Int askVolume() const { return layout_.askVolume; }
-	inline Float ebid() const { return layout_.ebid; }
-	inline Float eask() const { return layout_.eask; }
-	inline Int ebsz() const { return layout_.ebsz; }
-	inline Int easz() const { return layout_.easz; }
-	inline Float eage() const { return layout_.eage; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Float oBid() const { return layout_.oBid; }
-	inline Float oAsk() const { return layout_.oAsk; }
-	inline Int oBidSz() const { return layout_.oBidSz; }
-	inline Int oAskSz() const { return layout_.oAskSz; }
-	inline OptExch oBidEx() const { return layout_.oBidEx; }
-	inline OptExch oAskEx() const { return layout_.oAskEx; }
-	inline Int oBidExSz() const { return layout_.oBidExSz; }
-	inline Int oAskExSz() const { return layout_.oAskExSz; }
-	inline Byte oBidCnt() const { return layout_.oBidCnt; }
-	inline Byte oAskCnt() const { return layout_.oAskCnt; }
-	inline Float oBid2() const { return layout_.oBid2; }
-	inline Float oAsk2() const { return layout_.oAsk2; }
-	inline Int oBidSz2() const { return layout_.oBidSz2; }
-	inline Int oAskSz2() const { return layout_.oAskSz2; }
-	inline Double uBid() const { return layout_.uBid; }
-	inline Double uAsk() const { return layout_.uAsk; }
-	inline Double uPrc() const { return layout_.uPrc; }
-	inline CalcModelType modelType() const { return layout_.modelType; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline ExerciseType exType() const { return layout_.exType; }
-	inline Float years() const { return layout_.years; }
-	inline Float yearsC() const { return layout_.yearsC; }
-	inline Float rate() const { return layout_.rate; }
-	inline Float sdiv() const { return layout_.sdiv; }
-	inline Float ddiv() const { return layout_.ddiv; }
-	inline Float ddivPv() const { return layout_.ddivPv; }
-	inline Byte sDaysT() const { return layout_.sDaysT; }
-	inline Byte sDaysE() const { return layout_.sDaysE; }
-	inline Float xDe() const { return layout_.xDe; }
-	inline Float xAxis() const { return layout_.xAxis; }
-	inline Multihedge multihedge() const { return layout_.multihedge; }
-	inline Float prtIv() const { return layout_.prtIv; }
-	inline Float prtDe() const { return layout_.prtDe; }
-	inline Float prtGa() const { return layout_.prtGa; }
-	inline Float prtTh() const { return layout_.prtTh; }
-	inline Float prtVe() const { return layout_.prtVe; }
-	inline Float prtRo() const { return layout_.prtRo; }
-	inline const String<24>& calcErr() const { return layout_.calcErr; }
-	inline Float surfVol() const { return layout_.surfVol; }
-	inline Float surfOpx() const { return layout_.surfOpx; }
-	inline Float surfAtm() const { return layout_.surfAtm; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionPrintMarkup::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Long prtNumber() const { return layout_.prtNumber; }
+    inline const ExpiryKey& fkey() const { return layout_.fkey; }
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline OptExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Float prtPrice() const { return layout_.prtPrice; }
+    inline PrtType prtType() const { return layout_.prtType; }
+    inline UShort prtOrders() const { return layout_.prtOrders; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Int cxlVolume() const { return layout_.cxlVolume; }
+    inline UShort bidCount() const { return layout_.bidCount; }
+    inline UShort askCount() const { return layout_.askCount; }
+    inline Int bidVolume() const { return layout_.bidVolume; }
+    inline Int askVolume() const { return layout_.askVolume; }
+    inline Float ebid() const { return layout_.ebid; }
+    inline Float eask() const { return layout_.eask; }
+    inline Int ebsz() const { return layout_.ebsz; }
+    inline Int easz() const { return layout_.easz; }
+    inline Float eage() const { return layout_.eage; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Float oBid() const { return layout_.oBid; }
+    inline Float oAsk() const { return layout_.oAsk; }
+    inline Int oBidSz() const { return layout_.oBidSz; }
+    inline Int oAskSz() const { return layout_.oAskSz; }
+    inline OptExch oBidEx() const { return layout_.oBidEx; }
+    inline OptExch oAskEx() const { return layout_.oAskEx; }
+    inline Int oBidExSz() const { return layout_.oBidExSz; }
+    inline Int oAskExSz() const { return layout_.oAskExSz; }
+    inline Byte oBidCnt() const { return layout_.oBidCnt; }
+    inline Byte oAskCnt() const { return layout_.oAskCnt; }
+    inline Float oBid2() const { return layout_.oBid2; }
+    inline Float oAsk2() const { return layout_.oAsk2; }
+    inline Int oBidSz2() const { return layout_.oBidSz2; }
+    inline Int oAskSz2() const { return layout_.oAskSz2; }
+    inline Double uBid() const { return layout_.uBid; }
+    inline Double uAsk() const { return layout_.uAsk; }
+    inline Double uPrc() const { return layout_.uPrc; }
+    inline CalcModelType modelType() const { return layout_.modelType; }
+    inline PricingFramework prcFramework() const { return layout_.prcFramework; }
+    inline ExerciseType exType() const { return layout_.exType; }
+    inline Float years() const { return layout_.years; }
+    inline Float yearsC() const { return layout_.yearsC; }
+    inline Float rate() const { return layout_.rate; }
+    inline Float sdiv() const { return layout_.sdiv; }
+    inline Float ddiv() const { return layout_.ddiv; }
+    inline Float ddivPv() const { return layout_.ddivPv; }
+    inline Byte sDaysT() const { return layout_.sDaysT; }
+    inline Byte sDaysE() const { return layout_.sDaysE; }
+    inline Float xDe() const { return layout_.xDe; }
+    inline Float xAxis() const { return layout_.xAxis; }
+    inline Multihedge multihedge() const { return layout_.multihedge; }
+    inline Float prtIv() const { return layout_.prtIv; }
+    inline Float prtDe() const { return layout_.prtDe; }
+    inline Float prtGa() const { return layout_.prtGa; }
+    inline Float prtTh() const { return layout_.prtTh; }
+    inline Float prtVe() const { return layout_.prtVe; }
+    inline Float prtRo() const { return layout_.prtRo; }
+    inline const String<24>& calcErr() const { return layout_.calcErr; }
+    inline Float surfVol() const { return layout_.surfVol; }
+    inline Float surfOpx() const { return layout_.surfOpx; }
+    inline Float surfAtm() const { return layout_.surfAtm; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionPrintMarkup::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class OptionRiskFactor
+class OptionRiskFactor
 {
 public:
-	class Key
-	{
-		OptionKey okey_;
-		
-	public:
-		inline const OptionKey& okey() const { return okey_; }
+    class Key
+    {
+        OptionKey okey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.okey_);
+    public:
+        inline const OptionKey& okey() const { return okey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.okey_ == b.okey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.okey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.okey_ == b.okey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		Float svol;
-		Float years;
-		Float up50;
-		Float dn50;
-		Float up15;
-		Float dn15;
-		Float up12;
-		Float dn12;
-		Float up09;
-		Float dn09;
-		Float dn08;
-		Float up06;
-		Float dn06;
-		Float up03;
-		Float dn03;
-		String<24> calcErr;
-		CalcSource calcSource;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        Float svol;
+        Float years;
+        Float up50;
+        Float dn50;
+        Float up15;
+        Float dn15;
+        Float up12;
+        Float dn12;
+        Float up09;
+        Float dn09;
+        Float dn08;
+        Float up06;
+        Float dn06;
+        Float up03;
+        Float dn03;
+        String<24> calcErr;
+        CalcSource calcSource;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline Float svol() const { return layout_.svol; }
-	inline Float years() const { return layout_.years; }
-	inline Float up50() const { return layout_.up50; }
-	inline Float dn50() const { return layout_.dn50; }
-	inline Float up15() const { return layout_.up15; }
-	inline Float dn15() const { return layout_.dn15; }
-	inline Float up12() const { return layout_.up12; }
-	inline Float dn12() const { return layout_.dn12; }
-	inline Float up09() const { return layout_.up09; }
-	inline Float dn09() const { return layout_.dn09; }
-	inline Float dn08() const { return layout_.dn08; }
-	inline Float up06() const { return layout_.up06; }
-	inline Float dn06() const { return layout_.dn06; }
-	inline Float up03() const { return layout_.up03; }
-	inline Float dn03() const { return layout_.dn03; }
-	inline const String<24>& calcErr() const { return layout_.calcErr; }
-	inline CalcSource calcSource() const { return layout_.calcSource; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<OptionRiskFactor::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline Float svol() const { return layout_.svol; }
+    inline Float years() const { return layout_.years; }
+    inline Float up50() const { return layout_.up50; }
+    inline Float dn50() const { return layout_.dn50; }
+    inline Float up15() const { return layout_.up15; }
+    inline Float dn15() const { return layout_.dn15; }
+    inline Float up12() const { return layout_.up12; }
+    inline Float dn12() const { return layout_.dn12; }
+    inline Float up09() const { return layout_.up09; }
+    inline Float dn09() const { return layout_.dn09; }
+    inline Float dn08() const { return layout_.dn08; }
+    inline Float up06() const { return layout_.up06; }
+    inline Float dn06() const { return layout_.dn06; }
+    inline Float up03() const { return layout_.up03; }
+    inline Float dn03() const { return layout_.dn03; }
+    inline const String<24>& calcErr() const { return layout_.calcErr; }
+    inline CalcSource calcSource() const { return layout_.calcSource; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<OptionRiskFactor::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class ProductDefinitionV2
+class ProductDefinitionV2
 {
 public:
-	class Key
-	{
-		OptionKey secKey_;
-		SpdrKeyType secType_;
-		
-	public:
-		inline const OptionKey& secKey() const { return secKey_; }
-		inline SpdrKeyType secType() const { return secType_; }
+    class Key
+    {
+        OptionKey secKey_;
+        SpdrKeyType secType_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.secKey_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.secType_));
+    public:
+        inline const OptionKey& secKey() const { return secKey_; }
+        inline SpdrKeyType secType() const { return secType_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.secKey_ == b.secKey_
-				&& a.secType_ == b.secType_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.secKey_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.secType_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.secKey_ == b.secKey_
+                && a.secType_ == b.secType_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		ProductClass productClass;
-		String<6> productGroup;
-		String<6> securityGroup;
-		Int marketSegmentID;
-		String<32> ricCode;
-		String<8> exchange;
-		ProductType productType;
-		ProductTerm productTerm;
-		ProductIndexType productIndexType;
-		Float productRate;
-		Float contractSize;
-		ContractUnit contractUnit;
-		PriceFormat priceFormat;
-		Double minTickSize;
-		Double displayFactor;
-		Short minLotSize;
-		Short bookDepth;
-		Short impliedBookDepth;
-		Short impMarketInd;
-		Float minPriceIncrementAmount;
-		Float parValue;
-		Float contMultiplier;
-		Currency tradeCurr;
-		Currency settleCurr;
-		DateTime expiration;
-		DateKey maturity;
-		YesNo userDefined;
-		Short decayStartYear;
-		Byte decayStartMonth;
-		Byte decayStartDay;
-		Int decayQty;
-		Double priceRatio;
-		YesNo isHftTaxLiable;
-		Double hftTaxTriggerTime;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	std::string securityID_;
-	std::string securityDesc_;
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        ProductClass productClass;
+        String<6> productGroup;
+        String<6> securityGroup;
+        Int marketSegmentID;
+        String<32> ricCode;
+        String<8> exchange;
+        ProductType productType;
+        ProductTerm productTerm;
+        ProductIndexType productIndexType;
+        Float productRate;
+        Float contractSize;
+        ContractUnit contractUnit;
+        PriceFormat priceFormat;
+        Double minTickSize;
+        Double displayFactor;
+        Short minLotSize;
+        Short bookDepth;
+        Short impliedBookDepth;
+        Short impMarketInd;
+        Float minPriceIncrementAmount;
+        Float parValue;
+        Float contMultiplier;
+        Currency tradeCurr;
+        Currency settleCurr;
+        DateTime expiration;
+        DateKey maturity;
+        YesNo userDefined;
+        Short decayStartYear;
+        Byte decayStartMonth;
+        Byte decayStartDay;
+        Int decayQty;
+        Double priceRatio;
+        YesNo isHftTaxLiable;
+        Double hftTaxTriggerTime;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    std::string securityID_;
+    std::string securityDesc_;
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const std::string& securityID() const { return securityID_; }
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline ProductClass productClass() const { return layout_.productClass; }
-	inline const String<6>& productGroup() const { return layout_.productGroup; }
-	inline const String<6>& securityGroup() const { return layout_.securityGroup; }
-	inline Int marketSegmentID() const { return layout_.marketSegmentID; }
-	inline const String<32>& ricCode() const { return layout_.ricCode; }
-	inline const std::string& securityDesc() const { return securityDesc_; }
-	inline const String<8>& exchange() const { return layout_.exchange; }
-	inline ProductType productType() const { return layout_.productType; }
-	inline ProductTerm productTerm() const { return layout_.productTerm; }
-	inline ProductIndexType productIndexType() const { return layout_.productIndexType; }
-	inline Float productRate() const { return layout_.productRate; }
-	inline Float contractSize() const { return layout_.contractSize; }
-	inline ContractUnit contractUnit() const { return layout_.contractUnit; }
-	inline PriceFormat priceFormat() const { return layout_.priceFormat; }
-	inline Double minTickSize() const { return layout_.minTickSize; }
-	inline Double displayFactor() const { return layout_.displayFactor; }
-	inline Short minLotSize() const { return layout_.minLotSize; }
-	inline Short bookDepth() const { return layout_.bookDepth; }
-	inline Short impliedBookDepth() const { return layout_.impliedBookDepth; }
-	inline Short impMarketInd() const { return layout_.impMarketInd; }
-	inline Float minPriceIncrementAmount() const { return layout_.minPriceIncrementAmount; }
-	inline Float parValue() const { return layout_.parValue; }
-	inline Float contMultiplier() const { return layout_.contMultiplier; }
-	inline Currency tradeCurr() const { return layout_.tradeCurr; }
-	inline Currency settleCurr() const { return layout_.settleCurr; }
-	inline DateTime expiration() const { return layout_.expiration; }
-	inline DateKey maturity() const { return layout_.maturity; }
-	inline YesNo userDefined() const { return layout_.userDefined; }
-	inline Short decayStartYear() const { return layout_.decayStartYear; }
-	inline Byte decayStartMonth() const { return layout_.decayStartMonth; }
-	inline Byte decayStartDay() const { return layout_.decayStartDay; }
-	inline Int decayQty() const { return layout_.decayQty; }
-	inline Double priceRatio() const { return layout_.priceRatio; }
-	inline YesNo isHftTaxLiable() const { return layout_.isHftTaxLiable; }
-	inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<ProductDefinitionV2::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
-		{
-			auto len = *reinterpret_cast<uint8_t*>(ptr);
-			ptr += sizeof(len);
-			securityID_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
-		{
-			auto len = *reinterpret_cast<uint8_t*>(ptr);
-			ptr += sizeof(len);
-			securityDesc_.assign(reinterpret_cast<const char*>(ptr), len);
-			ptr += len;
-		}
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const std::string& securityID() const { return securityID_; }
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline ProductClass productClass() const { return layout_.productClass; }
+    inline const String<6>& productGroup() const { return layout_.productGroup; }
+    inline const String<6>& securityGroup() const { return layout_.securityGroup; }
+    inline Int marketSegmentID() const { return layout_.marketSegmentID; }
+    inline const String<32>& ricCode() const { return layout_.ricCode; }
+    inline const std::string& securityDesc() const { return securityDesc_; }
+    inline const String<8>& exchange() const { return layout_.exchange; }
+    inline ProductType productType() const { return layout_.productType; }
+    inline ProductTerm productTerm() const { return layout_.productTerm; }
+    inline ProductIndexType productIndexType() const { return layout_.productIndexType; }
+    inline Float productRate() const { return layout_.productRate; }
+    inline Float contractSize() const { return layout_.contractSize; }
+    inline ContractUnit contractUnit() const { return layout_.contractUnit; }
+    inline PriceFormat priceFormat() const { return layout_.priceFormat; }
+    inline Double minTickSize() const { return layout_.minTickSize; }
+    inline Double displayFactor() const { return layout_.displayFactor; }
+    inline Short minLotSize() const { return layout_.minLotSize; }
+    inline Short bookDepth() const { return layout_.bookDepth; }
+    inline Short impliedBookDepth() const { return layout_.impliedBookDepth; }
+    inline Short impMarketInd() const { return layout_.impMarketInd; }
+    inline Float minPriceIncrementAmount() const { return layout_.minPriceIncrementAmount; }
+    inline Float parValue() const { return layout_.parValue; }
+    inline Float contMultiplier() const { return layout_.contMultiplier; }
+    inline Currency tradeCurr() const { return layout_.tradeCurr; }
+    inline Currency settleCurr() const { return layout_.settleCurr; }
+    inline DateTime expiration() const { return layout_.expiration; }
+    inline DateKey maturity() const { return layout_.maturity; }
+    inline YesNo userDefined() const { return layout_.userDefined; }
+    inline Short decayStartYear() const { return layout_.decayStartYear; }
+    inline Byte decayStartMonth() const { return layout_.decayStartMonth; }
+    inline Byte decayStartDay() const { return layout_.decayStartDay; }
+    inline Int decayQty() const { return layout_.decayQty; }
+    inline Double priceRatio() const { return layout_.priceRatio; }
+    inline YesNo isHftTaxLiable() const { return layout_.isHftTaxLiable; }
+    inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<ProductDefinitionV2::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        {
+            auto len = *reinterpret_cast<uint8_t*>(ptr);
+            ptr += sizeof(len);
+            securityID_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+        {
+            auto len = *reinterpret_cast<uint8_t*>(ptr);
+            ptr += sizeof(len);
+            securityDesc_.assign(reinterpret_cast<const char*>(ptr), len);
+            ptr += len;
+        }
+
+    }
 };
 
- class RootDefinition
+class RootDefinition
 {
 public:
-	class Key
-	{
-		TickerKey root_;
-		
-	public:
-		inline const TickerKey& root() const { return root_; }
+    class Key
+    {
+        TickerKey root_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.root_);
+    public:
+        inline const TickerKey& root() const { return root_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.root_ == b.root_;
-		}
-	};
-	
-	class Exchange
-	{
-		OptExch optExch_;
-		TickerKey root_;
-		
-	public:
-		inline OptExch optExch() const { return optExch_; }
-		inline const TickerKey& root() const { return root_; }
-		inline void optExch(OptExch value) { optExch_ = value; }
-		inline void root(const TickerKey& value) { root_ = value; }
-	};
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.root_);
 
-	class Underlying
-	{
-		TickerKey ticker_;
-		Float undPerCn_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
-		inline Float undPerCn() const { return undPerCn_; }
-		inline void ticker(const TickerKey& value) { ticker_ = value; }
-		inline void undPerCn(Float value) { undPerCn_ = value; }
-	};
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.root_ == b.root_;
+        }
+    };
+
+    class Exchange
+    {
+        OptExch optExch_;
+        TickerKey root_;
+
+    public:
+        inline OptExch optExch() const { return optExch_; }
+        inline const TickerKey& root() const { return root_; }
+        inline void optExch(OptExch value) { optExch_ = value; }
+        inline void root(const TickerKey& value) { root_ = value; }
+    };
+    class Underlying
+    {
+        TickerKey ticker_;
+        Float undPerCn_;
+
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
+        inline Float undPerCn() const { return undPerCn_; }
+        inline void ticker(const TickerKey& value) { ticker_ = value; }
+        inline void undPerCn(Float value) { undPerCn_ = value; }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		String<8> osiRoot;
-		TickerKey ccode;
-		ExpiryKey uPrcDriverKey;
-		SpdrKeyType uPrcDriverType;
-		ExpiryKey uPrcDriverKey2;
-		SpdrKeyType uPrcDriverType2;
-		YesNo uPrcBoundCCode;
-		ExpirationMap expirationMap;
-		UnderlierMode underlierMode;
-		OptionType optionType;
-		Multihedge multihedge;
-		ExerciseTime exerciseTime;
-		ExerciseType exerciseType;
-		TimeMetric timeMetric;
-		TradingPeriod tradingPeriod;
-		PricingModel pricingModel;
-		CalcModelType calcModelType;
-		PricingFramework prcFramework;
-		MoneynessType moneynessType;
-		PriceQuoteType priceQuoteType;
-		VolumeTier volumeTier;
-		Int positionLimit;
-		String<24> exchanges;
-		Float tickValue;
-		Float pointValue;
-		Currency pointCurrency;
-		Double strikeScale;
-		Float strikeRatio;
-		Float cashOnExercise;
-		Double underliersPerCn;
-		Double premiumMult;
-		Float symbolRatio;
-		AdjConvention adjConvention;
-		OptPriceInc optPriceInc;
-		PriceFormat priceFormat;
-		Double minTickSize;
-		Currency tradeCurr;
-		Currency settleCurr;
-		Currency strikeCurr;
-		TickerKey defaultSurfaceRoot;
-		String<6> ricRoot;
-		String<6> bbgRoot;
-		BbgYrCode bbgYrCode;
-		YellowKey bbgGroup;
-		TickerKey regionalCompositeRoot;
-		YesNo isHftTaxLiable;
-		Double hftTaxTriggerTime;
-		String<80> description;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	vector<Exchange>exchange_;
-	vector<Underlying>underlying_;
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        String<8> osiRoot;
+        TickerKey ccode;
+        ExpiryKey uPrcDriverKey;
+        SpdrKeyType uPrcDriverType;
+        ExpiryKey uPrcDriverKey2;
+        SpdrKeyType uPrcDriverType2;
+        YesNo uPrcBoundCCode;
+        ExpirationMap expirationMap;
+        UnderlierMode underlierMode;
+        OptionType optionType;
+        Multihedge multihedge;
+        ExerciseTime exerciseTime;
+        ExerciseType exerciseType;
+        TimeMetric timeMetric;
+        TradingPeriod tradingPeriod;
+        PricingModel pricingModel;
+        CalcModelType calcModelType;
+        PricingFramework prcFramework;
+        MoneynessType moneynessType;
+        PriceQuoteType priceQuoteType;
+        VolumeTier volumeTier;
+        Int positionLimit;
+        String<24> exchanges;
+        Float tickValue;
+        Float pointValue;
+        Currency pointCurrency;
+        Double strikeScale;
+        Float strikeRatio;
+        Float cashOnExercise;
+        Double underliersPerCn;
+        Double premiumMult;
+        Float symbolRatio;
+        AdjConvention adjConvention;
+        OptPriceInc optPriceInc;
+        PriceFormat priceFormat;
+        Double minTickSize;
+        Currency tradeCurr;
+        Currency settleCurr;
+        Currency strikeCurr;
+        TickerKey defaultSurfaceRoot;
+        String<6> ricRoot;
+        String<6> bbgRoot;
+        BbgYrCode bbgYrCode;
+        YellowKey bbgGroup;
+        TickerKey regionalCompositeRoot;
+        YesNo isHftTaxLiable;
+        Double hftTaxTriggerTime;
+        String<80> description;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    vector<Exchange>exchange_;
+    vector<Underlying>underlying_;
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline const String<8>& osiRoot() const { return layout_.osiRoot; }
-	inline const TickerKey& ccode() const { return layout_.ccode; }
-	inline const ExpiryKey& uPrcDriverKey() const { return layout_.uPrcDriverKey; }
-	inline SpdrKeyType uPrcDriverType() const { return layout_.uPrcDriverType; }
-	inline const ExpiryKey& uPrcDriverKey2() const { return layout_.uPrcDriverKey2; }
-	inline SpdrKeyType uPrcDriverType2() const { return layout_.uPrcDriverType2; }
-	inline YesNo uPrcBoundCCode() const { return layout_.uPrcBoundCCode; }
-	inline ExpirationMap expirationMap() const { return layout_.expirationMap; }
-	inline UnderlierMode underlierMode() const { return layout_.underlierMode; }
-	inline OptionType optionType() const { return layout_.optionType; }
-	inline Multihedge multihedge() const { return layout_.multihedge; }
-	inline ExerciseTime exerciseTime() const { return layout_.exerciseTime; }
-	inline ExerciseType exerciseType() const { return layout_.exerciseType; }
-	inline TimeMetric timeMetric() const { return layout_.timeMetric; }
-	inline TradingPeriod tradingPeriod() const { return layout_.tradingPeriod; }
-	inline PricingModel pricingModel() const { return layout_.pricingModel; }
-	inline CalcModelType calcModelType() const { return layout_.calcModelType; }
-	inline PricingFramework prcFramework() const { return layout_.prcFramework; }
-	inline MoneynessType moneynessType() const { return layout_.moneynessType; }
-	inline PriceQuoteType priceQuoteType() const { return layout_.priceQuoteType; }
-	inline VolumeTier volumeTier() const { return layout_.volumeTier; }
-	inline Int positionLimit() const { return layout_.positionLimit; }
-	inline const String<24>& exchanges() const { return layout_.exchanges; }
-	inline Float tickValue() const { return layout_.tickValue; }
-	inline Float pointValue() const { return layout_.pointValue; }
-	inline Currency pointCurrency() const { return layout_.pointCurrency; }
-	inline Double strikeScale() const { return layout_.strikeScale; }
-	inline Float strikeRatio() const { return layout_.strikeRatio; }
-	inline Float cashOnExercise() const { return layout_.cashOnExercise; }
-	inline Double underliersPerCn() const { return layout_.underliersPerCn; }
-	inline Double premiumMult() const { return layout_.premiumMult; }
-	inline Float symbolRatio() const { return layout_.symbolRatio; }
-	inline AdjConvention adjConvention() const { return layout_.adjConvention; }
-	inline OptPriceInc optPriceInc() const { return layout_.optPriceInc; }
-	inline PriceFormat priceFormat() const { return layout_.priceFormat; }
-	inline Double minTickSize() const { return layout_.minTickSize; }
-	inline Currency tradeCurr() const { return layout_.tradeCurr; }
-	inline Currency settleCurr() const { return layout_.settleCurr; }
-	inline Currency strikeCurr() const { return layout_.strikeCurr; }
-	inline const TickerKey& defaultSurfaceRoot() const { return layout_.defaultSurfaceRoot; }
-	inline const String<6>& ricRoot() const { return layout_.ricRoot; }
-	inline const String<6>& bbgRoot() const { return layout_.bbgRoot; }
-	inline BbgYrCode bbgYrCode() const { return layout_.bbgYrCode; }
-	inline YellowKey bbgGroup() const { return layout_.bbgGroup; }
-	inline const TickerKey& regionalCompositeRoot() const { return layout_.regionalCompositeRoot; }
-	inline YesNo isHftTaxLiable() const { return layout_.isHftTaxLiable; }
-	inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
-	inline const String<80>& description() const { return layout_.description; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<RootDefinition::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
-		// Exchange Repeat Section
-		auto exchange_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(exchange_count);
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-		exchange_.clear();
-		
-		for (int i = 0; i < exchange_count; i++)
-		{
-			exchange_.push_back(*reinterpret_cast<Exchange*>(ptr));
-			ptr += sizeof(Exchange);
-		}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline const String<8>& osiRoot() const { return layout_.osiRoot; }
+    inline const TickerKey& ccode() const { return layout_.ccode; }
+    inline const ExpiryKey& uPrcDriverKey() const { return layout_.uPrcDriverKey; }
+    inline SpdrKeyType uPrcDriverType() const { return layout_.uPrcDriverType; }
+    inline const ExpiryKey& uPrcDriverKey2() const { return layout_.uPrcDriverKey2; }
+    inline SpdrKeyType uPrcDriverType2() const { return layout_.uPrcDriverType2; }
+    inline YesNo uPrcBoundCCode() const { return layout_.uPrcBoundCCode; }
+    inline ExpirationMap expirationMap() const { return layout_.expirationMap; }
+    inline UnderlierMode underlierMode() const { return layout_.underlierMode; }
+    inline OptionType optionType() const { return layout_.optionType; }
+    inline Multihedge multihedge() const { return layout_.multihedge; }
+    inline ExerciseTime exerciseTime() const { return layout_.exerciseTime; }
+    inline ExerciseType exerciseType() const { return layout_.exerciseType; }
+    inline TimeMetric timeMetric() const { return layout_.timeMetric; }
+    inline TradingPeriod tradingPeriod() const { return layout_.tradingPeriod; }
+    inline PricingModel pricingModel() const { return layout_.pricingModel; }
+    inline CalcModelType calcModelType() const { return layout_.calcModelType; }
+    inline PricingFramework prcFramework() const { return layout_.prcFramework; }
+    inline MoneynessType moneynessType() const { return layout_.moneynessType; }
+    inline PriceQuoteType priceQuoteType() const { return layout_.priceQuoteType; }
+    inline VolumeTier volumeTier() const { return layout_.volumeTier; }
+    inline Int positionLimit() const { return layout_.positionLimit; }
+    inline const String<24>& exchanges() const { return layout_.exchanges; }
+    inline Float tickValue() const { return layout_.tickValue; }
+    inline Float pointValue() const { return layout_.pointValue; }
+    inline Currency pointCurrency() const { return layout_.pointCurrency; }
+    inline Double strikeScale() const { return layout_.strikeScale; }
+    inline Float strikeRatio() const { return layout_.strikeRatio; }
+    inline Float cashOnExercise() const { return layout_.cashOnExercise; }
+    inline Double underliersPerCn() const { return layout_.underliersPerCn; }
+    inline Double premiumMult() const { return layout_.premiumMult; }
+    inline Float symbolRatio() const { return layout_.symbolRatio; }
+    inline AdjConvention adjConvention() const { return layout_.adjConvention; }
+    inline OptPriceInc optPriceInc() const { return layout_.optPriceInc; }
+    inline PriceFormat priceFormat() const { return layout_.priceFormat; }
+    inline Double minTickSize() const { return layout_.minTickSize; }
+    inline Currency tradeCurr() const { return layout_.tradeCurr; }
+    inline Currency settleCurr() const { return layout_.settleCurr; }
+    inline Currency strikeCurr() const { return layout_.strikeCurr; }
+    inline const TickerKey& defaultSurfaceRoot() const { return layout_.defaultSurfaceRoot; }
+    inline const String<6>& ricRoot() const { return layout_.ricRoot; }
+    inline const String<6>& bbgRoot() const { return layout_.bbgRoot; }
+    inline BbgYrCode bbgYrCode() const { return layout_.bbgYrCode; }
+    inline YellowKey bbgGroup() const { return layout_.bbgGroup; }
+    inline const TickerKey& regionalCompositeRoot() const { return layout_.regionalCompositeRoot; }
+    inline YesNo isHftTaxLiable() const { return layout_.isHftTaxLiable; }
+    inline Double hftTaxTriggerTime() const { return layout_.hftTaxTriggerTime; }
+    inline const String<80>& description() const { return layout_.description; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
-		// Underlying Repeat Section
-		auto underlying_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(underlying_count);
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
 
-		underlying_.clear();
-		
-		for (int i = 0; i < underlying_count; i++)
-		{
-			underlying_.push_back(*reinterpret_cast<Underlying*>(ptr));
-			ptr += sizeof(Underlying);
-		}
+        layout_ = *reinterpret_cast<RootDefinition::Layout*>(ptr);
+        ptr += sizeof(layout_);
 
-	}
+        // Exchange Repeat Section
+        auto exchange_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(exchange_count);
 
+        exchange_.clear();
+
+        for (int i = 0; i < exchange_count; i++)
+        {
+            exchange_.push_back(*reinterpret_cast<Exchange*>(ptr));
+            ptr += sizeof(Exchange);
+        }
+        // Underlying Repeat Section
+        auto underlying_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(underlying_count);
+
+        underlying_.clear();
+
+        for (int i = 0; i < underlying_count; i++)
+        {
+            underlying_.push_back(*reinterpret_cast<Underlying*>(ptr));
+            ptr += sizeof(Underlying);
+        }
+    }
 };
 
- class SpdrAuctionState
+class SpdrAuctionState
 {
 public:
-	class Key
-	{
-		OptionKey secKey_;
-		SpdrKeyType secType_;
-		OptExch auctionExch_;
-		String<16> auctionExDest_;
-		
-	public:
-		inline const OptionKey& secKey() const { return secKey_; }
-		inline SpdrKeyType secType() const { return secType_; }
-		inline OptExch auctionExch() const { return auctionExch_; }
-		inline const String<16>& auctionExDest() const { return auctionExDest_; }
+    class Key
+    {
+        OptionKey secKey_;
+        SpdrKeyType secType_;
+        OptExch auctionExch_;
+        String<16> auctionExDest_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = OptionKey()(k.secKey_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.secType_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionExch_));
-			hash_code = (hash_code * 397) ^ String<16>()(k.auctionExDest_);
+    public:
+        inline const OptionKey& secKey() const { return secKey_; }
+        inline SpdrKeyType secType() const { return secType_; }
+        inline OptExch auctionExch() const { return auctionExch_; }
+        inline const String<16>& auctionExDest() const { return auctionExDest_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.secKey_ == b.secKey_
-				&& a.secType_ == b.secType_
-				&& a.auctionExch_ == b.auctionExch_
-				&& a.auctionExDest_ == b.auctionExDest_;
-		}
-	};
-	
-	class Legs
-	{
-		OptionKey legSecKey_;
-		SpdrKeyType legSecType_;
-		BuySell legSide_;
-		UShort legRatio_;
-		
-	public:
-		inline const OptionKey& legSecKey() const { return legSecKey_; }
-		inline SpdrKeyType legSecType() const { return legSecType_; }
-		inline BuySell legSide() const { return legSide_; }
-		inline UShort legRatio() const { return legRatio_; }
-		inline void legSecKey(const OptionKey& value) { legSecKey_ = value; }
-		inline void legSecType(SpdrKeyType value) { legSecType_ = value; }
-		inline void legSide(BuySell value) { legSide_ = value; }
-		inline void legRatio(UShort value) { legRatio_ = value; }
-	};
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = OptionKey()(k.secKey_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.secType_));
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionExch_));
+            hash_code = (hash_code * 397) ^ String<16>()(k.auctionExDest_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.secKey_ == b.secKey_
+                && a.secType_ == b.secType_
+                && a.auctionExch_ == b.auctionExch_
+                && a.auctionExDest_ == b.auctionExDest_;
+        }
+    };
+
+    class Legs
+    {
+        OptionKey legSecKey_;
+        SpdrKeyType legSecType_;
+        BuySell legSide_;
+        UShort legRatio_;
+
+    public:
+        inline const OptionKey& legSecKey() const { return legSecKey_; }
+        inline SpdrKeyType legSecType() const { return legSecType_; }
+        inline BuySell legSide() const { return legSide_; }
+        inline UShort legRatio() const { return legRatio_; }
+        inline void legSecKey(const OptionKey& value) { legSecKey_ = value; }
+        inline void legSecType(SpdrKeyType value) { legSecType_ = value; }
+        inline void legSide(BuySell value) { legSide_ = value; }
+        inline void legRatio(UShort value) { legRatio_ = value; }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Long srAuctionID;
-		String<20> exchAuctionId;
-		String<4> exchAuctionType;
-		YesNo isTestAuction;
-		AuctionEvent auctionEvent;
-		NoticeShape auctionShape;
-		AuctionType auctionType;
-		BuySell auctionSide;
-		Int auctionSize;
-		Double auctionPrice;
-		YesNo isAuctionPriceValid;
-		Int auctionDuration;
-		Int auctionStartSize;
-		Double auctionStartPrice;
-		Long auctionStartTimestamp;
-		Int minResponseSize;
-		AuctionLimitType limitType;
-		FirmType firmType;
-		String<10> memberMPID;
-		String<10> clientAccnt;
-		String<16> otherDetail;
-		Int matchedSize;
-		Byte numUpdates;
-		Byte numResponses;
-		Int bestResponseSize;
-		Double bestResponsePrice;
-		Int cumFillQuantity;
-		Double avgFillPrice;
-		MarketStatus marketStatus;
-		Long srcTimestamp;
-		Long netTimestamp;
-		Long dgwTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	vector<Legs>legs_;
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Long srAuctionID;
+        String<20> exchAuctionId;
+        String<4> exchAuctionType;
+        YesNo isTestAuction;
+        AuctionEvent auctionEvent;
+        NoticeShape auctionShape;
+        AuctionType auctionType;
+        BuySell auctionSide;
+        Int auctionSize;
+        Double auctionPrice;
+        YesNo isAuctionPriceValid;
+        Int auctionDuration;
+        Int auctionStartSize;
+        Double auctionStartPrice;
+        Long auctionStartTimestamp;
+        Int minResponseSize;
+        AuctionLimitType limitType;
+        FirmType firmType;
+        String<10> memberMPID;
+        String<10> clientAccnt;
+        String<16> otherDetail;
+        Int matchedSize;
+        Byte numUpdates;
+        Byte numResponses;
+        Int bestResponseSize;
+        Double bestResponsePrice;
+        Int cumFillQuantity;
+        Double avgFillPrice;
+        MarketStatus marketStatus;
+        Long srcTimestamp;
+        Long netTimestamp;
+        Long dgwTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    vector<Legs>legs_;
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Long srAuctionID() const { return layout_.srAuctionID; }
-	inline const String<20>& exchAuctionId() const { return layout_.exchAuctionId; }
-	inline const String<4>& exchAuctionType() const { return layout_.exchAuctionType; }
-	inline YesNo isTestAuction() const { return layout_.isTestAuction; }
-	inline AuctionEvent auctionEvent() const { return layout_.auctionEvent; }
-	inline NoticeShape auctionShape() const { return layout_.auctionShape; }
-	inline AuctionType auctionType() const { return layout_.auctionType; }
-	inline BuySell auctionSide() const { return layout_.auctionSide; }
-	inline Int auctionSize() const { return layout_.auctionSize; }
-	inline Double auctionPrice() const { return layout_.auctionPrice; }
-	inline YesNo isAuctionPriceValid() const { return layout_.isAuctionPriceValid; }
-	inline Int auctionDuration() const { return layout_.auctionDuration; }
-	inline Int auctionStartSize() const { return layout_.auctionStartSize; }
-	inline Double auctionStartPrice() const { return layout_.auctionStartPrice; }
-	inline Long auctionStartTimestamp() const { return layout_.auctionStartTimestamp; }
-	inline Int minResponseSize() const { return layout_.minResponseSize; }
-	inline AuctionLimitType limitType() const { return layout_.limitType; }
-	inline FirmType firmType() const { return layout_.firmType; }
-	inline const String<10>& memberMPID() const { return layout_.memberMPID; }
-	inline const String<10>& clientAccnt() const { return layout_.clientAccnt; }
-	inline const String<16>& otherDetail() const { return layout_.otherDetail; }
-	inline Int matchedSize() const { return layout_.matchedSize; }
-	inline Byte numUpdates() const { return layout_.numUpdates; }
-	inline Byte numResponses() const { return layout_.numResponses; }
-	inline Int bestResponseSize() const { return layout_.bestResponseSize; }
-	inline Double bestResponsePrice() const { return layout_.bestResponsePrice; }
-	inline Int cumFillQuantity() const { return layout_.cumFillQuantity; }
-	inline Double avgFillPrice() const { return layout_.avgFillPrice; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SpdrAuctionState::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
-		// Legs Repeat Section
-		auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(legs_count);
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-		legs_.clear();
-		
-		for (int i = 0; i < legs_count; i++)
-		{
-			legs_.push_back(*reinterpret_cast<Legs*>(ptr));
-			ptr += sizeof(Legs);
-		}
+    inline Long srAuctionID() const { return layout_.srAuctionID; }
+    inline const String<20>& exchAuctionId() const { return layout_.exchAuctionId; }
+    inline const String<4>& exchAuctionType() const { return layout_.exchAuctionType; }
+    inline YesNo isTestAuction() const { return layout_.isTestAuction; }
+    inline AuctionEvent auctionEvent() const { return layout_.auctionEvent; }
+    inline NoticeShape auctionShape() const { return layout_.auctionShape; }
+    inline AuctionType auctionType() const { return layout_.auctionType; }
+    inline BuySell auctionSide() const { return layout_.auctionSide; }
+    inline Int auctionSize() const { return layout_.auctionSize; }
+    inline Double auctionPrice() const { return layout_.auctionPrice; }
+    inline YesNo isAuctionPriceValid() const { return layout_.isAuctionPriceValid; }
+    inline Int auctionDuration() const { return layout_.auctionDuration; }
+    inline Int auctionStartSize() const { return layout_.auctionStartSize; }
+    inline Double auctionStartPrice() const { return layout_.auctionStartPrice; }
+    inline Long auctionStartTimestamp() const { return layout_.auctionStartTimestamp; }
+    inline Int minResponseSize() const { return layout_.minResponseSize; }
+    inline AuctionLimitType limitType() const { return layout_.limitType; }
+    inline FirmType firmType() const { return layout_.firmType; }
+    inline const String<10>& memberMPID() const { return layout_.memberMPID; }
+    inline const String<10>& clientAccnt() const { return layout_.clientAccnt; }
+    inline const String<16>& otherDetail() const { return layout_.otherDetail; }
+    inline Int matchedSize() const { return layout_.matchedSize; }
+    inline Byte numUpdates() const { return layout_.numUpdates; }
+    inline Byte numResponses() const { return layout_.numResponses; }
+    inline Int bestResponseSize() const { return layout_.bestResponseSize; }
+    inline Double bestResponsePrice() const { return layout_.bestResponsePrice; }
+    inline Int cumFillQuantity() const { return layout_.cumFillQuantity; }
+    inline Double avgFillPrice() const { return layout_.avgFillPrice; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
-	}
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
 
+        layout_ = *reinterpret_cast<SpdrAuctionState::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        // Legs Repeat Section
+        auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(legs_count);
+
+        legs_.clear();
+
+        for (int i = 0; i < legs_count; i++)
+        {
+            legs_.push_back(*reinterpret_cast<Legs*>(ptr));
+            ptr += sizeof(Legs);
+        }
+    }
 };
 
- class SpreadBookQuote
+class SpreadBookQuote
 {
 public:
-	class Key
-	{
-		ContentKey spreadID_;
-		YesNo isTest_;
-		
-	public:
-		inline ContentKey spreadID() const { return spreadID_; }
-		inline YesNo isTest() const { return isTest_; }
+    class Key
+    {
+        ContentKey spreadID_;
+        YesNo isTest_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = std::hash<ContentKey>()(k.spreadID_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.isTest_));
+    public:
+        inline ContentKey spreadID() const { return spreadID_; }
+        inline YesNo isTest() const { return isTest_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.spreadID_ == b.spreadID_
-				&& a.isTest_ == b.isTest_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = std::hash<ContentKey>()(k.spreadID_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.isTest_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.spreadID_ == b.spreadID_
+                && a.isTest_ == b.isTest_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		Double bidPrice1;
-		YesNo isBidPrice1Valid;
-		Double askPrice1;
-		YesNo isAskPrice1Valid;
-		Int bidSize1;
-		Int askSize1;
-		Double bidPrice2;
-		YesNo isBidPrice2Valid;
-		Double askPrice2;
-		YesNo isAskPrice2Valid;
-		Int bidSize2;
-		Int askSize2;
-		OptExch bidExch1;
-		OptExch askExch1;
-		Long bidMask1;
-		Long askMask1;
-		DateTime bidTime;
-		DateTime askTime;
-		Int printVolume;
-		UpdateType updateType;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-		SpreadScope scopeFlags;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        Double bidPrice1;
+        YesNo isBidPrice1Valid;
+        Double askPrice1;
+        YesNo isAskPrice1Valid;
+        Int bidSize1;
+        Int askSize1;
+        Double bidPrice2;
+        YesNo isBidPrice2Valid;
+        Double askPrice2;
+        YesNo isAskPrice2Valid;
+        Int bidSize2;
+        Int askSize2;
+        OptExch bidExch1;
+        OptExch askExch1;
+        Long bidMask1;
+        Long askMask1;
+        DateTime bidTime;
+        DateTime askTime;
+        Int printVolume;
+        UpdateType updateType;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+        SpreadScope scopeFlags;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline Double bidPrice1() const { return layout_.bidPrice1; }
-	inline YesNo isBidPrice1Valid() const { return layout_.isBidPrice1Valid; }
-	inline Double askPrice1() const { return layout_.askPrice1; }
-	inline YesNo isAskPrice1Valid() const { return layout_.isAskPrice1Valid; }
-	inline Int bidSize1() const { return layout_.bidSize1; }
-	inline Int askSize1() const { return layout_.askSize1; }
-	inline Double bidPrice2() const { return layout_.bidPrice2; }
-	inline YesNo isBidPrice2Valid() const { return layout_.isBidPrice2Valid; }
-	inline Double askPrice2() const { return layout_.askPrice2; }
-	inline YesNo isAskPrice2Valid() const { return layout_.isAskPrice2Valid; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline OptExch bidExch1() const { return layout_.bidExch1; }
-	inline OptExch askExch1() const { return layout_.askExch1; }
-	inline Long bidMask1() const { return layout_.bidMask1; }
-	inline Long askMask1() const { return layout_.askMask1; }
-	inline DateTime bidTime() const { return layout_.bidTime; }
-	inline DateTime askTime() const { return layout_.askTime; }
-	inline Int printVolume() const { return layout_.printVolume; }
-	inline UpdateType updateType() const { return layout_.updateType; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SpreadBookQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline Double bidPrice1() const { return layout_.bidPrice1; }
+    inline YesNo isBidPrice1Valid() const { return layout_.isBidPrice1Valid; }
+    inline Double askPrice1() const { return layout_.askPrice1; }
+    inline YesNo isAskPrice1Valid() const { return layout_.isAskPrice1Valid; }
+    inline Int bidSize1() const { return layout_.bidSize1; }
+    inline Int askSize1() const { return layout_.askSize1; }
+    inline Double bidPrice2() const { return layout_.bidPrice2; }
+    inline YesNo isBidPrice2Valid() const { return layout_.isBidPrice2Valid; }
+    inline Double askPrice2() const { return layout_.askPrice2; }
+    inline YesNo isAskPrice2Valid() const { return layout_.isAskPrice2Valid; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline OptExch bidExch1() const { return layout_.bidExch1; }
+    inline OptExch askExch1() const { return layout_.askExch1; }
+    inline Long bidMask1() const { return layout_.bidMask1; }
+    inline Long askMask1() const { return layout_.askMask1; }
+    inline DateTime bidTime() const { return layout_.bidTime; }
+    inline DateTime askTime() const { return layout_.askTime; }
+    inline Int printVolume() const { return layout_.printVolume; }
+    inline UpdateType updateType() const { return layout_.updateType; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<SpreadBookQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class SpreadExchOrder
+class SpreadExchOrder
 {
 public:
-	class Key
-	{
-		ContentKey spreadID_;
-		OptExch exch_;
-		BuySell side_;
-		YesNo isTest_;
-		
-	public:
-		inline ContentKey spreadID() const { return spreadID_; }
-		inline OptExch exch() const { return exch_; }
-		inline BuySell side() const { return side_; }
-		inline YesNo isTest() const { return isTest_; }
+    class Key
+    {
+        ContentKey spreadID_;
+        OptExch exch_;
+        BuySell side_;
+        YesNo isTest_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = std::hash<ContentKey>()(k.spreadID_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.side_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.isTest_));
+    public:
+        inline ContentKey spreadID() const { return spreadID_; }
+        inline OptExch exch() const { return exch_; }
+        inline BuySell side() const { return side_; }
+        inline YesNo isTest() const { return isTest_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.spreadID_ == b.spreadID_
-				&& a.exch_ == b.exch_
-				&& a.side_ == b.side_
-				&& a.isTest_ == b.isTest_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = std::hash<ContentKey>()(k.spreadID_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.side_));
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.isTest_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.spreadID_ == b.spreadID_
+                && a.exch_ == b.exch_
+                && a.side_ == b.side_
+                && a.isTest_ == b.isTest_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		TickerKey ticker;
-		String<24> orderID;
-		Int size;
-		Double price;
-		YesNo isPriceValid;
-		YesNo flipSide;
-		Int origOrderSize;
-		ExchOrderType orderType;
-		ExchOrderStatus orderStatus;
-		MarketQualifier marketQualifier;
-		ExecQualifier execQualifier;
-		TimeInForce timeInForce;
-		FirmType firmType;
-		String<5> clearingFirm;
-		String<8> clearingAccnt;
-		Long srcTimestamp;
-		Long netTimestamp;
-		Long dgwTimestamp;
-		DateTime timestamp;
-		String<30> exchSprID;
-		SpreadScope scopeFlags;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        TickerKey ticker;
+        String<24> orderID;
+        Int size;
+        Double price;
+        YesNo isPriceValid;
+        YesNo flipSide;
+        Int origOrderSize;
+        ExchOrderType orderType;
+        ExchOrderStatus orderStatus;
+        MarketQualifier marketQualifier;
+        ExecQualifier execQualifier;
+        TimeInForce timeInForce;
+        FirmType firmType;
+        String<5> clearingFirm;
+        String<8> clearingAccnt;
+        Long srcTimestamp;
+        Long netTimestamp;
+        Long dgwTimestamp;
+        DateTime timestamp;
+        String<30> exchSprID;
+        SpreadScope scopeFlags;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline const String<24>& orderID() const { return layout_.orderID; }
-	inline Int size() const { return layout_.size; }
-	inline Double price() const { return layout_.price; }
-	inline YesNo isPriceValid() const { return layout_.isPriceValid; }
-	inline YesNo flipSide() const { return layout_.flipSide; }
-	inline Int origOrderSize() const { return layout_.origOrderSize; }
-	inline ExchOrderType orderType() const { return layout_.orderType; }
-	inline ExchOrderStatus orderStatus() const { return layout_.orderStatus; }
-	inline MarketQualifier marketQualifier() const { return layout_.marketQualifier; }
-	inline ExecQualifier execQualifier() const { return layout_.execQualifier; }
-	inline TimeInForce timeInForce() const { return layout_.timeInForce; }
-	inline FirmType firmType() const { return layout_.firmType; }
-	inline const String<5>& clearingFirm() const { return layout_.clearingFirm; }
-	inline const String<8>& clearingAccnt() const { return layout_.clearingAccnt; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline const String<30>& exchSprID() const { return layout_.exchSprID; }
-	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SpreadExchOrder::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline const String<24>& orderID() const { return layout_.orderID; }
+    inline Int size() const { return layout_.size; }
+    inline Double price() const { return layout_.price; }
+    inline YesNo isPriceValid() const { return layout_.isPriceValid; }
+    inline YesNo flipSide() const { return layout_.flipSide; }
+    inline Int origOrderSize() const { return layout_.origOrderSize; }
+    inline ExchOrderType orderType() const { return layout_.orderType; }
+    inline ExchOrderStatus orderStatus() const { return layout_.orderStatus; }
+    inline MarketQualifier marketQualifier() const { return layout_.marketQualifier; }
+    inline ExecQualifier execQualifier() const { return layout_.execQualifier; }
+    inline TimeInForce timeInForce() const { return layout_.timeInForce; }
+    inline FirmType firmType() const { return layout_.firmType; }
+    inline const String<5>& clearingFirm() const { return layout_.clearingFirm; }
+    inline const String<8>& clearingAccnt() const { return layout_.clearingAccnt; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline Long dgwTimestamp() const { return layout_.dgwTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline const String<30>& exchSprID() const { return layout_.exchSprID; }
+    inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<SpreadExchOrder::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class SpreadExchPrint
+class SpreadExchPrint
 {
 public:
-	class Key
-	{
-		Long printNumber_;
-		OptExch exch_;
-		
-	public:
-		inline Long printNumber() const { return printNumber_; }
-		inline OptExch exch() const { return exch_; }
+    class Key
+    {
+        Long printNumber_;
+        OptExch exch_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = std::hash<Long>()(k.printNumber_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
+    public:
+        inline Long printNumber() const { return printNumber_; }
+        inline OptExch exch() const { return exch_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.printNumber_ == b.printNumber_
-				&& a.exch_ == b.exch_;
-		}
-	};
-	
-	class Legs
-	{
-		OptionKey legSecKey_;
-		SpdrKeyType legSecType_;
-		BuySell legSide_;
-		UInt legRatio_;
-		PositionType positionType_;
-		
-	public:
-		inline const OptionKey& legSecKey() const { return legSecKey_; }
-		inline SpdrKeyType legSecType() const { return legSecType_; }
-		inline BuySell legSide() const { return legSide_; }
-		inline UInt legRatio() const { return legRatio_; }
-		inline PositionType positionType() const { return positionType_; }
-		inline void legSecKey(const OptionKey& value) { legSecKey_ = value; }
-		inline void legSecType(SpdrKeyType value) { legSecType_ = value; }
-		inline void legSide(BuySell value) { legSide_ = value; }
-		inline void legRatio(UInt value) { legRatio_ = value; }
-		inline void positionType(PositionType value) { positionType_ = value; }
-	};
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = std::hash<Long>()(k.printNumber_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exch_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.printNumber_ == b.printNumber_
+                && a.exch_ == b.exch_;
+        }
+    };
+
+    class Legs
+    {
+        OptionKey legSecKey_;
+        SpdrKeyType legSecType_;
+        BuySell legSide_;
+        UInt legRatio_;
+        PositionType positionType_;
+
+    public:
+        inline const OptionKey& legSecKey() const { return legSecKey_; }
+        inline SpdrKeyType legSecType() const { return legSecType_; }
+        inline BuySell legSide() const { return legSide_; }
+        inline UInt legRatio() const { return legRatio_; }
+        inline PositionType positionType() const { return positionType_; }
+        inline void legSecKey(const OptionKey& value) { legSecKey_ = value; }
+        inline void legSecType(SpdrKeyType value) { legSecType_ = value; }
+        inline void legSide(BuySell value) { legSide_ = value; }
+        inline void legRatio(UInt value) { legRatio_ = value; }
+        inline void positionType(PositionType value) { positionType_ = value; }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		ContentKey spreadID;
-		String<24> strategyID;
-		TickerKey ticker;
-		BuySell side;
-		Int printSize;
-		Double printPrice;
-		YesNo isPrintPriceValid;
-		String<16> printType;
-		BuySell minAnchorSide;
-		OptionKey minAnchorLeg;
-		BuySell maxAnchorSide;
-		OptionKey maxAnchorLeg;
-		YesNo hasFlexLeg;
-		YesNo hasHedgeLeg;
-		BuySell stockLegSide;
-		BuySell futureLegSide;
-		StrategyClass strategyClass;
-		Byte numOptLegs;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-		SpreadScope scopeFlags;
-		Long exchTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	vector<Legs>legs_;
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        ContentKey spreadID;
+        String<24> strategyID;
+        TickerKey ticker;
+        BuySell side;
+        Int printSize;
+        Double printPrice;
+        YesNo isPrintPriceValid;
+        String<16> printType;
+        BuySell minAnchorSide;
+        OptionKey minAnchorLeg;
+        BuySell maxAnchorSide;
+        OptionKey maxAnchorLeg;
+        YesNo hasFlexLeg;
+        YesNo hasHedgeLeg;
+        BuySell stockLegSide;
+        BuySell futureLegSide;
+        StrategyClass strategyClass;
+        Byte numOptLegs;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+        SpreadScope scopeFlags;
+        Long exchTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    vector<Legs>legs_;
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline ContentKey spreadID() const { return layout_.spreadID; }
-	inline const String<24>& strategyID() const { return layout_.strategyID; }
-	inline const TickerKey& ticker() const { return layout_.ticker; }
-	inline BuySell side() const { return layout_.side; }
-	inline Int printSize() const { return layout_.printSize; }
-	inline Double printPrice() const { return layout_.printPrice; }
-	inline YesNo isPrintPriceValid() const { return layout_.isPrintPriceValid; }
-	inline const String<16>& printType() const { return layout_.printType; }
-	inline BuySell minAnchorSide() const { return layout_.minAnchorSide; }
-	inline const OptionKey& minAnchorLeg() const { return layout_.minAnchorLeg; }
-	inline BuySell maxAnchorSide() const { return layout_.maxAnchorSide; }
-	inline const OptionKey& maxAnchorLeg() const { return layout_.maxAnchorLeg; }
-	inline YesNo hasFlexLeg() const { return layout_.hasFlexLeg; }
-	inline YesNo hasHedgeLeg() const { return layout_.hasHedgeLeg; }
-	inline BuySell stockLegSide() const { return layout_.stockLegSide; }
-	inline BuySell futureLegSide() const { return layout_.futureLegSide; }
-	inline StrategyClass strategyClass() const { return layout_.strategyClass; }
-	inline Byte numOptLegs() const { return layout_.numOptLegs; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
-	inline Long exchTimestamp() const { return layout_.exchTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SpreadExchPrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
-		// Legs Repeat Section
-		auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
-		ptr += sizeof(legs_count);
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-		legs_.clear();
-		
-		for (int i = 0; i < legs_count; i++)
-		{
-			legs_.push_back(*reinterpret_cast<Legs*>(ptr));
-			ptr += sizeof(Legs);
-		}
+    inline ContentKey spreadID() const { return layout_.spreadID; }
+    inline const String<24>& strategyID() const { return layout_.strategyID; }
+    inline const TickerKey& ticker() const { return layout_.ticker; }
+    inline BuySell side() const { return layout_.side; }
+    inline Int printSize() const { return layout_.printSize; }
+    inline Double printPrice() const { return layout_.printPrice; }
+    inline YesNo isPrintPriceValid() const { return layout_.isPrintPriceValid; }
+    inline const String<16>& printType() const { return layout_.printType; }
+    inline BuySell minAnchorSide() const { return layout_.minAnchorSide; }
+    inline const OptionKey& minAnchorLeg() const { return layout_.minAnchorLeg; }
+    inline BuySell maxAnchorSide() const { return layout_.maxAnchorSide; }
+    inline const OptionKey& maxAnchorLeg() const { return layout_.maxAnchorLeg; }
+    inline YesNo hasFlexLeg() const { return layout_.hasFlexLeg; }
+    inline YesNo hasHedgeLeg() const { return layout_.hasHedgeLeg; }
+    inline BuySell stockLegSide() const { return layout_.stockLegSide; }
+    inline BuySell futureLegSide() const { return layout_.futureLegSide; }
+    inline StrategyClass strategyClass() const { return layout_.strategyClass; }
+    inline Byte numOptLegs() const { return layout_.numOptLegs; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline SpreadScope scopeFlags() const { return layout_.scopeFlags; }
+    inline Long exchTimestamp() const { return layout_.exchTimestamp; }
 
-	}
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
 
+        layout_ = *reinterpret_cast<SpreadExchPrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+        // Legs Repeat Section
+        auto legs_count = *reinterpret_cast<uint16_t*>(ptr);
+        ptr += sizeof(legs_count);
+
+        legs_.clear();
+
+        for (int i = 0; i < legs_count; i++)
+        {
+            legs_.push_back(*reinterpret_cast<Legs*>(ptr));
+            ptr += sizeof(Legs);
+        }
+    }
 };
 
- class StockBookQuote
+class StockBookQuote
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		UpdateType updateType;
-		MarketStatus marketStatus;
-		Float bidPrice1;
-		Int bidSize1;
-		StkExch bidExch1;
-		Long bidMask1;
-		Float askPrice1;
-		Int askSize1;
-		StkExch askExch1;
-		Long askMask1;
-		Float bidPrice2;
-		Int bidSize2;
-		StkExch bidExch2;
-		Long bidMask2;
-		Float askPrice2;
-		Int askSize2;
-		StkExch askExch2;
-		Long askMask2;
-		Long haltMask;
-		Long srcTimestamp;
-		Long netTimestamp;
-		TradingSession tradingSession;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        UpdateType updateType;
+        MarketStatus marketStatus;
+        Float bidPrice1;
+        Int bidSize1;
+        StkExch bidExch1;
+        Long bidMask1;
+        Float askPrice1;
+        Int askSize1;
+        StkExch askExch1;
+        Long askMask1;
+        Float bidPrice2;
+        Int bidSize2;
+        StkExch bidExch2;
+        Long bidMask2;
+        Float askPrice2;
+        Int askSize2;
+        StkExch askExch2;
+        Long askMask2;
+        Long haltMask;
+        Long srcTimestamp;
+        Long netTimestamp;
+        TradingSession tradingSession;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline UpdateType updateType() const { return layout_.updateType; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Float bidPrice1() const { return layout_.bidPrice1; }
-	inline Int bidSize1() const { return layout_.bidSize1; }
-	inline StkExch bidExch1() const { return layout_.bidExch1; }
-	inline Long bidMask1() const { return layout_.bidMask1; }
-	inline Float askPrice1() const { return layout_.askPrice1; }
-	inline Int askSize1() const { return layout_.askSize1; }
-	inline StkExch askExch1() const { return layout_.askExch1; }
-	inline Long askMask1() const { return layout_.askMask1; }
-	inline Float bidPrice2() const { return layout_.bidPrice2; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline StkExch bidExch2() const { return layout_.bidExch2; }
-	inline Long bidMask2() const { return layout_.bidMask2; }
-	inline Float askPrice2() const { return layout_.askPrice2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline StkExch askExch2() const { return layout_.askExch2; }
-	inline Long askMask2() const { return layout_.askMask2; }
-	inline Long haltMask() const { return layout_.haltMask; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline TradingSession tradingSession() const { return layout_.tradingSession; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockBookQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline UpdateType updateType() const { return layout_.updateType; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Float bidPrice1() const { return layout_.bidPrice1; }
+    inline Int bidSize1() const { return layout_.bidSize1; }
+    inline StkExch bidExch1() const { return layout_.bidExch1; }
+    inline Long bidMask1() const { return layout_.bidMask1; }
+    inline Float askPrice1() const { return layout_.askPrice1; }
+    inline Int askSize1() const { return layout_.askSize1; }
+    inline StkExch askExch1() const { return layout_.askExch1; }
+    inline Long askMask1() const { return layout_.askMask1; }
+    inline Float bidPrice2() const { return layout_.bidPrice2; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline StkExch bidExch2() const { return layout_.bidExch2; }
+    inline Long bidMask2() const { return layout_.bidMask2; }
+    inline Float askPrice2() const { return layout_.askPrice2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline StkExch askExch2() const { return layout_.askExch2; }
+    inline Long askMask2() const { return layout_.askMask2; }
+    inline Long haltMask() const { return layout_.haltMask; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline TradingSession tradingSession() const { return layout_.tradingSession; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockBookQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class StockExchImbalanceV2
+class StockExchImbalanceV2
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		DateTime auctionTime_;
-		AuctionReason auctionType_;
-		PrimaryExchange exchange_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
-		inline DateTime auctionTime() const { return auctionTime_; }
-		inline AuctionReason auctionType() const { return auctionType_; }
-		inline PrimaryExchange exchange() const { return exchange_; }
+    class Key
+    {
+        TickerKey ticker_;
+        DateTime auctionTime_;
+        AuctionReason auctionType_;
+        PrimaryExchange exchange_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
-			hash_code = (hash_code * 397) ^ DateTime()(k.auctionTime_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionType_));
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exchange_));
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
+        inline DateTime auctionTime() const { return auctionTime_; }
+        inline AuctionReason auctionType() const { return auctionType_; }
+        inline PrimaryExchange exchange() const { return exchange_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_
-				&& a.auctionTime_ == b.auctionTime_
-				&& a.auctionType_ == b.auctionType_
-				&& a.exchange_ == b.exchange_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+            hash_code = (hash_code * 397) ^ DateTime()(k.auctionTime_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionType_));
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.exchange_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_
+                && a.auctionTime_ == b.auctionTime_
+                && a.auctionType_ == b.auctionType_
+                && a.exchange_ == b.exchange_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Float referencePx;
-		Int pairedQty;
-		Int totalImbalanceQty;
-		Int marketImbalanceQty;
-		ImbalanceSide imbalanceSide;
-		Float continuousBookClrPx;
-		Float closingOnlyClrPx;
-		Float ssrFillingPx;
-		Float indicativeMatchPx;
-		Float upperCollar;
-		Float lowerCollar;
-		AuctionStatus auctionStatus;
-		YesNo freezeStatus;
-		Byte numExtensions;
-		Long netTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Float referencePx;
+        Int pairedQty;
+        Int totalImbalanceQty;
+        Int marketImbalanceQty;
+        ImbalanceSide imbalanceSide;
+        Float continuousBookClrPx;
+        Float closingOnlyClrPx;
+        Float ssrFillingPx;
+        Float indicativeMatchPx;
+        Float upperCollar;
+        Float lowerCollar;
+        AuctionStatus auctionStatus;
+        YesNo freezeStatus;
+        Byte numExtensions;
+        Long netTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Float referencePx() const { return layout_.referencePx; }
-	inline Int pairedQty() const { return layout_.pairedQty; }
-	inline Int totalImbalanceQty() const { return layout_.totalImbalanceQty; }
-	inline Int marketImbalanceQty() const { return layout_.marketImbalanceQty; }
-	inline ImbalanceSide imbalanceSide() const { return layout_.imbalanceSide; }
-	inline Float continuousBookClrPx() const { return layout_.continuousBookClrPx; }
-	inline Float closingOnlyClrPx() const { return layout_.closingOnlyClrPx; }
-	inline Float ssrFillingPx() const { return layout_.ssrFillingPx; }
-	inline Float indicativeMatchPx() const { return layout_.indicativeMatchPx; }
-	inline Float upperCollar() const { return layout_.upperCollar; }
-	inline Float lowerCollar() const { return layout_.lowerCollar; }
-	inline AuctionStatus auctionStatus() const { return layout_.auctionStatus; }
-	inline YesNo freezeStatus() const { return layout_.freezeStatus; }
-	inline Byte numExtensions() const { return layout_.numExtensions; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockExchImbalanceV2::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Float referencePx() const { return layout_.referencePx; }
+    inline Int pairedQty() const { return layout_.pairedQty; }
+    inline Int totalImbalanceQty() const { return layout_.totalImbalanceQty; }
+    inline Int marketImbalanceQty() const { return layout_.marketImbalanceQty; }
+    inline ImbalanceSide imbalanceSide() const { return layout_.imbalanceSide; }
+    inline Float continuousBookClrPx() const { return layout_.continuousBookClrPx; }
+    inline Float closingOnlyClrPx() const { return layout_.closingOnlyClrPx; }
+    inline Float ssrFillingPx() const { return layout_.ssrFillingPx; }
+    inline Float indicativeMatchPx() const { return layout_.indicativeMatchPx; }
+    inline Float upperCollar() const { return layout_.upperCollar; }
+    inline Float lowerCollar() const { return layout_.lowerCollar; }
+    inline AuctionStatus auctionStatus() const { return layout_.auctionStatus; }
+    inline YesNo freezeStatus() const { return layout_.freezeStatus; }
+    inline Byte numExtensions() const { return layout_.numExtensions; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockExchImbalanceV2::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class StockImbalance
+class StockImbalance
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		AuctionReason auctionType_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
-		inline AuctionReason auctionType() const { return auctionType_; }
+    class Key
+    {
+        TickerKey ticker_;
+        AuctionReason auctionType_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
-			hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionType_));
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
+        inline AuctionReason auctionType() const { return auctionType_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_
-				&& a.auctionType_ == b.auctionType_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+            hash_code = (hash_code * 397) ^ std::hash<Byte>()(static_cast<Byte>(k.auctionType_));
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_
+                && a.auctionType_ == b.auctionType_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		DateTime auctionTime;
-		Int maxImbalance;
-		StkExch maxImbalanceExch;
-		Double maxImbalanceMatchPx;
-		AuctionStatus maxImbalanceStatus;
-		Int cumBidImbalanceMkt;
-		Int cumAskImbalanceMkt;
-		Int cumBidImbalanceTot;
-		Int cumAskImbalanceTot;
-		Int cumPairedQty;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        DateTime auctionTime;
+        Int maxImbalance;
+        StkExch maxImbalanceExch;
+        Double maxImbalanceMatchPx;
+        AuctionStatus maxImbalanceStatus;
+        Int cumBidImbalanceMkt;
+        Int cumAskImbalanceMkt;
+        Int cumBidImbalanceTot;
+        Int cumAskImbalanceTot;
+        Int cumPairedQty;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline DateTime auctionTime() const { return layout_.auctionTime; }
-	inline Int maxImbalance() const { return layout_.maxImbalance; }
-	inline StkExch maxImbalanceExch() const { return layout_.maxImbalanceExch; }
-	inline Double maxImbalanceMatchPx() const { return layout_.maxImbalanceMatchPx; }
-	inline AuctionStatus maxImbalanceStatus() const { return layout_.maxImbalanceStatus; }
-	inline Int cumBidImbalanceMkt() const { return layout_.cumBidImbalanceMkt; }
-	inline Int cumAskImbalanceMkt() const { return layout_.cumAskImbalanceMkt; }
-	inline Int cumBidImbalanceTot() const { return layout_.cumBidImbalanceTot; }
-	inline Int cumAskImbalanceTot() const { return layout_.cumAskImbalanceTot; }
-	inline Int cumPairedQty() const { return layout_.cumPairedQty; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockImbalance::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline DateTime auctionTime() const { return layout_.auctionTime; }
+    inline Int maxImbalance() const { return layout_.maxImbalance; }
+    inline StkExch maxImbalanceExch() const { return layout_.maxImbalanceExch; }
+    inline Double maxImbalanceMatchPx() const { return layout_.maxImbalanceMatchPx; }
+    inline AuctionStatus maxImbalanceStatus() const { return layout_.maxImbalanceStatus; }
+    inline Int cumBidImbalanceMkt() const { return layout_.cumBidImbalanceMkt; }
+    inline Int cumAskImbalanceMkt() const { return layout_.cumAskImbalanceMkt; }
+    inline Int cumBidImbalanceTot() const { return layout_.cumBidImbalanceTot; }
+    inline Int cumAskImbalanceTot() const { return layout_.cumAskImbalanceTot; }
+    inline Int cumPairedQty() const { return layout_.cumPairedQty; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockImbalance::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class StockMarketSummary
+class StockMarketSummary
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		DateKey tradeDate;
-		Double opnPrice;
-		Double mrkPrice;
-		Double clsPrice;
-		Double minPrice;
-		Double maxPrice;
-		Long sharesOutstanding;
-		Int bidCount;
-		Int bidVolume;
-		Int askCount;
-		Int askVolume;
-		Int midCount;
-		Int midVolume;
-		Int prtCount;
-		Double prtVolume;
-		Double lastPrtPrice;
-		DateTime lastPrtDttm;
-		Int expCount;
-		Double expWidth;
-		Float expBidSize;
-		Float expAskSize;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        DateKey tradeDate;
+        Double opnPrice;
+        Double mrkPrice;
+        Double clsPrice;
+        Double minPrice;
+        Double maxPrice;
+        Long sharesOutstanding;
+        Int bidCount;
+        Int bidVolume;
+        Int askCount;
+        Int askVolume;
+        Int midCount;
+        Int midVolume;
+        Int prtCount;
+        Double prtVolume;
+        Double lastPrtPrice;
+        DateTime lastPrtDttm;
+        Int expCount;
+        Double expWidth;
+        Float expBidSize;
+        Float expAskSize;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline DateKey tradeDate() const { return layout_.tradeDate; }
-	inline Double opnPrice() const { return layout_.opnPrice; }
-	inline Double mrkPrice() const { return layout_.mrkPrice; }
-	inline Double clsPrice() const { return layout_.clsPrice; }
-	inline Double minPrice() const { return layout_.minPrice; }
-	inline Double maxPrice() const { return layout_.maxPrice; }
-	inline Long sharesOutstanding() const { return layout_.sharesOutstanding; }
-	inline Int bidCount() const { return layout_.bidCount; }
-	inline Int bidVolume() const { return layout_.bidVolume; }
-	inline Int askCount() const { return layout_.askCount; }
-	inline Int askVolume() const { return layout_.askVolume; }
-	inline Int midCount() const { return layout_.midCount; }
-	inline Int midVolume() const { return layout_.midVolume; }
-	inline Int prtCount() const { return layout_.prtCount; }
-	inline Double prtVolume() const { return layout_.prtVolume; }
-	inline Double lastPrtPrice() const { return layout_.lastPrtPrice; }
-	inline DateTime lastPrtDttm() const { return layout_.lastPrtDttm; }
-	inline Int expCount() const { return layout_.expCount; }
-	inline Double expWidth() const { return layout_.expWidth; }
-	inline Float expBidSize() const { return layout_.expBidSize; }
-	inline Float expAskSize() const { return layout_.expAskSize; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockMarketSummary::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline DateKey tradeDate() const { return layout_.tradeDate; }
+    inline Double opnPrice() const { return layout_.opnPrice; }
+    inline Double mrkPrice() const { return layout_.mrkPrice; }
+    inline Double clsPrice() const { return layout_.clsPrice; }
+    inline Double minPrice() const { return layout_.minPrice; }
+    inline Double maxPrice() const { return layout_.maxPrice; }
+    inline Long sharesOutstanding() const { return layout_.sharesOutstanding; }
+    inline Int bidCount() const { return layout_.bidCount; }
+    inline Int bidVolume() const { return layout_.bidVolume; }
+    inline Int askCount() const { return layout_.askCount; }
+    inline Int askVolume() const { return layout_.askVolume; }
+    inline Int midCount() const { return layout_.midCount; }
+    inline Int midVolume() const { return layout_.midVolume; }
+    inline Int prtCount() const { return layout_.prtCount; }
+    inline Double prtVolume() const { return layout_.prtVolume; }
+    inline Double lastPrtPrice() const { return layout_.lastPrtPrice; }
+    inline DateTime lastPrtDttm() const { return layout_.lastPrtDttm; }
+    inline Int expCount() const { return layout_.expCount; }
+    inline Double expWidth() const { return layout_.expWidth; }
+    inline Float expBidSize() const { return layout_.expBidSize; }
+    inline Float expAskSize() const { return layout_.expAskSize; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockMarketSummary::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class StockPrint
+class StockPrint
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		StkExch prtExch;
-		Int prtSize;
-		Float prtSizeFractional;
-		YesNo isPrtSizeFractional;
-		Float prtPrice;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		Float prtClusterSizeFractional;
-		Int prtVolume;
-		Float prtVolumeFractional;
-		Float mrkPrice;
-		Float clsPrice;
-		StkPrintType prtType;
-		String<36> printCodes;
-		Byte prtCond1;
-		Byte prtCond2;
-		Byte prtCond3;
-		Byte prtCond4;
-		Float ebid;
-		Float eask;
-		Int ebsz;
-		Int easz;
-		Float eage;
-		PrtSide prtSide;
-		Long prtTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-		TradingSession tradingSession;
-		Long srcTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        StkExch prtExch;
+        Int prtSize;
+        Float prtSizeFractional;
+        YesNo isPrtSizeFractional;
+        Float prtPrice;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        Float prtClusterSizeFractional;
+        Int prtVolume;
+        Float prtVolumeFractional;
+        Float mrkPrice;
+        Float clsPrice;
+        StkPrintType prtType;
+        String<36> printCodes;
+        Byte prtCond1;
+        Byte prtCond2;
+        Byte prtCond3;
+        Byte prtCond4;
+        Float ebid;
+        Float eask;
+        Int ebsz;
+        Int easz;
+        Float eage;
+        PrtSide prtSide;
+        Long prtTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+        TradingSession tradingSession;
+        Long srcTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline StkExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Float prtSizeFractional() const { return layout_.prtSizeFractional; }
-	inline YesNo isPrtSizeFractional() const { return layout_.isPrtSizeFractional; }
-	inline Float prtPrice() const { return layout_.prtPrice; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline Float prtClusterSizeFractional() const { return layout_.prtClusterSizeFractional; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Float prtVolumeFractional() const { return layout_.prtVolumeFractional; }
-	inline Float mrkPrice() const { return layout_.mrkPrice; }
-	inline Float clsPrice() const { return layout_.clsPrice; }
-	inline StkPrintType prtType() const { return layout_.prtType; }
-	inline const String<36>& printCodes() const { return layout_.printCodes; }
-	inline Byte prtCond1() const { return layout_.prtCond1; }
-	inline Byte prtCond2() const { return layout_.prtCond2; }
-	inline Byte prtCond3() const { return layout_.prtCond3; }
-	inline Byte prtCond4() const { return layout_.prtCond4; }
-	inline Float ebid() const { return layout_.ebid; }
-	inline Float eask() const { return layout_.eask; }
-	inline Int ebsz() const { return layout_.ebsz; }
-	inline Int easz() const { return layout_.easz; }
-	inline Float eage() const { return layout_.eage; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Long prtTimestamp() const { return layout_.prtTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	inline TradingSession tradingSession() const { return layout_.tradingSession; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockPrint::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline StkExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Float prtSizeFractional() const { return layout_.prtSizeFractional; }
+    inline YesNo isPrtSizeFractional() const { return layout_.isPrtSizeFractional; }
+    inline Float prtPrice() const { return layout_.prtPrice; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline Float prtClusterSizeFractional() const { return layout_.prtClusterSizeFractional; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Float prtVolumeFractional() const { return layout_.prtVolumeFractional; }
+    inline Float mrkPrice() const { return layout_.mrkPrice; }
+    inline Float clsPrice() const { return layout_.clsPrice; }
+    inline StkPrintType prtType() const { return layout_.prtType; }
+    inline const String<36>& printCodes() const { return layout_.printCodes; }
+    inline Byte prtCond1() const { return layout_.prtCond1; }
+    inline Byte prtCond2() const { return layout_.prtCond2; }
+    inline Byte prtCond3() const { return layout_.prtCond3; }
+    inline Byte prtCond4() const { return layout_.prtCond4; }
+    inline Float ebid() const { return layout_.ebid; }
+    inline Float eask() const { return layout_.eask; }
+    inline Int ebsz() const { return layout_.ebsz; }
+    inline Int easz() const { return layout_.easz; }
+    inline Float eage() const { return layout_.eage; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Long prtTimestamp() const { return layout_.prtTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
+    inline TradingSession tradingSession() const { return layout_.tradingSession; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockPrint::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class StockPrintMarkup
+class StockPrintMarkup
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Long prtNumber;
-		StkExch prtExch;
-		Int prtSize;
-		Float prtPrice;
-		Int prtClusterNum;
-		Int prtClusterSize;
-		Int prtVolume;
-		Float mrkPrice;
-		Byte prtType;
-		Byte prtCond1;
-		Byte prtCond2;
-		Byte prtCond3;
-		Byte prtCond4;
-		PrtSide prtSide;
-		Float bidPrice;
-		Float askPrice;
-		Int bidSize;
-		Int askSize;
-		Float bidPrice2;
-		Float askPrice2;
-		Int bidSize2;
-		Int askSize2;
-		Long srcTimestamp;
-		Long netTimestamp;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Long prtNumber;
+        StkExch prtExch;
+        Int prtSize;
+        Float prtPrice;
+        Int prtClusterNum;
+        Int prtClusterSize;
+        Int prtVolume;
+        Float mrkPrice;
+        Byte prtType;
+        Byte prtCond1;
+        Byte prtCond2;
+        Byte prtCond3;
+        Byte prtCond4;
+        PrtSide prtSide;
+        Float bidPrice;
+        Float askPrice;
+        Int bidSize;
+        Int askSize;
+        Float bidPrice2;
+        Float askPrice2;
+        Int bidSize2;
+        Int askSize2;
+        Long srcTimestamp;
+        Long netTimestamp;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Long prtNumber() const { return layout_.prtNumber; }
-	inline StkExch prtExch() const { return layout_.prtExch; }
-	inline Int prtSize() const { return layout_.prtSize; }
-	inline Float prtPrice() const { return layout_.prtPrice; }
-	inline Int prtClusterNum() const { return layout_.prtClusterNum; }
-	inline Int prtClusterSize() const { return layout_.prtClusterSize; }
-	inline Int prtVolume() const { return layout_.prtVolume; }
-	inline Float mrkPrice() const { return layout_.mrkPrice; }
-	inline Byte prtType() const { return layout_.prtType; }
-	inline Byte prtCond1() const { return layout_.prtCond1; }
-	inline Byte prtCond2() const { return layout_.prtCond2; }
-	inline Byte prtCond3() const { return layout_.prtCond3; }
-	inline Byte prtCond4() const { return layout_.prtCond4; }
-	inline PrtSide prtSide() const { return layout_.prtSide; }
-	inline Float bidPrice() const { return layout_.bidPrice; }
-	inline Float askPrice() const { return layout_.askPrice; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline Float bidPrice2() const { return layout_.bidPrice2; }
-	inline Float askPrice2() const { return layout_.askPrice2; }
-	inline Int bidSize2() const { return layout_.bidSize2; }
-	inline Int askSize2() const { return layout_.askSize2; }
-	inline Long srcTimestamp() const { return layout_.srcTimestamp; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<StockPrintMarkup::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Long prtNumber() const { return layout_.prtNumber; }
+    inline StkExch prtExch() const { return layout_.prtExch; }
+    inline Int prtSize() const { return layout_.prtSize; }
+    inline Float prtPrice() const { return layout_.prtPrice; }
+    inline Int prtClusterNum() const { return layout_.prtClusterNum; }
+    inline Int prtClusterSize() const { return layout_.prtClusterSize; }
+    inline Int prtVolume() const { return layout_.prtVolume; }
+    inline Float mrkPrice() const { return layout_.mrkPrice; }
+    inline Byte prtType() const { return layout_.prtType; }
+    inline Byte prtCond1() const { return layout_.prtCond1; }
+    inline Byte prtCond2() const { return layout_.prtCond2; }
+    inline Byte prtCond3() const { return layout_.prtCond3; }
+    inline Byte prtCond4() const { return layout_.prtCond4; }
+    inline PrtSide prtSide() const { return layout_.prtSide; }
+    inline Float bidPrice() const { return layout_.bidPrice; }
+    inline Float askPrice() const { return layout_.askPrice; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline Float bidPrice2() const { return layout_.bidPrice2; }
+    inline Float askPrice2() const { return layout_.askPrice2; }
+    inline Int bidSize2() const { return layout_.bidSize2; }
+    inline Int askSize2() const { return layout_.askSize2; }
+    inline Long srcTimestamp() const { return layout_.srcTimestamp; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<StockPrintMarkup::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class SyntheticExpiryQuote
+class SyntheticExpiryQuote
 {
 public:
-	class Key
-	{
-		ExpiryKey ekey_;
-		
-	public:
-		inline const ExpiryKey& ekey() const { return ekey_; }
+    class Key
+    {
+        ExpiryKey ekey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.ekey_);
+    public:
+        inline const ExpiryKey& ekey() const { return ekey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ekey_ == b.ekey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = ExpiryKey()(k.ekey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ekey_ == b.ekey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Double fairPrice;
-		Double bidPrice;
-		Double askPrice;
-		Int bidSize;
-		Int askSize;
-		SyntheticSource bidSource;
-		SyntheticSource askSource;
-		MarketStatus marketStatus;
-		Long netTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Double fairPrice;
+        Double bidPrice;
+        Double askPrice;
+        Int bidSize;
+        Int askSize;
+        SyntheticSource bidSource;
+        SyntheticSource askSource;
+        MarketStatus marketStatus;
+        Long netTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Double fairPrice() const { return layout_.fairPrice; }
-	inline Double bidPrice() const { return layout_.bidPrice; }
-	inline Double askPrice() const { return layout_.askPrice; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline SyntheticSource bidSource() const { return layout_.bidSource; }
-	inline SyntheticSource askSource() const { return layout_.askSource; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SyntheticExpiryQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Double fairPrice() const { return layout_.fairPrice; }
+    inline Double bidPrice() const { return layout_.bidPrice; }
+    inline Double askPrice() const { return layout_.askPrice; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline SyntheticSource bidSource() const { return layout_.bidSource; }
+    inline SyntheticSource askSource() const { return layout_.askSource; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<SyntheticExpiryQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class SyntheticFutureQuote
+class SyntheticFutureQuote
 {
 public:
-	class Key
-	{
-		ExpiryKey fkey_;
-		
-	public:
-		inline const ExpiryKey& fkey() const { return fkey_; }
+    class Key
+    {
+        ExpiryKey fkey_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = ExpiryKey()(k.fkey_);
+    public:
+        inline const ExpiryKey& fkey() const { return fkey_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.fkey_ == b.fkey_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = ExpiryKey()(k.fkey_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.fkey_ == b.fkey_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		Double bidPrice;
-		Double askPrice;
-		Int bidSize;
-		Int askSize;
-		SyntheticSource bidSource;
-		SyntheticSource askSource;
-		MarketStatus marketStatus;
-		Long netTimestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        Double bidPrice;
+        Double askPrice;
+        Int bidSize;
+        Int askSize;
+        SyntheticSource bidSource;
+        SyntheticSource askSource;
+        MarketStatus marketStatus;
+        Long netTimestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline Double bidPrice() const { return layout_.bidPrice; }
-	inline Double askPrice() const { return layout_.askPrice; }
-	inline Int bidSize() const { return layout_.bidSize; }
-	inline Int askSize() const { return layout_.askSize; }
-	inline SyntheticSource bidSource() const { return layout_.bidSource; }
-	inline SyntheticSource askSource() const { return layout_.askSource; }
-	inline MarketStatus marketStatus() const { return layout_.marketStatus; }
-	inline Long netTimestamp() const { return layout_.netTimestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<SyntheticFutureQuote::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline Double bidPrice() const { return layout_.bidPrice; }
+    inline Double askPrice() const { return layout_.askPrice; }
+    inline Int bidSize() const { return layout_.bidSize; }
+    inline Int askSize() const { return layout_.askSize; }
+    inline SyntheticSource bidSource() const { return layout_.bidSource; }
+    inline SyntheticSource askSource() const { return layout_.askSource; }
+    inline MarketStatus marketStatus() const { return layout_.marketStatus; }
+    inline Long netTimestamp() const { return layout_.netTimestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<SyntheticFutureQuote::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
 
- class TickerDefinitionExt
+class TickerDefinitionExt
 {
 public:
-	class Key
-	{
-		TickerKey ticker_;
-		
-	public:
-		inline const TickerKey& ticker() const { return ticker_; }
+    class Key
+    {
+        TickerKey ticker_;
 
-		inline size_t operator()(const Key& k) const
-		{
-			size_t hash_code = TickerKey()(k.ticker_);
+    public:
+        inline const TickerKey& ticker() const { return ticker_; }
 
-			return hash_code;
-		}
-		
-		inline bool operator()(const Key& a, const Key& b) const
-		{
-			return
-				a.ticker_ == b.ticker_;
-		}
-	};
-	
+        inline size_t operator()(const Key& k) const
+        {
+            size_t hash_code = TickerKey()(k.ticker_);
+
+            return hash_code;
+        }
+
+        inline bool operator()(const Key& a, const Key& b) const
+        {
+            return
+                a.ticker_ == b.ticker_;
+        }
+    };
 
 private:
-	struct Layout
-	{
-		Key pkey;
-		SymbolType symbolType;
-		String<72> name;
-		String<72> issuerName;
-		String<2> cntryOfIncorp;
-		Float parValue;
-		String<3> parValueCurrency;
-		Float pointValue;
-		Currency pointCurrency;
-		PriceFormat priceFormat;
-		Float minTickSize;
-		PrimaryExchange primaryExch;
-		Long altID;
-		String<4> mic;
-		String<4> micSeg;
-		String<12> symbol;
-		String<1> issueClass;
-		Int securityID;
-		String<4> sic;
-		String<10> cik;
-		String<8> gics;
-		String<20> lei;
-		String<6> naics;
-		String<6> cfi;
-		String<4> cic;
-		String<40> fisn;
-		String<12> isin;
-		String<12> bbgCompositeTicker;
-		String<28> bbgExchangeTicker;
-		String<12> bbgCompositeGlobalID;
-		String<12> bbgGlobalID;
-		String<3> bbgCurrency;
-		Float stkVolume;
-		Float futVolume;
-		Float optVolume;
-		String<8> exchString;
-		YesNo hasOptions;
-		Int numOptions;
-		Int roundlot;
-		Long sharesOutstanding;
-		OTCPrimaryMarket otcPrimaryMarket;
-		OTCTier otcTier;
-		String<1> otcReportingStatus;
-		Int otcDisclosureStatus;
-		Int otcFlags;
-		TkDefSource tkDefSource;
-		TkStatusFlag statusFlag;
-		TimeMetric timeMetric;
-		TradingPeriod tradingPeriod;
-		DateTime timestamp;
-	};
-	
-	Header header_;
-	Layout layout_;
-	
-	
-	int64_t time_received_;
+    struct Layout
+    {
+        Key pkey;
+        SymbolType symbolType;
+        String<72> name;
+        String<72> issuerName;
+        String<2> cntryOfIncorp;
+        Float parValue;
+        String<3> parValueCurrency;
+        Float pointValue;
+        Currency pointCurrency;
+        PriceFormat priceFormat;
+        Float minTickSize;
+        PrimaryExchange primaryExch;
+        Long altID;
+        String<4> mic;
+        String<4> micSeg;
+        String<12> symbol;
+        String<1> issueClass;
+        Int securityID;
+        String<4> sic;
+        String<10> cik;
+        String<8> gics;
+        String<20> lei;
+        String<6> naics;
+        String<6> cfi;
+        String<4> cic;
+        String<40> fisn;
+        String<12> isin;
+        String<12> bbgCompositeTicker;
+        String<28> bbgExchangeTicker;
+        String<12> bbgCompositeGlobalID;
+        String<12> bbgGlobalID;
+        String<3> bbgCurrency;
+        Float stkVolume;
+        Float futVolume;
+        Float optVolume;
+        String<8> exchString;
+        YesNo hasOptions;
+        Int numOptions;
+        Int roundlot;
+        Long sharesOutstanding;
+        OTCPrimaryMarket otcPrimaryMarket;
+        OTCTier otcTier;
+        String<1> otcReportingStatus;
+        Int otcDisclosureStatus;
+        Int otcFlags;
+        TkDefSource tkDefSource;
+        TkStatusFlag statusFlag;
+        TimeMetric timeMetric;
+        TradingPeriod tradingPeriod;
+        DateTime timestamp;
+    };
+
+    Header header_;
+    Layout layout_;
+    
+    int64_t time_received_;
 
 public:
-	inline Header& header() { return header_; }
-	inline const Key& pkey() const { return layout_.pkey; }
-	
-	inline void time_received(uint64_t value) { time_received_ = value; }
-	inline uint64_t time_received() const { return time_received_; }
-	
-	inline SymbolType symbolType() const { return layout_.symbolType; }
-	inline const String<72>& name() const { return layout_.name; }
-	inline const String<72>& issuerName() const { return layout_.issuerName; }
-	inline const String<2>& cntryOfIncorp() const { return layout_.cntryOfIncorp; }
-	inline Float parValue() const { return layout_.parValue; }
-	inline const String<3>& parValueCurrency() const { return layout_.parValueCurrency; }
-	inline Float pointValue() const { return layout_.pointValue; }
-	inline Currency pointCurrency() const { return layout_.pointCurrency; }
-	inline PriceFormat priceFormat() const { return layout_.priceFormat; }
-	inline Float minTickSize() const { return layout_.minTickSize; }
-	inline PrimaryExchange primaryExch() const { return layout_.primaryExch; }
-	inline Long altID() const { return layout_.altID; }
-	inline const String<4>& mic() const { return layout_.mic; }
-	inline const String<4>& micSeg() const { return layout_.micSeg; }
-	inline const String<12>& symbol() const { return layout_.symbol; }
-	inline const String<1>& issueClass() const { return layout_.issueClass; }
-	inline Int securityID() const { return layout_.securityID; }
-	inline const String<4>& sic() const { return layout_.sic; }
-	inline const String<10>& cik() const { return layout_.cik; }
-	inline const String<8>& gics() const { return layout_.gics; }
-	inline const String<20>& lei() const { return layout_.lei; }
-	inline const String<6>& naics() const { return layout_.naics; }
-	inline const String<6>& cfi() const { return layout_.cfi; }
-	inline const String<4>& cic() const { return layout_.cic; }
-	inline const String<40>& fisn() const { return layout_.fisn; }
-	inline const String<12>& isin() const { return layout_.isin; }
-	inline const String<12>& bbgCompositeTicker() const { return layout_.bbgCompositeTicker; }
-	inline const String<28>& bbgExchangeTicker() const { return layout_.bbgExchangeTicker; }
-	inline const String<12>& bbgCompositeGlobalID() const { return layout_.bbgCompositeGlobalID; }
-	inline const String<12>& bbgGlobalID() const { return layout_.bbgGlobalID; }
-	inline const String<3>& bbgCurrency() const { return layout_.bbgCurrency; }
-	inline Float stkVolume() const { return layout_.stkVolume; }
-	inline Float futVolume() const { return layout_.futVolume; }
-	inline Float optVolume() const { return layout_.optVolume; }
-	inline const String<8>& exchString() const { return layout_.exchString; }
-	inline YesNo hasOptions() const { return layout_.hasOptions; }
-	inline Int numOptions() const { return layout_.numOptions; }
-	inline Int roundlot() const { return layout_.roundlot; }
-	inline Long sharesOutstanding() const { return layout_.sharesOutstanding; }
-	inline OTCPrimaryMarket otcPrimaryMarket() const { return layout_.otcPrimaryMarket; }
-	inline OTCTier otcTier() const { return layout_.otcTier; }
-	inline const String<1>& otcReportingStatus() const { return layout_.otcReportingStatus; }
-	inline Int otcDisclosureStatus() const { return layout_.otcDisclosureStatus; }
-	inline Int otcFlags() const { return layout_.otcFlags; }
-	inline TkDefSource tkDefSource() const { return layout_.tkDefSource; }
-	inline TkStatusFlag statusFlag() const { return layout_.statusFlag; }
-	inline TimeMetric timeMetric() const { return layout_.timeMetric; }
-	inline TradingPeriod tradingPeriod() const { return layout_.tradingPeriod; }
-	inline DateTime timestamp() const { return layout_.timestamp; }
-	
-	inline void Decode(Header* buf) 
-	{
-		header_ = *buf;
-		auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
-		
-		layout_ = *reinterpret_cast<TickerDefinitionExt::Layout*>(ptr);
-		ptr += sizeof(layout_);
-		
+    inline Header& header() { return header_; }
+    inline const Key& pkey() const { return layout_.pkey; }
 
+    inline void time_received(uint64_t value) { time_received_ = value; }
+    inline uint64_t time_received() const { return time_received_; }
 
-	}
+    inline SymbolType symbolType() const { return layout_.symbolType; }
+    inline const String<72>& name() const { return layout_.name; }
+    inline const String<72>& issuerName() const { return layout_.issuerName; }
+    inline const String<2>& cntryOfIncorp() const { return layout_.cntryOfIncorp; }
+    inline Float parValue() const { return layout_.parValue; }
+    inline const String<3>& parValueCurrency() const { return layout_.parValueCurrency; }
+    inline Float pointValue() const { return layout_.pointValue; }
+    inline Currency pointCurrency() const { return layout_.pointCurrency; }
+    inline PriceFormat priceFormat() const { return layout_.priceFormat; }
+    inline Float minTickSize() const { return layout_.minTickSize; }
+    inline PrimaryExchange primaryExch() const { return layout_.primaryExch; }
+    inline Long altID() const { return layout_.altID; }
+    inline const String<4>& mic() const { return layout_.mic; }
+    inline const String<4>& micSeg() const { return layout_.micSeg; }
+    inline const String<12>& symbol() const { return layout_.symbol; }
+    inline const String<1>& issueClass() const { return layout_.issueClass; }
+    inline Int securityID() const { return layout_.securityID; }
+    inline const String<4>& sic() const { return layout_.sic; }
+    inline const String<10>& cik() const { return layout_.cik; }
+    inline const String<8>& gics() const { return layout_.gics; }
+    inline const String<20>& lei() const { return layout_.lei; }
+    inline const String<6>& naics() const { return layout_.naics; }
+    inline const String<6>& cfi() const { return layout_.cfi; }
+    inline const String<4>& cic() const { return layout_.cic; }
+    inline const String<40>& fisn() const { return layout_.fisn; }
+    inline const String<12>& isin() const { return layout_.isin; }
+    inline const String<12>& bbgCompositeTicker() const { return layout_.bbgCompositeTicker; }
+    inline const String<28>& bbgExchangeTicker() const { return layout_.bbgExchangeTicker; }
+    inline const String<12>& bbgCompositeGlobalID() const { return layout_.bbgCompositeGlobalID; }
+    inline const String<12>& bbgGlobalID() const { return layout_.bbgGlobalID; }
+    inline const String<3>& bbgCurrency() const { return layout_.bbgCurrency; }
+    inline Float stkVolume() const { return layout_.stkVolume; }
+    inline Float futVolume() const { return layout_.futVolume; }
+    inline Float optVolume() const { return layout_.optVolume; }
+    inline const String<8>& exchString() const { return layout_.exchString; }
+    inline YesNo hasOptions() const { return layout_.hasOptions; }
+    inline Int numOptions() const { return layout_.numOptions; }
+    inline Int roundlot() const { return layout_.roundlot; }
+    inline Long sharesOutstanding() const { return layout_.sharesOutstanding; }
+    inline OTCPrimaryMarket otcPrimaryMarket() const { return layout_.otcPrimaryMarket; }
+    inline OTCTier otcTier() const { return layout_.otcTier; }
+    inline const String<1>& otcReportingStatus() const { return layout_.otcReportingStatus; }
+    inline Int otcDisclosureStatus() const { return layout_.otcDisclosureStatus; }
+    inline Int otcFlags() const { return layout_.otcFlags; }
+    inline TkDefSource tkDefSource() const { return layout_.tkDefSource; }
+    inline TkStatusFlag statusFlag() const { return layout_.statusFlag; }
+    inline TimeMetric timeMetric() const { return layout_.timeMetric; }
+    inline TradingPeriod tradingPeriod() const { return layout_.tradingPeriod; }
+    inline DateTime timestamp() const { return layout_.timestamp; }
 
+    inline void Decode(Header* buf)
+    {
+        header_ = *buf;
+        auto ptr = reinterpret_cast<uint8_t*>(buf) + header_.len;
+
+        layout_ = *reinterpret_cast<TickerDefinitionExt::Layout*>(ptr);
+        ptr += sizeof(layout_);
+
+    }
 };
-
-
 
 }	// namespace SpiderStream
 

@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -11,18 +10,16 @@ import "google/protobuf/timestamp.proto";
     SpdrTheoExpSurface records reprent a client theoretical volatility surface for a ExpiryKey (ticker + expiration).  These records can either directly specify parameters to be used in a parameterized surface function or can link to a record (eg. SpdrTheoExp2PtCurve) containing x/y points sampling a client constructed curve.  Alternatively, they can specify that a SpiderRock implied skew curve should be used along with client supplied atm volatilities.
     Surface dynamics can be specified in multiple ways with these records and a number of pricing parameter overrides are also available.
     See the technical note on client supplied theoretical surfaces for more details.
-*/    
+*/
 message SpdrTheoExpSurface {
     message PKey {
-        
         ExpiryKey ekey = 10; // expiry key (ticker + expiry date)
         string theo_model = 11; // theo model name, scoped to client firm
         string client_firm = 12; // client firm this theo model is associated with (controls visibility)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     .spiderrock.protobuf.SkewFunc skew_func = 103;
@@ -70,5 +67,3 @@ message SpdrTheoExpSurface {
     .spiderrock.protobuf.SysEnvironment modified_in = 229; // environment in which this record was last modified
     google.protobuf.Timestamp timestamp = 232; // timestamp of last modification
 }
-
-

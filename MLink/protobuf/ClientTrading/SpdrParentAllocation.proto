@@ -2,28 +2,23 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrParentAllocation {
     message PKey {
-        
         int64 base_parent_number = 10;
     }
 
     message Fragments {
-        
         string frag_accnt = 136; // target SR alloc accnt
         string frag_cFirm = 153; // SR client firm
         double alloc_ratio = 163; // relative weight of this destination; fills split in proportion to the sum of ratios, so percents, fractions and contract counts all work
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string omni_accnt = 100; // omnibus accnt (SR accnt)
     string omni_cFirm = 152; // SR client firm
@@ -44,5 +39,3 @@ message SpdrParentAllocation {
     google.protobuf.Timestamp timestamp = 151; // timestamp of last modification
     repeated Fragments fragments = 133;
 }
-
-

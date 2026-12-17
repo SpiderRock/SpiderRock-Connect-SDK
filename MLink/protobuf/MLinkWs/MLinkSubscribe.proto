@@ -2,34 +2,27 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message MLinkSubscribe {
     message Subscribe {
-        
         string msg_name = 136; // (required) a SpiderRock message name (topic channel) (can be string name or protobuf message number)
         string msg_pKey = 139; // (required) an existing message.pkey; can be in either flat string or JSON format
         int64 highwater_ts = 140; // (optional) records must have a header.sentTs later than this value (nanoseconds after UNIX epoch); -1 means start from current server-side highwaterTs
     }
 
     message Unsubscribe {
-        
         string msg_name = 127; // (required) a SpiderRock message name (topic channel) (can be string name or protobuf message number)
         string msg_pKey = 130; // an existing message.pkey; can be in either flat string or JSON format; if missing/empty all active msgName subscriptions will be removed
     }
 
     message View {
-        
         string msg_name = 118; // a SpiderRock message name (topic channel) (can be string name or protobuf message number)
         string view = 121; // list (subset) of field names to return with this message type (eg. bidprice,askprice,bidsize,asksize); longer than 255 chars fails the subscribe (see MLinkSubscribeAck.errorMsg)
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     int32 session_iD = 100; // (optional) actions apply only to this sessionID virtual channel; should be zero for non-multiplexed web-socket connections
     int64 subscribe_iD = 103; // (optional) subscribeID reflected back in the corresponding MLinkSubscribeAck; nothing is assumed about structure of this number
     int32 active_latency = 106; // (optional) milliseconds between active send attempts (1 = minimum delay, 0 = wait for SignalReady) (default 0)
@@ -39,5 +32,3 @@ message MLinkSubscribe {
     repeated Unsubscribe unsubscribe = 124;
     repeated View view = 115;
 }
-
-

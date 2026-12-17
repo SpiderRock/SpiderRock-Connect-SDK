@@ -2,18 +2,15 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
+import "google/protobuf/timestamp.proto";
 
-    
 message MLinkAdmin {
-
-
     MessageMetadata _meta = 1;
-    
+
     .spiderrock.protobuf.HttpSessionState state = 100; // current HTTP/WebSocket session state
     string detail = 103; // session state detail or error description
+    string user_name = 106; // the logged-on user; set with state LoggedOn
+    google.protobuf.Timestamp auth_token_expires = 109; // when the key or session key behind this session expires; set with state LoggedOn
 }
-
-

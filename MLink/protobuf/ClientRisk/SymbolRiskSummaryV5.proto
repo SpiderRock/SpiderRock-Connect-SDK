@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -12,10 +11,9 @@ import "google/protobuf/timestamp.proto";
     Records are published by AggRiskServers if/when positions change and about once per minute otherwise.
     SymbolRiskSummary records contain live symbol level risk aggregation of StockPositionRecord and OptionPositionRecord values.
     Records are published by AggRiskServers if/when positions change and about once per minute otherwise.
-*/    
+*/
 message SymbolRiskSummaryV5 {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string accnt = 11; // SR trading account
         DateKey trade_date = 12; // trading date
@@ -23,9 +21,8 @@ message SymbolRiskSummaryV5 {
         string client_firm = 14; // SR assigned client firm identifier
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string sector = 106; // user-defined sector code (from SymbolControl)
     int32 industry = 109; // industry code (ICB classification)
@@ -237,5 +234,3 @@ message SymbolRiskSummaryV5 {
     .spiderrock.protobuf.AlertCode risk_alert4 = 694; // risk alert code 4: Early Exercise, etc.
     google.protobuf.Timestamp timestamp = 697; // record timestamp
 }
-
-

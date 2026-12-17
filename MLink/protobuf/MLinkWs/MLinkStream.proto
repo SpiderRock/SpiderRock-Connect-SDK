@@ -2,16 +2,11 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message MLinkStream {
-
-
     MessageMetadata _meta = 1;
-    
+
     string msg_name = 100; // (required) a SpiderRock message name (topic channel) (can be string name or protobuf message number)
     string where = 103; // (optional) where clause filter; eg. "(bidexch:eq:AMEX | bidexch:eq:CBOE) & bidsize:ge:100" (default is all records)
     string view = 106; // (optional) list (subset) of field names to return with this message (eg. bidprice,askprice,bidsize,asksize) (default is all fields)
@@ -30,5 +25,3 @@ message MLinkStream {
     uint32 local_msg_type = 139; // (optional) if not 0, the msgType number will be translated from msgType to localMsgType in the MLink server (protobuf and binary messages)
     string local_msg_name = 142; // (optional) if exists, the message name will be translated from msgName to localMsgName in the MLink server (json messages)
 }
-
-

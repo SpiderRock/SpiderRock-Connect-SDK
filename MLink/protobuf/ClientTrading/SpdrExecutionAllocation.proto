@@ -2,28 +2,23 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message SpdrExecutionAllocation {
     message PKey {
-        
         int64 fill_number = 10; // fillNumber of the SpdrParentExecution being allocated
     }
 
     message Fragments {
-        
         string frag_accnt = 139; // target SR alloc accnt
         string frag_cFirm = 160; // SR client firm
         int32 alloc_size = 142; // shares of this fill assigned to the fragment
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     int64 base_parent_number = 100; // parent order of the allocated execution (always filled; manual/away executions get minted parents)
     string omni_accnt = 103; // omnibus accnt (SR accnt)
@@ -42,5 +37,3 @@ message SpdrExecutionAllocation {
     google.protobuf.Timestamp timestamp = 151; // timestamp of last modification
     repeated Fragments fragments = 136;
 }
-
-

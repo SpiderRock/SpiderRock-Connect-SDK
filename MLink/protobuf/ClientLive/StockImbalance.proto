@@ -2,7 +2,6 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
@@ -10,17 +9,15 @@ import "google/protobuf/timestamp.proto";
 /*
     StockImbalance records contain live exchange closing auction imbalance details.  Imbalance information in aggregated across exchanges with imbalance feeds.
     Final StockImbalance records are published to the SpiderRock elastic cluster nightly after the auction close.
-*/    
+*/
 message StockImbalance {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         .spiderrock.protobuf.AuctionReason auction_type = 11; // Opening/Closing
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     google.protobuf.Timestamp auction_time = 100; // time of the closing auction
     int32 max_imbalance = 103; // largest imbalance reported by any exchange
@@ -34,5 +31,3 @@ message StockImbalance {
     int32 cum_paired_qty = 127; // cumulative paired quantity across exchanges
     google.protobuf.Timestamp timestamp = 130; // SR system timestamp of the most recent record update
 }
-
-

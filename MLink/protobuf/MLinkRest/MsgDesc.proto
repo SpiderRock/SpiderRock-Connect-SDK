@@ -2,21 +2,16 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
-
-    
 message MsgDesc {
     message GridFieldOptions {
-        
         string name = 142; // grid field option group name
         string fields = 143; // comma separated list of field names in this group
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     string name = 100; // message name
     uint32 m_num = 103; // protobuf message number
     string schema_hash = 106; // schema hash (changes each time the schema is modified)
@@ -30,11 +25,9 @@ message MsgDesc {
     string srse_products = 140; // comma separated list of SRSE products this message is associated with
     string desc = 127; // message description (if any)
     string topic = 146; // message topic directory (eg. 3985-parent-orders)
-    .spiderrock.protobuf.YesNo auto_assigned_pkey = 147; // if Yes, MLink adds its own pkey and the user does not need to specify one
     string pri_time_field = 130; // primary time field for the time control and histogram
     string sec_time_field = 133; // top-10 field for the stacked bar / label on the time control histogram (blank if none)
     string static_filter_fields = 139; // comma separated list of (default) static filter fields (in display order)
+    .spiderrock.protobuf.MLinkDenyReason deny_reason = 147; // why the caller cannot reach this type; None when it can (filled by getmsgtypes with all=true)
     repeated GridFieldOptions grid_field_options = 141;
 }
-
-

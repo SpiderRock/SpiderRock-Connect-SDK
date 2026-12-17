@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message LiveRevConQuote {
     message PKey {
-        
         OptionKey okey = 10; // cp = Both
         DateKey trade_date = 11; // trade date
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     TickerKey ticker = 100; // underlying stock or product ticker
     float x_axis = 101; // xAxis = Moneyness
@@ -50,5 +46,3 @@ message LiveRevConQuote {
     int32 cp_vlm = 127; // c/p print volume (this exchange) [upper bound]
     google.protobuf.Timestamp timestamp = 128; // last update time (Date)
 }
-
-

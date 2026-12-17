@@ -2,22 +2,18 @@ syntax = "proto3";
 
 import "spiderrock_common.proto";
 
-
 package spiderrock.protobuf;
 
 import "google/protobuf/timestamp.proto";
 
-    
 message AltSymbolMap {
     message PKey {
-        
         TickerKey ticker = 10; // underlying stock or product ticker
         string src_accnt = 13; // client enter order in this account
         string client_firm = 12; // SR assigned client firm acronym
     }
 
     message AltClearing {
-        
         string exec_brkr_code = 146;
         string ex_dest = 147; // exDest (eg. CBOEOPT, NMS$OPT, NMS$STK, CMX$FUT)
         .spiderrock.protobuf.FlipType clr_flip_type = 148; // type of clearing corp delivery
@@ -34,9 +30,8 @@ message AltSymbolMap {
         string clearing_accnt = 161; // used only for reporting and drops
     }
 
-
     MessageMetadata _meta = 1;
-    
+
     PKey pkey = 2;
     string accnt = 100; // SR trading account; replaces accnt on the parent order if present
     string alt_accnt = 103; // will replace altAccnt on parent order (if exists)
@@ -55,5 +50,3 @@ message AltSymbolMap {
     google.protobuf.Timestamp timestamp = 139; // timestamp of last modification
     repeated AltClearing alt_clearing = 145;
 }
-
-

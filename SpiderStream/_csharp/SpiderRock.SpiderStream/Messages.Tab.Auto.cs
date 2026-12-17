@@ -1,14 +1,6 @@
-// ------------------------------------------------------------------------------------------------------------------------------
-//
-// Machine generated.  Do not edit directly.
-//
-// Copyright 2023, SpiderRock Technology
-//
-// ------------------------------------------------------------------------------------------------------------------------------
-
+using SpiderRock.SpiderStream.Mbus.Layouts;
 using System;
 using System.Text;
-using SpiderRock.SpiderStream.Mbus.Layouts;
 
 namespace SpiderRock.SpiderStream;
 
@@ -593,8 +585,6 @@ internal partial class MLinkCacheRequest
             recordBuilder?.Clear();
             recordBuilder ??= new(4096);
 
-            
-
             recordBuilder.Append('\t');
 
             recordBuilder.Append(QueryLabel);
@@ -622,8 +612,6 @@ internal partial class MLinkCacheRequestV2
         {
             recordBuilder?.Clear();
             recordBuilder ??= new(4096);
-
-            
 
             recordBuilder.Append('\t');
 
@@ -660,8 +648,6 @@ internal partial class MLinkStreamCheckPt
         {
             recordBuilder?.Clear();
             recordBuilder ??= new(4096);
-
-            
 
             recordBuilder.Append('\t');
 
@@ -758,8 +744,6 @@ internal partial class NetPulse
         {
             recordBuilder?.Clear();
             recordBuilder ??= new(4096);
-
-            
 
             recordBuilder.Append('\t');
 
@@ -2751,5 +2735,3 @@ public partial class TickerDefinitionExt
         }
     }
 }
-
-
